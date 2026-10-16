@@ -21,6 +21,7 @@ from nautilus_trader.config import LoggingConfig, RiskEngineConfig
 from nautilus_trader.model.currencies import Currency
 from nautilus_trader.model.data import BarType
 from nautilus_trader.model.enums import AccountType, OmsType
+from nautilus_trader.model.events import OrderFilled
 from nautilus_trader.model.identifiers import InstrumentId, TraderId, Venue
 from nautilus_trader.model.instruments import Instrument
 from nautilus_trader.model.objects import Money
@@ -78,11 +79,14 @@ class EngineRunReport:
     commissions: str
     carry: str
     fills_digest: str
+    ledger_gap: str
     gate_refusals: dict[str, int]
     decisions: dict[str, int]
     metrics: Metrics | None
     validation_flags: tuple[str, ...]
     seeds: dict[str, int] = field(default_factory=dict)
+    # mark-to-market equity at each traded bar close (ns, USD); input of Phase 7 statistics
+    equity_curve: tuple[tuple[int, float], ...] = ()
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), sort_keys=True)
@@ -162,6 +166,18 @@ def _metrics(strategy: Strategy, run: EngineRunSpec, minutes: int, exposed_s: fl
     return compute_metrics(curve, trades, exposed_s, ppy)
 
 
+LEDGER_TOLERANCE = Decimal("1e-6")  # carry is booked at currency precision (8 dp for USDT)
+
+
+def _reconcile(gap: Decimal, position_fees: Decimal, fill_fees: Decimal, capital: Decimal) -> None:
+    """Fail closed when the account, the positions and the carry ledger disagree (spec §23 Phase 7)."""
+    tol = LEDGER_TOLERANCE * max(Decimal(1), capital / 1000)
+    if abs(gap) > tol:
+        raise SystemFailure("LEDGER_MISMATCH", f"net PnL differs from positions + carry by {gap}")
+    if abs(position_fees - fill_fees) > tol:
+        raise SystemFailure("FEE_MISMATCH", f"position fees {position_fees} != fill fees {fill_fees}")
+
+
 def run_engine(run: EngineRunSpec) -> EngineRunReport:  # noqa: PLR0915 (linear assembly of one run)
     minutes = _validate(run)
     spec = run.spec
@@ -219,7 +235,13 @@ def run_engine(run: EngineRunSpec) -> EngineRunReport:  # noqa: PLR0915 (linear 
         orders = engine.cache.orders()
         fills = engine.trader.generate_order_fills_report()
         positions = engine.cache.positions()
-        commissions = sum((m.as_decimal() for p in positions for m in p.commissions()), Decimal(0))
+        # NETTING reuses one position id: earlier open/close cycles live in position snapshots
+        cycles = [*engine.cache.position_snapshots(), *positions]
+        commissions = sum((m.as_decimal() for p in cycles for m in p.commissions()), Decimal(0))
+        fill_commissions = sum(
+            (e.commission.as_decimal() for o in orders for e in o.events if isinstance(e, OrderFilled)),
+            Decimal(0),
+        )
         open_pnl = engine.portfolio.unrealized_pnl(instrument.id)
         unrealized = open_pnl.as_decimal() if open_pnl is not None else Decimal(0)
         final_equity = account.balance_total(currency).as_decimal() + unrealized
@@ -228,10 +250,15 @@ def run_engine(run: EngineRunSpec) -> EngineRunReport:  # noqa: PLR0915 (linear 
         filled_venue_qty = sum((o.filled_qty.as_decimal() for o in orders), Decimal(0))
         digest = _fills_digest(fills)
         end_ns = int(run.bars.index[-1].value) + int(run.bar_freq.value)
-        exposed_s = sum(((p.ts_closed if p.is_closed else end_ns) - p.ts_opened) / 1e9 for p in positions)
+        exposed_s = sum(((p.ts_closed if p.is_closed else end_ns) - p.ts_opened) / 1e9 for p in cycles)
+        realized = sum(
+            (p.realized_pnl.as_decimal() for p in cycles if p.realized_pnl is not None), Decimal(0)
+        )
     finally:
         engine.dispose()
 
+    ledger_gap = net - (realized + unrealized - carry_total)
+    _reconcile(ledger_gap, commissions, fill_commissions, run.starting_capital)
     half_spread = max(spec.tick_size, spread / 2)
     spread_cost = filled_venue_qty * half_spread * value_multiplier
     trading_pnl = net + commissions + carry_total
@@ -252,7 +279,7 @@ def run_engine(run: EngineRunSpec) -> EngineRunReport:  # noqa: PLR0915 (linear 
         quotes=len(quotes),
         orders=len(orders),
         fills=len(fills),
-        positions=len(positions),
+        positions=len(cycles),
         starting_capital=str(run.starting_capital),
         final_equity=str(final_equity),
         net_pnl=str(net),
@@ -262,9 +289,11 @@ def run_engine(run: EngineRunSpec) -> EngineRunReport:  # noqa: PLR0915 (linear 
         commissions=str(commissions),
         carry=str(carry_total),
         fills_digest=digest,
+        ledger_gap=str(ledger_gap),
         gate_refusals=dict(sorted(getattr(strategy, "gate_refusals", {}).items())),
         decisions=dict(sorted(getattr(strategy, "decisions", {}).items())),
         metrics=_metrics(strategy, run, minutes, exposed_s),
         validation_flags=tuple(flags),
         seeds=seeds.manifest(),
+        equity_curve=tuple((int(t), float(v)) for t, v in getattr(strategy, "equity_curve", [])),
     )

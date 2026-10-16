@@ -61,3 +61,19 @@ Un composant est `ENABLED` seulement si, sur données réelles, la somme de son 
 ## Résultat actuel
 
 `docs/research/PHASE6_WALKFORWARD_SYNTHETIC.md` : 168 essais synthétiques. L'optimisation walk-forward, le filtre de régime par règles et le filtre HMM sont tous **désactivés**. Sous STRESS, aucun ne bat ni la référence fixe ni le modèle nul, en plus du statut synthétique. Le holdout n'a pas été ouvert.
+
+# Phase 7 : validation statistique et résistance
+
+| Contrôle | Fichier | Hypothèses et limites |
+|---|---|---|
+| PSR et Deflated Sharpe Ratio | `src/dualquant/statistics/overfitting.py` | Sharpe par période ; corrige asymétrie et kurtosis, pas l'autocorrélation ; N brut conservateur quand les essais sont corrélés |
+| PBO par CSCV | idem | blocs contigus, toutes les combinaisons moitié/moitié ; ignore la dépendance entre blocs |
+| Stabilité de voisinage | idem | voisins à un pas sur un axe de la grille |
+| IC par bootstrap stationnaire | `src/dualquant/statistics/bootstrap.py` | bloc moyen T^(1/3) déclaré, intervalle percentile, au moins 20 observations |
+| Sonde de fuite empirique | `src/dualquant/statistics/leakage.py` | futur réécrit (miroir et aléatoire) à plusieurs coupes ; contrôles positifs obligatoires |
+| Rapprochement ledger | `src/dualquant/engines/runner.py` (`_reconcile`) | net du compte = réalisé de tous les cycles + latent − carry ; frais positions = frais fills ; sinon `SystemFailure` |
+| Registre chaîné | `src/dualquant/research/registry.py` | SHA-256 de la ligne précédente ; la troncature de queue se vérifie contre la tête publiée |
+
+**Règle de promotion ajoutée :** avant d'ouvrir le holdout, un composant doit passer la porte d'ablation **et** avoir un DSR ≥ 0,95 calculé avec le nombre d'essais imputés à son hypothèse.
+
+Résultat actuel : `docs/research/PHASE7_VALIDATION_SYNTHETIC.md`. Aucun DSR n'approche le seuil, toutes les sondes de fuite sont correctes, les contrôles positifs sont détectés et tous les runs se rapprochent du ledger.

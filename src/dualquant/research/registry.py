@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from enum import StrEnum
@@ -93,6 +94,55 @@ class Trial:
     flags: tuple[str, ...]
     plan_digest: str | None = None
     fold: int | None = None
+    sharpe_annualised: float | None = None
+    n_periods: int | None = None
+
+
+GENESIS = "GENESIS"
+
+
+def _digest(line: str) -> str:
+    return hashlib.sha256(line.encode()).hexdigest()
+
+
+def _read_chained(path: Path) -> list[dict[str, Any]]:
+    """Parse a hash-chained JSONL file; any edited, reordered or removed inner line is detected.
+
+    Removing lines at the *end* cannot be detected from the file alone: reports therefore
+    publish ``head_digest`` so a later reader can check the chain still reaches it.
+    """
+    if not path.exists():
+        return []
+    text = path.read_text(encoding="utf-8")
+    if text and not text.endswith("\n"):
+        raise StorageError("REGISTRY_TRUNCATED", f"{path}: last line incomplete")
+    out, prev = [], GENESIS
+    for n, line in enumerate(text.splitlines(), 1):
+        try:
+            raw = json.loads(line)
+        except json.JSONDecodeError as exc:
+            raise StorageError("REGISTRY_CORRUPT", f"{path}:{n}: {exc}") from exc
+        if raw.pop("prev_digest", None) != prev:
+            raise StorageError("REGISTRY_TAMPERED", f"{path}:{n}: hash chain broken")
+        out.append(raw)
+        prev = _digest(line)
+    return out
+
+
+def _head(path: Path) -> str:
+    if not path.exists():
+        return GENESIS
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return _digest(lines[-1]) if lines else GENESIS
+
+
+def _append_chained(path: Path, payload: dict[str, Any]) -> None:
+    _read_chained(path)  # never extend a damaged chain
+    line = json.dumps({**payload, "prev_digest": _head(path)}, sort_keys=True, default=str)
+    with path.open("a", encoding="utf-8") as fh:
+        fh.write(line + "\n")
+        fh.flush()
+        os.fsync(fh.fileno())
 
 
 @dataclass(frozen=True, slots=True)
@@ -119,10 +169,11 @@ class TrialRegistry:
         path.parent.mkdir(parents=True, exist_ok=True)
 
     def reservations(self) -> list[Reservation]:
-        if not self.plans_path.exists():
-            return []
-        lines = self.plans_path.read_text(encoding="utf-8").splitlines()
-        return [Reservation(**json.loads(line)) for line in lines]
+        return [Reservation(**raw) for raw in _read_chained(self.plans_path)]
+
+    def head_digest(self) -> str:
+        """Digest of the last trial line: publish it to make tail truncation detectable."""
+        return _head(self.path)
 
     def charged(self, hypothesis_id: str) -> int:
         """Trials charged to the budget: reserved counts plus unplanned trials."""
@@ -149,16 +200,12 @@ class TrialRegistry:
         res = Reservation(
             plan_digest, hypothesis_id, count, description, datetime.now(UTC).isoformat(timespec="seconds")
         )
-        with self.plans_path.open("a", encoding="utf-8") as fh:
-            fh.write(json.dumps(asdict(res), sort_keys=True) + "\n")
+        _append_chained(self.plans_path, asdict(res))
         return res
 
     def trials(self) -> list[Trial]:
-        if not self.path.exists():
-            return []
         rows = []
-        for line in self.path.read_text(encoding="utf-8").splitlines():
-            raw = json.loads(line)
+        for raw in _read_chained(self.path):
             raw["split"] = Split(raw["split"])
             raw["flags"] = tuple(raw["flags"])
             rows.append(Trial(**raw))
@@ -219,9 +266,10 @@ class TrialRegistry:
             flags=report.validation_flags,
             plan_digest=plan_digest,
             fold=fold,
+            sharpe_annualised=report.metrics.sharpe if report.metrics else None,
+            n_periods=report.bars,
         )
-        with self.path.open("a", encoding="utf-8") as fh:
-            fh.write(json.dumps(asdict(trial), sort_keys=True, default=str) + "\n")
+        _append_chained(self.path, asdict(trial))
         return trial
 
 
