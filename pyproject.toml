@@ -10,6 +10,7 @@ dependencies = [
     "numpy (>=2.2,<3)",
     "pandas (>=2.3,<3)",
     "arcticdb (>=6.28,<7)",
+    "nautilus_trader (>=1.231,<1.232)",
 ]
 
 [tool.poetry]
@@ -59,3 +60,9 @@ mypy_path = "src"
 [[tool.mypy.overrides]]
 module = ["arcticdb.*"]
 ignore_missing_imports = true
+
+# Nautilus Trader is compiled (Cython/Rust) and ships no type information
+[[tool.mypy.overrides]]
+module = ["nautilus_trader.*"]
+ignore_missing_imports = true
+follow_imports = "skip"

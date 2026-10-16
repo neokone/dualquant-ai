@@ -1,0 +1,43 @@
+# Moteur A. Toutes les valeurs sont des HYPOTHÈSES non vérifiées : elles doivent être remplacées
+# par la spécification officielle de l'API publique de MEXC Futures (détail du contrat) avant
+# toute validation. Les rapports qui les utilisent sont dégradés automatiquement.
+spec_version: "0.1.0-assumed"
+effective_date: 2026-10-16
+source: "ASSUMPTION: valeurs de départ non vérifiées, à confirmer via l'API publique MEXC"
+engine_id: ENGINE_A_CRYPTO
+kind: CRYPTO_PERPETUAL
+venue: MEXC
+symbol: BTC_USDT
+base_currency: BTC
+quote_currency: USDT
+settlement_currency: USDT
+quantity_unit: contract
+tick_size: "0.1"
+contract_size: "0.0001"
+quantity_step: "1"
+min_quantity: "1"
+max_quantity: "1000000"
+maker_fee: "0"
+taker_fee: "0.0002"
+margin_init: "0.05"
+margin_maint: "0.004"
+carry_interval_hours: 8
+carry_anchor_hour_utc: 0
+carry_rate_long: "0.0001"
+carry_rate_short: "-0.0001"
+typical_spread_ticks: "1"
+provenance:
+  tick_size: ASSUMPTION
+  contract_size: ASSUMPTION
+  quantity_step: ASSUMPTION
+  min_quantity: ASSUMPTION
+  max_quantity: ASSUMPTION
+  maker_fee: ASSUMPTION
+  taker_fee: ASSUMPTION
+  margin_init: ASSUMPTION
+  margin_maint: ASSUMPTION
+  carry_interval_hours: ASSUMPTION
+  carry_rate_long: ASSUMPTION
+  carry_rate_short: ASSUMPTION
+  typical_spread_ticks: ASSUMPTION
+notes: "Funding constant hypothétique ; l'historique réel du funding MEXC n'est pas encore acquis."

@@ -1,0 +1,43 @@
+# Moteur B. CFD XAUUSD générique : le courtier n'est pas choisi (spec §5.1), donc toutes les
+# caractéristiques sont des HYPOTHÈSES. Ne jamais les transposer à un courtier réel sans relevé.
+spec_version: "0.1.0-assumed"
+effective_date: 2026-10-16
+source: "ASSUMPTION: CFD XAUUSD générique, courtier non sélectionné"
+engine_id: ENGINE_B_GOLD
+kind: GOLD_CFD
+venue: SIM
+symbol: XAUUSD
+base_currency: null
+quote_currency: USD
+settlement_currency: USD
+quantity_unit: lot
+tick_size: "0.01"
+contract_size: "100"
+quantity_step: "0.01"
+min_quantity: "0.01"
+max_quantity: "100"
+maker_fee: "0"
+taker_fee: "0"
+margin_init: "0.05"
+margin_maint: "0.05"
+carry_interval_hours: 24
+carry_anchor_hour_utc: 21
+carry_rate_long: "0.0002"
+carry_rate_short: "0.00005"
+triple_carry_weekday: 3
+typical_spread_ticks: "20"
+provenance:
+  tick_size: ASSUMPTION
+  contract_size: ASSUMPTION
+  quantity_step: ASSUMPTION
+  min_quantity: ASSUMPTION
+  max_quantity: ASSUMPTION
+  maker_fee: ASSUMPTION
+  taker_fee: ASSUMPTION
+  margin_init: ASSUMPTION
+  margin_maint: ASSUMPTION
+  carry_interval_hours: ASSUMPTION
+  carry_rate_long: ASSUMPTION
+  carry_rate_short: ASSUMPTION
+  typical_spread_ticks: ASSUMPTION
+notes: "Coût porté par le spread (typical_spread_ticks), swaps quotidiens triplés le mercredi."

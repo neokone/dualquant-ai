@@ -1,6 +1,6 @@
 # Valeurs de départ d'étude (spec §6), à confirmer contre la grille tarifaire officielle de la venue.
 virtual_capital_usd: "20"
-venue: BINANCE
+venue: MEXC
 universe: [BTCUSDT-PERP, ETHUSDT-PERP]
 studied_leverage: ["5", "20"]
 costs:
