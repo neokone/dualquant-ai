@@ -181,3 +181,34 @@ def test_guard_detects_tampering(tmp_path: Path) -> None:
     (tmp_path / MANIFEST).unlink()
     with pytest.raises(ConfigurationError, match="GUARD_MANIFEST_MISSING"):
         read_manifest(tmp_path)
+
+
+def test_registry_hash_chain_detects_tampering(tmp_path: Path) -> None:
+    from dualquant.common.events import EngineId
+    from dualquant.engines.runner import run_engine
+    from tests.engines_helpers import run_spec
+
+    reg = TrialRegistry(tmp_path / "r.jsonl", load_hypotheses(ROOT / "research/hypotheses"))
+    assert reg.head_digest() == "GENESIS"
+    report = run_engine(run_spec(EngineId.ENGINE_A_CRYPTO, periods=200))
+    for i in range(3):
+        reg.record("H-TREND_EMA", "s", family="T", params={"i": i}, split=Split.IN_SAMPLE, report=report)
+        assert reg.head_digest() != "GENESIS"
+    reg.reserve("H-RANGE_BREAKOUT", "p", 1, "chained plan")
+    assert reg.trials()[0].n_periods == 200 and len(reg.reservations()) == 1
+    lines = reg.path.read_text().splitlines()
+    tampered = tmp_path / "t.jsonl"
+    tampered.write_text("\n".join([lines[0], lines[1].replace('"i": 1', '"i": 9'), lines[2]]) + "\n")
+    with pytest.raises(StorageError, match="REGISTRY_TAMPERED"):
+        TrialRegistry(tampered, reg.hypotheses).trials()
+    tampered.write_text("\n".join([lines[0], lines[2]]) + "\n")  # inner deletion
+    with pytest.raises(StorageError, match="REGISTRY_TAMPERED"):
+        TrialRegistry(tampered, reg.hypotheses).trials()
+    tampered.write_text(lines[0] + "\n{not json\n")
+    with pytest.raises(StorageError, match="REGISTRY_CORRUPT"):
+        TrialRegistry(tampered, reg.hypotheses).trials()
+    tampered.write_text(lines[0])  # interrupted write
+    with pytest.raises(StorageError, match="REGISTRY_TRUNCATED"):
+        TrialRegistry(tampered, reg.hypotheses).record(
+            "H-TREND_EMA", "s", family="T", params={}, split=Split.IN_SAMPLE, report=report
+        )

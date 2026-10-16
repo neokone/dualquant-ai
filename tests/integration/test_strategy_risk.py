@@ -59,3 +59,11 @@ def test_warmup_window_never_trades(config: DualQuantConfig) -> None:
     assert r.decisions["WARMUP"] == 401
     assert r.metrics is not None and r.metrics.period_start_ns >= start.value
     assert r.orders >= 1
+
+
+def test_multi_cycle_run_reconciles_fees_and_ledger(config: DualQuantConfig) -> None:
+    r = run(config, "trend_ema")
+    assert r.positions > 1  # NETTING open/close cycles are all counted
+    assert abs(Decimal(r.ledger_gap)) < Decimal("1e-6")
+    assert Decimal(r.commissions) > 0
+    assert len(r.equity_curve) > 100 and r.equity_curve[0][1] == pytest.approx(20.0, abs=1e-6)
