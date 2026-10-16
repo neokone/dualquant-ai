@@ -72,8 +72,29 @@ class RiskEngine:
         self._halted = False
 
     @property
+    def limits(self) -> RiskLimits:
+        """Read-only view: the model is frozen and its fingerprint is re-checked on every order."""
+        return self._limits
+
+    @property
     def limits_fingerprint(self) -> str:
         return self._pinned
+
+    def breach(self, account: AccountState) -> RiskReason | None:
+        """Loss limit currently breached by *open* exposure; the caller must flatten (fail-closed)."""
+        try:
+            lim = self._limits
+            if account.equity <= 0 or account.start_of_day_equity <= 0 or account.peak_equity <= 0:
+                return RiskReason.NON_POSITIVE_EQUITY
+            if (
+                account.start_of_day_equity - account.equity
+            ) / account.start_of_day_equity >= lim.max_daily_loss:
+                return RiskReason.DAILY_LOSS
+            if (account.peak_equity - account.equity) / account.peak_equity >= lim.max_drawdown:
+                return RiskReason.DRAWDOWN
+        except Exception:
+            return RiskReason.CHECK_ERROR
+        return None
 
     def halt(self) -> None:
         """Emergency stop for this engine's simulated orders; irreversible for the process."""

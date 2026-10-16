@@ -1,0 +1,16 @@
+hypothesis_id: H-RANGE_BREAKOUT
+mechanism: "Les sorties de range (canal de Donchian) précèdent des mouvements directionnels suffisants pour couvrir spread et frais."
+engines: [ENGINE_A_CRYPTO, ENGINE_B_GOLD]
+instruments: [BTC_USDT.MEXC, XAUUSD.SIM]
+expected_regime: "expansion de volatilité après compression"
+failure_regime: "faux départs répétés en range étroit"
+required_features: ["plus haut/plus bas des N barres précédentes"]
+historical_availability: "OHLCV 1 minute ; données réelles non encore acquises, seules des données synthétiques ont été utilisées"
+baselines: [flat, buy_and_hold]
+null_model: "flat"
+parameter_ranges: {entry: [10, 60], exit: [5, 30]}
+primary_metric: "net_pnl OOS sous coûts DEGRADED et STRESS"
+rejection_criteria: ["net OOS <= meilleure baseline sous DEGRADED ou STRESS"]
+max_trials: 20
+assumed_costs: "specs d'instruments ASSUMPTION, scénarios BASE / DEGRADED / STRESS"
+status: OPEN

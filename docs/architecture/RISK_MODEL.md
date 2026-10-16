@@ -28,6 +28,12 @@ Implémentation : `src/dualquant/risk/risk_engine.py` ; limites : `config/risk_l
 
 Les ordres qui réduisent l'exposition restent autorisés après une limite de perte, pour pouvoir sortir.
 
+## Limites franchies avec une position ouverte
+
+`RiskEngine.breach` est évalué à chaque barre par `DualQuantStrategy` : si la perte du jour ou le drawdown atteint sa limite alors qu'une position est ouverte, la position est fermée et ses ordres annulés. Le dépassement observé reste borné par l'exécution après la barre qui a franchi la limite (environ +0,3 point de drawdown dans les essais synthétiques).
+
+`RISK_CONSECUTIVE_LOSSES` bloque toute nouvelle entrée pour le reste de l'exécution : il n'y a pas de remise à zéro automatique, une reprise est une décision humaine tracée.
+
 ## Limites connues
 
 La perte planifiée est calculée au stop : elle n'inclut pas les gaps ni le slippage au-delà du stop (spec §6.2). Le modèle de slippage et de liquidation arrive en Phase 4 avec les moteurs Nautilus.

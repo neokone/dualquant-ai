@@ -12,7 +12,11 @@ Statuts : `terminé`, `partiel`, `non implémenté`, `bloqué`, `non validé`.
 | 8 | Cœur événementiel et horloge | terminé (socle) : horloge causale + boucle Nautilus par moteur | `src/dualquant/engines/runner.py` |
 | 9 | Moteurs A et B indépendants | terminé (socle), isolation testée A, B, A+B, B+A, injection d'erreur | `tests/isolation/` |
 | 10 | Instruments, coûts, exécution, marge, liquidation | partiel : specs versionnées avec provenance, spread, frais, glissement, latence, funding/swaps, porte de marge, 3 scénarios ; liquidation et sessions non implémentées ; specs non vérifiées | `docs/architecture/EXECUTION_MODEL.md` |
-| 12 | Risque indépendant, kill switch | partiel : pré-trade et halt en simulation | `docs/architecture/RISK_MODEL.md` |
+| 12 | Risque indépendant, kill switch | partiel : pré-trade sur chaque ordre, flatten sur limite franchie, halt en simulation ; pas de kill switch LIVE | `docs/architecture/RISK_MODEL.md` |
+| 13 | Stratégies expérimentales, baselines | partiel : modèle nul, achat passif, tendance EMA, cassure de range, retour à la moyenne ; aucune validée sur données réelles | `src/dualquant/strategies/` |
+| 16 | Registre des hypothèses et des expériences | terminé (socle) : hypothèses validées, registre en ajout seul, budget d'essais | `docs/research/EXPERIMENT_PROTOCOL.md` |
+| 18 | Validation hors échantillon | partiel : split IS/OOS et porte d'acceptation ; walk-forward et surajustement en Phase 6-7 | `src/dualquant/research/registry.py` |
+| 30, 32 | Métriques, USD/seconde, rapports | partiel : métriques §11.4 principales, USD/s calendaire et exposé ; rapport Markdown | `src/dualquant/statistics/metrics.py` |
 | 33 | Données synthétiques déterministes | terminé | `src/dualquant/data/synthetic.py` |
 | 34 | Tests | partiel : unitaires, causalité, isolation, propriétés | `poetry run pytest` |
-| 4, 11, 13-32, 35-38 | Reste du périmètre | non implémenté | — |
+| 4, 11, 14-15, 17, 19-29, 31, 35-38 | Reste du périmètre | non implémenté | — |
