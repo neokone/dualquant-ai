@@ -1,0 +1,18 @@
+hypothesis_id: H-REGIME_GATE_HMM
+mechanism: "Un HMM gaussien à 2 états sur les rendements, estimé sur l'entraînement et appliqué en filtrage causal, identifie la volatilité élevée où les stops ATR élargis et les coûts dominent ; couper le suivi de tendance dans cet état réduit les pertes."
+engines: [ENGINE_A_CRYPTO, ENGINE_B_GOLD]
+instruments: [BTC_USDT.MEXC, XAUUSD.SIM]
+expected_regime: "volatilité groupée avec changements d'état persistants"
+failure_regime: "tendances fortes concentrées dans les phases volatiles : le filtre coupe les gains"
+required_features: ["rendements log 1 barre", "paramètres HMM estimés sur le pli d'entraînement uniquement"]
+historical_availability: "OHLCV 1 minute ; données réelles non encore acquises, seules des données synthétiques ont été utilisées"
+baselines: [flat, buy_and_hold]
+null_model: "trend_ema 10/30 sans filtre (référence d'ablation)"
+parameter_ranges: {hmm_enter: [0.7, 0.7], hmm_exit: [0.3, 0.3]}
+primary_metric: "somme du net OOS sur les plis walk-forward sous DEGRADED et STRESS"
+rejection_criteria:
+  - "net OOS <= référence non filtrée ou <= meilleure baseline sous DEGRADED ou STRESS"
+  - "moins de 30 transactions OOS"
+max_trials: 40
+assumed_costs: "specs d'instruments ASSUMPTION ; scénarios DEGRADED et STRESS"
+status: OPEN

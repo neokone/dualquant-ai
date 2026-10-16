@@ -39,11 +39,22 @@ CATALOG: dict[str, CatalogEntry] = {
 }
 
 
-def strategy_factory(name: str, engine_id: EngineId, limits: RiskLimits):  # type: ignore[no-untyped-def]
-    entry = CATALOG[name]
+def signal_strategy_factory(  # type: ignore[no-untyped-def]
+    make_signal: Callable[[], SignalModel],
+    engine_id: EngineId,
+    limits: RiskLimits,
+    trade_start_ns: int = 0,
+):
+    """A fresh signal and a fresh risk engine for every run: no state crosses runs."""
 
     def make(instrument_id: InstrumentId, bar_type: BarType) -> DualQuantStrategy:
-        config = DualQuantStrategyConfig(instrument_id=instrument_id, bar_type=bar_type)
-        return DualQuantStrategy(config, entry.make_signal(), RiskEngine(engine_id, limits), engine_id)
+        config = DualQuantStrategyConfig(
+            instrument_id=instrument_id, bar_type=bar_type, trade_start_ns=trade_start_ns
+        )
+        return DualQuantStrategy(config, make_signal(), RiskEngine(engine_id, limits), engine_id)
 
     return make
+
+
+def strategy_factory(name: str, engine_id: EngineId, limits: RiskLimits):  # type: ignore[no-untyped-def]
+    return signal_strategy_factory(CATALOG[name].make_signal, engine_id, limits)

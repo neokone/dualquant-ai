@@ -1,0 +1,2 @@
+{"count": 52, "description": "walk-forward trend_ema_wf v1 on ENGINE_A_CRYPTO: train grid + selected OOS + reference OOS", "hypothesis_id": "H-WF_TREND_EMA", "plan_digest": "756da684a654cc36:fc3544f99d6e097d:ENGINE_A_CRYPTO", "recorded_at": "2026-10-16T23:27:11+00:00"}
+{"count": 52, "description": "walk-forward trend_ema_wf v1 on ENGINE_B_GOLD: train grid + selected OOS + reference OOS", "hypothesis_id": "H-WF_TREND_EMA", "plan_digest": "756da684a654cc36:fc3544f99d6e097d:ENGINE_B_GOLD", "recorded_at": "2026-10-16T23:28:07+00:00"}

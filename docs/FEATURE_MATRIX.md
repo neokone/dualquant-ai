@@ -15,8 +15,10 @@ Statuts : `terminé`, `partiel`, `non implémenté`, `bloqué`, `non validé`.
 | 12 | Risque indépendant, kill switch | partiel : pré-trade sur chaque ordre, flatten sur limite franchie, halt en simulation ; pas de kill switch LIVE | `docs/architecture/RISK_MODEL.md` |
 | 13 | Stratégies expérimentales, baselines | partiel : modèle nul, achat passif, tendance EMA, cassure de range, retour à la moyenne ; aucune validée sur données réelles | `src/dualquant/strategies/` |
 | 16 | Registre des hypothèses et des expériences | terminé (socle) : hypothèses validées, registre en ajout seul, budget d'essais | `docs/research/EXPERIMENT_PROTOCOL.md` |
-| 18 | Validation hors échantillon | partiel : split IS/OOS et porte d'acceptation ; walk-forward et surajustement en Phase 6-7 | `src/dualquant/research/registry.py` |
+| 18 | Validation hors échantillon | partiel : split IS/OOS, walk-forward purgé avec holdout verrouillé, porte d'acceptation et porte d'ablation ; contrôles de surajustement (DSR, PBO) en Phase 7 | `src/dualquant/research/` |
+| 11 | Régimes | partiel : règles causales avec hystérésis, HMM filtré estimé par pli, diagnostics ; aucun composant activé (pas de données réelles) | `src/dualquant/regimes/`, `docs/research/EXPERIMENT_PROTOCOL.md` |
+| 17 | Optimisation et adaptation encadrées | partiel : espace fini versionné, réservation des essais avant exécution, adaptation bornée (hystérésis, refroidissement, plafond), fichiers gardés | `src/dualquant/research/` |
 | 30, 32 | Métriques, USD/seconde, rapports | partiel : métriques §11.4 principales, USD/s calendaire et exposé ; rapport Markdown | `src/dualquant/statistics/metrics.py` |
 | 33 | Données synthétiques déterministes | terminé | `src/dualquant/data/synthetic.py` |
 | 34 | Tests | partiel : unitaires, causalité, isolation, propriétés | `poetry run pytest` |
-| 4, 11, 14-15, 17, 19-29, 31, 35-38 | Reste du périmètre | non implémenté | — |
+| 4, 14-15, 19-29, 31, 35-38 | Reste du périmètre | non implémenté | — |

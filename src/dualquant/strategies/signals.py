@@ -28,6 +28,13 @@ class SignalModel(Protocol):
     def update(self, bar: BarView) -> int | None: ...
 
 
+class RegimeClassifier(Protocol):
+    name: str
+
+    def params(self) -> dict[str, float | int | bool]: ...
+    def update(self, bar: BarView) -> str | None: ...
+
+
 class FlatBaseline:
     """Null model: never exposed. Any candidate must beat doing nothing after costs."""
 
@@ -138,3 +145,32 @@ class MeanReversion:
         elif z <= -self.entry_z:
             self._state = 1
         return self._state
+
+
+class RegimeGated:
+    """Ablation wrapper: the inner signal trades only while the causal regime is ``allowed``.
+
+    Both models are updated on every bar so their state never depends on the gate. Outside the
+    allowed regimes the target is flat; while the regime is unknown the target is ``None``.
+    """
+
+    family = "REGIME_GATED"
+
+    def __init__(self, inner: SignalModel, classifier: RegimeClassifier, allowed: frozenset[str]) -> None:
+        if not allowed:
+            raise ValueError("allowed regimes must not be empty")
+        self.inner, self.classifier, self.allowed = inner, classifier, allowed
+        self.name = f"{inner.name}+{classifier.name}"
+
+    def params(self) -> dict[str, float | int | bool]:
+        out = dict(self.inner.params())
+        out.update(self.classifier.params())
+        out.update({f"allow_{s}": True for s in sorted(self.allowed)})
+        return out
+
+    def update(self, bar: BarView) -> int | None:
+        target = self.inner.update(bar)
+        regime = self.classifier.update(bar)
+        if target is None or regime is None:
+            return None
+        return target if regime in self.allowed else 0

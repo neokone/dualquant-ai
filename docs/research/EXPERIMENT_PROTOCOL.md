@@ -31,3 +31,33 @@ Implémentation : `src/dualquant/research/registry.py`, `src/dualquant/strategie
 ## Résultat actuel
 
 `docs/research/PHASE5_BASELINES_SYNTHETIC.md` : 60 essais sur données synthétiques, tous les candidats sont `SOFTWARE_TEST_ONLY`. Le moteur B ne trade pas avec 20 USD : le lot minimal dépasse le notionnel protégé de 100 USD. Aucun résultat de marché n'existe tant que des données réelles ne sont pas acquises.
+
+# Phase 6 : régimes, walk-forward, adaptation et ablation
+
+## Régimes (spec §11.1)
+
+| Méthode | Fichier | Information utilisée à `t` |
+|---|---|---|
+| Règles : écart EMA 20/100 rapporté à l'ATR (tendance), volatilité réalisée 60 barres contre ses quantiles des 500 valeurs *précédentes* (volatilité), hystérésis entrée/sortie et confirmation de 5 barres | `src/dualquant/regimes/rules.py` | barres closes jusqu'à `t` |
+| HMM gaussien 2 états sur les rendements log, estimé par Baum-Welch sur le pli d'entraînement seul, états ordonnés par variance, hystérésis de probabilité 0,7 / 0,3 | `src/dualquant/regimes/hmm.py` | probabilité **filtrée** P(état_t \| x_1..x_t) |
+
+La probabilité **lissée** (`smoothed_posteriors`) utilise le futur : elle n'existe que pour les diagnostics et le test de contrôle négatif, et aucun chemin de décision ne l'appelle. Le HMM est implémenté en NumPy (environ 150 lignes testées) plutôt que par une dépendance, car l'entretien d'une bibliothèque HMM tierce n'a pas été vérifié dans cette phase. Les diagnostics (`regimes/diagnostics.py`) mesurent l'accord avec une vérité connue (données synthétiques seulement), les changements, le délai de détection et les faux changements.
+
+## Walk-forward (spec §11.3)
+
+`research/walkforward.py` découpe la série en plis ancrés ou glissants, avec `purge` barres exclues entre l'entraînement et le test, et un **holdout final verrouillé** en fin de série, séparé lui aussi par une purge. Les invariants sont revérifiés par `WalkForwardPlan.check()` et par un test de propriétés. Chaque fenêtre de test reçoit des barres antérieures de préchauffage causal (`trade_start_ns`) : les indicateurs se remplissent, mais aucun ordre ni point d'équité n'est produit avant la clôture de la première barre de test.
+
+## Recherche et adaptation bornées (spec §12.3, §12.4)
+
+- `research/search.py` : espace fini, versionné et haché (au plus `max_combinations`).
+- `TrialRegistry.reserve` : le plan complet (grille × plis + OOS) est **réservé avant toute exécution** et imputé immédiatement au budget de l'hypothèse ; un essai planifié hors réservation, ou au-delà, est refusé.
+- `research/adaptation.py` : à chaque pli, la politique ne voit que les scores d'entraînement de ce pli. Elle change de paramètres seulement si le gain dépasse l'hystérésis, au plus `max_changes` fois et jamais pendant le refroidissement. En cas d'égalité, elle garde le choix courant. Les limites de risque ne sont pas des paramètres.
+- `research/guards.py` + `config/guarded_files.sha256` : le run refuse de démarrer si une garde de risque, la porte d'acceptation ou un test gardé a changé ; la CI échoue aussi. Les empreintes des limites de risque sont comparées avant et après le run.
+
+## Porte d'ablation (`research/ablation.py`)
+
+Un composant est `ENABLED` seulement si, sur données réelles, la somme de son net OOS sur les plis bat la référence qu'il modifie **et** la meilleure baseline sous DEGRADED et STRESS, qu'il gagne au moins la moitié des plis contre la référence, et qu'il compte au moins 30 transactions OOS. Sinon il est `DISABLED` avec ses raisons. Des données synthétiques donnent toujours `DISABLED` / `SOFTWARE_TEST_ONLY`.
+
+## Résultat actuel
+
+`docs/research/PHASE6_WALKFORWARD_SYNTHETIC.md` : 168 essais synthétiques. L'optimisation walk-forward, le filtre de régime par règles et le filtre HMM sont tous **désactivés**. Sous STRESS, aucun ne bat ni la référence fixe ni le modèle nul, en plus du statut synthétique. Le holdout n'a pas été ouvert.
