@@ -68,6 +68,8 @@ Constats Phase 4 (voir `docs/architecture/EXECUTION_MODEL.md`) : levier implicit
 | Tests | pytest 9.1.1, Hypothesis 6.170.1 | à lire à l'installation | — |
 | Suivi d'expériences | à décider | — | MLflow 3.17.1 vs registre maison en ArcticDB/DuckDB |
 
+> Décision Phase 6 : hmmlearn n'est pas adopté tant que son entretien n'est pas vérifié. Un HMM gaussien filtré est implémenté en NumPy dans `src/dualquant/regimes/hmm.py`, avec tests de causalité.
+
 ## 6. Reste à faire pour clore la Phase 1
 
 1. ~~Prototype Nautilus deux moteurs~~ fait (§2) ; reste la vérification fine de l'ordre des événements, des frais et de la marge contre la documentation.

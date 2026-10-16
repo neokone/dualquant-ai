@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import replace
 from decimal import Decimal
 
+import pandas as pd
 import pytest
 
 from dualquant.common.events import EngineId
@@ -44,3 +45,17 @@ def test_protected_limits_hold_in_simulation(config: DualQuantConfig, name: str)
 def test_gold_blocked_by_protected_notional_limit(config: DualQuantConfig) -> None:
     r = run(config, "buy_and_hold", engine=B, capital="2000")
     assert r.orders == 0 and r.decisions.get("REFUSED:RISK_NOTIONAL_LIMIT", 0) > 0
+
+
+def test_warmup_window_never_trades(config: DualQuantConfig) -> None:
+    from dualquant.strategies.catalog import signal_strategy_factory
+    from dualquant.strategies.signals import BuyAndHold
+
+    base = run_spec(A, periods=600, capital="20")
+    start = base.bars.index[400] + pd.Timedelta(minutes=1)
+    factory = signal_strategy_factory(BuyAndHold, A, config.risk_a, trade_start_ns=int(start.value))
+    r = run_engine(replace(base, strategy_factory=factory, strategy_label="bh-warm"))
+    # Nautilus closes a first bar on the very first quote, then one bar per data bar
+    assert r.decisions["WARMUP"] == 401
+    assert r.metrics is not None and r.metrics.period_start_ns >= start.value
+    assert r.orders >= 1

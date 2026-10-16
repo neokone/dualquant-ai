@@ -35,6 +35,8 @@ class DualQuantStrategyConfig(StrategyConfig, frozen=True):  # type: ignore[misc
     atr_period: int = 14
     stop_atr: float = 2.0
     risk_fraction: float = 0.9  # share of the protected per-position limit actually used
+    # bars strictly before this time only warm up features and signal: no order, no equity point
+    trade_start_ns: int = 0
 
 
 @dataclass(frozen=True, slots=True)
@@ -110,6 +112,9 @@ class DualQuantStrategy(MarginGateMixin, Strategy):  # type: ignore[misc]
         view = BarView(float(bar.open), float(bar.high), float(bar.low), float(bar.close))
         self.atr.update(view.high, view.low, view.close)
         target = self.signal.update(view)
+        if bar.ts_event < self.config.trade_start_ns:
+            self.decisions["WARMUP"] += 1
+            return
         equity = self._equity()
         day = pd.Timestamp(bar.ts_event, tz="UTC").toordinal()
         if day != self._day:
