@@ -23,6 +23,7 @@ ruff = ">=0.14"
 mypy = ">=1.18"
 types-pyyaml = ">=6.0"
 pandas-stubs = ">=2.3,<2.4"
+tabulate = ">=0.9"
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]

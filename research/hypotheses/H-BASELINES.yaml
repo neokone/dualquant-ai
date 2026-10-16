@@ -1,0 +1,16 @@
+hypothesis_id: H-BASELINES
+mechanism: "Références obligatoires : ne rien faire (modèle nul) et achat passif, pour mesurer le coût réel de l'exposition."
+engines: [ENGINE_A_CRYPTO, ENGINE_B_GOLD]
+instruments: [BTC_USDT.MEXC, XAUUSD.SIM]
+expected_regime: "tout régime"
+failure_regime: "aucun : ce sont des références"
+required_features: []
+historical_availability: "OHLCV 1 minute ; données réelles non encore acquises, seules des données synthétiques ont été utilisées"
+baselines: [flat, buy_and_hold]
+null_model: "flat"
+parameter_ranges: {}
+primary_metric: "net_pnl OOS sous coûts DEGRADED"
+rejection_criteria: ["sans objet"]
+max_trials: 50
+assumed_costs: "specs d'instruments ASSUMPTION, scénarios BASE / DEGRADED / STRESS"
+status: OPEN

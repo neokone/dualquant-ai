@@ -110,3 +110,10 @@ def test_accepted_orders_always_respect_limits(
         assert res.value.notional <= lim.max_notional_usd
         assert res.value.leverage_after <= lim.max_leverage
         assert res.value.planned_loss <= lim.max_risk_per_position * equity
+
+
+def test_breach_requires_flatten(engine: RiskEngine) -> None:
+    assert engine.breach(account()) is None
+    assert engine.breach(account(equity=Decimal("19.3"))) == RiskReason.DAILY_LOSS
+    assert engine.breach(account(peak_equity=Decimal("30"))) == RiskReason.DRAWDOWN
+    assert engine.breach(account(equity=Decimal("0"))) == RiskReason.NON_POSITIVE_EQUITY

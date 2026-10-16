@@ -39,6 +39,8 @@ class MarginGateMixin:
             instrument = cache.instrument(order.instrument_id)
             if instrument is None:
                 return "GATE_UNKNOWN_INSTRUMENT"
+            if order.is_reduce_only:
+                return None  # can only reduce exposure (venue enforces reduce-only)
             net = portfolio.net_position(order.instrument_id)
             qty = order.quantity.as_decimal()
             signed = qty if order.side == OrderSide.BUY else -qty

@@ -37,6 +37,7 @@ from dualquant.instruments.specs import InstrumentKind, InstrumentSpec
 from dualquant.simulation.carry import CarryCostModule, CarrySchedule
 from dualquant.simulation.costs import SCENARIOS, CostScenario
 from dualquant.simulation.market_data import PATH_RULE, bars_to_quotes
+from dualquant.statistics.metrics import Metrics, compute_metrics
 
 StrategyFactory = Callable[[InstrumentId, BarType], Strategy]
 
@@ -53,6 +54,7 @@ class EngineRunSpec:
     base_latency_ns: int
     strategy_factory: StrategyFactory
     strategy_label: str
+    periods_per_year: float | None = None  # default: 24/7 calendar, 525_600 / bar minutes
 
 
 @dataclass(frozen=True, slots=True)
@@ -77,6 +79,8 @@ class EngineRunReport:
     carry: str
     fills_digest: str
     gate_refusals: dict[str, int]
+    decisions: dict[str, int]
+    metrics: Metrics | None
     validation_flags: tuple[str, ...]
     seeds: dict[str, int] = field(default_factory=dict)
 
@@ -149,6 +153,15 @@ def _fills_digest(fills: pd.DataFrame) -> str:
     return hashlib.sha256(body).hexdigest()[:16]
 
 
+def _metrics(strategy: Strategy, run: EngineRunSpec, minutes: int, exposed_s: float) -> Metrics | None:
+    curve = getattr(strategy, "equity_curve", None)
+    if not curve or len(curve) < 2:
+        return None
+    trades = [t.realized_pnl for t in getattr(strategy, "trades", [])]
+    ppy = run.periods_per_year or 525_600 / minutes
+    return compute_metrics(curve, trades, exposed_s, ppy)
+
+
 def run_engine(run: EngineRunSpec) -> EngineRunReport:  # noqa: PLR0915 (linear assembly of one run)
     minutes = _validate(run)
     spec = run.spec
@@ -214,6 +227,8 @@ def run_engine(run: EngineRunSpec) -> EngineRunReport:  # noqa: PLR0915 (linear 
         carry_total = carry.total()
         filled_venue_qty = sum((o.filled_qty.as_decimal() for o in orders), Decimal(0))
         digest = _fills_digest(fills)
+        end_ns = int(run.bars.index[-1].value) + int(run.bar_freq.value)
+        exposed_s = sum(((p.ts_closed if p.is_closed else end_ns) - p.ts_opened) / 1e9 for p in positions)
     finally:
         engine.dispose()
 
@@ -248,6 +263,8 @@ def run_engine(run: EngineRunSpec) -> EngineRunReport:  # noqa: PLR0915 (linear 
         carry=str(carry_total),
         fills_digest=digest,
         gate_refusals=dict(sorted(getattr(strategy, "gate_refusals", {}).items())),
+        decisions=dict(sorted(getattr(strategy, "decisions", {}).items())),
+        metrics=_metrics(strategy, run, minutes, exposed_s),
         validation_flags=tuple(flags),
         seeds=seeds.manifest(),
     )

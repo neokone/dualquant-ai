@@ -1,0 +1,16 @@
+hypothesis_id: H-TREND_EMA
+mechanism: "Persistance des rendements à court terme : un croisement EMA rapide/lente capte les tendances après coûts."
+engines: [ENGINE_A_CRYPTO, ENGINE_B_GOLD]
+instruments: [BTC_USDT.MEXC, XAUUSD.SIM]
+expected_regime: "tendance persistante, volatilité modérée"
+failure_regime: "marché sans tendance ou retournements rapides : les croisements multiplient les coûts"
+required_features: ["EMA sur clôtures"]
+historical_availability: "OHLCV 1 minute ; données réelles non encore acquises, seules des données synthétiques ont été utilisées"
+baselines: [flat, buy_and_hold]
+null_model: "flat"
+parameter_ranges: {fast: [5, 20], slow: [20, 100]}
+primary_metric: "net_pnl OOS sous coûts DEGRADED et STRESS"
+rejection_criteria: ["net OOS <= meilleure baseline sous DEGRADED ou STRESS"]
+max_trials: 20
+assumed_costs: "specs d'instruments ASSUMPTION, scénarios BASE / DEGRADED / STRESS"
+status: OPEN
