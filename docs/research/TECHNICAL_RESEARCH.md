@@ -23,6 +23,16 @@ Commande : `python -I scripts/prototypes/phase1_stack_probe.py` (données synth�
 
 Limite : machine de développement, un seul passage, pas de concurrence. Ce n'est pas un benchmark.
 
+Commande : `python -I scripts/prototypes/phase1_nautilus_two_engines.py` (barres 1 minute synthétiques, 5 000 par moteur, stratégie d'exemple `EMACross` de Nautilus, utilisée uniquement comme générateur d'ordres).
+
+| Moteur | Instrument | Barres | Fills | Total final du compte (synthétique) |
+|---|---|---|---|---|
+| A — Crypto Futures | `BTCUSDT-PERP.BINANCE` (fournisseur de test Nautilus), compte MARGIN, NETTING | 5 000 | 440 | 99 965,17 USDT |
+| B — Or | `XAUUSD.SIM`, `Cfd` défini dans le prototype, marge 5 %, frais 1 pb | 5 000 | 420 | 100 035,11 USD |
+
+Deux passages successifs donnent des fills et soldes identiques (empreinte des fills comparée) : **déterminisme vérifié** sur ce cas. Chaque moteur tourne dans sa propre instance `BacktestEngine` avec son propre `TraderId`, venue, compte et cache : aucun état métier partagé.
+Les montants ci-dessus ne sont pas des performances de marché.
+
 ## 3. Stockage temporel (§8)
 
 | Critère | ArcticDB 6.28.0 | DuckDB 1.5.6 + Parquet |
@@ -43,7 +53,8 @@ Limite : machine de développement, un seul passage, pas de concurrence. Ce n'es
 | Maturité | moteur événementiel, comptabilité, marge et chemin LIVE intégrés | à écrire et valider entièrement |
 | Risque | courbe d'apprentissage, API à vérifier sur la version installée | risque élevé sur la comptabilité et les fills (§9.1) |
 
-**Décision provisoire** : Nautilus Trader, avec ses vraies API, sous réserve du prototype de backtest de bout en bout (§6, point 1). Pas de deuxième moteur complet en parallèle.
+**Décision** : Nautilus Trader, avec ses vraies API (`BacktestEngine`, instruments `CryptoPerpetual` / `Cfd`, comptes MARGIN, rapports de fills). Le prototype de bout en bout est passé (§2). Pas de deuxième moteur complet en parallèle ; DualQuant ajoute autour de Nautilus ce qu'il ne fournit pas : schéma canonique et provenance des données, contrôles de qualité, risque indépendant, registre d'expériences, validation statistique.
+Limites à traiter en Phase 4 : exécution sur barres (le prix de fill dépend du modèle de barre, à confronter aux ticks/quotes), financement des perpétuels, swaps overnight et horaires de séance de l'Or, liquidation.
 
 ## 5. Autres briques
 
@@ -59,7 +70,7 @@ Limite : machine de développement, un seul passage, pas de concurrence. Ce n'es
 
 ## 6. Reste à faire pour clore la Phase 1
 
-1. Prototype Nautilus : backtest synthétique avec un instrument perpétuel crypto et un instrument Or (CFD), vérification de l'ordre des événements, des frais et de la marge.
+1. ~~Prototype Nautilus deux moteurs~~ fait (§2) ; reste la vérification fine de l'ordre des événements, des frais et de la marge contre la documentation.
 2. Lecture de la documentation officielle et du code de test de Nautilus, ArcticDB et DuckDB sur les versions installées.
 3. Sources scientifiques de validation (walk-forward, purge/embargo, probabilité de surajustement, Deflated Sharpe Ratio) avec références exactes.
 4. Décision sur le suivi d'expériences et l'orchestrateur.
