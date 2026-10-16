@@ -13,8 +13,16 @@ import numpy as np
 import pandas as pd
 
 PACKAGES = [
-    "nautilus_trader", "arcticdb", "duckdb", "pandas", "numpy", "pydantic",
-    "statsmodels", "scikit-learn", "hmmlearn", "langgraph",
+    "nautilus_trader",
+    "arcticdb",
+    "duckdb",
+    "pandas",
+    "numpy",
+    "pydantic",
+    "statsmodels",
+    "scikit-learn",
+    "hmmlearn",
+    "langgraph",
 ]
 
 
@@ -36,9 +44,8 @@ def main() -> int:
     assert len(part) == 1001 and part.index.tz is not None
     print(f"arcticdb lmdb: write 1e6 rows {t1 - t0:.3f}s, range read {t2 - t1:.4f}s")
 
-    from nautilus_trader.backtest.engine import BacktestEngine  # noqa: F401
-
     import duckdb
+    from nautilus_trader.backtest.engine import BacktestEngine  # noqa: F401
 
     assert duckdb.sql("select 42").fetchone() == (42,)
     print("nautilus_trader import ok, duckdb ok")

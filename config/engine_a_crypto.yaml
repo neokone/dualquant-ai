@@ -1,0 +1,9 @@
+# Valeurs de départ d'étude (spec §6), à confirmer contre la grille tarifaire officielle de la venue.
+virtual_capital_usd: "20"
+venue: BINANCE
+universe: [BTCUSDT-PERP, ETHUSDT-PERP]
+studied_leverage: ["5", "20"]
+costs:
+  maker_fee_bps: "2"
+  taker_fee_bps: "5"
+  slippage_bps: "2"
