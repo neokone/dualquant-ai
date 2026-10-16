@@ -10,7 +10,6 @@ from decimal import Decimal
 
 import numpy as np
 import pandas as pd
-
 from nautilus_trader.backtest.engine import BacktestEngine, BacktestEngineConfig
 from nautilus_trader.config import LoggingConfig
 from nautilus_trader.examples.strategies.ema_cross import EMACross, EMACrossConfig
@@ -63,22 +62,34 @@ def gold_cfd() -> Cfd:
 
 
 def run_engine(name, instrument, venue, base_ccy, balance, start_px, seed, trade_size) -> dict:
-    engine = BacktestEngine(BacktestEngineConfig(
-        trader_id=TraderId(f"{name}-001"),
-        logging=LoggingConfig(log_level="ERROR"),
-    ))
+    engine = BacktestEngine(
+        BacktestEngineConfig(
+            trader_id=TraderId(f"{name}-001"),
+            logging=LoggingConfig(log_level="ERROR"),
+        )
+    )
     engine.add_venue(
-        venue=Venue(venue), oms_type=OmsType.NETTING, account_type=AccountType.MARGIN,
-        base_currency=base_ccy, starting_balances=[balance],
+        venue=Venue(venue),
+        oms_type=OmsType.NETTING,
+        account_type=AccountType.MARGIN,
+        base_currency=base_ccy,
+        starting_balances=[balance],
     )
     engine.add_instrument(instrument)
     bar_type = BarType.from_str(f"{instrument.id}-1-MINUTE-LAST-EXTERNAL")
     bars = BarDataWrangler(bar_type, instrument).process(synthetic_bars(start_px, 5_000, seed, 0.001))
     engine.add_data(bars)
-    engine.add_strategy(EMACross(EMACrossConfig(
-        instrument_id=instrument.id, bar_type=bar_type, trade_size=Decimal(trade_size),
-        fast_ema_period=10, slow_ema_period=20,
-    )))
+    engine.add_strategy(
+        EMACross(
+            EMACrossConfig(
+                instrument_id=instrument.id,
+                bar_type=bar_type,
+                trade_size=Decimal(trade_size),
+                fast_ema_period=10,
+                slow_ema_period=20,
+            )
+        )
+    )
     engine.run()
     fills = engine.trader.generate_order_fills_report()
     account = engine.trader.generate_account_report(Venue(venue))
@@ -87,9 +98,11 @@ def run_engine(name, instrument, venue, base_ccy, balance, start_px, seed, trade
         "bars": len(bars),
         "fills": len(fills),
         "final_total": str(account["total"].iloc[-1]) if len(account) else None,
-        "fills_digest": int(pd.util.hash_pandas_object(
-            fills[["side", "filled_qty", "avg_px"]].astype(str), index=False
-        ).sum()) if len(fills) else 0,
+        "fills_digest": int(
+            pd.util.hash_pandas_object(fills[["side", "filled_qty", "avg_px"]].astype(str), index=False).sum()
+        )
+        if len(fills)
+        else 0,
     }
     engine.dispose()
     return result
@@ -98,8 +111,16 @@ def run_engine(name, instrument, venue, base_ccy, balance, start_px, seed, trade
 def main() -> int:
     runs = []
     for _ in range(2):
-        a = run_engine("ENGINE_A_CRYPTO", TestInstrumentProvider.btcusdt_perp_binance(), "BINANCE",
-                       None, Money(100_000, USDT), 60_000.0, 1, "0.010")
+        a = run_engine(
+            "ENGINE_A_CRYPTO",
+            TestInstrumentProvider.btcusdt_perp_binance(),
+            "BINANCE",
+            None,
+            Money(100_000, USDT),
+            60_000.0,
+            1,
+            "0.010",
+        )
         b = run_engine("ENGINE_B_GOLD", gold_cfd(), "SIM", USD, Money(100_000, USD), 2_000.0, 2, "1")
         runs.append((a, b))
         print(a)

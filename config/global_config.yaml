@@ -1,0 +1,7 @@
+# Mode sélectionnable : RESEARCH, SYNTHETIC_TEST, BACKTEST, PAPER, SHADOW uniquement.
+# Aucun fichier ne peut activer TESTNET ni le trading réel (spec §0.3, §6.1).
+schema_version: "1.0.0"
+mode: SYNTHETIC_TEST
+seed: 20261016
+data_root: ./data/store
+reports_root: ./reports

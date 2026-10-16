@@ -1,0 +1,20 @@
+# Limites PROTÉGÉES (spec §6, §15). Prudentes par défaut ; ni les stratégies ni l'adaptation
+# ne peuvent les modifier. Toute modification est une nouvelle version revue et tracée.
+engine_a:
+  max_risk_per_position: "0.01"
+  max_daily_loss: "0.03"
+  max_drawdown: "0.10"
+  max_leverage: "5"
+  max_open_positions: 2
+  max_notional_usd: "100"
+  max_data_staleness_ns: 120000000000
+  max_consecutive_losses: 5
+engine_b:
+  max_risk_per_position: "0.01"
+  max_daily_loss: "0.03"
+  max_drawdown: "0.10"
+  max_leverage: "5"
+  max_open_positions: 1
+  max_notional_usd: "100"
+  max_data_staleness_ns: 120000000000
+  max_consecutive_losses: 5

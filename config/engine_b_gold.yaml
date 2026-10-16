@@ -1,0 +1,10 @@
+# Le courtier et l'instrument exact (CFD ou future) restent à choisir (spec §5.1).
+virtual_capital_usd: "20"
+venue: SIM
+symbol: XAUUSD
+instrument_kind: CFD
+reference_broker: UNSELECTED
+costs:
+  maker_fee_bps: "1"
+  taker_fee_bps: "1"
+  slippage_bps: "3"
