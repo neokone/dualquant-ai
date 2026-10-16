@@ -54,7 +54,7 @@ Les montants ci-dessus ne sont pas des performances de marché.
 | Risque | courbe d'apprentissage, API à vérifier sur la version installée | risque élevé sur la comptabilité et les fills (§9.1) |
 
 **Décision** : Nautilus Trader, avec ses vraies API (`BacktestEngine`, instruments `CryptoPerpetual` / `Cfd`, comptes MARGIN, rapports de fills). Le prototype de bout en bout est passé (§2). Pas de deuxième moteur complet en parallèle ; DualQuant ajoute autour de Nautilus ce qu'il ne fournit pas : schéma canonique et provenance des données, contrôles de qualité, risque indépendant, registre d'expériences, validation statistique.
-Limites à traiter en Phase 4 : exécution sur barres (le prix de fill dépend du modèle de barre, à confronter aux ticks/quotes), financement des perpétuels, swaps overnight et horaires de séance de l'Or, liquidation.
+Constats Phase 4 (voir `docs/architecture/EXECUTION_MODEL.md`) : levier implicite x10 sur la marge et marge non bloquante pour les ordres au marché, corrigés côté DualQuant. Limites à traiter : exécution sur barres (le prix de fill dépend du modèle de barre, à confronter aux ticks/quotes), financement des perpétuels, swaps overnight et horaires de séance de l'Or, liquidation.
 
 ## 5. Autres briques
 
