@@ -1,0 +1,22 @@
+{
+  "attrs": {
+    "provider": "MEXC",
+    "symbol": "BTC_USDT",
+    "synthetic": false
+  },
+  "columns": [
+    "funding_rate",
+    "cycle_hours"
+  ],
+  "content_hash": "4b6a74d02811ebdd4acca5f96b7046b6233618bd78b3138d874b6beb6a8d50a8",
+  "file": "BTC_USDT_funding_20250425T1600_20261016T1600.csv.gz",
+  "file_sha256": "6eb1a708345c7e201fb86157afa9f3bef508e1beb4dff54c05735f6a2ed83ffc",
+  "first": "2025-04-25T16:00:00+00:00",
+  "index_name": "settle_time",
+  "last": "2026-10-16T16:00:00+00:00",
+  "name": "BTC_USDT_funding_20250425T1600_20261016T1600",
+  "provider": "MEXC",
+  "retrieved_at": "2026-10-16T23:52:06+00:00",
+  "rows": 1618,
+  "tool": "scripts/acquire_mexc.py"
+}

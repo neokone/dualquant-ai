@@ -30,20 +30,20 @@ Commande : `poetry run python -I scripts/run_walkforward.py`. Registre : `resear
 
 | Moteur | Composant | Décision | Verdict | Raisons |
 |---|---|---|---|---|
-| ENGINE_A_CRYPTO | trend_ema_wf | DISABLED | SOFTWARE_TEST_ONLY | synthetic data: component stays disabled; DEGRADED: OOS -1.828939 <= buy_and_hold 0.292081; STRESS: OOS -2.368109 <= reference -2.337714; STRESS: OOS -2.368109 <= flat 0.000000 |
-| ENGINE_A_CRYPTO | trend_ema+rule_regime | DISABLED | SOFTWARE_TEST_ONLY | synthetic data: component stays disabled; DEGRADED: OOS -0.910441 <= buy_and_hold 0.292081; STRESS: OOS -3.049894 <= reference -2.337714; STRESS: OOS -3.049894 <= flat 0.000000; STRESS: wins 1/4 folds vs reference |
-| ENGINE_A_CRYPTO | trend_ema+hmm_regime | DISABLED | SOFTWARE_TEST_ONLY | synthetic data: component stays disabled; DEGRADED: OOS -2.446407 <= buy_and_hold 0.292081; DEGRADED: wins 1/4 folds vs reference; DEGRADED: 28 OOS trades < 30; STRESS: OOS -2.191268 <= flat 0.000000; STRESS: wins 1/4 folds vs reference; STRESS: 23 OOS trades < 30 |
+| ENGINE_A_CRYPTO | trend_ema_wf | DISABLED | SOFTWARE_TEST_ONLY | synthetic data: component stays disabled; DEGRADED: OOS -1.830739 <= buy_and_hold 0.343543; STRESS: OOS -2.371708 <= reference -2.337714; STRESS: OOS -2.371708 <= flat 0.000000 |
+| ENGINE_A_CRYPTO | trend_ema+rule_regime | DISABLED | SOFTWARE_TEST_ONLY | synthetic data: component stays disabled; DEGRADED: OOS -0.917386 <= buy_and_hold 0.343543; STRESS: OOS -3.070290 <= reference -2.337714; STRESS: OOS -3.070290 <= flat 0.000000; STRESS: wins 1/4 folds vs reference |
+| ENGINE_A_CRYPTO | trend_ema+hmm_regime | DISABLED | SOFTWARE_TEST_ONLY | synthetic data: component stays disabled; DEGRADED: OOS -2.446407 <= buy_and_hold 0.343543; DEGRADED: wins 1/4 folds vs reference; DEGRADED: 28 OOS trades < 30; STRESS: OOS -2.191268 <= flat 0.000000; STRESS: wins 1/4 folds vs reference; STRESS: 23 OOS trades < 30 |
 | ENGINE_B_GOLD | trend_ema_wf | DISABLED | SOFTWARE_TEST_ONLY | synthetic data: component stays disabled; DEGRADED: OOS 0.000000 <= reference 0.000000; DEGRADED: OOS 0.000000 <= buy_and_hold 0.000000; DEGRADED: wins 0/4 folds vs reference; DEGRADED: 0 OOS trades < 30; STRESS: OOS 0.000000 <= reference 0.000000; STRESS: OOS 0.000000 <= buy_and_hold 0.000000; STRESS: wins 0/4 folds vs reference; STRESS: 0 OOS trades < 30 |
 | ENGINE_B_GOLD | trend_ema+rule_regime | DISABLED | SOFTWARE_TEST_ONLY | synthetic data: component stays disabled; DEGRADED: OOS 0.000000 <= reference 0.000000; DEGRADED: OOS 0.000000 <= buy_and_hold 0.000000; DEGRADED: wins 0/4 folds vs reference; DEGRADED: 0 OOS trades < 30; STRESS: OOS 0.000000 <= reference 0.000000; STRESS: OOS 0.000000 <= buy_and_hold 0.000000; STRESS: wins 0/4 folds vs reference; STRESS: 0 OOS trades < 30 |
 | ENGINE_B_GOLD | trend_ema+hmm_regime | DISABLED | SOFTWARE_TEST_ONLY | synthetic data: component stays disabled; DEGRADED: OOS 0.000000 <= reference 0.000000; DEGRADED: OOS 0.000000 <= buy_and_hold 0.000000; DEGRADED: wins 0/4 folds vs reference; DEGRADED: 0 OOS trades < 30; STRESS: OOS 0.000000 <= reference 0.000000; STRESS: OOS 0.000000 <= buy_and_hold 0.000000; STRESS: wins 0/4 folds vs reference; STRESS: 0 OOS trades < 30 |
 
 | engine          | component             | scenario   |   component_net |   reference_net | best_baseline         | folds_won   |   trades |
 |:----------------|:----------------------|:-----------|----------------:|----------------:|:----------------------|:------------|---------:|
-| ENGINE_A_CRYPTO | trend_ema_wf          | DEGRADED   |       -1.82894  |        -2.57894 | buy_and_hold 0.292081 | 3/4         |       38 |
-| ENGINE_A_CRYPTO | trend_ema_wf          | STRESS     |       -2.36811  |        -2.33771 | flat 0.000000         | 2/4         |       38 |
-| ENGINE_A_CRYPTO | trend_ema+rule_regime | DEGRADED   |       -0.910441 |        -2.57894 | buy_and_hold 0.292081 | 2/4         |       79 |
-| ENGINE_A_CRYPTO | trend_ema+rule_regime | STRESS     |       -3.04989  |        -2.33771 | flat 0.000000         | 1/4         |       70 |
-| ENGINE_A_CRYPTO | trend_ema+hmm_regime  | DEGRADED   |       -2.44641  |        -2.57894 | buy_and_hold 0.292081 | 1/4         |       28 |
+| ENGINE_A_CRYPTO | trend_ema_wf          | DEGRADED   |       -1.83074  |        -2.57894 | buy_and_hold 0.343543 | 3/4         |       38 |
+| ENGINE_A_CRYPTO | trend_ema_wf          | STRESS     |       -2.37171  |        -2.33771 | flat 0.000000         | 2/4         |       38 |
+| ENGINE_A_CRYPTO | trend_ema+rule_regime | DEGRADED   |       -0.917386 |        -2.57894 | buy_and_hold 0.343543 | 2/4         |       79 |
+| ENGINE_A_CRYPTO | trend_ema+rule_regime | STRESS     |       -3.07029  |        -2.33771 | flat 0.000000         | 1/4         |       70 |
+| ENGINE_A_CRYPTO | trend_ema+hmm_regime  | DEGRADED   |       -2.44641  |        -2.57894 | buy_and_hold 0.343543 | 1/4         |       28 |
 | ENGINE_A_CRYPTO | trend_ema+hmm_regime  | STRESS     |       -2.19127  |        -2.33771 | flat 0.000000         | 1/4         |       23 |
 | ENGINE_B_GOLD   | trend_ema_wf          | DEGRADED   |        0        |         0       | buy_and_hold 0.000000 | 0/4         |        0 |
 | ENGINE_B_GOLD   | trend_ema_wf          | STRESS     |        0        |         0       | buy_and_hold 0.000000 | 0/4         |        0 |
@@ -103,19 +103,19 @@ modèle HMM, ce qui le favorise. Ce n'est pas une preuve sur des marchés réels
 | ENGINE_A_CRYPTO |      0 | trend_ema             | STRESS     |        5 | -0.688566 |      0.333416 |  0        |   0.0373 |
 | ENGINE_A_CRYPTO |      0 | flat                  | DEGRADED   |        0 |  0        |      0        |  0        |   0      |
 | ENGINE_A_CRYPTO |      0 | flat                  | STRESS     |        0 |  0        |      0        |  0        |   0      |
-| ENGINE_A_CRYPTO |      0 | buy_and_hold          | DEGRADED   |        5 | -0.838494 |      0.191737 |  0.010168 |   0.0596 |
-| ENGINE_A_CRYPTO |      0 | buy_and_hold          | STRESS     |        5 | -0.718036 |      0.299327 |  0.016268 |   0.0469 |
+| ENGINE_A_CRYPTO |      0 | buy_and_hold          | DEGRADED   |        5 | -0.831885 |      0.191737 |  0.003559 |   0.0595 |
+| ENGINE_A_CRYPTO |      0 | buy_and_hold          | STRESS     |        5 | -0.707461 |      0.299327 |  0.005694 |   0.0464 |
 | ENGINE_A_CRYPTO |      0 | trend_ema+rule_regime | DEGRADED   |        5 | -0.609886 |      0.211346 |  0        |   0.031  |
 | ENGINE_A_CRYPTO |      0 | trend_ema+rule_regime | STRESS     |        5 | -0.653014 |      0.333284 |  0        |   0.0327 |
 | ENGINE_A_CRYPTO |      0 | trend_ema+hmm_regime  | DEGRADED   |       10 | -1.32848  |      0.386487 |  0        |   0.0669 |
 | ENGINE_A_CRYPTO |      0 | trend_ema+hmm_regime  | STRESS     |        5 | -0.688566 |      0.333416 |  0        |   0.0373 |
-| ENGINE_A_CRYPTO |      1 | trend_ema_wf          | DEGRADED   |       21 |  0.169027 |      0.493852 | -0.002769 |   0.0512 |
-| ENGINE_A_CRYPTO |      1 | trend_ema_wf          | STRESS     |       21 | -0.296802 |      0.81515  | -0.005538 |   0.0584 |
+| ENGINE_A_CRYPTO |      1 | trend_ema_wf          | DEGRADED   |       21 |  0.167228 |      0.493852 | -0.000969 |   0.0513 |
+| ENGINE_A_CRYPTO |      1 | trend_ema_wf          | STRESS     |       21 | -0.300401 |      0.81515  | -0.001938 |   0.0586 |
 | ENGINE_A_CRYPTO |      1 | trend_ema             | DEGRADED   |        7 |  0.056332 |      0.309028 |  0        |   0.034  |
 | ENGINE_A_CRYPTO |      1 | trend_ema             | STRESS     |        7 | -0.245632 |      0.489832 |  0        |   0.0363 |
 | ENGINE_A_CRYPTO |      1 | flat                  | DEGRADED   |        0 |  0        |      0        |  0        |   0      |
 | ENGINE_A_CRYPTO |      1 | flat                  | STRESS     |        0 |  0        |      0        |  0        |   0      |
-| ENGINE_A_CRYPTO |      1 | buy_and_hold          | DEGRADED   |        4 | -0.012953 |      0.155698 |  0.007845 |   0.0486 |
+| ENGINE_A_CRYPTO |      1 | buy_and_hold          | DEGRADED   |        4 | -0.007854 |      0.155698 |  0.002746 |   0.0486 |
 | ENGINE_A_CRYPTO |      1 | buy_and_hold          | STRESS     |        5 | -0.778581 |      0.288561 |  0        |   0.0389 |
 | ENGINE_A_CRYPTO |      1 | trend_ema+rule_regime | DEGRADED   |        7 |  0.056332 |      0.309028 |  0        |   0.034  |
 | ENGINE_A_CRYPTO |      1 | trend_ema+rule_regime | STRESS     |        7 | -0.245632 |      0.489832 |  0        |   0.0363 |
@@ -127,10 +127,10 @@ modèle HMM, ce qui le favorise. Ce n'est pas une preuve sur des marchés réels
 | ENGINE_A_CRYPTO |      2 | trend_ema             | STRESS     |        5 | -0.788847 |      0.349097 |  0        |   0.0394 |
 | ENGINE_A_CRYPTO |      2 | flat                  | DEGRADED   |        0 |  0        |      0        |  0        |   0      |
 | ENGINE_A_CRYPTO |      2 | flat                  | STRESS     |        0 |  0        |      0        |  0        |   0      |
-| ENGINE_A_CRYPTO |      2 | buy_and_hold          | DEGRADED   |        0 |  2.05291  |      0.025162 |  0.051195 |   0.0939 |
-| ENGINE_A_CRYPTO |      2 | buy_and_hold          | STRESS     |        0 |  1.52023  |      0.038711 |  0.078762 |   0.0752 |
-| ENGINE_A_CRYPTO |      2 | trend_ema+rule_regime | DEGRADED   |       48 |  0.805328 |      1.99015  | -0.010685 |   0.0574 |
-| ENGINE_A_CRYPTO |      2 | trend_ema+rule_regime | STRESS     |       41 | -1.04442  |      2.62534  | -0.03138  |   0.0945 |
+| ENGINE_A_CRYPTO |      2 | buy_and_hold          | DEGRADED   |        0 |  2.08619  |      0.025162 |  0.017918 |   0.0931 |
+| ENGINE_A_CRYPTO |      2 | buy_and_hold          | STRESS     |        0 |  1.57142  |      0.038711 |  0.027567 |   0.074  |
+| ENGINE_A_CRYPTO |      2 | trend_ema+rule_regime | DEGRADED   |       48 |  0.798383 |      1.99015  | -0.00374  |   0.0574 |
+| ENGINE_A_CRYPTO |      2 | trend_ema+rule_regime | STRESS     |       41 | -1.06481  |      2.62534  | -0.010983 |   0.0954 |
 | ENGINE_A_CRYPTO |      2 | trend_ema+hmm_regime  | DEGRADED   |        5 | -0.801932 |      0.228842 |  0        |   0.0401 |
 | ENGINE_A_CRYPTO |      2 | trend_ema+hmm_regime  | STRESS     |        5 | -0.788847 |      0.349097 |  0        |   0.0394 |
 | ENGINE_A_CRYPTO |      3 | trend_ema_wf          | DEGRADED   |        7 | -0.669998 |      0.167438 |  0        |   0.0703 |
@@ -139,8 +139,8 @@ modèle HMM, ce qui le favorise. Ce n'est pas une preuve sur des marchés réels
 | ENGINE_A_CRYPTO |      3 | trend_ema             | STRESS     |        6 | -0.614668 |      0.223498 |  0        |   0.0567 |
 | ENGINE_A_CRYPTO |      3 | flat                  | DEGRADED   |        0 |  0        |      0        |  0        |   0      |
 | ENGINE_A_CRYPTO |      3 | flat                  | STRESS     |        0 |  0        |      0        |  0        |   0      |
-| ENGINE_A_CRYPTO |      3 | buy_and_hold          | DEGRADED   |        5 | -0.909383 |      0.09626  |  0.009963 |   0.0782 |
-| ENGINE_A_CRYPTO |      3 | buy_and_hold          | STRESS     |        5 | -0.849191 |      0.169779 |  0.015941 |   0.0682 |
+| ENGINE_A_CRYPTO |      3 | buy_and_hold          | DEGRADED   |        5 | -0.902907 |      0.09626  |  0.003487 |   0.0779 |
+| ENGINE_A_CRYPTO |      3 | buy_and_hold          | STRESS     |        5 | -0.838829 |      0.169779 |  0.00558  |   0.0677 |
 | ENGINE_A_CRYPTO |      3 | trend_ema+rule_regime | DEGRADED   |       19 | -1.16221  |      0.369864 |  0        |   0.0896 |
 | ENGINE_A_CRYPTO |      3 | trend_ema+rule_regime | STRESS     |       17 | -1.10683  |      0.569811 |  0        |   0.0786 |
 | ENGINE_A_CRYPTO |      3 | trend_ema+hmm_regime  | DEGRADED   |        6 | -0.37233  |      0.21917  |  0        |   0.0383 |

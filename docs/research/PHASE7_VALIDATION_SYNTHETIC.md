@@ -17,19 +17,19 @@ brut est conservateur, car les configurations sont corrélées. Le CSCV ignore l
 |:--------------------------------------------------------|:----------------------------------|:-------------------------------------|
 | barres / configurations                                 | 12550 / 9                         | 12550 / 9                            |
 | meilleure config (fast, slow) sur la période            | (5, 60)                           | (5, 60)                              |
-| net meilleure config / référence 10-30 (USD, DEGRADED)  | -0.6284 / -0.8382                 | 0.6520 / -0.5841                     |
+| net meilleure config / référence 10-30 (USD, DEGRADED)  | -0.6284 / -0.8382                 | 0.6562 / -0.5841                     |
 | transactions meilleure config                           | 7                                 | 18                                   |
-| Sharpe par barre                                        | -0.01134                          | 0.005413                             |
-| PSR (SR* = 0)                                           | 0.0982                            | 0.728                                |
-| DSR (N = 9 configs de la grille)                        | 0.017 (SR0 0.007256)              | 0.317 (SR0 0.00967)                  |
-| DSR (N = 116 essais imputés aux hypothèses de tendance) | 0.004 (SR0 0.01232)               | 0.109 (SR0 0.01642)                  |
+| Sharpe par barre                                        | -0.01134                          | 0.005445                             |
+| PSR (SR* = 0)                                           | 0.0982                            | 0.729                                |
+| DSR (N = 9 configs de la grille)                        | 0.017 (SR0 0.007256)              | 0.318 (SR0 0.009685)                 |
+| DSR (N = 116 essais imputés aux hypothèses de tendance) | 0.004 (SR0 0.01232)               | 0.109 (SR0 0.01645)                  |
 | PBO CSCV (10 blocs, 252 combinaisons)                   | 0.722                             | 0.222                                |
 | P(perte OOS du meilleur IS)                             | 0.778                             | 0.222                                |
-| IC 95 % rendement moyen par barre                       | [-7.61e-06, 9.29e-07]             | [-4.71e-06, 1.16e-05]                |
+| IC 95 % rendement moyen par barre                       | [-7.61e-06, 9.29e-07]             | [-4.71e-06, 1.17e-05]                |
 | IC 95 % Sharpe par barre                                | [-0.0305, 0.00583]                | [-0.0101, 0.0234]                    |
 | voisins de grille : net min / moyen                     | -0.936 / -0.8532                  | -0.9037 / -0.7981                    |
-| net meilleure config BASE / DEGRADED / STRESS           | -0.6701 / -0.6284 / -0.7546       | 0.7243 / 0.6520 / 0.1778             |
-| écart max ledger (USD)                                  | 0.0e+00                           | 3.0e-09                              |
+| net meilleure config BASE / DEGRADED / STRESS           | -0.6701 / -0.6284 / -0.7546       | 0.7271 / 0.6562 / 0.1851             |
+| écart max ledger (USD)                                  | 0.0e+00                           | 5.0e-11                              |
 
 Lecture : sur le jeu nul, aucune configuration n'a d'avantage par construction. Une seule réalisation
 peut donner n'importe quel PBO ; sur 16 réalisations de bruit, le test unitaire vérifie une moyenne
@@ -65,8 +65,8 @@ aléatoire. Une sortie qui change avant la coupe est une fuite.
 
 | registre               |   essais | chaîne   | tête             |
 |:-----------------------|---------:|:---------|:-----------------|
-| phase5_synthetic.jsonl |       60 | intègre  | 1027611fdff0747f |
-| phase6_synthetic.jsonl |      168 | intègre  | 96187429f56346ee |
+| phase5_synthetic.jsonl |       60 | intègre  | 15a76b2c8d007fe5 |
+| phase6_synthetic.jsonl |      168 | intègre  | 4ed8b7c35cec46be |
 
 ## Échecs bloquants corrigés dans cette phase
 

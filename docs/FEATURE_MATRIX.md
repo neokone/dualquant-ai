@@ -7,11 +7,11 @@ Statuts : `terminé`, `partiel`, `non implémenté`, `bloqué`, `non validé`.
 | 1 | Audit initial | terminé | `docs/audit/INITIAL_REPOSITORY_AUDIT.md` |
 | 2-3 | Note de recherche, matrice | partiel | `docs/research/TECHNICAL_RESEARCH.md` |
 | 5 | Schéma d'événements, horloges, causalité | terminé (socle) | `docs/architecture/EVENT_SCHEMA.md`, tests `causal_time` |
-| 6 | Acquisition de données contrôlée | partiel : contrôles qualité seulement, aucun adaptateur de venue | `src/dualquant/data/quality.py` |
+| 6 | Acquisition de données contrôlée | partiel : adaptateur public MEXC en lecture seule (reprises, validation), instantanés immuables vérifiés, BTC_USDT 1 min/5 min/funding ; rien pour l'or | `src/dualquant/data/mexc.py`, `docs/research/DATA_SOURCES.md` |
 | 7 | Stockage temporel testé | terminé (socle ArcticDB LMDB) | `src/dualquant/database/store.py`, tests |
 | 8 | Cœur événementiel et horloge | terminé (socle) : horloge causale + boucle Nautilus par moteur | `src/dualquant/engines/runner.py` |
 | 9 | Moteurs A et B indépendants | terminé (socle), isolation testée A, B, A+B, B+A, injection d'erreur | `tests/isolation/` |
-| 10 | Instruments, coûts, exécution, marge, liquidation | partiel : specs versionnées avec provenance, spread, frais, glissement, latence, funding/swaps, porte de marge, 3 scénarios ; liquidation et sessions non implémentées ; specs non vérifiées | `docs/architecture/EXECUTION_MODEL.md` |
+| 10 | Instruments, coûts, exécution, marge, liquidation | partiel : specs versionnées avec provenance, spread, frais, glissement, latence, funding/swaps, porte de marge, 3 scénarios ; funding observé pour le moteur A ; spec A observée le 2026-10-16 ; liquidation et sessions non implémentées ; spec B non vérifiée | `docs/architecture/EXECUTION_MODEL.md` |
 | 12 | Risque indépendant, kill switch | partiel : pré-trade sur chaque ordre, flatten sur limite franchie, halt en simulation ; pas de kill switch LIVE | `docs/architecture/RISK_MODEL.md` |
 | 13 | Stratégies expérimentales, baselines | partiel : modèle nul, achat passif, tendance EMA, cassure de range, retour à la moyenne ; aucune validée sur données réelles | `src/dualquant/strategies/` |
 | 16 | Registre des hypothèses et des expériences | terminé (socle) : hypothèses validées, registre en ajout seul, budget d'essais | `docs/research/EXPERIMENT_PROTOCOL.md` |

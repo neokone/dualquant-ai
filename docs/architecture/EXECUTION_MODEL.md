@@ -25,7 +25,8 @@ Implémentation : `src/dualquant/engines/runner.py`, `src/dualquant/simulation/`
 
 1. **Levier implicite x10** : sans `default_leverage`, Nautilus divise `margin_init` par 10. Le runner force `default_leverage=1`, car la marge de la spec encode déjà le levier de la venue.
 2. **Marge non bloquante** : un ordre au marché est rempli même si la marge initiale dépasse le solde libre (le montant bloqué est simplement plafonné). D'où `MarginGateMixin` : toute stratégie DualQuant soumet ses ordres à cette porte, qui refuse en fail-closed (`GATE_MARGIN_INSUFFICIENT`, `GATE_ERROR:*`). Un ordre qui réduit l'exposition reste autorisé.
-3. **Funding et swaps non comptabilisés par le moteur** : `CarryCostModule` débite/crédite le compte à chaque échéance (8 h pour le perpétuel, quotidien à 21 h UTC triplé le mercredi pour l'Or), taux positif payé par le côté détenteur.
+3. **Funding et swaps non comptabilisés par le moteur** : `CarryCostModule` débite/crédite le compte à chaque échéance (8 h pour le perpétuel, quotidien à 21 h UTC triplé le mercredi pour l'Or), taux positif payé par le côté détenteur. Avec une série de funding observée (`EngineRunSpec.funding`), les longs paient le taux observé et les shorts le reçoivent à chaque règlement ; un règlement absent arrête le run (`FUNDING_MISSING`).
+4. **Positions NETTING** : Nautilus réutilise l'identifiant de position. Les cycles précédents sont dans `cache.position_snapshots()` et sont inclus dans les frais, l'exposition et le rapprochement du ledger (corrigé en Phase 7).
 
 ## Constat de faisabilité (spec §1, §6)
 
@@ -35,4 +36,4 @@ Avec les specs supposées, **20 USD ne permettent pas d'ouvrir le lot minimal XA
 
 - Pas de liquidation simulée explicite ni de prix de mark/index distinct : à implémenter avant toute validation à levier élevé.
 - Le moteur de risque DualQuant (`RiskEngine`) n'est pas encore branché dans la porte : il le sera avec l'interface de stratégie (Phase 5).
-- Sessions et jours fériés de l'Or non modélisés ; funding et swaps constants supposés.
+- Sessions et jours fériés de l'Or non modélisés ; swaps de l'Or constants supposés. Le funding du moteur A est observé sur données réelles et constant sur données synthétiques.
