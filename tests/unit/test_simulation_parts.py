@@ -3,6 +3,7 @@ from __future__ import annotations
 from decimal import Decimal
 
 import pandas as pd
+import pytest
 
 from dualquant.common.deterministic import SeedRegistry
 from dualquant.common.events import EngineId
@@ -35,14 +36,23 @@ def test_quotes_are_causal_and_cross_the_spread() -> None:
         vol_per_bar=0.001,
     )
     inst = build_instrument(spec(EngineId.ENGINE_B_GOLD))
-    quotes = bars_to_quotes(bars, inst, Decimal("0.20"), Decimal(1000), pd.Timedelta(minutes=1))
-    assert len(quotes) == 4 * len(bars)
+    offset = 101_000_000  # latency + 1 ms
+    quotes = bars_to_quotes(
+        bars, inst, Decimal("0.20"), Decimal(1000), pd.Timedelta(minutes=1), open_offset_ns=offset
+    )
+    assert len(quotes) == 5 * len(bars)
     for i, start in enumerate(bars.index.asi8):
-        block = quotes[4 * i : 4 * i + 4]
-        assert all(start <= q.ts_event < start + 60_000_000_000 for q in block)  # inside its own bar
+        block = quotes[5 * i : 5 * i + 5]
+        # strictly after the open (orders sent at the previous close arrive first), and the closing
+        # mark sits exactly on the close, which Nautilus counts in the closing bar
+        assert block[0].ts_event == start + offset and block[-1].ts_event == start + 60_000_000_000
+        assert all(start < q.ts_event <= start + 60_000_000_000 for q in block)
         assert all(q.ask_price.as_decimal() - q.bid_price.as_decimal() >= Decimal("0.20") for q in block)
         mids = [(q.bid_price.as_decimal() + q.ask_price.as_decimal()) / 2 for q in block]
         row = bars.iloc[i]
-        assert abs(float(mids[3]) - row["close"]) <= 0.01  # last quote of the bar is the close
+        assert abs(float(mids[0]) - row["open"]) <= 0.01
+        assert abs(float(mids[3]) - row["close"]) <= 0.01 and mids[4] == mids[3]
+    with pytest.raises(ValueError, match="first quarter"):
+        bars_to_quotes(bars, inst, Decimal("0.20"), Decimal(1000), pd.Timedelta(minutes=1), open_offset_ns=0)
     ts = [q.ts_event for q in quotes]
     assert ts == sorted(ts) and len(set(ts)) == len(ts)

@@ -108,6 +108,7 @@ def main() -> int:
     }
     limits = {EngineId.ENGINE_A_CRYPTO: cfg.risk_a, EngineId.ENGINE_B_GOLD: cfg.risk_b}
     rows = []
+    recorded: set[str] = set()
     inputs = _inputs(args, seeds)
     for engine, spec_file, bars, freq, funding in inputs:
         spec = load_spec(ROOT / "config/instruments" / spec_file)
@@ -133,7 +134,7 @@ def main() -> int:
                     )
                     report = run_engine(run)
                     signal = entry.make_signal()
-                    registry.record(
+                    trial = registry.record(
                         entry.hypothesis_id,
                         name,
                         family=signal.family,
@@ -141,8 +142,10 @@ def main() -> int:
                         split=split,
                         report=report,
                     )
+                    recorded.add(trial.trial_id)
                     rows.append(_row(engine, name, split, scenario, report))
-    trials = registry.trials()
+    # this execution only: the registry also keeps trials of earlier simulator versions
+    trials = [t for t in registry.trials() if t.trial_id in recorded]
     evals = [
         evaluate_candidate(n, e.value, trials, BASELINES)
         for e, *_ in inputs

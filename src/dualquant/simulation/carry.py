@@ -13,7 +13,7 @@ rate and shorts receive it at that boundary; a boundary missing from the series 
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Decimal
 
 import pandas as pd
@@ -21,7 +21,7 @@ from nautilus_trader.backtest.config import SimulationModuleConfig
 from nautilus_trader.backtest.modules import SimulationModule
 from nautilus_trader.model.objects import Money
 
-from dualquant.common.errors import DataError
+from dualquant.common.errors import DataError, SystemFailure
 
 NS_PER_HOUR = 3_600_000_000_000
 
@@ -103,6 +103,41 @@ class CarryCostModule(SimulationModule):  # type: ignore[misc]
             if cost != 0:
                 self.exchange.adjust_account(Money(-cost, position.settlement_currency))
                 self.ledger.append((boundary, key, cost))
+
+    def extend_rates(self, instrument_id: str, settlements: tuple[tuple[int, Decimal], ...]) -> int:
+        """Add observed settlements to a live (paper) schedule; returns how many were new.
+
+        Known settlements may be repeated but never changed, and only a schedule that already
+        runs on an observed series can be extended (constant spec rates stay constant).
+        """
+        schedule = self._schedules.get(instrument_id)
+        if schedule is None or not schedule.rate_series:
+            raise SystemFailure("FUNDING_SCHEDULE", f"{instrument_id} has no observed funding series")
+        known = dict(schedule.rate_series)
+        new = {}
+        for ts, rate in settlements:
+            if ts in known:
+                if known[ts] != rate:
+                    raise SystemFailure(
+                        "FUNDING_CONFLICT", f"settlement {ts} changed from {known[ts]} to {rate}"
+                    )
+                continue
+            new[ts] = rate
+        if new:
+            merged = tuple(sorted({**known, **new}.items()))
+            self._schedules[instrument_id] = replace(schedule, rate_series=merged)
+        return len(new)
+
+    def boundary_at_or_before(self, instrument_id: str, ts_ns: int) -> int:
+        schedule = self._schedules.get(instrument_id)
+        if schedule is None:
+            raise SystemFailure("FUNDING_SCHEDULE", f"no carry schedule for {instrument_id}")
+        return schedule.boundary_at_or_before(ts_ns)
+
+    def known_until(self, instrument_id: str) -> int | None:
+        """Latest settlement time (ns) with an observed rate, if any."""
+        schedule = self._schedules.get(instrument_id)
+        return schedule.rate_series[-1][0] if schedule is not None and schedule.rate_series else None
 
     def log_diagnostics(self, logger: object) -> None:
         return None

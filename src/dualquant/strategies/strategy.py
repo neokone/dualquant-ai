@@ -28,6 +28,8 @@ from dualquant.features.indicators import ATR
 from dualquant.risk.risk_engine import AccountState, OrderIntent, RiskEngine
 from dualquant.strategies.signals import BarView, SignalModel
 
+NOTIONAL_HEADROOM = Decimal("0.99")  # room for the move between the decision close and the fill
+
 
 class DualQuantStrategyConfig(StrategyConfig, frozen=True):  # type: ignore[misc,call-arg]
     instrument_id: InstrumentId
@@ -66,6 +68,9 @@ class DualQuantStrategy(MarginGateMixin, Strategy):  # type: ignore[misc]
         self._peak = Decimal(0)
         self._losses = 0
         self._pending_stop: dict[str, Decimal] = {}
+        # set by a paper/shadow runner when its data is late or discontinuous: no new entry is
+        # allowed (exits, flatten and protective stops still work); never set in a backtest
+        self.entries_blocked: str | None = None
 
     # -- lifecycle ---------------------------------------------------------------------------
     def on_start(self) -> None:
@@ -140,6 +145,9 @@ class DualQuantStrategy(MarginGateMixin, Strategy):  # type: ignore[misc]
             self.close_all_positions(self.config.instrument_id)
             self.decisions["EXIT"] += 1
         if target != 0:
+            if self.entries_blocked is not None:
+                self.decisions[f"BLOCKED:{self.entries_blocked}"] += 1
+                return
             self._enter(target, Decimal(str(bar.close)), equity, bar.ts_init)
 
     def _enter(self, direction: int, close: Decimal, equity: Decimal, bar_ts: int) -> None:
@@ -161,6 +169,15 @@ class DualQuantStrategy(MarginGateMixin, Strategy):  # type: ignore[misc]
         per_unit = distance * mult + (close + stop) * mult * fee
         step = inst.size_increment.as_decimal()
         qty = (budget / per_unit / step).to_integral_value(ROUND_DOWN) * step
+        # the risk budget is a ceiling, not a target: cap the size to the protected notional and
+        # leverage limits instead of proposing an order the risk engine must refuse
+        lim = self.risk.limits
+        room = min(lim.max_notional_usd, lim.max_leverage * equity - abs(self._net()) * close * mult)
+        cap = Decimal(0)
+        if room > 0:
+            cap = (room * NOTIONAL_HEADROOM / (close * mult) / step).to_integral_value(ROUND_DOWN) * step
+        capped = qty > cap
+        qty = min(qty, cap)
         if qty < inst.min_quantity.as_decimal():
             self.decisions["SIZE_BELOW_MINIMUM"] += 1
             return
@@ -187,6 +204,8 @@ class DualQuantStrategy(MarginGateMixin, Strategy):  # type: ignore[misc]
         self._pending_stop[str(order.client_order_id)] = stop
         self.submit_order(order)
         self.decisions["ENTRY"] += 1
+        if capped:
+            self.decisions["SIZE_CAPPED"] += 1
 
     def on_order_filled(self, event: OrderFilled) -> None:
         stop = self._pending_stop.pop(str(event.client_order_id), None)

@@ -176,22 +176,34 @@ class MexcPublicClient:
                 break
         else:
             raise DataError("MEXC_PAGINATION", f"funding history exceeds {max_pages} pages")
-        if any(r.get("symbol") != symbol for r in rows):
-            raise DataError("MEXC_SCHEMA", "funding row for another symbol")
+        return _funding_frame(rows, symbol)
+
+    def latest_funding(self, symbol: str, *, page_size: int = 10) -> pd.DataFrame:
+        """Most recent settlements only (the endpoint lists newest first): for live sessions."""
+        data = self.get("funding_rate/history", {"symbol": symbol, "page_num": 1, "page_size": page_size})
+        if not isinstance(data, dict) or not isinstance(data.get("resultList"), list):
+            raise DataError("MEXC_SCHEMA", "funding history page malformed")
+        return _funding_frame(data["resultList"], symbol)
+
+
+def _funding_frame(rows: list[dict[str, Any]], symbol: str) -> pd.DataFrame:
+    if any(r.get("symbol") != symbol for r in rows):
+        raise DataError("MEXC_SCHEMA", "funding row for another symbol")
+    try:
         rates = [float(r["fundingRate"]) for r in rows]
-        if not all(
-            math.isfinite(x) and abs(x) < 0.05 for x in rates
-        ):  # |rate| >= 5 % per period is not credible
-            raise DataError("MEXC_SCHEMA", "non-finite or implausible funding rate")
-        frame = pd.DataFrame(
-            {"funding_rate": rates, "cycle_hours": [int(r["collectCycle"]) for r in rows]},
-            index=pd.to_datetime([int(r["settleTime"]) for r in rows], unit="ms", utc=True).rename(
-                "settle_time"
-            ),
-        )
-        frame = frame[~frame.index.duplicated(keep="first")].sort_index()
-        frame.attrs.update({"synthetic": False, "provider": "MEXC", "symbol": symbol})
-        return frame
+        cycles = [int(r["collectCycle"]) for r in rows]
+        settle = [int(r["settleTime"]) for r in rows]
+    except (KeyError, TypeError, ValueError) as exc:
+        raise DataError("MEXC_SCHEMA", "funding row misses fields") from exc
+    if not all(math.isfinite(x) and abs(x) < 0.05 for x in rates):  # >= 5 % per period is not credible
+        raise DataError("MEXC_SCHEMA", "non-finite or implausible funding rate")
+    frame = pd.DataFrame(
+        {"funding_rate": rates, "cycle_hours": cycles},
+        index=pd.to_datetime(settle, unit="ms", utc=True).rename("settle_time"),
+    )
+    frame = frame[~frame.index.duplicated(keep="first")].sort_index()
+    frame.attrs.update({"synthetic": False, "provider": "MEXC", "symbol": symbol})
+    return frame
 
 
 def _kline_frame(data: Any, symbol: str) -> pd.DataFrame:

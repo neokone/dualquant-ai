@@ -26,7 +26,7 @@ Implémentation : `src/dualquant/research/registry.py`, `src/dualquant/strategie
 
 ## Stratégie d'exécution commune
 
-`DualQuantStrategy` : signal causal sur barre close → stop à `stop_atr × ATR` → taille telle que la perte au stop plus les frais aller-retour reste sous `risk_fraction × max_risk_per_position × equity` → `RiskEngine.check` → porte de marge → ordre au marché, puis stop-market `reduce_only` posé dès le fill. À chaque barre, si une limite de perte quotidienne ou de drawdown est franchie avec une position ouverte, la position est **fermée** (`FLATTEN:<raison>`).
+`DualQuantStrategy` : signal causal sur barre close → stop à `stop_atr × ATR` → taille telle que la perte au stop plus les frais aller-retour reste sous `risk_fraction × max_risk_per_position × equity`, puis plafonnée au notionnel et au levier protégés (marge de 1 %, `SIZE_CAPPED`) → `RiskEngine.check` → porte de marge → ordre au marché, puis stop-market `reduce_only` posé dès le fill. À chaque barre, si une limite de perte quotidienne ou de drawdown est franchie avec une position ouverte, la position est **fermée** (`FLATTEN:<raison>`).
 
 ## Résultat actuel
 

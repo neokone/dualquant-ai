@@ -13,6 +13,7 @@ cd "$(dirname "$0")/.."
     src/dualquant/research/registry.py \
     src/dualquant/research/ablation.py \
     src/dualquant/research/guards.py \
+    research/protocols/PAPER-V1.yaml \
     tests/unit/test_risk_engine.py \
     tests/causal_time/test_causal_guard.py \
     tests/isolation/test_engine_isolation.py \
