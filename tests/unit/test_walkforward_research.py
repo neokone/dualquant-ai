@@ -212,3 +212,29 @@ def test_registry_hash_chain_detects_tampering(tmp_path: Path) -> None:
         TrialRegistry(tampered, reg.hypotheses).record(
             "H-TREND_EMA", "s", family="T", params={}, split=Split.IN_SAMPLE, report=report
         )
+
+
+def test_rerunning_identical_plan_and_trial_charges_nothing(tmp_path: Path) -> None:
+    from dualquant.common.events import EngineId
+    from dualquant.engines.runner import run_engine
+    from tests.engines_helpers import run_spec
+
+    hyps = load_hypotheses(ROOT / "research/hypotheses")
+    hyps = {k: v.model_copy(update={"max_trials": 2}) for k, v in hyps.items()}
+    reg = TrialRegistry(tmp_path / "r.jsonl", hyps)
+    first = reg.reserve("H-TREND_EMA", "p1", 1, "one trial")
+    assert reg.reserve("H-TREND_EMA", "p1", 1, "one trial (rerun)") == first
+    assert reg.charged("H-TREND_EMA") == 1 and len(reg.reservations()) == 1
+    with pytest.raises(StorageError, match="PLAN_DUPLICATE"):
+        reg.reserve("H-RANGE_BREAKOUT", "p1", 1, "same digest, other hypothesis")
+    report = run_engine(run_spec(EngineId.ENGINE_A_CRYPTO, periods=200))
+    kw = {"family": "T", "split": Split.IN_SAMPLE, "report": report}
+    planned = reg.record("H-TREND_EMA", "s", params={"i": 0}, plan_digest="p1", fold=0, **kw)  # type: ignore[arg-type]
+    # the plan is now exhausted, but the identical trial is returned instead of refused or re-charged
+    assert reg.record("H-TREND_EMA", "s", params={"i": 0}, plan_digest="p1", fold=0, **kw) == planned  # type: ignore[arg-type]
+    unplanned = reg.record("H-TREND_EMA", "s", params={"x": 1}, **kw)  # type: ignore[arg-type]
+    assert reg.charged("H-TREND_EMA") == 2  # budget now full
+    assert reg.record("H-TREND_EMA", "s", params={"x": 1}, **kw) == unplanned  # type: ignore[arg-type]
+    assert len(reg.trials()) == 2 and reg.charged("H-TREND_EMA") == 2
+    with pytest.raises(StorageError, match="TRIAL_BUDGET_EXHAUSTED"):
+        reg.record("H-TREND_EMA", "s", params={"x": 2}, **kw)  # type: ignore[arg-type]

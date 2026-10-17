@@ -76,6 +76,19 @@ def test_pbo_noise_vs_dominant_strategy() -> None:
         pbo_cscv(noise[:, :1])
 
 
+def test_pbo_excludes_combinations_without_a_ranking() -> None:
+    # strategies that stop trading (risk halt) are flat afterwards: halves with no ranking
+    halted = RNG.normal(0.0, 1.0, (1000, 5))
+    halted[100:] = 0.0  # every configuration flat after the first block
+    s = pbo_cscv(halted, n_splits=10)
+    assert s.n_combinations == 252 and s.n_degenerate == 252 and s.pbo is None
+    partly = RNG.normal(0.0, 1.0, (1000, 5))
+    partly[500:] = 0.0  # only the all-early and all-late halves lack a ranking
+    p = pbo_cscv(partly, n_splits=10)
+    assert p.n_degenerate == 2 and p.pbo is not None
+    assert pbo_cscv(RNG.normal(size=(1000, 5)), n_splits=10).n_degenerate == 0
+
+
 def test_neighbor_stability() -> None:
     axes = [(1, 2, 3), (10, 20)]
     scores = {(a, b): float(a) - b / 10 for a in axes[0] for b in axes[1]}

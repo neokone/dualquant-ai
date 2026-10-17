@@ -1,7 +1,10 @@
-"""Phase 5: run baselines and pre-registered candidates on both engines, IS then OOS, 3 cost scenarios.
+"""Phase 5: run baselines and pre-registered candidates, IS then OOS, 3 cost scenarios.
 
-DATA ARE SYNTHETIC until real market data adapters exist: results are software evidence only.
-Usage: poetry run python -I scripts/run_baselines.py [--bars 10000] [--out REPORT.md]
+``--dataset synthetic`` (default): both engines on seeded random walks, software evidence only.
+``--dataset mexc_btc_usdt_min5`` (or ``_min1``): Engine A on the verified MEXC snapshot with the
+observed funding series; Engine B has no real data and is skipped. Real registries are
+append-only and never deleted: re-running identical trials charges nothing new.
+Usage: poetry run python -I scripts/run_baselines.py [--dataset NAME] [--bars 10000]
 """
 
 from __future__ import annotations
@@ -23,6 +26,7 @@ from dualquant.config.loader import load_config  # noqa: E402
 from dualquant.data.synthetic import random_walk_bars  # noqa: E402
 from dualquant.engines.runner import EngineRunReport, EngineRunSpec, run_engine  # noqa: E402
 from dualquant.instruments.specs import load_spec  # noqa: E402
+from dualquant.research.datasets import REAL_DATASETS, load_real_dataset  # noqa: E402
 from dualquant.research.registry import (  # noqa: E402
     Split,
     TrialRegistry,
@@ -60,26 +64,14 @@ def _row(
     }
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--bars", type=int, default=10_000)
-    parser.add_argument("--out", type=Path, default=ROOT / "docs/research/PHASE5_BASELINES_SYNTHETIC.md")
-    parser.add_argument("--registry", type=Path, default=ROOT / "research/experiments/phase5_synthetic.jsonl")
-    args = parser.parse_args()
-
-    cfg = load_config(ROOT / "config")
-    seeds = SeedRegistry(cfg.global_.seed)
-    if args.registry.exists():
-        args.registry.unlink()  # a synthetic rerun replaces its own evidence file only
-    registry = TrialRegistry(args.registry, load_hypotheses(ROOT / "research/hypotheses"))
-    capital = {
-        EngineId.ENGINE_A_CRYPTO: cfg.engine_a.virtual_capital_usd,
-        EngineId.ENGINE_B_GOLD: cfg.engine_b.virtual_capital_usd,
-    }
-    limits = {EngineId.ENGINE_A_CRYPTO: cfg.risk_a, EngineId.ENGINE_B_GOLD: cfg.risk_b}
-    rows = []
+def _inputs(
+    args: argparse.Namespace, seeds: SeedRegistry
+) -> list[tuple[EngineId, str, pd.DataFrame, pd.Timedelta, tuple[Any, ...]]]:
+    if args.dataset != "synthetic":
+        ds = load_real_dataset(args.dataset, ROOT)
+        return [(ds.engine_id, ds.spec_file, ds.bars, ds.freq, ds.funding)]
+    out = []
     for engine, (spec_file, px) in SPECS.items():
-        spec = load_spec(ROOT / "config/instruments" / spec_file)
         bars = random_walk_bars(
             seeds,
             f"phase5:{engine}",
@@ -89,6 +81,36 @@ def main() -> int:
             start_price=px,
             vol_per_bar=0.001,
         )
+        out.append((engine, spec_file, bars, pd.Timedelta(minutes=1), ()))
+    return out
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dataset", default="synthetic", choices=("synthetic", *REAL_DATASETS))
+    parser.add_argument("--bars", type=int, default=10_000)
+    parser.add_argument("--out", type=Path)
+    parser.add_argument("--registry", type=Path)
+    args = parser.parse_args()
+    tag = args.dataset.upper()
+    out = args.out or ROOT / f"docs/research/PHASE5_BASELINES_{tag}.md"
+    reg_path = args.registry or ROOT / f"research/experiments/phase5_{args.dataset}.jsonl"
+    synthetic = args.dataset == "synthetic"
+
+    cfg = load_config(ROOT / "config")
+    seeds = SeedRegistry(cfg.global_.seed)
+    if synthetic and reg_path.exists():
+        reg_path.unlink()  # a synthetic rerun replaces its own evidence file only; real ones never
+    registry = TrialRegistry(reg_path, load_hypotheses(ROOT / "research/hypotheses"))
+    capital = {
+        EngineId.ENGINE_A_CRYPTO: cfg.engine_a.virtual_capital_usd,
+        EngineId.ENGINE_B_GOLD: cfg.engine_b.virtual_capital_usd,
+    }
+    limits = {EngineId.ENGINE_A_CRYPTO: cfg.risk_a, EngineId.ENGINE_B_GOLD: cfg.risk_b}
+    rows = []
+    inputs = _inputs(args, seeds)
+    for engine, spec_file, bars, freq, funding in inputs:
+        spec = load_spec(ROOT / "config/instruments" / spec_file)
         cut = int(len(bars) * 0.7)
         splits = {Split.IN_SAMPLE: bars.iloc[:cut], Split.OUT_OF_SAMPLE: bars.iloc[cut:]}
         for name, entry in CATALOG.items():
@@ -100,13 +122,14 @@ def main() -> int:
                         engine,
                         spec,
                         frame,
-                        pd.Timedelta(minutes=1),
+                        freq,
                         Decimal(capital[engine]),
                         scenario,
                         cfg.global_.seed,
                         100_000_000,
                         strategy_factory(name, engine, limits[engine]),
                         name,
+                        funding=funding,
                     )
                     report = run_engine(run)
                     signal = entry.make_signal()
@@ -122,22 +145,37 @@ def main() -> int:
     trials = registry.trials()
     evals = [
         evaluate_candidate(n, e.value, trials, BASELINES)
-        for e in SPECS
+        for e, *_ in inputs
         for n in CATALOG
         if n not in BASELINES
     ]
     table = pd.DataFrame(rows)
+    if synthetic:
+        header = [
+            "# Phase 5 — baselines et candidats sur données SYNTHÉTIQUES",
+            "",
+            "> Données synthétiques (marche aléatoire, seed de `config/global_config.yaml`) :",
+            "> aucune affirmation de marché. Ce rapport prouve le fonctionnement de la chaîne",
+            "> et des protections, pas une rentabilité.",
+        ]
+    else:
+        ds = load_real_dataset(args.dataset, ROOT)
+        header = [
+            f"# Phase 5 — baselines et candidats sur données RÉELLES ({args.dataset})",
+            "",
+            "> Simulation historique sur données réelles MEXC (`docs/research/DATA_SOURCES.md`) : spec et frais",
+            "> observés le 2026-10-16 appliqués rétroactivement, spread estimé à 1 tick, funding observé.",
+            "> Un résultat passé simulé n'est pas une promesse de résultat futur.",
+            "",
+            f"Données : {ds.description} ; {len(ds.funding)} règlements de funding observés.",
+        ]
     lines = [
-        "# Phase 5 — baselines et candidats sur données SYNTHÉTIQUES",
+        *header,
         "",
-        "> Données synthétiques (marche aléatoire, seed de `config/global_config.yaml`) :",
-        "> aucune affirmation de marché. Ce rapport prouve le fonctionnement de la chaîne",
-        "> et des protections, pas une rentabilité.",
-        "",
-        f"Commande : `poetry run python -I scripts/run_baselines.py --bars {args.bars}` ;"
+        f"Commande : `poetry run python -I scripts/run_baselines.py --dataset {args.dataset}` ;"
         " split chronologique 70 % IS / 30 % OOS ; paramètres pré-enregistrés"
         " (`src/dualquant/strategies/catalog.py`) ; capital et limites de risque de `config/`."
-        " Registre des essais : `research/experiments/phase5_synthetic.jsonl`.",
+        f" Registre des essais : `{reg_path.relative_to(ROOT)}` (tête `{registry.head_digest()[:16]}`).",
         "",
         "## Verdicts",
         "",
@@ -150,8 +188,8 @@ def main() -> int:
         table.to_markdown(index=False),
         "",
     ]
-    args.out.write_text("\n".join(lines), encoding="utf-8")
-    print(f"{len(trials)} trials recorded, report written to {args.out}")
+    out.write_text("\n".join(lines), encoding="utf-8")
+    print(f"{len(trials)} trials recorded, report written to {out}")
     return 0
 
 

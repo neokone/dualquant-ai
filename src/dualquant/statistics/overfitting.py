@@ -99,13 +99,18 @@ def deflated_sharpe(
 
 @dataclass(frozen=True, slots=True)
 class PBOResult:
-    pbo: float
+    # share of informative combinations whose IS-best ranks at or below the OOS median;
+    # None when no combination is informative (see n_degenerate)
+    pbo: float | None
     n_combinations: int
     n_splits: int
     n_strategies: int
     logits: tuple[float, ...]
     is_best_oos_sharpe_median: float
     prob_oos_loss: float
+    # combinations with a tied IS maximum or identical OOS Sharpe for every configuration
+    # (typically strategies halted and flat for a whole half): no ranking, excluded from pbo
+    n_degenerate: int = 0
 
 
 def _rank_desc_to_unit(values: np.ndarray, idx: int) -> float:
@@ -123,7 +128,9 @@ def pbo_cscv(returns: np.ndarray, n_splits: int = 10) -> PBOResult:
     ``returns`` is T x N: one column per configuration, aligned rows. Rows are split into
     ``n_splits`` contiguous blocks; each half of the blocks is in turn the selection set.
     The selection metric is the per-period Sharpe. CSCV ignores serial dependence across block
-    boundaries and assumes every configuration was evaluated on the same rows.
+    boundaries and assumes every configuration was evaluated on the same rows. Combinations
+    where the selection is a tie or the OOS ranking is constant carry no information: counting
+    them would pull PBO toward 0.5, so they are excluded and reported in ``n_degenerate``.
     """
     m = np.asarray(returns, dtype=float)
     if m.ndim != 2 or m.shape[1] < 2:
@@ -133,25 +140,29 @@ def pbo_cscv(returns: np.ndarray, n_splits: int = 10) -> PBOResult:
     if not np.all(np.isfinite(m)):
         raise ValueError("returns must be finite")
     blocks = np.array_split(np.arange(m.shape[0]), n_splits)
-    logits, oos_best = [], []
+    logits, oos_best, degenerate = [], [], 0
     for combo in itertools.combinations(range(n_splits), n_splits // 2):
         is_rows = np.concatenate([blocks[i] for i in combo])
         oos_rows = np.concatenate([blocks[i] for i in range(n_splits) if i not in combo])
         is_sr = np.array([sharpe_per_period(m[is_rows, j]) for j in range(m.shape[1])])
         oos_sr = np.array([sharpe_per_period(m[oos_rows, j]) for j in range(m.shape[1])])
         best = int(np.argmax(is_sr))  # first maximum: deterministic
+        oos_best.append(float(oos_sr[best]))
+        if np.sum(is_sr == is_sr[best]) > 1 or np.all(oos_sr == oos_sr[0]):
+            degenerate += 1
+            continue
         w = _rank_desc_to_unit(oos_sr, best)
         logits.append(math.log(w / (1 - w)))
-        oos_best.append(float(oos_sr[best]))
     lg = np.array(logits)
     return PBOResult(
-        pbo=float(np.mean(lg <= 0)),
-        n_combinations=len(logits),
+        pbo=float(np.mean(lg <= 0)) if len(lg) else None,
+        n_combinations=len(oos_best),
         n_splits=n_splits,
         n_strategies=m.shape[1],
         logits=tuple(logits),
         is_best_oos_sharpe_median=float(np.median(oos_best)),
         prob_oos_loss=float(np.mean(np.array(oos_best) < 0)),
+        n_degenerate=degenerate,
     )
 
 
