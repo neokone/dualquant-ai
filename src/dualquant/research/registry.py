@@ -189,8 +189,11 @@ class TrialRegistry:
             raise StorageError("UNKNOWN_HYPOTHESIS", f"plan for unregistered hypothesis {hypothesis_id}")
         if count < 1:
             raise StorageError("PLAN_EMPTY", "a plan must reserve at least one trial")
-        if any(r.plan_digest == plan_digest for r in self.reservations()):
-            raise StorageError("PLAN_DUPLICATE", f"plan {plan_digest} already reserved")
+        existing = next((r for r in self.reservations() if r.plan_digest == plan_digest), None)
+        if existing is not None:
+            if (existing.hypothesis_id, existing.count) == (hypothesis_id, count):
+                return existing  # re-running the identical plan charges nothing new
+            raise StorageError("PLAN_DUPLICATE", f"plan {plan_digest} already reserved differently")
         used = self.charged(hypothesis_id)
         if used + count > hyp.max_trials:
             raise StorageError(
@@ -226,6 +229,19 @@ class TrialRegistry:
         hyp = self.hypotheses.get(hypothesis_id)
         if hyp is None:
             raise StorageError("UNKNOWN_HYPOTHESIS", f"trial for unregistered hypothesis {hypothesis_id}")
+        body: dict[str, Any] = {
+            "h": hypothesis_id,
+            "s": strategy,
+            "p": params,
+            "split": split,
+            "run": report.run_id,
+        }
+        if fold is not None:
+            body["fold"] = fold
+        trial_id = hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()[:20]
+        done = next((t for t in self.trials() if t.trial_id == trial_id), None)
+        if done is not None:
+            return done  # identical run (same data, code version, params): already recorded
         if plan_digest is None:
             used = self.charged(hypothesis_id)
             if used >= hyp.max_trials:
@@ -236,20 +252,11 @@ class TrialRegistry:
             plan = next((r for r in self.reservations() if r.plan_digest == plan_digest), None)
             if plan is None or plan.hypothesis_id != hypothesis_id:
                 raise StorageError("PLAN_UNKNOWN", f"no reservation {plan_digest} for {hypothesis_id}")
-            done = sum(1 for t in self.trials() if t.plan_digest == plan_digest)
-            if done >= plan.count:
-                raise StorageError("PLAN_EXHAUSTED", f"plan {plan_digest}: {done}/{plan.count} trials")
-        body: dict[str, Any] = {
-            "h": hypothesis_id,
-            "s": strategy,
-            "p": params,
-            "split": split,
-            "run": report.run_id,
-        }
-        if fold is not None:
-            body["fold"] = fold
+            in_plan = sum(1 for t in self.trials() if t.plan_digest == plan_digest)
+            if in_plan >= plan.count:
+                raise StorageError("PLAN_EXHAUSTED", f"plan {plan_digest}: {in_plan}/{plan.count} trials")
         trial = Trial(
-            trial_id=hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()[:20],
+            trial_id=trial_id,
             recorded_at=datetime.now(UTC).isoformat(timespec="seconds"),
             hypothesis_id=hypothesis_id,
             strategy=strategy,

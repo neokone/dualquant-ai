@@ -1,9 +1,10 @@
 """Phase 7: statistical validation, overfitting controls, leakage probes and ledger checks.
 
-Runs on Engine A only (Engine B cannot trade with 20 USD, see Phase 5) and on two SYNTHETIC
-data sets: the Phase 6 regime series and a zero-drift random walk used as a null calibration.
-The final holdout of the Phase 6 plan stays locked: no component was enabled.
-Usage: poetry run python -I scripts/run_validation.py [--out REPORT.md]
+Runs on Engine A only (Engine B cannot trade with 20 USD, see Phase 5). ``--dataset synthetic``
+uses the Phase 6 regime series; a real data set (``--dataset mexc_btc_usdt_min5``) uses its Phase 6
+selection region. Each is paired with a zero-drift random walk of matched volatility as a null
+calibration. The final holdout of the Phase 6 plan stays locked: no component was enabled.
+Usage: poetry run python -I scripts/run_validation.py [--dataset NAME] [--out REPORT.md]
 """
 
 from __future__ import annotations
@@ -21,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from run_walkforward import REFERENCE, SEGMENTS, SPACE  # noqa: E402
+from run_walkforward import REFERENCE, SEGMENTS, SPACE, make_plan  # noqa: E402
 
 from dualquant.common.deterministic import SeedRegistry  # noqa: E402
 from dualquant.common.events import EngineId  # noqa: E402
@@ -31,9 +32,9 @@ from dualquant.engines.runner import EngineRunReport, EngineRunSpec, run_engine 
 from dualquant.instruments.specs import load_spec  # noqa: E402
 from dualquant.regimes.hmm import HMMRegimeClassifier, fit_gaussian_hmm, log_returns  # noqa: E402
 from dualquant.regimes.rules import TREND_STATES, RuleRegimeClassifier  # noqa: E402
+from dualquant.research.datasets import REAL_DATASETS, load_real_dataset  # noqa: E402
 from dualquant.research.guards import require_guards_intact  # noqa: E402
 from dualquant.research.registry import TrialRegistry, load_hypotheses  # noqa: E402
-from dualquant.research.walkforward import walk_forward_plan  # noqa: E402
 from dualquant.simulation.costs import CostScenario  # noqa: E402
 from dualquant.statistics.bootstrap import bootstrap_ci  # noqa: E402
 from dualquant.statistics.leakage import probe_causality  # noqa: E402
@@ -49,6 +50,8 @@ from dualquant.strategies.signals import BarView, RegimeGated, TrendMomentum  # 
 
 ENGINE = EngineId.ENGINE_A_CRYPTO
 FREQ = pd.Timedelta(minutes=1)
+DSR_PROMOTION = 0.95  # promotion rule: ablation ENABLED and DSR >= 0.95 before the holdout opens
+LEAK_PROBE_BARS = 20_000  # causality is a property of the code; a bounded slice keeps probes fast
 TREND_HYPOTHESES = ("H-TREND_EMA", "H-WF_TREND_EMA")
 
 
@@ -79,7 +82,14 @@ def _returns(rep: EngineRunReport) -> pd.Series:
     return pd.Series(np.diff(eq) / eq[:-1], index=ts[1:])
 
 
-def _validate_dataset(name: str, bars: pd.DataFrame, cfg: Any, n_trials_charged: int) -> dict[str, Any]:
+def _validate_dataset(
+    name: str,
+    bars: pd.DataFrame,
+    cfg: Any,
+    n_trials_charged: int,
+    freq: pd.Timedelta = FREQ,
+    funding: tuple[tuple[int, Decimal], ...] = (),
+) -> dict[str, Any]:
     spec = load_spec(ROOT / "config/instruments/engine_a_mexc_btc_usdt_perp.yaml")
     capital = Decimal(cfg.engine_a.virtual_capital_usd)
 
@@ -88,7 +98,17 @@ def _validate_dataset(name: str, bars: pd.DataFrame, cfg: Any, n_trials_charged:
         label = f"trend_ema:{fast}/{slow}"
         return run_engine(
             EngineRunSpec(
-                ENGINE, spec, bars, FREQ, capital, scenario, cfg.global_.seed, 100_000_000, factory, label
+                ENGINE,
+                spec,
+                bars,
+                freq,
+                capital,
+                scenario,
+                cfg.global_.seed,
+                100_000_000,
+                factory,
+                label,
+                funding=funding,
             )
         )
 
@@ -111,7 +131,7 @@ def _validate_dataset(name: str, bars: pd.DataFrame, cfg: Any, n_trials_charged:
     ci_mean = bootstrap_ci(best_ret, np.mean, rng, n_boot=1000)
     ci_sr = bootstrap_ci(best_ret, sharpe_per_period, rng, n_boot=1000)
     axes = [SPACE.grid["fast"], SPACE.grid["slow"]]
-    stab = neighbor_stability({k: float(r.net_pnl) for k, r in reports.items()}, best, axes)  # type: ignore[arg-type]
+    stab = neighbor_stability({k: float(r.net_pnl) for k, r in reports.items()}, best, axes)
     costs = {s.value: float(run(*best, s).net_pnl) for s in CostScenario}
     ref = (int(REFERENCE["fast"]), int(REFERENCE["slow"]))
     return {
@@ -120,7 +140,7 @@ def _validate_dataset(name: str, bars: pd.DataFrame, cfg: Any, n_trials_charged:
         "configs": len(reports),
         "best": best,
         "best_net": float(reports[best].net_pnl),
-        "best_trades": reports[best].metrics.trades if reports[best].metrics else 0,
+        "best_trades": m.trades if (m := reports[best].metrics) else 0,
         "reference_net": float(reports[ref].net_pnl),
         "sr": srs[best],
         "psr0": probabilistic_sharpe(best_ret),
@@ -133,6 +153,9 @@ def _validate_dataset(name: str, bars: pd.DataFrame, cfg: Any, n_trials_charged:
         "costs": costs,
         "runs": len(reports) + len(costs),
         "ledger_max_gap": max(abs(float(r.ledger_gap)) for r in reports.values()),
+        "active_bars": int(np.count_nonzero(best_ret)),
+        "n_returns": len(best_ret),
+        "halts": sorted(k for k, v in reports[best].decisions.items() if k.startswith("REFUSED") and v),
     }
 
 
@@ -166,20 +189,84 @@ def _leakage(bars: pd.DataFrame) -> tuple[list[dict[str, Any]], bool]:
     return rows, ok
 
 
+FIXED_IN_PHASE7 = [
+    "## Échecs bloquants corrigés dans cette phase",
+    "",
+    "- Commissions, exposition et nombre de positions **sous-estimés** en mode NETTING. Nautilus",
+    "  réutilise un identifiant de position, et seul le dernier cycle était compté. C'est corrigé",
+    "  (instantanés de position inclus), avec un rapprochement ledger qui échoue en cas d'écart. Les",
+    "  rapports des Phases 5 et 6 ont été régénérés. Le PnL net était déjà exact (lu sur le compte).",
+    "",
+]
+
+
+def _pbo_cell(pbo: Any) -> str:
+    """PBO over informative combinations, with the count excluded for lack of a ranking."""
+    value = "non informatif" if pbo.pbo is None else f"{pbo.pbo:.3f}"
+    return value if not pbo.n_degenerate else f"{value} ({pbo.n_degenerate} sans classement exclues)"
+
+
 def _fmt(x: float | None, digits: int = 4) -> str:
     return "N/A" if x is None else f"{x:.{digits}g}"
 
 
+def _selection(
+    dataset: str, seeds: SeedRegistry
+) -> tuple[pd.DataFrame, pd.Timedelta, tuple[tuple[int, Decimal], ...], str]:
+    """Phase 6 selection region (everything before purge + locked holdout) of a data set."""
+    if dataset == "synthetic":
+        n = sum(s.periods for s in SEGMENTS)
+        plan = make_plan(n, FREQ, synthetic=True)
+        bars, _ = regime_switching_bars(
+            seeds,
+            f"phase6:{ENGINE}",
+            start="2024-01-01",
+            segments=SEGMENTS,
+            freq="1min",
+            start_price=60_000.0,
+        )
+        return bars.iloc[: plan.holdout.start - plan.purge], FREQ, (), "synthétique Phase 6"
+    ds = load_real_dataset(dataset, ROOT)
+    if ds.engine_id is not ENGINE:
+        raise SystemExit(f"{dataset} is not an Engine A data set")
+    plan = make_plan(len(ds.bars), ds.freq, synthetic=False)
+    selection = ds.bars.iloc[: plan.holdout.start - plan.purge]  # the locked holdout is never read
+    return selection, ds.freq, ds.funding, ds.description
+
+
+def _matched_null(
+    seeds: SeedRegistry, selection: pd.DataFrame, freq: pd.Timedelta, dataset: str
+) -> pd.DataFrame:
+    """Zero-drift random walk with the per-bar log-return volatility of the selection region."""
+    if dataset == "synthetic":  # kept identical to the first Phase 7 run for reproducibility
+        vol, component, price = 0.001, "phase7:null", 60_000.0
+    else:
+        vol = float(np.std(log_returns(selection["close"].to_numpy()), ddof=1))
+        component, price = f"phase7:null:{dataset}", float(selection["close"].iloc[0])
+    return random_walk_bars(
+        seeds,
+        component,
+        start=f"{selection.index[0]:%Y-%m-%d %H:%M}",
+        periods=len(selection),
+        freq=f"{int(freq.total_seconds())}s",
+        start_price=price,
+        vol_per_bar=vol,
+    )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--out", type=Path, default=ROOT / "docs/research/PHASE7_VALIDATION_SYNTHETIC.md")
+    parser.add_argument("--dataset", default="synthetic", choices=("synthetic", *REAL_DATASETS))
+    parser.add_argument("--out", type=Path)
     args = parser.parse_args()
+    synthetic = args.dataset == "synthetic"
+    out_path = args.out or ROOT / f"docs/research/PHASE7_VALIDATION_{args.dataset.upper()}.md"
     require_guards_intact(ROOT)
     cfg = load_config(ROOT / "config")
     seeds = SeedRegistry(cfg.global_.seed)
     hyps = load_hypotheses(ROOT / "research/hypotheses")
     integrity, charged = [], 0
-    for path in sorted((ROOT / "research/experiments").glob("phase*_synthetic.jsonl")):
+    for path in sorted((ROOT / "research/experiments").glob(f"phase*_{args.dataset}.jsonl")):
         if path.name.endswith(".plans.jsonl"):
             continue
         reg = TrialRegistry(path, hyps)
@@ -195,26 +282,17 @@ def main() -> int:
             }
         )
 
-    n = sum(s.periods for s in SEGMENTS)
-    plan = walk_forward_plan(n, n_folds=4, min_train=4000, purge=200, holdout_fraction=0.15, anchored=True)
-    regime, _ = regime_switching_bars(
-        seeds, f"phase6:{ENGINE}", start="2024-01-01", segments=SEGMENTS, freq="1min", start_price=60_000.0
-    )
-    selection = regime.iloc[: plan.holdout.start - plan.purge]  # the locked holdout is never read
-    null = random_walk_bars(
-        seeds,
-        "phase7:null",
-        start="2024-01-01",
-        periods=len(selection),
-        freq="1min",
-        start_price=60_000.0,
-        vol_per_bar=0.001,
+    selection, freq, funding, description = _selection(args.dataset, seeds)
+    null = _matched_null(seeds, selection, freq, args.dataset)
+    main_name = "régimes (Phase 6, hors holdout)" if synthetic else "réel (sélection Phase 6, hors holdout)"
+    null_name = (
+        "nul : marche aléatoire sans dérive" if synthetic else "nul : marche aléatoire, même volatilité"
     )
     results = [
-        _validate_dataset("régimes (Phase 6, hors holdout)", selection, cfg, charged),
-        _validate_dataset("nul : marche aléatoire sans dérive", null, cfg, charged),
+        _validate_dataset(main_name, selection, cfg, charged, freq, funding),
+        _validate_dataset(null_name, null, cfg, charged, freq),
     ]
-    leak_rows, leak_ok = _leakage(selection)
+    leak_rows, leak_ok = _leakage(selection if synthetic else selection.iloc[:LEAK_PROBE_BARS])
     if not leak_ok:
         raise SystemExit("leakage probe failed: a causal model leaked or a positive control was missed")
     require_guards_intact(ROOT)
@@ -242,7 +320,7 @@ def main() -> int:
             },
             {
                 "mesure": f"PBO CSCV ({pbo.n_splits} blocs, {pbo.n_combinations} combinaisons)",
-                r["name"]: f"{pbo.pbo:.3f}",
+                r["name"]: _pbo_cell(pbo),
             },
             {"mesure": "P(perte OOS du meilleur IS)", r["name"]: f"{pbo.prob_oos_loss:.3f}"},
             {
@@ -262,15 +340,77 @@ def main() -> int:
                 r["name"]: " / ".join(f"{v:.4f}" for v in r["costs"].values()),
             },
             {"mesure": "écart max ledger (USD)", r["name"]: f"{r['ledger_max_gap']:.1e}"},
+            {
+                "mesure": "barres à rendement non nul, meilleure config",
+                r["name"]: f"{r['active_bars']} / {r['n_returns']}",
+            },
+            {"mesure": "refus du risque, meilleure config", r["name"]: ", ".join(r["halts"]) or "aucun"},
         ]
     table = pd.DataFrame(rows).groupby("mesure", sort=False).first().reset_index()
+    command = "poetry run python -I scripts/run_validation.py" + (
+        "" if synthetic else f" --dataset {args.dataset}"
+    )
+    if synthetic:
+        header = [
+            "# Phase 7 — validation statistique sur données SYNTHÉTIQUES",
+            "",
+            "> Données synthétiques : ces chiffres valident les outils (contrôle nul compris), pas une",
+            "> stratégie. Le holdout final de la Phase 6 reste verrouillé : aucun composant n'a été activé.",
+            "",
+        ]
+        reading = [
+            "Lecture : sur le jeu nul, aucune configuration n'a d'avantage par construction. Une seule réalisation",
+            "peut donner n'importe quel PBO ; sur 16 réalisations de bruit, le test unitaire vérifie une moyenne",
+            "proche de 0,5. Sur les deux jeux, le DSR reste loin du seuil de 0,95 qui serait exigé, en plus de la",
+            "porte d'ablation, avant d'ouvrir le holdout. Un net positif sur le jeu nul (meilleur de 9) illustre",
+            "exactement le biais de sélection que le DSR corrige.",
+        ]
+        data_gap = [
+            "- Aucune donnée de marché réelle. Les specs d'instruments sont `ASSUMPTION` ; la liquidation et",
+            "  les sessions de l'or ne sont pas simulées.",
+        ]
+    else:
+        real = results[0]
+        passes = real["dsr_all"].dsr >= DSR_PROMOTION
+        header = [
+            f"# Phase 7 — validation statistique sur données RÉELLES ({args.dataset})",
+            "",
+            "> Simulation historique sur données réelles MEXC (`docs/research/DATA_SOURCES.md`) : spec et frais",
+            "> observés le 2026-10-16 appliqués rétroactivement, spread estimé à 1 tick, funding observé.",
+            "> Le holdout final du plan Phase 6 reste verrouillé : aucun composant n'a passé l'ablation.",
+            "",
+            f"Données : {description} ; région de sélection {len(selection)} barres",
+            f"({selection.index[0]:%Y-%m-%d %H:%M} → {selection.index[-1]:%Y-%m-%d %H:%M} UTC).",
+            "",
+        ]
+        reading = [
+            f"Lecture : le meilleur des {real['configs']} réglages sur la période réelle fait"
+            f" {real['best_net']:.4f} USD net (DEGRADED) ; son DSR, avec les {real['dsr_all'].n_trials} essais"
+            f" imputés aux hypothèses de tendance sur ce jeu, vaut {real['dsr_all'].dsr:.3f}, donc"
+            f" {'au-dessus' if passes else 'en dessous'} du seuil de {DSR_PROMOTION}. Le jeu nul a la même",
+            "volatilité par barre que la période réelle mais aucune dérive : il montre ce que la sélection seule",
+            "produit. Aucune ouverture du holdout n'est justifiée tant que la porte d'ablation Phase 6 rejette",
+            "tous les composants.",
+        ]
+        data_gap = [
+            "- Une seule source (MEXC), un seul instrument, environ un an de barres 5 min ; spread estimé",
+            "  (pas d'historique de carnet), marge initiale `ASSUMPTION`, liquidation non simulée.",
+            "- Les sondes de fuite tournent sur les 20 000 premières barres de la région de sélection.",
+        ]
+    first = results[0]
+    activity = [
+        f"Activité : la meilleure configuration n'a un rendement non nul que sur {first['active_bars']} des"
+        f" {first['n_returns']} barres ({', '.join(first['halts']) or 'aucun refus du risque'}). La limite de",
+        "pertes consécutives arrête toute nouvelle entrée pour le reste du run, sans remise à zéro automatique",
+        "(`docs/architecture/RISK_MODEL.md`) : sur une longue période, ces statistiques décrivent surtout le",
+        "début de la période. Les combinaisons CSCV sans classement (toutes les configurations à plat sur une",
+        "moitié) sont exclues du PBO et comptées ; le PBO restant porte donc sur un sous-ensemble non",
+        "aléatoire des combinaisons. Le walk-forward de la Phase 6, qui relance un run par pli, reste la",
+        "mesure principale.",
+    ]
     lines = [
-        "# Phase 7 — validation statistique sur données SYNTHÉTIQUES",
-        "",
-        "> Données synthétiques : ces chiffres valident les outils (contrôle nul compris), pas une",
-        "> stratégie. Le holdout final de la Phase 6 reste verrouillé : aucun composant n'a été activé.",
-        "",
-        "Commande : `poetry run python -I scripts/run_validation.py`. Moteur A seulement (le moteur B ne",
+        *header,
+        f"Commande : `{command}`. Moteur A seulement (le moteur B ne",
         "peut pas trader avec 20 USD). Configurations : grille `trend_ema_wf` v1, coûts DEGRADED.",
         "",
         "## Sélection et surajustement",
@@ -282,11 +422,9 @@ def main() -> int:
         "",
         table.to_markdown(index=False),
         "",
-        "Lecture : sur le jeu nul, aucune configuration n'a d'avantage par construction. Une seule réalisation",
-        "peut donner n'importe quel PBO ; sur 16 réalisations de bruit, le test unitaire vérifie une moyenne",
-        "proche de 0,5. Sur les deux jeux, le DSR reste loin du seuil de 0,95 qui serait exigé, en plus de la",
-        "porte d'ablation, avant d'ouvrir le holdout. Un net positif sur le jeu nul (meilleur de 9) illustre",
-        "exactement le biais de sélection que le DSR corrige.",
+        *reading,
+        "",
+        *activity,
         "",
         "## Sondes de fuite temporelle (contrôles négatifs et positifs)",
         "",
@@ -305,17 +443,10 @@ def main() -> int:
         "",
         pd.DataFrame(integrity).to_markdown(index=False),
         "",
-        "## Échecs bloquants corrigés dans cette phase",
-        "",
-        "- Commissions, exposition et nombre de positions **sous-estimés** en mode NETTING. Nautilus",
-        "  réutilise un identifiant de position, et seul le dernier cycle était compté. C'est corrigé",
-        "  (instantanés de position inclus), avec un rapprochement ledger qui échoue en cas d'écart. Les",
-        "  rapports des Phases 5 et 6 ont été régénérés. Le PnL net était déjà exact (lu sur le compte).",
-        "",
+        *(FIXED_IN_PHASE7 if synthetic else []),
         "## Lacunes déclarées (non masquées)",
         "",
-        "- Aucune donnée de marché réelle. Les specs d'instruments sont `ASSUMPTION` ; la liquidation et",
-        "  les sessions de l'or ne sont pas simulées.",
+        *data_gap,
         "- Le moteur B est non testable économiquement à 20 USD avec les limites protégées actuelles.",
         "- La CV purgée k-fold et la longueur de bloc optimale du bootstrap ne sont pas implémentées. Les",
         "  sondes de fuite sont empiriques et finies.",
@@ -323,8 +454,8 @@ def main() -> int:
         "  (relevant de la Phase 8 : paper/shadow, redémarrage, perte de connexion).",
         "",
     ]
-    args.out.write_text("\n".join(lines), encoding="utf-8")
-    print(f"validation report written to {args.out}")
+    out_path.write_text("\n".join(lines), encoding="utf-8")
+    print(f"validation report written to {out_path}")
     return 0
 
 

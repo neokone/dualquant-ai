@@ -5,12 +5,12 @@
 > discipline d'essais et la porte d'ablation, pas une rentabilité. Tous les composants
 > restent désactivés.
 
-Commande : `poetry run python -I scripts/run_walkforward.py`. Registre : `research/experiments/phase6_synthetic.jsonl`
+Commande : `poetry run python -I scripts/run_walkforward.py --dataset synthetic`. Registre : `research/experiments/phase6_synthetic.jsonl` (tête `1224e03040801e01`)
 (+ `.plans.jsonl`, réservation avant exécution). Essais enregistrés : 168.
 
 ## Protocole
 
-- 15000 barres 1 minute par moteur ; walk-forward ancré, 4 plis, purge 200 barres ;
+- 15000 barres de 0 days 00:01:00 par moteur ; walk-forward ancré, 4 plis, purge 200 barres ;
   holdout final verrouillé `[12750, 15000)`, jamais utilisé ici (plan `fc3544f99d6e097d`).
 - Chaque fenêtre de test reçoit 600 barres antérieures de préchauffage causal, sans ordre.
 - Espace de recherche `trend_ema_wf` v1 (`756da684a654cc36`) : {'fast': (5, 10, 20), 'slow': (30, 60, 120)} ; sélection sur le net

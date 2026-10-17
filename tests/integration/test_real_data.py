@@ -6,6 +6,7 @@ from dataclasses import replace
 from decimal import Decimal
 
 import pandas as pd
+import pytest
 
 from dualquant.common.events import EngineId
 from dualquant.config.models import DualQuantConfig
@@ -13,6 +14,7 @@ from dualquant.data.mexc import funding_series
 from dualquant.data.quality import Severity, check_bars
 from dualquant.data.snapshots import latest_snapshot, read_snapshot
 from dualquant.engines.runner import run_engine
+from dualquant.research.datasets import REAL_DATASETS, load_real_dataset
 from dualquant.strategies.catalog import strategy_factory
 from tests.conftest import ROOT
 from tests.engines_helpers import run_spec
@@ -49,3 +51,22 @@ def test_engine_a_on_real_bars_with_observed_funding(config: DualQuantConfig) ->
     )
     assert abs(Decimal(r.ledger_gap)) < Decimal("1e-6") and r.orders >= 1
     assert Decimal(r.carry) != 0  # two days hold across 6 settlements
+
+
+@pytest.mark.parametrize("name", REAL_DATASETS)
+def test_named_real_datasets_load_with_complete_funding(name: str) -> None:
+    ds = load_real_dataset(name, ROOT)
+    assert ds.engine_id is EngineId.ENGINE_A_CRYPTO and ds.bars.attrs["synthetic"] is False
+    assert ds.bars.index.is_monotonic_increasing and ds.bars.index.is_unique
+    assert (ds.bars.index.to_series().diff().dropna() >= ds.freq).all()
+    stamps = [t for t, _ in ds.funding]
+    assert stamps == sorted(stamps) and len(stamps) >= (ds.bars.index[-1] - ds.bars.index[0]) // pd.Timedelta(
+        "8h"
+    )
+    assert ds.bars.index[0].value <= stamps[0] and stamps[-1] <= (ds.bars.index[-1] + ds.freq).value
+    assert ds.snapshot in ds.description
+
+
+def test_unknown_dataset_is_refused() -> None:
+    with pytest.raises(ValueError, match="unknown dataset"):
+        load_real_dataset("binance_btc", ROOT)

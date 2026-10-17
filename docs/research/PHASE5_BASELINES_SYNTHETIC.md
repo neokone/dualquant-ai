@@ -4,7 +4,7 @@
 > aucune affirmation de marché. Ce rapport prouve le fonctionnement de la chaîne
 > et des protections, pas une rentabilité.
 
-Commande : `poetry run python -I scripts/run_baselines.py --bars 10000` ; split chronologique 70 % IS / 30 % OOS ; paramètres pré-enregistrés (`src/dualquant/strategies/catalog.py`) ; capital et limites de risque de `config/`. Registre des essais : `research/experiments/phase5_synthetic.jsonl`.
+Commande : `poetry run python -I scripts/run_baselines.py --dataset synthetic` ; split chronologique 70 % IS / 30 % OOS ; paramètres pré-enregistrés (`src/dualquant/strategies/catalog.py`) ; capital et limites de risque de `config/`. Registre des essais : `research/experiments/phase5_synthetic.jsonl` (tête `2b19d9ab6c1bfd50`).
 
 ## Verdicts
 

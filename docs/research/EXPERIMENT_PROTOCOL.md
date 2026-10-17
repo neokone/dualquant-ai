@@ -32,6 +32,8 @@ Implémentation : `src/dualquant/research/registry.py`, `src/dualquant/strategie
 
 `docs/research/PHASE5_BASELINES_SYNTHETIC.md` : 60 essais sur données synthétiques, tous les candidats sont `SOFTWARE_TEST_ONLY`. Le moteur B ne trade pas avec 20 USD : le lot minimal dépasse le notionnel protégé de 100 USD. Aucun résultat de marché n'existe tant que des données réelles ne sont pas acquises.
 
+Sur données réelles (`docs/research/PHASE5_BASELINES_MEXC_BTC_USDT_MIN5.md`, BTC_USDT 5 min MEXC, 2025-10-21 → 2026-10-16, funding observé) : `trend_ema`, `range_breakout` et `mean_reversion_z` sont **`REJECTED`**. Aucun ne bat la meilleure baseline OOS (achat passif, 1,12 USD sous DEGRADED), et les deux premiers ont moins de 30 transactions. L'achat passif est arrêté par la limite de pertes consécutives, comme prévu (pas de remise à zéro automatique).
+
 # Phase 6 : régimes, walk-forward, adaptation et ablation
 
 ## Régimes (spec §11.1)
@@ -62,6 +64,8 @@ Un composant est `ENABLED` seulement si, sur données réelles, la somme de son 
 
 `docs/research/PHASE6_WALKFORWARD_SYNTHETIC.md` : 168 essais synthétiques. L'optimisation walk-forward, le filtre de régime par règles et le filtre HMM sont tous **désactivés**. Sous STRESS, aucun ne bat ni la référence fixe ni le modèle nul, en plus du statut synthétique. Le holdout n'a pas été ouvert.
 
+Sur données réelles (`docs/research/PHASE6_WALKFORWARD_MEXC_BTC_USDT_MIN5.md`, 84 essais, 4 plis ancrés, purge d'un jour, holdout final verrouillé à 15 %) : les trois composants sont **`DISABLED`**. Le net OOS cumulé est de −2,63 USD pour la référence, −1,95 avec le filtre par règles et −1,88 avec le filtre HMM sous DEGRADED, tous sous le modèle nul. La sélection walk-forward garde la référence à chaque pli (gain dans l'hystérésis). Le HMM change d'état des centaines de fois par pli sur des rendements 5 min : instable, non utilisable tel quel. Le holdout n'a pas été ouvert.
+
 # Phase 7 : validation statistique et résistance
 
 | Contrôle | Fichier | Hypothèses et limites |
@@ -77,3 +81,7 @@ Un composant est `ENABLED` seulement si, sur données réelles, la somme de son 
 **Règle de promotion ajoutée :** avant d'ouvrir le holdout, un composant doit passer la porte d'ablation **et** avoir un DSR ≥ 0,95 calculé avec le nombre d'essais imputés à son hypothèse.
 
 Résultat actuel : `docs/research/PHASE7_VALIDATION_SYNTHETIC.md`. Aucun DSR n'approche le seuil, toutes les sondes de fuite sont correctes, les contrôles positifs sont détectés et tous les runs se rapprochent du ledger.
+
+Sur données réelles (`docs/research/PHASE7_VALIDATION_MEXC_BTC_USDT_MIN5.md`, région de sélection seule, 87 888 barres) : le meilleur des 9 réglages `trend_ema` perd 0,57 USD sous DEGRADED et son DSR, avec 58 essais imputés, vaut 0,137, loin de 0,95. Aucune sonde de fuite ne se déclenche et les deux contrôles positifs sont détectés.
+
+**Correction du PBO.** Une stratégie arrêtée par `RISK_CONSECUTIVE_LOSSES` reste à plat jusqu'à la fin du run. Les combinaisons CSCV où toutes les configurations sont à plat sur une moitié n'ont pas de classement, et les compter tirait le PBO vers 0,5. Elles sont désormais exclues et comptées (`n_degenerate`) ; le PBO vaut `None` si aucune n'est informative. Sur un an de données réelles, toutes les combinaisons sont dans ce cas : le PBO n'y est pas informatif, et le walk-forward par pli reste la mesure principale.

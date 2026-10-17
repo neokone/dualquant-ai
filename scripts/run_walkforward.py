@@ -1,8 +1,9 @@
 """Phase 6: regimes, walk-forward selection with bounded adaptation, and ablation, per engine.
 
-DATA ARE SYNTHETIC (regime-switching random walk) until real market data adapters exist:
-results are software evidence only, and every component stays disabled.
-Usage: poetry run python -I scripts/run_walkforward.py [--out REPORT.md]
+``--dataset synthetic`` (default): regime-switching random walks with known truth, software
+evidence only. ``--dataset mexc_btc_usdt_min5``: Engine A on the verified MEXC snapshot with
+observed funding; real registries are append-only and never deleted.
+Usage: poetry run python -I scripts/run_walkforward.py [--dataset NAME]
 """
 
 from __future__ import annotations
@@ -38,6 +39,7 @@ from dualquant.regimes.hmm import (  # noqa: E402
 from dualquant.regimes.rules import TREND_STATES, RuleRegimeClassifier  # noqa: E402
 from dualquant.research.ablation import ablate  # noqa: E402
 from dualquant.research.adaptation import AdaptationPolicy, select_per_fold  # noqa: E402
+from dualquant.research.datasets import REAL_DATASETS, load_real_dataset  # noqa: E402
 from dualquant.research.guards import require_guards_intact  # noqa: E402
 from dualquant.research.registry import Split, TrialRegistry, load_hypotheses  # noqa: E402
 from dualquant.research.search import SearchSpace, param_key  # noqa: E402
@@ -89,6 +91,9 @@ class Ctx:
     limits: RiskLimits
     seed: int
     registry: TrialRegistry
+    freq: pd.Timedelta
+    funding: tuple[tuple[int, Decimal], ...]
+    dataset: str
 
 
 def _run(
@@ -103,14 +108,24 @@ def _run(
     frame.attrs.update(ctx.bars.attrs)
     factory = signal_strategy_factory(make, ctx.engine, ctx.limits, trade_start_ns=start_ns)
     run = EngineRunSpec(
-        ctx.engine, ctx.spec, frame, FREQ, ctx.capital, scenario, ctx.seed, 100_000_000, factory, label
+        ctx.engine,
+        ctx.spec,
+        frame,
+        ctx.freq,
+        ctx.capital,
+        scenario,
+        ctx.seed,
+        100_000_000,
+        factory,
+        label,
+        funding=ctx.funding,
     )
     return run_engine(run)
 
 
 def _test_window(ctx: Ctx, fold: Fold) -> tuple[pd.DataFrame, int]:
     start = max(0, fold.test.start - WARMUP_BARS)
-    first_decision = ctx.bars.index[fold.test.start] + FREQ  # close of the first test bar
+    first_decision = ctx.bars.index[fold.test.start] + ctx.freq  # close of the first test bar
     return ctx.bars.iloc[start : fold.test.stop], int(first_decision.value)
 
 
@@ -167,7 +182,7 @@ def _hmm_params(ctx: Ctx, fold: Fold) -> GaussianHMMParams:
     return fit_gaussian_hmm(log_returns(ctx.bars["close"].iloc[fold.train].to_numpy()))
 
 
-def _diagnostics(ctx: Ctx, plan: WalkForwardPlan, truth: pd.Series) -> list[dict[str, Any]]:
+def _diagnostics(ctx: Ctx, plan: WalkForwardPlan, truth: pd.Series | None) -> list[dict[str, Any]]:
     out = []
     for fold in plan.folds:
         part, _ = _test_window(ctx, fold)
@@ -179,7 +194,7 @@ def _diagnostics(ctx: Ctx, plan: WalkForwardPlan, truth: pd.Series) -> list[dict
         for name, (clf, to_truth) in classifiers.items():
             preds = [clf.update(BarView(r.open, r.high, r.low, r.close)) for r in part.itertuples()]
             mapped = [None if p is None else to_truth(p) for p in preds[offset:]]
-            d = diagnose(mapped, list(truth.iloc[fold.test]))
+            d = diagnose(mapped, None if truth is None else list(truth.iloc[fold.test]))
             out.append(
                 {
                     "engine": ctx.engine.value,
@@ -203,7 +218,7 @@ def _engine(ctx: Ctx, plan: WalkForwardPlan) -> tuple[list[dict[str, Any]], list
     if param_key(REFERENCE) not in {param_key(c) for c in combos}:
         raise SystemExit("reference parameters must belong to the search space")
     n_folds = len(plan.folds)
-    wf_plan = f"{SPACE.digest()}:{plan.digest()}:{ctx.engine.value}"
+    wf_plan = f"{SPACE.digest()}:{plan.digest()}:{ctx.engine.value}:{ctx.dataset}"
     ctx.registry.reserve(
         SPACE.hypothesis_id,
         wf_plan,
@@ -276,11 +291,42 @@ def _parse(key: str) -> tuple[int, int]:
     return int(p["fast"]), int(p["slow"])
 
 
+def make_plan(n: int, freq: pd.Timedelta, synthetic: bool) -> WalkForwardPlan:
+    """Pre-declared plans: synthetic as in the first Phase 6 run; real data purge one day."""
+    if synthetic:
+        return walk_forward_plan(
+            n, n_folds=4, min_train=4000, purge=200, holdout_fraction=0.15, anchored=True
+        )
+    day = int(pd.Timedelta(days=1) / freq)
+    return walk_forward_plan(
+        n, n_folds=4, min_train=int(n * 0.3), purge=day, holdout_fraction=0.15, anchored=True
+    )
+
+
+def _inputs(
+    dataset: str, seeds: SeedRegistry
+) -> list[tuple[EngineId, str, pd.DataFrame, pd.Series | None, pd.Timedelta, tuple[Any, ...]]]:
+    if dataset != "synthetic":
+        ds = load_real_dataset(dataset, ROOT)
+        return [(ds.engine_id, ds.spec_file, ds.bars, None, ds.freq, ds.funding)]
+    out = []
+    for engine, (spec_file, px) in ENGINES.items():
+        bars, truth = regime_switching_bars(
+            seeds, f"phase6:{engine}", start="2024-01-01", segments=SEGMENTS, freq="1min", start_price=px
+        )
+        out.append((engine, spec_file, bars, truth, FREQ, ()))
+    return out
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--out", type=Path, default=ROOT / "docs/research/PHASE6_WALKFORWARD_SYNTHETIC.md")
-    parser.add_argument("--registry", type=Path, default=ROOT / "research/experiments/phase6_synthetic.jsonl")
+    parser.add_argument("--dataset", default="synthetic", choices=("synthetic", *REAL_DATASETS))
+    parser.add_argument("--out", type=Path)
+    parser.add_argument("--registry", type=Path)
     args = parser.parse_args()
+    synthetic = args.dataset == "synthetic"
+    out_path = args.out or ROOT / f"docs/research/PHASE6_WALKFORWARD_{args.dataset.upper()}.md"
+    reg_path = args.registry or ROOT / f"research/experiments/phase6_{args.dataset}.jsonl"
 
     require_guards_intact(ROOT)  # research may not run on altered risk guards or acceptance code
     cfg = load_config(ROOT / "config")
@@ -289,22 +335,22 @@ def main() -> int:
         for e, lim in ((EngineId.ENGINE_A_CRYPTO, cfg.risk_a), (EngineId.ENGINE_B_GOLD, cfg.risk_b))
     }
     seeds = SeedRegistry(cfg.global_.seed)
-    for path in (args.registry, args.registry.with_suffix(".plans.jsonl")):
-        if path.exists():
-            path.unlink()  # a synthetic rerun replaces its own evidence files only
-    registry = TrialRegistry(args.registry, load_hypotheses(ROOT / "research/hypotheses"))
+    if synthetic:
+        for path in (reg_path, reg_path.with_suffix(".plans.jsonl")):
+            if path.exists():
+                path.unlink()  # a synthetic rerun replaces its own evidence files only; real ones never
+    registry = TrialRegistry(reg_path, load_hypotheses(ROOT / "research/hypotheses"))
     capital = {
         EngineId.ENGINE_A_CRYPTO: cfg.engine_a.virtual_capital_usd,
         EngineId.ENGINE_B_GOLD: cfg.engine_b.virtual_capital_usd,
     }
     limits = {EngineId.ENGINE_A_CRYPTO: cfg.risk_a, EngineId.ENGINE_B_GOLD: cfg.risk_b}
-    n = sum(s.periods for s in SEGMENTS)
-    plan = walk_forward_plan(n, n_folds=4, min_train=4000, purge=200, holdout_fraction=0.15, anchored=True)
+    inputs = _inputs(args.dataset, seeds)
+    engines = [e for e, *_ in inputs]
+    n, freq = len(inputs[0][2]), inputs[0][4]
+    plan = make_plan(n, freq, synthetic)
     rows, selections, diags = [], [], []
-    for engine, (spec_file, px) in ENGINES.items():
-        bars, truth = regime_switching_bars(
-            seeds, f"phase6:{engine}", start="2024-01-01", segments=SEGMENTS, freq="1min", start_price=px
-        )
+    for engine, spec_file, bars, truth, freq, funding in inputs:
         ctx = Ctx(
             engine,
             load_spec(ROOT / "config/instruments" / spec_file),
@@ -313,6 +359,9 @@ def main() -> int:
             limits[engine],
             cfg.global_.seed,
             registry,
+            freq,
+            funding,
+            args.dataset,
         )
         r, s = _engine(ctx, plan)
         rows += r
@@ -328,7 +377,7 @@ def main() -> int:
     trials = registry.trials()
     ablations = [
         ablate(comp, "trend_ema", e.value, trials, BASELINES)
-        for e in ENGINES
+        for e in engines
         for comp in ("trend_ema_wf", "trend_ema+rule_regime", "trend_ema+hmm_regime")
     ]
     folds_tbl = pd.DataFrame(
@@ -355,20 +404,45 @@ def main() -> int:
         for a in ablations
         for c in a.comparisons
     ]
+    if synthetic:
+        header = [
+            "# Phase 6 — régimes, walk-forward et ablation sur données SYNTHÉTIQUES",
+            "",
+            "> Données synthétiques (marche aléatoire à régimes connus, seed de `config/global_config.yaml`) :",
+            "> aucune affirmation de marché. Ce rapport prouve la chaîne de sélection causale, la",
+            "> discipline d'essais et la porte d'ablation, pas une rentabilité. Tous les composants",
+            "> restent désactivés.",
+        ]
+        diag_title = "## Diagnostics de régime (fenêtres de test, vérité synthétique connue)"
+        diag_text = [
+            "La règle compare la volatilité à ses quantiles passés sur 500 barres : elle mesure une volatilité",
+            "*relative* et s'accorde donc moins avec une vérité absolue que le HMM estimé sur l'entraînement.",
+            "Le générateur synthétique est lui-même gaussien à deux variances : il correspond exactement au",
+            "modèle HMM, ce qui le favorise. Ce n'est pas une preuve sur des marchés réels.",
+        ]
+    else:
+        ds = load_real_dataset(args.dataset, ROOT)
+        header = [
+            f"# Phase 6 — régimes, walk-forward et ablation sur données RÉELLES ({args.dataset})",
+            "",
+            "> Simulation historique sur données réelles MEXC (`docs/research/DATA_SOURCES.md`) : spec et frais",
+            "> observés le 2026-10-16 appliqués rétroactivement, spread estimé à 1 tick, funding observé.",
+            "> Un résultat passé simulé n'est pas une promesse de résultat futur.",
+            "",
+            f"Données : {ds.description}.",
+        ]
+        diag_title = "## Diagnostics de régime (fenêtres de test, aucune vérité connue sur données réelles)"
+        diag_text = ["Sans vérité de référence, seule la stabilité (changements, durée) est mesurable."]
     lines = [
-        "# Phase 6 — régimes, walk-forward et ablation sur données SYNTHÉTIQUES",
+        *header,
         "",
-        "> Données synthétiques (marche aléatoire à régimes connus, seed de `config/global_config.yaml`) :",
-        "> aucune affirmation de marché. Ce rapport prouve la chaîne de sélection causale, la",
-        "> discipline d'essais et la porte d'ablation, pas une rentabilité. Tous les composants",
-        "> restent désactivés.",
-        "",
-        "Commande : `poetry run python -I scripts/run_walkforward.py`. Registre : `research/experiments/phase6_synthetic.jsonl`",
+        f"Commande : `poetry run python -I scripts/run_walkforward.py --dataset {args.dataset}`. Registre :"
+        f" `{reg_path.relative_to(ROOT)}` (tête `{registry.head_digest()[:16]}`)",
         f"(+ `.plans.jsonl`, réservation avant exécution). Essais enregistrés : {len(trials)}.",
         "",
         "## Protocole",
         "",
-        f"- {n} barres 1 minute par moteur ; walk-forward ancré, 4 plis, purge 200 barres ;",
+        f"- {n} barres de {freq} par moteur ; walk-forward ancré, 4 plis, purge {plan.purge} barres ;",
         f"  holdout final verrouillé `[{plan.holdout.start}, {plan.holdout.stop})`, jamais utilisé ici (plan `{plan.digest()}`).",
         f"- Chaque fenêtre de test reçoit {WARMUP_BARS} barres antérieures de préchauffage causal, sans ordre.",
         f"- Espace de recherche `{SPACE.name}` v{SPACE.version} (`{SPACE.digest()}`) : {SPACE.grid} ; sélection sur le net",
@@ -394,7 +468,7 @@ def main() -> int:
         *[
             f"> {e.value} : aucune transaction OOS, toutes stratégies confondues. Constat déjà établi en Phase 5 :"
             " avec 20 USD et les limites protégées, la taille minimale de l'instrument dépasse le budget de risque."
-            for e in ENGINES
+            for e in engines
             if not any(r["trades"] for r in rows if r["engine"] == e.value)
         ],
         "",
@@ -402,12 +476,9 @@ def main() -> int:
         "",
         pd.DataFrame(selections).to_markdown(index=False),
         "",
-        "## Diagnostics de régime (fenêtres de test, vérité synthétique connue)",
+        diag_title,
         "",
-        "La règle compare la volatilité à ses quantiles passés sur 500 barres : elle mesure une volatilité",
-        "*relative* et s'accorde donc moins avec une vérité absolue que le HMM estimé sur l'entraînement.",
-        "Le générateur synthétique est lui-même gaussien à deux variances : il correspond exactement au",
-        "modèle HMM, ce qui le favorise. Ce n'est pas une preuve sur des marchés réels.",
+        *diag_text,
         "",
         pd.DataFrame(diags).to_markdown(index=False),
         "",
@@ -416,8 +487,8 @@ def main() -> int:
         pd.DataFrame(rows).to_markdown(index=False),
         "",
     ]
-    args.out.write_text("\n".join(lines), encoding="utf-8")
-    print(f"{len(trials)} trials recorded, report written to {args.out}")
+    out_path.write_text("\n".join(lines), encoding="utf-8")
+    print(f"{len(trials)} trials recorded, report written to {out_path}")
     return 0
 
 
