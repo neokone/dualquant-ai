@@ -6,6 +6,9 @@ module debits/credits the venue account at each carry boundary for every open po
     cost = |signed_qty| * multiplier * mid * rate_for_side * (3 on the triple weekday)
 
 Sign convention: a positive rate is *paid* by the side holding the position.
+With an observed funding series (``rate_series``: boundary ns -> funding rate), longs pay the
+rate and shorts receive it at that boundary; a boundary missing from the series stops the run
+(fail closed) rather than silently booking zero.
 """
 
 from __future__ import annotations
@@ -17,6 +20,8 @@ import pandas as pd
 from nautilus_trader.backtest.config import SimulationModuleConfig
 from nautilus_trader.backtest.modules import SimulationModule
 from nautilus_trader.model.objects import Money
+
+from dualquant.common.errors import DataError
 
 NS_PER_HOUR = 3_600_000_000_000
 
@@ -31,6 +36,17 @@ class CarrySchedule:
     multiplier: Decimal
     currency: str
     triple_weekday: int | None = None
+    rate_series: tuple[tuple[int, Decimal], ...] = ()
+
+    def rate_for(self, boundary_ns: int, long: bool) -> Decimal:
+        if not self.rate_series:
+            return self.rate_long if long else self.rate_short
+        rate = dict(self.rate_series).get(boundary_ns)
+        if rate is None:
+            raise DataError(
+                "FUNDING_MISSING", f"no observed funding rate at {pd.Timestamp(boundary_ns, tz='UTC')}"
+            )
+        return rate if long else -rate
 
     def boundary_at_or_before(self, ts_ns: int) -> int:
         anchor = self.anchor_hour_utc * NS_PER_HOUR
@@ -80,9 +96,10 @@ class CarryCostModule(SimulationModule):  # type: ignore[misc]
             if bid is None or ask is None:
                 raise RuntimeError(f"no market price to book carry for {key}")
             mid = (bid.as_decimal() + ask.as_decimal()) / 2
-            rate = schedule.rate_long if position.signed_qty > 0 else schedule.rate_short
+            rate = schedule.rate_for(boundary, position.signed_qty > 0)
+            factor = 1 if schedule.rate_series else schedule.factor(boundary)
             qty = abs(Decimal(str(position.signed_qty)))
-            cost = qty * schedule.multiplier * mid * rate * schedule.factor(boundary) * self._scale
+            cost = qty * schedule.multiplier * mid * rate * factor * self._scale
             if cost != 0:
                 self.exchange.adjust_account(Money(-cost, position.settlement_currency))
                 self.ledger.append((boundary, key, cost))

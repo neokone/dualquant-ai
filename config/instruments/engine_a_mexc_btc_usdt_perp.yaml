@@ -1,9 +1,9 @@
-# Moteur A. Toutes les valeurs sont des HYPOTHÈSES non vérifiées : elles doivent être remplacées
-# par la spécification officielle de l'API publique de MEXC Futures (détail du contrat) avant
-# toute validation. Les rapports qui les utilisent sont dégradés automatiquement.
-spec_version: "0.1.0-assumed"
+# Moteur A. Valeurs OBSERVÉES le 2026-10-16 via l'API publique MEXC Futures (contract/detail),
+# figées dans data/raw/mexc/BTC_USDT_contract_detail_20261016.json. Elles sont appliquées aux
+# données antérieures à cette date : le runner le signale (SPEC_APPLIED_RETROACTIVELY).
+spec_version: "1.0.0-observed"
 effective_date: 2026-10-16
-source: "ASSUMPTION: valeurs de départ non vérifiées, à confirmer via l'API publique MEXC"
+source: "OBSERVED: MEXC contract/detail BTC_USDT, 2026-10-16 (data/raw/mexc/BTC_USDT_contract_detail_20261016.json)"
 engine_id: ENGINE_A_CRYPTO
 kind: CRYPTO_PERPETUAL
 venue: MEXC
@@ -16,28 +16,33 @@ tick_size: "0.1"
 contract_size: "0.0001"
 quantity_step: "1"
 min_quantity: "1"
-max_quantity: "1000000"
+max_quantity: "400000"
 maker_fee: "0"
 taker_fee: "0.0002"
 margin_init: "0.05"
-margin_maint: "0.004"
+margin_maint: "0.001"
 carry_interval_hours: 8
 carry_anchor_hour_utc: 0
-carry_rate_long: "0.0001"
-carry_rate_short: "-0.0001"
+carry_rate_long: "0.000035"
+carry_rate_short: "-0.000035"
 typical_spread_ticks: "1"
 provenance:
-  tick_size: ASSUMPTION
-  contract_size: ASSUMPTION
-  quantity_step: ASSUMPTION
-  min_quantity: ASSUMPTION
-  max_quantity: ASSUMPTION
-  maker_fee: ASSUMPTION
-  taker_fee: ASSUMPTION
+  tick_size: OBSERVED
+  contract_size: OBSERVED
+  quantity_step: OBSERVED
+  min_quantity: OBSERVED
+  max_quantity: OBSERVED
+  maker_fee: OBSERVED
+  taker_fee: OBSERVED
   margin_init: ASSUMPTION
-  margin_maint: ASSUMPTION
-  carry_interval_hours: ASSUMPTION
-  carry_rate_long: ASSUMPTION
-  carry_rate_short: ASSUMPTION
-  typical_spread_ticks: ASSUMPTION
-notes: "Funding constant hypothétique ; l'historique réel du funding MEXC n'est pas encore acquis."
+  margin_maint: OBSERVED
+  carry_interval_hours: OBSERVED
+  carry_rate_long: ESTIMATED
+  carry_rate_short: ESTIMATED
+  typical_spread_ticks: ESTIMATED
+notes: >-
+  margin_init 5 % = levier choisi 20x (minimum observé 0,2 %, levier max 500x) ; margin_maint observée au
+  premier palier de risque. Funding constant = moyenne des 1618 taux observés (2025-04-25 → 2026-10-16) ;
+  les runs sur données réelles utilisent la série observée elle-même. Spread : 20 échantillons du carnet
+  le 2026-10-16 (médiane 1 tick, max 1), pas un historique ; maker 0 % et taker 0,02 % sont les frais
+  publics de base, pas ceux d'un compte particulier.

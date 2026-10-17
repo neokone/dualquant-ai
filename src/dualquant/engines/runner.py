@@ -56,6 +56,8 @@ class EngineRunSpec:
     strategy_factory: StrategyFactory
     strategy_label: str
     periods_per_year: float | None = None  # default: 24/7 calendar, 525_600 / bar minutes
+    # observed funding (settlement ns, rate) replacing the spec's constant carry rates
+    funding: tuple[tuple[int, Decimal], ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -104,6 +106,8 @@ def _run_id(run: EngineRunSpec) -> str:
         "strategy": run.strategy_label,
         "dualquant": dualquant.__version__,
     }
+    if run.funding:
+        body["funding"] = hashlib.sha256(repr(run.funding).encode()).hexdigest()
     return hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()[:24]
 
 
@@ -133,7 +137,11 @@ def _instrument(spec: InstrumentSpec, fee_multiplier: Decimal) -> Instrument:
 
 
 def _carry_module(
-    spec: InstrumentSpec, instrument: Instrument, value_multiplier: Decimal, scale: Decimal
+    spec: InstrumentSpec,
+    instrument: Instrument,
+    value_multiplier: Decimal,
+    scale: Decimal,
+    funding: tuple[tuple[int, Decimal], ...] = (),
 ) -> CarryCostModule:
     assert spec.carry_interval_hours is not None
     assert spec.carry_rate_long is not None and spec.carry_rate_short is not None
@@ -146,6 +154,7 @@ def _carry_module(
         multiplier=value_multiplier,
         currency=spec.settlement_currency,
         triple_weekday=spec.triple_carry_weekday,
+        rate_series=funding,
     )
     return CarryCostModule([schedule], scale=scale)
 
@@ -191,7 +200,7 @@ def run_engine(run: EngineRunSpec) -> EngineRunReport:  # noqa: PLR0915 (linear 
     currency = Currency.from_str(spec.settlement_currency)
     # crypto venue quantity is in contracts; gold venue quantity is already in ounces
     value_multiplier = spec.contract_size if spec.kind is InstrumentKind.CRYPTO_PERPETUAL else Decimal(1)
-    carry = _carry_module(spec, instrument, value_multiplier, mult.carry)
+    carry = _carry_module(spec, instrument, value_multiplier, mult.carry, run.funding)
     spread = spec.typical_spread_ticks * spec.tick_size * mult.spread
     quotes = bars_to_quotes(run.bars, instrument, spread, Decimal(1_000_000), run.bar_freq)
     bar_type = BarType.from_str(f"{instrument.id}-{minutes}-MINUTE-MID-INTERNAL")
@@ -264,6 +273,12 @@ def run_engine(run: EngineRunSpec) -> EngineRunReport:  # noqa: PLR0915 (linear 
     trading_pnl = net + commissions + carry_total
     flags = ["INTRABAR_PATH_ASSUMED: " + PATH_RULE, "SLIPPAGE_INCLUDED_IN_TRADING_PNL"]
     flags += [f"SPEC_ASSUMPTION:{f}" for f in spec.assumptions()]
+    data_start = run.bars.index[0].date()
+    if spec.effective_date > data_start:
+        flags.append(
+            f"SPEC_APPLIED_RETROACTIVELY: spec observed {spec.effective_date}, data from {data_start}"
+        )
+    flags.append("FUNDING: observed series" if run.funding else "FUNDING/SWAP: constant spec rates")
     synthetic = bool(run.bars.attrs.get("synthetic", False))
     if synthetic:
         flags.append("SYNTHETIC_DATA: software test only, no market claim")
