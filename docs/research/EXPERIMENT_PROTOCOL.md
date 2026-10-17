@@ -32,7 +32,11 @@ Implémentation : `src/dualquant/research/registry.py`, `src/dualquant/strategie
 
 `docs/research/PHASE5_BASELINES_SYNTHETIC.md` : 60 essais sur données synthétiques, tous les candidats sont `SOFTWARE_TEST_ONLY`. Le moteur B ne trade pas avec 20 USD : le lot minimal dépasse le notionnel protégé de 100 USD. Aucun résultat de marché n'existe tant que des données réelles ne sont pas acquises.
 
-Sur données réelles (`docs/research/PHASE5_BASELINES_MEXC_BTC_USDT_MIN5.md`, BTC_USDT 5 min MEXC, 2025-10-21 → 2026-10-16, funding observé) : `trend_ema`, `range_breakout` et `mean_reversion_z` sont **`REJECTED`**. Aucun ne bat la meilleure baseline OOS (achat passif, 1,12 USD sous DEGRADED), et les deux premiers ont moins de 30 transactions. L'achat passif est arrêté par la limite de pertes consécutives, comme prévu (pas de remise à zéro automatique).
+Sur données réelles (`docs/research/PHASE5_BASELINES_MEXC_BTC_USDT_MIN5.md`, BTC_USDT 5 min MEXC, 2025-10-21 → 2026-10-16, funding observé), version de résultats 2 : `trend_ema` et `mean_reversion_z` sont **`REJECTED`** (OOS DEGRADED −0,24 et −2,03 USD, sous la meilleure baseline, le modèle nul à 0) ; `range_breakout` est **`NOT_VALIDATED`** (15 transactions < 30). L'achat passif perd sous tous les scénarios et est arrêté par les limites de pertes consécutives ou de drawdown (pas de remise à zéro automatique).
+
+**Version de résultats.** `dualquant.RESULTS_VERSION` entre dans chaque `run_id` et dans la clé des plans walk-forward. La version 1 avait deux biais favorables : la cotation d'ouverture était datée au début de la barre, donc la décision prise à la clôture voyait l'ouverture suivante, et l'ordre au marché était rempli au premier extrême intra-barre. La version 2 (`docs/architecture/EXECUTION_MODEL.md`) remplit au marché à l'ouverture suivante après la latence et plafonne la taille au notionnel et au levier protégés. Tous les rapports ont été régénérés ; les essais de la version 1 restent dans les registres et restent imputés aux budgets.
+
+**Budgets.** Les réservations sont imputées avant l'exécution : des runs interrompus volontairement pendant la régénération restent comptés (registre réel Phase 6 : 168 lignes, dont 104 pour `H-WF_TREND_EMA` sur un budget de 120). Le DSR de la Phase 7 utilise ce nombre brut, ce qui est conservateur.
 
 # Phase 6 : régimes, walk-forward, adaptation et ablation
 
@@ -64,7 +68,7 @@ Un composant est `ENABLED` seulement si, sur données réelles, la somme de son 
 
 `docs/research/PHASE6_WALKFORWARD_SYNTHETIC.md` : 168 essais synthétiques. L'optimisation walk-forward, le filtre de régime par règles et le filtre HMM sont tous **désactivés**. Sous STRESS, aucun ne bat ni la référence fixe ni le modèle nul, en plus du statut synthétique. Le holdout n'a pas été ouvert.
 
-Sur données réelles (`docs/research/PHASE6_WALKFORWARD_MEXC_BTC_USDT_MIN5.md`, 84 essais, 4 plis ancrés, purge d'un jour, holdout final verrouillé à 15 %) : les trois composants sont **`DISABLED`**. Le net OOS cumulé est de −2,63 USD pour la référence, −1,95 avec le filtre par règles et −1,88 avec le filtre HMM sous DEGRADED, tous sous le modèle nul. La sélection walk-forward garde la référence à chaque pli (gain dans l'hystérésis). Le HMM change d'état des centaines de fois par pli sur des rendements 5 min : instable, non utilisable tel quel. Le holdout n'a pas été ouvert.
+Sur données réelles (`docs/research/PHASE6_WALKFORWARD_MEXC_BTC_USDT_MIN5.md`, 4 plis ancrés, purge d'un jour, holdout final verrouillé à 15 %), version de résultats 2 : les trois composants sont **`DISABLED`**. Le net OOS cumulé sous DEGRADED est de −2,15 USD pour la référence (la sélection walk-forward la garde à chaque pli), −2,45 avec le filtre par règles et −2,09 avec le filtre HMM, tous sous le modèle nul. Le HMM change d'état des centaines de fois par pli sur des rendements 5 min : instable, non utilisable tel quel. Le holdout n'a pas été ouvert.
 
 # Phase 7 : validation statistique et résistance
 
@@ -82,6 +86,6 @@ Sur données réelles (`docs/research/PHASE6_WALKFORWARD_MEXC_BTC_USDT_MIN5.md`,
 
 Résultat actuel : `docs/research/PHASE7_VALIDATION_SYNTHETIC.md`. Aucun DSR n'approche le seuil, toutes les sondes de fuite sont correctes, les contrôles positifs sont détectés et tous les runs se rapprochent du ledger.
 
-Sur données réelles (`docs/research/PHASE7_VALIDATION_MEXC_BTC_USDT_MIN5.md`, région de sélection seule, 87 888 barres) : le meilleur des 9 réglages `trend_ema` perd 0,57 USD sous DEGRADED et son DSR, avec 58 essais imputés, vaut 0,137, loin de 0,95. Aucune sonde de fuite ne se déclenche et les deux contrôles positifs sont détectés.
+Sur données réelles (`docs/research/PHASE7_VALIDATION_MEXC_BTC_USDT_MIN5.md`, région de sélection seule, 87 887 barres), version de résultats 2 : le meilleur des 9 réglages `trend_ema` (5, 30) perd 0,18 USD sous DEGRADED (référence 10-30 : −0,29). Son DSR vaut 0,203 avec N = 9 et 0,127 avec les 116 essais imputés aux hypothèses de tendance, loin de 0,95. Il n'est actif que sur 143 barres, arrêté par les limites de pertes consécutives et quotidiennes. Aucune sonde de fuite ne se déclenche et les deux contrôles positifs sont détectés.
 
 **Correction du PBO.** Une stratégie arrêtée par `RISK_CONSECUTIVE_LOSSES` reste à plat jusqu'à la fin du run. Les combinaisons CSCV où toutes les configurations sont à plat sur une moitié n'ont pas de classement, et les compter tirait le PBO vers 0,5. Elles sont désormais exclues et comptées (`n_degenerate`) ; le PBO vaut `None` si aucune n'est informative. Sur un an de données réelles, toutes les combinaisons sont dans ce cas : le PBO n'y est pas informatif, et le walk-forward par pli reste la mesure principale.
