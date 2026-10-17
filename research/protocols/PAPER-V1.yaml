@@ -1,0 +1,23 @@
+# Protocole paper/shadow PRÉ-ENREGISTRÉ (spec §6.2, §23 Phase 8). Fixé le 2026-10-17, avant toute
+# session de qualification. Fichier gardé : toute modification est une nouvelle version (PAPER-V2),
+# jamais un ajustement a posteriori pour faire réussir une stratégie.
+protocol_id: PAPER-V1
+registered: "2026-10-17"
+interval: Min5
+scenario: DEGRADED
+# Seules les stratégies ayant passé l'ablation (Phase 6) ET DSR >= 0,95 (Phase 7) sont éligibles.
+# Aucune ne l'est à cette date : toute session actuelle qualifie le logiciel, pas une stratégie.
+eligible_strategies: []
+criteria:
+  min_days: 30                  # durée calendaire continue
+  min_live_bars: 8640           # 30 jours de barres 5 min traitées en direct
+  max_late_share: 0.005         # part des barres traitées après la limite de fraîcheur protégée
+  max_lag_s: 1800               # pire retard d'une barre (proxy de la plus longue coupure)
+  max_lag_p95_s: 30
+  min_restarts_verified: 1      # au moins un redémarrage avec rejeu vérifié
+  min_entries: 30               # même seuil que la porte d'acceptation des backtests
+  min_regime_share: 0.10        # un régime compte s'il couvre au moins 10 % des barres live
+  min_regimes: 2
+  max_spread_ratio: 1.0         # spread observé médian / spread modélisé : coût non sous-estimé
+  max_clock_skew_p95_ms: 1000
+  require_ended: true           # session terminée avec rapprochement du ledger

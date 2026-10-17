@@ -1,0 +1,131 @@
+"""Phase 8: run a PAPER or SHADOW session on the live MEXC public feed (no real order path).
+
+The session journal is the source of truth: stopping the process (Ctrl-C, SIGTERM, crash)
+keeps it resumable, and the next start replays and verifies it before continuing.
+
+Usage:
+  poetry run python -I scripts/run_paper.py [--mode PAPER|SHADOW] [--strategy trend_ema]
+      [--interval Min5] [--journal PATH] [--minutes N | --cycles N] [--finish] [--report OUT.md]
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import signal
+import sys
+import time
+from pathlib import Path
+from types import FrameType
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from dualquant.common.events import EngineId  # noqa: E402
+from dualquant.config.loader import load_config  # noqa: E402
+from dualquant.config.models import ExecutionMode  # noqa: E402
+from dualquant.data.mexc import MexcPublicClient  # noqa: E402
+from dualquant.instruments.specs import load_spec  # noqa: E402
+from dualquant.paper.feed import MexcSource  # noqa: E402
+from dualquant.paper.report import (  # noqa: E402
+    evaluate_protocol,
+    protocol_markdown,
+    summarize,
+    to_markdown,
+)
+from dualquant.paper.session import PaperConfig, PaperSession  # noqa: E402
+from dualquant.research.guards import require_guards_intact  # noqa: E402
+from dualquant.simulation.costs import CostScenario  # noqa: E402
+
+_STOP: list[int] = []  # signals received; a list avoids a mutable global
+
+
+def _stop(signum: int, frame: FrameType | None) -> None:
+    _STOP.append(signum)
+
+
+def _now() -> pd.Timestamp:
+    return pd.Timestamp.now(tz="UTC")
+
+
+def main() -> int:  # noqa: PLR0915 (linear command-line flow)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--mode", default="PAPER", choices=("PAPER", "SHADOW"))
+    parser.add_argument("--strategy", default="trend_ema")
+    parser.add_argument("--interval", default="Min5", choices=("Min1", "Min5"))
+    parser.add_argument("--scenario", default="DEGRADED", choices=[s.value for s in CostScenario])
+    parser.add_argument("--journal", type=Path)
+    parser.add_argument("--minutes", type=float, help="stop this process after N minutes")
+    parser.add_argument("--cycles", type=int, help="stop this process after N polling cycles")
+    parser.add_argument("--poll-s", type=float, default=15.0)
+    parser.add_argument("--finish", action="store_true", help="end the session for good at the stop")
+    parser.add_argument("--report", type=Path, help="write the measured-differences summary here")
+    args = parser.parse_args()
+
+    require_guards_intact(ROOT)
+    cfg = load_config(ROOT / "config")
+    mode = ExecutionMode(args.mode)
+    journal = args.journal or ROOT / f"reports/paper/{mode}_{args.strategy}_BTC_USDT_{args.interval}.jsonl"
+    config = PaperConfig(
+        mode,
+        EngineId.ENGINE_A_CRYPTO,
+        args.strategy,
+        scenario=CostScenario(args.scenario),
+        seed=cfg.global_.seed,
+    )
+    spec = load_spec(ROOT / "config/instruments/engine_a_mexc_btc_usdt_perp.yaml")
+    source = MexcSource(MexcPublicClient(), "BTC_USDT", args.interval)
+
+    def alert(a: dict[str, object]) -> None:
+        print(json.dumps(a, ensure_ascii=False, default=str), flush=True)
+
+    signal.signal(signal.SIGINT, _stop)
+    signal.signal(signal.SIGTERM, _stop)
+    session = PaperSession(config, source, spec, cfg.risk_a, journal, clock=_now, on_alert=alert)
+    print(f"{mode} session on {source.name}, journal {journal} ({len(session.journal)} records)", flush=True)
+    deadline = None if args.minutes is None else time.monotonic() + 60 * args.minutes
+    cycles = 0
+    try:
+        while not _STOP:
+            fed = session.cycle()
+            cycles += 1
+            if fed:
+                state = next(reversed(list(session.journal.records("STATE"))))["body"]
+                print(
+                    f"{_now():%H:%M:%S} +{fed} bar(s), equity {state['equity']}, position {state['net_position']}"
+                )
+            if args.cycles is not None and cycles >= args.cycles:
+                break
+            if deadline is not None and time.monotonic() >= deadline:
+                break
+            # wake shortly after the next bar closes, or at the polling interval if sooner
+            now = _now()
+            next_close = now.ceil(source.freq) + pd.Timedelta(seconds=config.settle_grace_s + 1)
+            wait = min(args.poll_s, max(1.0, (next_close - now).total_seconds()))
+            end = time.monotonic() + wait
+            while not _STOP and time.monotonic() < end:
+                time.sleep(min(1.0, end - time.monotonic()))
+    finally:
+        if args.finish:
+            report = session.finish()
+            print(
+                f"session finished: net {report.net_pnl} USD, fills {report.fills}, ledger gap {report.ledger_gap}"
+            )
+        else:
+            session.close()
+            print("process stopped; the session resumes from its journal on the next start")
+    if args.report is not None:
+        args.report.parent.mkdir(parents=True, exist_ok=True)
+        summary = summarize(journal)
+        protocol = ROOT / "research/protocols/PAPER-V1.yaml"
+        verdict, results = evaluate_protocol(summary, protocol)
+        text = to_markdown(summary) + "\n" + protocol_markdown("PAPER-V1", verdict, results)
+        args.report.write_text(text, encoding="utf-8")
+        print(f"summary written to {args.report}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

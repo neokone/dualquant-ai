@@ -44,7 +44,9 @@ def test_protected_limits_hold_in_simulation(config: DualQuantConfig, name: str)
 
 def test_gold_blocked_by_protected_notional_limit(config: DualQuantConfig) -> None:
     r = run(config, "buy_and_hold", engine=B, capital="2000")
-    assert r.orders == 0 and r.decisions.get("REFUSED:RISK_NOTIONAL_LIMIT", 0) > 0
+    # sizing is capped to the protected notional: below the minimum gold lot, so no order at all
+    assert r.orders == 0 and r.decisions.get("SIZE_BELOW_MINIMUM", 0) > 0
+    assert "ENTRY" not in r.decisions
 
 
 def test_warmup_window_never_trades(config: DualQuantConfig) -> None:
@@ -55,8 +57,8 @@ def test_warmup_window_never_trades(config: DualQuantConfig) -> None:
     start = base.bars.index[400] + pd.Timedelta(minutes=1)
     factory = signal_strategy_factory(BuyAndHold, A, config.risk_a, trade_start_ns=int(start.value))
     r = run_engine(replace(base, strategy_factory=factory, strategy_label="bh-warm"))
-    # Nautilus closes a first bar on the very first quote, then one bar per data bar
-    assert r.decisions["WARMUP"] == 401
+    # one closed bar per data bar: quotes sit strictly inside their bar (simulator v2)
+    assert r.decisions["WARMUP"] == 400
     assert r.metrics is not None and r.metrics.period_start_ns >= start.value
     assert r.orders >= 1
 

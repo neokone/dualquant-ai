@@ -21,4 +21,5 @@ Statuts : `terminé`, `partiel`, `non implémenté`, `bloqué`, `non validé`.
 | 30, 32 | Métriques, USD/seconde, rapports | partiel : métriques §11.4 principales, USD/s calendaire et exposé ; rapport Markdown | `src/dualquant/statistics/metrics.py` |
 | 33 | Données synthétiques déterministes | terminé | `src/dualquant/data/synthetic.py` |
 | 34 | Tests | partiel : unitaires, causalité, isolation, propriétés, sondes de fuite avec contrôles positifs, rapprochement ledger, intégrité du registre | `poetry run pytest` |
-| 4, 14-15, 19-29, 31, 35-38 | Reste du périmètre | non implémenté | — |
+| 20 | Paper/shadow trading réutilisant les règles centrales | partiel : même moteur que le backtest (parité exacte testée), flux public MEXC en lecture seule, journal chaîné avec reprise vérifiée, blocage sur données en retard ou trouées, funding observé en direct, spread et horloge mesurés, protocole PAPER-V1 pré-enregistré ; aucune session de qualification de 30 jours encore menée | `docs/architecture/PAPER_TRADING.md` |
+| 4, 14-15, 19, 21-29, 31, 35-38 | Reste du périmètre | non implémenté | — |

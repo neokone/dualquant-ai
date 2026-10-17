@@ -22,6 +22,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+import dualquant  # noqa: E402
 from dualquant.common.deterministic import SeedRegistry  # noqa: E402
 from dualquant.common.events import EngineId  # noqa: E402
 from dualquant.config.loader import load_config  # noqa: E402
@@ -94,6 +95,7 @@ class Ctx:
     freq: pd.Timedelta
     funding: tuple[tuple[int, Decimal], ...]
     dataset: str
+    recorded: set[str]  # trial ids of this execution: reports never mix simulator versions
 
 
 def _run(
@@ -147,7 +149,7 @@ def _oos(
     for scenario in OOS_SCENARIOS:
         rep = _run(ctx, part, make, f"{name}:{param_key(params)}", scenario, start_ns)
         signal = make()
-        ctx.registry.record(
+        trial = ctx.registry.record(
             hyp,
             name,
             family=signal.family,
@@ -157,6 +159,7 @@ def _oos(
             plan_digest=plan,
             fold=fold.index,
         )
+        ctx.recorded.add(trial.trial_id)
         rows.append(_row(ctx.engine, fold.index, name, scenario, rep))
     return rows
 
@@ -218,7 +221,7 @@ def _engine(ctx: Ctx, plan: WalkForwardPlan) -> tuple[list[dict[str, Any]], list
     if param_key(REFERENCE) not in {param_key(c) for c in combos}:
         raise SystemExit("reference parameters must belong to the search space")
     n_folds = len(plan.folds)
-    wf_plan = f"{SPACE.digest()}:{plan.digest()}:{ctx.engine.value}:{ctx.dataset}"
+    wf_plan = f"{SPACE.digest()}:{plan.digest()}:{ctx.engine.value}:{ctx.dataset}:results{dualquant.RESULTS_VERSION}"
     ctx.registry.reserve(
         SPACE.hypothesis_id,
         wf_plan,
@@ -232,7 +235,7 @@ def _engine(ctx: Ctx, plan: WalkForwardPlan) -> tuple[list[dict[str, Any]], list
         scores = {}
         for combo in combos:
             rep = _run(ctx, part, _trend(combo), f"{SPACE.name}:{param_key(combo)}", SELECTION_SCENARIO, 0)
-            ctx.registry.record(
+            trial = ctx.registry.record(
                 SPACE.hypothesis_id,
                 SPACE.name,
                 family="TREND_MOMENTUM",
@@ -242,6 +245,7 @@ def _engine(ctx: Ctx, plan: WalkForwardPlan) -> tuple[list[dict[str, Any]], list
                 plan_digest=wf_plan,
                 fold=fold.index,
             )
+            ctx.recorded.add(trial.trial_id)
             scores[param_key(combo)] = float(rep.net_pnl)
         train_scores.append(scores)
     selections = select_per_fold(train_scores, param_key(REFERENCE), POLICY)
@@ -350,6 +354,7 @@ def main() -> int:
     n, freq = len(inputs[0][2]), inputs[0][4]
     plan = make_plan(n, freq, synthetic)
     rows, selections, diags = [], [], []
+    recorded: set[str] = set()
     for engine, spec_file, bars, truth, freq, funding in inputs:
         ctx = Ctx(
             engine,
@@ -362,6 +367,7 @@ def main() -> int:
             freq,
             funding,
             args.dataset,
+            recorded,
         )
         r, s = _engine(ctx, plan)
         rows += r
@@ -374,7 +380,7 @@ def main() -> int:
     } != limits_before:
         raise SystemExit("risk limits changed during research: results discarded")
     require_guards_intact(ROOT)
-    trials = registry.trials()
+    trials = [t for t in registry.trials() if t.trial_id in recorded]
     ablations = [
         ablate(comp, "trend_ema", e.value, trials, BASELINES)
         for e in engines
