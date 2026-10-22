@@ -15,3 +15,6 @@ data/*
 !data/raw/
 reports/*
 !reports/.gitkeep
+
+# Rust build output
+native/dq_core/target/

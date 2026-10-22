@@ -46,6 +46,7 @@ from dualquant.paper.stream import MexcStream, StreamingMexcSource  # noqa: E402
 from dualquant.research.guards import require_guards_intact  # noqa: E402
 from dualquant.risk.clock_guard import ClockGuard  # noqa: E402
 from dualquant.risk.kill_switch import KillSwitch, PositionPolicy, Scope, WatchdogThread  # noqa: E402
+from dualquant.risk.native import native_available  # noqa: E402
 from dualquant.risk.portfolio import PortfolioSupervisor  # noqa: E402
 from dualquant.simulation.costs import CostScenario  # noqa: E402
 
@@ -86,7 +87,7 @@ def _kill_switch_startup(session: PaperSession, args: argparse.Namespace) -> boo
     return True
 
 
-def main() -> int:  # noqa: PLR0915 (linear command-line flow)
+def main() -> int:  # noqa: PLR0912, PLR0915 (linear command-line flow)
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", default="PAPER", choices=("PAPER", "SHADOW"))
     parser.add_argument("--strategy", default="trend_ema")
@@ -103,6 +104,11 @@ def main() -> int:  # noqa: PLR0915 (linear command-line flow)
     parser.add_argument("--report", type=Path, help="write the measured-differences summary here")
     parser.add_argument("--cpu", type=int, help="pin the trading loop to this (isolated) core")
     parser.add_argument(
+        "--native-risk",
+        action="store_true",
+        help="check every order with the Rust core as well; any disagreement refuses it",
+    )
+    parser.add_argument(
         "--reset-kill-switch", metavar="SCOPE:KEY", help="clear one trip, e.g. ENGINE:ENGINE_A_CRYPTO"
     )
     parser.add_argument("--operator", help="who decides the reset (recorded)")
@@ -112,6 +118,8 @@ def main() -> int:  # noqa: PLR0915 (linear command-line flow)
         parser.error("--reset-kill-switch needs --operator and --reason")
 
     require_guards_intact(ROOT)
+    if args.native_risk and not native_available():
+        raise SystemExit("--native-risk: build native/dq_core first (cargo build --release)")
     if args.cpu is not None:
         print(f"pinned to CPU {sorted(pin_to({args.cpu}))}", flush=True)
     cfg = load_config(ROOT / "config")
@@ -155,6 +163,7 @@ def main() -> int:  # noqa: PLR0915 (linear command-line flow)
         kill_switch=switch,
         supervisor=supervisor,
         clock_guard=clock_guard,
+        native_risk=args.native_risk,
     )
     kernel = clock_guard.kernel
     print(

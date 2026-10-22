@@ -18,6 +18,9 @@ test), **en cours** (PR ouverte), ou **impossible d'ici**, avec la raison et ce 
 | Écart horloge locale moins horodatage MEXC, à la réception | environ +500 ms (latence réseau comprise) | `BOOK.clock_skew_ms`, session du 2026-10-22 |
 | Horloge du noyau de ce conteneur | non disciplinée, borne d'erreur 16 s, aucun périphérique PTP | `read_kernel_clock()` |
 | Contrôle de risque pré-trade (Python) | environ 15 µs par ordre | `timeit`, 20 000 appels |
+| Contrôle de risque pré-trade (Rust, dans le processus) | 21 ns en moyenne ; p99 74 ns | `cargo run --release --example bench`, 2026-10-22 |
+| Même contrôle appelé depuis Python (ctypes, conversion comprise) | environ 9 µs ; double contrôle Python + Rust environ 30 µs | `timeit`, 20 000 appels |
+| Anneau SPSC, écriture + lecture de 64 octets | 134 ns | `cargo run --release --example bench` |
 | Inférence ONNX (petit modèle de test, un thread) | p50 4,7 µs, p99 16 µs | `perf_counter_ns` sur `OnnxSignal.update`, 2026-10-22 |
 | Frais MEXC Futures | taker 0,04 %, maker 0,01 % | page des frais MEXC, 2026-10-22 |
 
@@ -32,22 +35,31 @@ test), **en cours** (PR ouverte), ou **impossible d'ici**, avec la raison et ce 
 | Directive | Statut | Où |
 |---|---|---|
 | Travail linéaire, sans agents parallèles | fait | règle de travail du projet |
-| Zéro allocation sur le chemin chaud, tampons préalloués | fait pour l'inférence (tampon `float32` préalloué, décalage en place) et le codec FIX (un seul tampon de réception) ; le cœur de risque passe en Rust préalloué dans la PR suivante | `strategies/onnx_signal.py`, `fix/codec.py` |
-| Cœur d'exécution et de risque en Rust ou C++ | en cours : contrôle pré-trade de niveau 1 en Rust, vérifié à l'identique contre le moteur Python | PR suivante |
+| Zéro allocation sur le chemin chaud, tampons préalloués | fait : contrôle de risque Rust sans allocation, anneau à emplacements fixes, structures ctypes réutilisées, tampon `float32` de l'inférence, tampon de réception du codec FIX | `native/dq_core/`, `strategies/onnx_signal.py`, `fix/codec.py` |
+| Cœur d'exécution et de risque en Rust ou C++ | fait pour le contrôle pré-trade de niveau 1, vérifié à l'identique contre le moteur Python ; le reste du cœur est celui de Nautilus, déjà en Rust | `native/dq_core/src/risk.rs` |
 | HLS pour FPGA | impossible d'ici | voir §4 |
-| Aeron IPC en mémoire partagée | en cours : anneau SPSC sans verrou en mémoire partagée | PR suivante |
+| Aeron IPC en mémoire partagée | fait : anneau SPSC sans verrou en mémoire partagée | `native/dq_core/src/spsc.rs` |
 | Contournement du noyau | impossible d'ici | voir §5 |
 
 ## §3 Architecture logicielle de bas niveau
 
 - **§3.1 Rust / C++20.** Nautilus Trader 1.231 a déjà un cœur Rust (moteur de matching, horloge,
-  bus). Notre code ajouté au-dessus mesure 15 µs par contrôle de risque. Le contrôle pré-trade
-  passe en Rust (objectif du §7.1 : moins d'une microseconde), avec un test différentiel qui
-  exige le même verdict que le moteur Python sur des ordres tirés au hasard : deux
-  implémentations qui divergent seraient pires qu'une lente.
+  bus). Le contrôle pré-trade de niveau 1 est porté en Rust (`native/dq_core/src/risk.rs`) :
+  entiers à virgule fixe (10⁻⁸), comparaisons exactes par produits croisés en `i128`, tout
+  dépassement refusé, aucune allocation. Il mesure 21 ns par ordre, sous l'objectif d'une
+  microseconde du §7.1. Deux implémentations qui divergent seraient pires qu'une lente : un
+  test différentiel exige le même verdict et les mêmes montants que le moteur Python sur
+  près de 40 000 ordres tirés au hasard, cas limites compris ; chaque motif de refus y est
+  atteint (dépassement de capacité et arrêt testés à part).
+  `DualRiskEngine` exécute les deux contrôles sur chaque ordre et refuse au moindre désaccord ;
+  il est branché sur la passerelle FIX et sur le paper (`--native-risk`), où une session sur
+  données réelles prend exactement les mêmes décisions qu'avec le seul moteur Python.
 - **§3.2 Aeron IPC, LMAX Disruptor.** Un moteur tourne dans un seul processus ; le bus Nautilus
-  y suffit. Entre processus (moteur et superviseur), un anneau SPSC en mémoire partagée remplace
-  un socket local.
+  y suffit. Entre processus, `native/dq_core/src/spsc.rs` fournit un anneau SPSC sans verrou
+  sur un fichier de `/dev/shm` : compteurs sur des lignes de cache séparées, publication par
+  store release, emplacements fixes avec longueur et somme de contrôle, un seul producteur et
+  un seul consommateur vivants (rôle réservé par PID). Testé entre deux threads (un million de
+  messages) et entre deux processus Python (20 000 messages, ordre et contenu vérifiés).
 
 ## §4 Accélération FPGA (AWS F1/F2, OCI)
 
@@ -102,7 +114,7 @@ modèle n'est chargé que si son empreinte correspond à celle de son entrée au
 
 | Niveau | Statut | Où |
 |---|---|---|
-| §7.1 pré-trade sur chaque ordre : notionnel, levier, garde-fou de prix, perte au stop, données périmées | fait (Python, 15 µs) ; version Rust en cours | `src/dualquant/risk/risk_engine.py` |
+| §7.1 pré-trade sur chaque ordre : notionnel, levier, garde-fou de prix, perte au stop, données périmées | fait : Python 15 µs, Rust 21 ns, double contrôle sur la passerelle FIX | `risk/risk_engine.py`, `native/dq_core/src/risk.rs`, `risk/native.py` |
 | §7.2 supervision asynchrone du portefeuille | fait : chaque moteur publie un instantané ; perte du jour plateforme (5 %), notionnel brut (200 USD), levier brut (5), instantané périmé ou malformé | `src/dualquant/risk/portfolio.py`, `tests/unit/test_portfolio_supervisor.py` |
 | §7.2 surveillance des rejets | fait : 3 rejets en 1 h coupent la stratégie ; la passerelle FIX coupe la venue | `risk/kill_switch.py`, `fix/gateway.py` |
 | §7.3 disjoncteur autonome | fait : thread watchdog indépendant de la boucle, kill switch partagé par tous les moteurs, la passerelle et le superviseur ; un déclenchement annule les ordres d'entrée en cours, garde les stops et sorties ; remise à zéro nominative journalisée | `risk/kill_switch.py`, `strategies/strategy.py`, `tests/integration/test_paper_kill_switch.py` |
@@ -117,16 +129,17 @@ dans « Mesures de référence » ci-dessus ; les autres attendent le matériel 
 
 | Étape du document | Statut |
 |---|---|
-| Squelette Rust préalloué | en cours (contrôle de niveau 1) |
+| Squelette Rust préalloué | fait (contrôle de niveau 1, anneau SPSC) |
 | Modules HLS pour F1 | impossible d'ici (§4) |
-| Structures sans verrou (SPSC, Aeron) | en cours |
+| Structures sans verrou (SPSC, Aeron) | fait (anneau SPSC en mémoire partagée) |
 | Connecteurs FIX et WebSocket | faits (§6) |
 | Kill switch autonome | fait (§7.3) |
 | Réglage OS bare metal | fait (§5.3) ; DPDK impossible d'ici |
 
 ## Commandes
 
-- Session paper : `poetry run python -I scripts/run_paper.py --transport ws [--cpu 3]`
+- Cœur natif : `cargo build --release --manifest-path native/dq_core/Cargo.toml`, mesures : `cargo run --release --example bench` dans `native/dq_core`
+- Session paper : `poetry run python -I scripts/run_paper.py --transport ws [--cpu 3] [--native-risk]`
 - Vérification d'un hôte : `poetry run python -I scripts/check_host.py --strict`
 - Réglage d'un hôte dédié (à sec, puis `--apply` en root) : `deploy/host/tune_host.sh`
 - Remise à zéro : `poetry run python -I scripts/run_paper.py --reset-kill-switch ENGINE:ENGINE_A_CRYPTO --operator <nom> --reason "<motif>"`

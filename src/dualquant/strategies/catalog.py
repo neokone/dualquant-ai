@@ -94,8 +94,11 @@ def signal_strategy_factory(  # type: ignore[no-untyped-def]
     *,
     stop_atr: float = 2.0,
     atr_period: int = 14,
+    risk_engine: Callable[[EngineId, RiskLimits], RiskEngine] = RiskEngine,
 ):
-    """A fresh signal and a fresh risk engine for every run: no state crosses runs."""
+    """A fresh signal and a fresh risk engine for every run: no state crosses runs.
+
+    ``risk_engine`` may be ``DualRiskEngine`` (Python reference plus the native Rust check)."""
 
     def make(instrument_id: InstrumentId, bar_type: BarType) -> DualQuantStrategy:
         config = DualQuantStrategyConfig(
@@ -105,7 +108,7 @@ def signal_strategy_factory(  # type: ignore[no-untyped-def]
             stop_atr=stop_atr,
             atr_period=atr_period,
         )
-        return DualQuantStrategy(config, make_signal(), RiskEngine(engine_id, limits), engine_id)
+        return DualQuantStrategy(config, make_signal(), risk_engine(engine_id, limits), engine_id)
 
     return make
 
