@@ -51,7 +51,9 @@ from dualquant.paper.feed import BAR_COLUMNS, MarketSource
 from dualquant.paper.journal import Journal
 from dualquant.risk.clock_guard import ClockGuard
 from dualquant.risk.kill_switch import HeartbeatWatchdog, KillSwitch, PositionPolicy, Scope
+from dualquant.risk.native import DualRiskEngine
 from dualquant.risk.portfolio import EngineSnapshot, PortfolioSupervisor
+from dualquant.risk.risk_engine import RiskEngine
 from dualquant.simulation.costs import CostScenario
 from dualquant.strategies.catalog import CATALOG, signal_strategy_factory
 
@@ -120,6 +122,7 @@ class PaperSession:
         kill_switch: KillSwitch | None = None,
         supervisor: PortfolioSupervisor | None = None,
         clock_guard: ClockGuard | None = None,
+        native_risk: bool = False,
     ) -> None:
         config.check()
         if spec.engine_id is not config.engine_id:
@@ -128,6 +131,8 @@ class PaperSession:
             )
         self.config, self.source, self.spec, self.limits = config, source, spec, limits
         self.clock, self.on_alert = clock, on_alert
+        # every order also checked by the native core; any disagreement refuses it
+        self.native_risk = native_risk
         self.step = source.freq
         self.max_lag = pd.Timedelta(limits.max_data_staleness_ns, unit="ns")
         self.identity = {
@@ -186,7 +191,11 @@ class PaperSession:
         # bar events carry their close time: the first tradable bar is the first live bar
         trade_start = int(warmup.index[-1].value) + 2 * int(self.step.value)
         factory = signal_strategy_factory(
-            CATALOG[cfg.strategy].make_signal, cfg.engine_id, self.limits, trade_start_ns=trade_start
+            CATALOG[cfg.strategy].make_signal,
+            cfg.engine_id,
+            self.limits,
+            trade_start_ns=trade_start,
+            risk_engine=DualRiskEngine if self.native_risk else RiskEngine,
         )
         run = EngineRunSpec(
             cfg.engine_id,

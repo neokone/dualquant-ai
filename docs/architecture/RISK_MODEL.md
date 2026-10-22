@@ -30,6 +30,10 @@ Implémentation : `src/dualquant/risk/risk_engine.py` ; limites : `config/risk_l
 
 Les ordres qui réduisent l'exposition restent autorisés après une limite de perte, pour pouvoir sortir. Ils ne passent ni par le prix de référence ni par le garde-fou de prix : une sortie n'est jamais bloquée par un carnet absent ou décalé.
 
+## Double contrôle natif (document HFT §7.1)
+
+`native/dq_core/src/risk.rs` reprend les mêmes contrôles, dans le même ordre, en Rust à virgule fixe exacte (21 ns par ordre). `DualRiskEngine` (`src/dualquant/risk/native.py`) exécute le moteur Python et le moteur Rust sur chaque ordre et n'accepte que si les deux acceptent avec les mêmes montants exacts ; sinon `RISK_CHECK_ERROR` (`NATIVE_DIVERGENCE`, compté). Un champ d'ordre non exact à 10⁻⁸ est refusé (`NATIVE_UNREPRESENTABLE`) ; les montants du compte sont arrondis dans le sens strict, si bien que l'arrondi ne peut que faire refuser davantage. Les deux fichiers sont gardés par le manifeste. Tests : `tests/integration/test_native_risk.py`.
+
 ## Kill switch et watchdogs
 
 `src/dualquant/risk/kill_switch.py`. Un déclenchement bloque les nouvelles entrées d'un périmètre (plateforme, moteur, venue, stratégie, tenant ou compte) ; sorties et stops de protection restent actifs. Le sort des positions ouvertes suit la limite protégée `kill_switch_positions` : `KEEP_PROTECTIVE_STOPS` (défaut) ou `FLATTEN`. Aucune remise à zéro automatique : `reset` exige un opérateur nommé et un motif, tous deux journalisés, et un déclenchement survit au redémarrage.

@@ -9,6 +9,8 @@ cd "$(dirname "$0")/.."
     config/risk_limits.yaml \
     src/dualquant/config/models.py \
     src/dualquant/risk/risk_engine.py \
+    src/dualquant/risk/native.py \
+    native/dq_core/src/risk.rs \
     src/dualquant/engines/order_gate.py \
     src/dualquant/research/registry.py \
     src/dualquant/research/ablation.py \

@@ -1,0 +1,19 @@
+[package]
+name = "dq_core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "DualQuant hot path: level-1 pre-trade risk check and shared-memory SPSC ring"
+license = "UNLICENSED"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+debug = false
