@@ -24,6 +24,9 @@ barre ; le test lui donne donc une barre de plus.
 | Coupure réseau ou erreur de l'API | consignée, nouvel essai au cycle suivant | `SOURCE_ERROR`, `SOURCE_RECOVERED` |
 | Spread réel | carnet observé à chaque barre live, comparé au spread modélisé | `BOOK` |
 | Horloge locale | horloge locale moins horodatage du carnet ; alerte au-delà de 2 s | `BOOK.clock_skew_ms`, `CLOCK_SKEW` |
+| Kill switch déclenché (flux muet, rejets, opérateur) | aucune nouvelle entrée jusqu'à une remise à zéro nominative ; `FLATTEN` ferme une fois | `KILL_SWITCH_TRIP`, `KILL_SWITCH_RESET`, `blocked = KILL_SWITCH`, `BARS.flatten` |
+| Carnet éloigné de la clôture de plus de `max_price_deviation` | entrée bloquée | `blocked = PRICE_COLLAR`, `BARS.book_mid` |
+| Chronologie de chaque décision | données reçues, décision, ordre simulé après la latence modélisée | `STATE.audit` |
 | Exécution | simulée comme en backtest : ordre au marché à la première cotation de la barre suivante | `STATE` |
 
 ## Redémarrage et intégrité
@@ -58,4 +61,8 @@ d'horloge et l'exigence d'un redémarrage vérifié. `evaluate_protocol` rend `P
 actuelle qualifie le logiciel, pas une stratégie.
 
 Commande : `poetry run python -I scripts/run_paper.py --mode PAPER --strategy trend_ema --report reports/paper/RESUME.md`
+
+## Transport
+
+Par défaut (`--transport ws`), le carnet vient du WebSocket public MEXC (`src/dualquant/paper/stream.py`) tant qu'il a moins de 10 s ; sinon, repli REST. Une nouvelle barre poussée par la venue réveille la boucle. Les barres et le funding restent lus en REST, source de vérité. Le nom de la source ne change pas : un journal reprend avec l'un ou l'autre transport.
 (Ctrl-C arrête le processus, la session reprend au lancement suivant ; `--finish` la termine).

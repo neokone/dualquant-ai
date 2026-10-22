@@ -17,6 +17,8 @@ Implémentation : `src/dualquant/risk/risk_engine.py` ; limites : `config/risk_l
 | `RISK_INVALID_ORDER` | côté, quantité, prix ou frais non finis ou non positifs |
 | `RISK_NON_POSITIVE_EQUITY` | equity, equity de début de journée ou pic ≤ 0 |
 | `RISK_STALE_DATA` | dernière donnée plus vieille que `max_data_staleness_ns`, ou datée dans le futur |
+| `RISK_NO_REFERENCE_PRICE` | entrée sans prix de référence indépendant (carnet), ou prix non fini ou ≤ 0 |
+| `RISK_PRICE_COLLAR` | prix d'entrée à plus de `max_price_deviation` (1 %) du prix de référence (fat-finger) |
 | `RISK_DAILY_LOSS_LIMIT` | perte du jour ≥ `max_daily_loss` (nouvelles entrées seulement) |
 | `RISK_DRAWDOWN_LIMIT` | drawdown depuis le pic ≥ `max_drawdown` |
 | `RISK_CONSECUTIVE_LOSSES` | pertes consécutives ≥ plafond |
@@ -26,7 +28,19 @@ Implémentation : `src/dualquant/risk/risk_engine.py` ; limites : `config/risk_l
 | `RISK_LEVERAGE_LIMIT` | (notionnel brut + ordre) / equity > `max_leverage` |
 | `RISK_POSITION_LOSS_LIMIT` | perte planifiée au stop + frais aller-retour > `max_risk_per_position` × equity |
 
-Les ordres qui réduisent l'exposition restent autorisés après une limite de perte, pour pouvoir sortir.
+Les ordres qui réduisent l'exposition restent autorisés après une limite de perte, pour pouvoir sortir. Ils ne passent ni par le prix de référence ni par le garde-fou de prix : une sortie n'est jamais bloquée par un carnet absent ou décalé.
+
+## Kill switch et watchdogs
+
+`src/dualquant/risk/kill_switch.py`. Un déclenchement bloque les nouvelles entrées d'un périmètre (plateforme, moteur, venue, stratégie, tenant ou compte) ; sorties et stops de protection restent actifs. Le sort des positions ouvertes suit la limite protégée `kill_switch_positions` : `KEEP_PROTECTIVE_STOPS` (défaut) ou `FLATTEN`. Aucune remise à zéro automatique : `reset` exige un opérateur nommé et un motif, tous deux journalisés, et un déclenchement survit au redémarrage.
+
+| Déclencheur | Limite protégée | Périmètre |
+|---|---|---|
+| Aucune donnée de marché | `heartbeat_timeout_ns` (10 min, ≥ `max_data_staleness_ns`) | moteur |
+| Rejets de la venue | `max_order_rejects` (3) en `reject_window_ns` (1 h) | stratégie |
+| Opérateur | — | tout périmètre |
+
+Le watchdog est vérifié après les lectures de chaque cycle, et par un thread séparé dans `scripts/run_paper.py`, pour qu'une boucle bloquée déclenche aussi. Détails et mesures : `docs/architecture/HFT_ASSESSMENT.md`.
 
 ## Limites franchies avec une position ouverte
 
