@@ -17,7 +17,7 @@ import pandas as pd
 from nautilus_trader.config import StrategyConfig
 from nautilus_trader.model.data import Bar, BarType
 from nautilus_trader.model.enums import OrderSide
-from nautilus_trader.model.events import OrderFilled, PositionClosed
+from nautilus_trader.model.events import OrderFilled, OrderRejected, PositionClosed
 from nautilus_trader.model.identifiers import InstrumentId
 from nautilus_trader.model.instruments import Instrument
 from nautilus_trader.trading.strategy import Strategy
@@ -25,6 +25,7 @@ from nautilus_trader.trading.strategy import Strategy
 from dualquant.common.events import EngineId, Side
 from dualquant.engines.order_gate import MarginGateMixin
 from dualquant.features.indicators import ATR
+from dualquant.risk.kill_switch import RejectWindow
 from dualquant.risk.risk_engine import AccountState, OrderIntent, RiskEngine
 from dualquant.strategies.signals import BarView, SignalModel
 
@@ -71,6 +72,12 @@ class DualQuantStrategy(MarginGateMixin, Strategy):  # type: ignore[misc]
         # set by a paper/shadow runner when its data is late or discontinuous: no new entry is
         # allowed (exits, flatten and protective stops still work); never set in a backtest
         self.entries_blocked: str | None = None
+        # one-shot request from a tripped kill switch whose policy is FLATTEN (paper/live loop)
+        self.flatten_requested: str | None = None
+        lim = risk.limits
+        self._rejects = RejectWindow(lim.max_order_rejects, lim.reject_window_ns)
+        # set when venue rejections exceed the protected rate: no new entry for the rest of the run
+        self.reject_halt: str | None = None
 
     # -- lifecycle ---------------------------------------------------------------------------
     def on_start(self) -> None:
@@ -95,6 +102,15 @@ class DualQuantStrategy(MarginGateMixin, Strategy):  # type: ignore[misc]
 
     def _net(self) -> Decimal:
         return Decimal(str(self.portfolio.net_position(self.config.instrument_id)))
+
+    def _book_mid(self) -> Decimal | None:
+        """Mid of the latest quote: the collar's reference, independent of the bar used for sizing."""
+        quote = self.cache.quote_tick(self.config.instrument_id)
+        if quote is None:
+            return None
+        bid: Decimal = quote.bid_price.as_decimal()
+        ask: Decimal = quote.ask_price.as_decimal()
+        return (bid + ask) / 2
 
     def _account_state(self, equity: Decimal, price: Decimal, bar_ts: int) -> AccountState:
         assert self.instrument is not None
@@ -126,6 +142,13 @@ class DualQuantStrategy(MarginGateMixin, Strategy):  # type: ignore[misc]
             self._day, self._start_of_day = day, equity
         self._peak = max(self._peak, equity)
         self.equity_curve.append((bar.ts_event, equity))
+        if self.flatten_requested is not None:
+            reason, self.flatten_requested = self.flatten_requested, None
+            if self._net() != 0:
+                self.cancel_all_orders(self.config.instrument_id)
+                self.close_all_positions(self.config.instrument_id)
+                self.decisions[f"FLATTEN:{reason}"] += 1
+                return
         if self._net() != 0:
             breach = self.risk.breach(self._account_state(equity, Decimal(str(bar.close)), bar.ts_init))
             if breach is not None:
@@ -145,8 +168,9 @@ class DualQuantStrategy(MarginGateMixin, Strategy):  # type: ignore[misc]
             self.close_all_positions(self.config.instrument_id)
             self.decisions["EXIT"] += 1
         if target != 0:
-            if self.entries_blocked is not None:
-                self.decisions[f"BLOCKED:{self.entries_blocked}"] += 1
+            blocked = self.entries_blocked or (self.reject_halt and "REJECT_RATE")
+            if blocked:
+                self.decisions[f"BLOCKED:{blocked}"] += 1
                 return
             self._enter(target, Decimal(str(bar.close)), equity, bar.ts_init)
 
@@ -189,6 +213,7 @@ class DualQuantStrategy(MarginGateMixin, Strategy):  # type: ignore[misc]
             entry_price=close,
             stop_price=stop,
             fee_rate=fee,
+            reference_price=self._book_mid(),
         )
         verdict = self.risk.check(
             intent, self._account_state(equity, close, bar_ts), self.clock.timestamp_ns()
@@ -220,6 +245,12 @@ class DualQuantStrategy(MarginGateMixin, Strategy):  # type: ignore[misc]
             reduce_only=True,
         )
         self.submit_order(stop_order)
+
+    def on_order_rejected(self, event: OrderRejected) -> None:
+        self.decisions["ORDER_REJECTED"] += 1
+        self._pending_stop.pop(str(event.client_order_id), None)
+        if self._rejects.record(event.ts_event) and self.reject_halt is None:
+            self.reject_halt = f"{self._rejects.reason()} (last: {event.reason})"
 
     def on_position_closed(self, event: PositionClosed) -> None:
         pnl = event.realized_pnl.as_decimal()

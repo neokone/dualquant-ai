@@ -6,6 +6,11 @@ keeps it resumable, and the next start replays and verifies it before continuing
 Usage:
   poetry run python -I scripts/run_paper.py [--mode PAPER|SHADOW] [--strategy trend_ema]
       [--interval Min5] [--journal PATH] [--minutes N | --cycles N] [--finish] [--report OUT.md]
+      [--reset-kill-switch SCOPE:KEY --operator NAME --reason TEXT]
+
+A heartbeat watchdog runs on its own thread: if the trading loop or the feed goes silent for
+longer than the protected ``heartbeat_timeout_ns``, the kill switch trips and new entries stop.
+A trip survives restarts; only ``--reset-kill-switch`` with a named operator and a reason clears it.
 """
 
 from __future__ import annotations
@@ -37,6 +42,7 @@ from dualquant.paper.report import (  # noqa: E402
 )
 from dualquant.paper.session import PaperConfig, PaperSession  # noqa: E402
 from dualquant.research.guards import require_guards_intact  # noqa: E402
+from dualquant.risk.kill_switch import Scope, WatchdogThread  # noqa: E402
 from dualquant.simulation.costs import CostScenario  # noqa: E402
 
 _STOP: list[int] = []  # signals received; a list avoids a mutable global
@@ -48,6 +54,20 @@ def _stop(signum: int, frame: FrameType | None) -> None:
 
 def _now() -> pd.Timestamp:
     return pd.Timestamp.now(tz="UTC")
+
+
+def _kill_switch_startup(session: PaperSession, args: argparse.Namespace) -> bool:
+    """Apply a requested reset (a named human decision), then show what still blocks entries."""
+    if args.reset_kill_switch:
+        scope, _, key = args.reset_kill_switch.partition(":")
+        try:
+            session.reset_kill_switch(Scope(scope), key, args.operator, args.reason)
+        except (KeyError, ValueError) as exc:
+            print(f"reset refused: {exc}", file=sys.stderr)
+            return False
+    for trip in session.kill_switch.active:
+        print(f"KILL SWITCH ACTIVE {trip.scope}:{trip.key}: {trip.reason} (no new entries)", flush=True)
+    return True
 
 
 def main() -> int:  # noqa: PLR0915 (linear command-line flow)
@@ -62,7 +82,14 @@ def main() -> int:  # noqa: PLR0915 (linear command-line flow)
     parser.add_argument("--poll-s", type=float, default=15.0)
     parser.add_argument("--finish", action="store_true", help="end the session for good at the stop")
     parser.add_argument("--report", type=Path, help="write the measured-differences summary here")
+    parser.add_argument(
+        "--reset-kill-switch", metavar="SCOPE:KEY", help="clear one trip, e.g. ENGINE:ENGINE_A_CRYPTO"
+    )
+    parser.add_argument("--operator", help="who decides the reset (recorded)")
+    parser.add_argument("--reason", help="why the reset is safe (recorded)")
     args = parser.parse_args()
+    if args.reset_kill_switch and not (args.operator and args.reason):
+        parser.error("--reset-kill-switch needs --operator and --reason")
 
     require_guards_intact(ROOT)
     cfg = load_config(ROOT / "config")
@@ -85,6 +112,11 @@ def main() -> int:  # noqa: PLR0915 (linear command-line flow)
     signal.signal(signal.SIGTERM, _stop)
     session = PaperSession(config, source, spec, cfg.risk_a, journal, clock=_now, on_alert=alert)
     print(f"{mode} session on {source.name}, journal {journal} ({len(session.journal)} records)", flush=True)
+    if not _kill_switch_startup(session, args):
+        session.close()
+        return 2
+    watchdog = WatchdogThread(session.heartbeat, lambda: _now().value, period_s=5.0)
+    watchdog.start()
     deadline = None if args.minutes is None else time.monotonic() + 60 * args.minutes
     cycles = 0
     try:
@@ -108,6 +140,8 @@ def main() -> int:  # noqa: PLR0915 (linear command-line flow)
             while not _STOP and time.monotonic() < end:
                 time.sleep(min(1.0, end - time.monotonic()))
     finally:
+        watchdog.stop()
+        watchdog.join(timeout=10)
         if args.finish:
             report = session.finish()
             print(

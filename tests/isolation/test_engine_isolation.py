@@ -20,6 +20,7 @@ def test_risk_engines_are_bound_to_their_engine(config: DualQuantConfig) -> None
         Decimal("60000"),
         Decimal("59900"),
         Decimal("0"),
+        reference_price=Decimal("60000"),
     )
     crypto_account = AccountState(
         EngineId.ENGINE_A_CRYPTO, Decimal(20), Decimal(20), Decimal(20), 0, Decimal(0), 0, 0

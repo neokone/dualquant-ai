@@ -9,6 +9,11 @@ engine_a:
   max_notional_usd: "100"
   max_data_staleness_ns: 120000000000
   max_consecutive_losses: 5
+  max_price_deviation: "0.01"
+  max_order_rejects: 3
+  reject_window_ns: 3600000000000
+  heartbeat_timeout_ns: 600000000000
+  kill_switch_positions: KEEP_PROTECTIVE_STOPS
 engine_b:
   max_risk_per_position: "0.01"
   max_daily_loss: "0.03"
@@ -18,3 +23,8 @@ engine_b:
   max_notional_usd: "100"
   max_data_staleness_ns: 120000000000
   max_consecutive_losses: 5
+  max_price_deviation: "0.01"
+  max_order_rejects: 3
+  reject_window_ns: 3600000000000
+  heartbeat_timeout_ns: 600000000000
+  kill_switch_positions: KEEP_PROTECTIVE_STOPS
