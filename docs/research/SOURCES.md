@@ -38,3 +38,18 @@ Seules les sources réellement consultées sont listées comme « consultée ».
 
 L'API publique Binance refuse les requêtes depuis l'emplacement de ce conteneur (conditions
 d'éligibilité de Binance) : elle n'est pas utilisée, et aucun contournement n'est tenté.
+
+## R&D HFT (consultées le 2026-10-22 ; DOI vérifiés sur Crossref ; détail dans `docs/research/HFT_STRATEGY_RND.md`)
+
+| Source | Type | Usage |
+|---|---|---|
+| Cont, Kukanov, Stoikov, « The Price Impact of Order Book Events », *J. Financial Econometrics* 12(1), DOI 10.1093/jjfinec/nbt003 | article à comité | H-OFI_TAKER |
+| Stoikov, « The micro-price », *Quantitative Finance* 18(12), DOI 10.1080/14697688.2018.1489139 | article à comité | micro-price |
+| Avellaneda, Stoikov (2008), *Quantitative Finance* 8(3), DOI 10.1080/14697680701381228 | article à comité | H-MM_GLFT |
+| Guéant, Lehalle, Fernandez-Tapia, *Mathematics and Financial Economics* 7(4), DOI 10.1007/s11579-012-0087-0 | article à comité | H-MM_GLFT |
+| Makarov, Schoar (2020), *J. Financial Economics* 135(2), DOI 10.1016/j.jfineco.2019.07.001 | article à comité | H-XVENUE_ARB |
+| Budish, Cramton, Shim (2015), *QJE* 130(4), DOI 10.1093/qje/qjv027 | article à comité | H-XVENUE_ARB (course à la latence) |
+| hftbacktest 2.4.4 (MIT), tutoriel GLFT, https://hftbacktest.readthedocs.io/ | code open source | backtest maker avec file d'attente ; remise −0,005 % supposée par le tutoriel |
+| Hummingbot `hummingbot/strategy/avellaneda_market_making/` (master, raw.githubusercontent.com) et https://hummingbot.org/strategies/v1-strategies/avellaneda-market-making/ | code open source | paramètres γ, α, κ, cible d'inventaire |
+| Nautilus Trader 1.231.0, `nautilus_trader/examples/strategies/` (`orderbook_imbalance.py`, `market_maker.py`, `volatility_market_maker.py`, `grid_market_maker.py`) | code open source (paquet installé) | implémentations de référence |
+| Tardis.dev, https://docs.tardis.dev/historical-data-details/ (mexc-futures, okex-swap, bitget-futures) | fournisseur de données | jours gratuits, emplacement des serveurs (AWS ap-northeast-1) |

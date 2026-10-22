@@ -1,0 +1,17 @@
+hypothesis_id: H-MM_GLFT
+mechanism: "Teneur de marché à inventaire contrôlé : cotation des deux côtés autour d'un prix de réservation décalé par l'inventaire (Avellaneda et Stoikov 2008, Quantitative Finance 8(3) ; Guéant, Lehalle et Fernandez-Tapia 2013, Mathematics and Financial Economics 7(4), arXiv 1105.3115). Le gain vient du spread capté moins la sélection adverse et les frais maker ; il dépend fortement de la latence et de la position dans la file d'attente."
+engines: [ENGINE_A_CRYPTO]
+instruments: [BTC_USDT.MEXC]
+expected_regime: "mid sans tendance forte à l'échelle de minutes, flux équilibré, spread supérieur aux frais maker"
+failure_regime: "spread d'un tick (0,02 pb sur BTC) inférieur aux frais maker de 1 pb ; sélection adverse par des acteurs plus rapides ; tendances qui chargent l'inventaire"
+required_features: ["mises à jour complètes du carnet L2 (Tardis incremental_book_L2)", "transactions (Tardis trades)"]
+historical_availability: "Tardis.dev, MEXC Futures BTC_USDT 2026-07-01, 08-01, 09-01, 10-01"
+baselines: [flat]
+null_model: "flat"
+parameter_ranges: {gamma: [0.01, 1.0], half_spread_ticks: [1, 50], order_latency_ms: [5, 400]}
+primary_metric: "PnL net des frais maker sur les jours de test 2026-09-01 et 2026-10-01, paramètres choisis sur 2026-07-01 et 2026-08-01, backtest avec file d'attente et latence (hftbacktest)"
+rejection_criteria: ["PnL net <= 0 sur les jours de test à la latence mesurée d'ici (400 ms)", "PnL net <= 0 à 5 ms (serveur colocalisé AWS Tokyo) : la stratégie est alors sans intérêt même colocalisée"]
+max_trials: 48
+assumed_costs: "maker 0,01 %, taker 0,04 % (MEXC, 2026-10-22) ; latences d'ordre 5 ms (même région que la venue : AWS ap-northeast-1, d'après Tardis) et 400 ms (mesurée d'ici)"
+status: REJECTED
+result: "48 réglages négatifs sur les jours de développement ; réglage choisi (demi-spread 50 ticks, sans décalage) : jours de test −41,2 USDT à 5 ms, −40,2 USDT à 400 ms ; encore négatif avec maker 0 % et remise −0,005 %. Rejetée. docs/research/HFT_STRATEGY_RND.md §6"

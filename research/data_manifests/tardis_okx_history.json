@@ -1,0 +1,510 @@
+{
+ "source": "https://datasets.tardis.dev/v1",
+ "licence": "Tardis.dev terms: internal research, no redistribution",
+ "files": [
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2020-01-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2020-01-01/BTC-USDT-SWAP.csv.gz",
+   "size": 1583522,
+   "sha256": "3d634ff89f79e657b5aca9b44ad1dc1c34f2e7f2cdc145bd6f8bb27e3d33d464"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2020-04-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2020-04-01/BTC-USDT-SWAP.csv.gz",
+   "size": 11399461,
+   "sha256": "ef1ce7e18cea878a5a7a92ffef202e1e31a14ae2483f64d4b09d5846b82e72bb"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2020-07-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2020-07-01/BTC-USDT-SWAP.csv.gz",
+   "size": 7536859,
+   "sha256": "9435be797be67a41bed301376302f7abe8365cc9e84f565ad70d92466b3855be"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2020-10-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2020-10-01/BTC-USDT-SWAP.csv.gz",
+   "size": 7055387,
+   "sha256": "c3120158271553b396bba54638ae6a4137eac152ee32eac9c10f5653ae757c8f"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2021-01-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2021-01-01/BTC-USDT-SWAP.csv.gz",
+   "size": 13656767,
+   "sha256": "78176231e7b3c6f3c3f8de8bb5306ca226ebc32852e6b67e541735242c65c0b2"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2021-04-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2021-04-01/BTC-USDT-SWAP.csv.gz",
+   "size": 14408234,
+   "sha256": "01dc2865178316b7037668734a74901aa41757a22ff284cddcf18f45d68b0a8f"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2021-07-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2021-07-01/BTC-USDT-SWAP.csv.gz",
+   "size": 15776266,
+   "sha256": "25026d147edc608ca13a3613346b6f1799abf6837f05210dad269769796ce5b0"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2021-10-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2021-10-01/BTC-USDT-SWAP.csv.gz",
+   "size": 19895748,
+   "sha256": "a481828b37f6f173c6fe78c3c66b7a850551a788bdcb45f48f96919342f8afd1"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2022-01-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2022-01-01/BTC-USDT-SWAP.csv.gz",
+   "size": 17571978,
+   "sha256": "0e512e02d0646b75c2b7f35b204401e304668f407033511773703e6ddce32d82"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2022-04-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2022-04-01/BTC-USDT-SWAP.csv.gz",
+   "size": 28574350,
+   "sha256": "01081b4343bcb6abcf215ebaa43b5d139edfa1076ffcb00a8eeac2943cbb20ae"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2022-07-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2022-07-01/BTC-USDT-SWAP.csv.gz",
+   "size": 32667638,
+   "sha256": "b6b984da4b0d672df099d033b57efc9de3c18a195d3865fa80c7a347f264a860"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2022-10-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2022-10-01/BTC-USDT-SWAP.csv.gz",
+   "size": 14180004,
+   "sha256": "259d7c04ebec0ad586c40efdd5c2fd16b86e23b0a427417c42b071b462851ccd"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2023-01-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2023-01-01/BTC-USDT-SWAP.csv.gz",
+   "size": 9984575,
+   "sha256": "5974961203fee78c14a63868433a0f277960a1b99fc53c2ed70d27e84ec6d06b"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2023-04-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2023-04-01/BTC-USDT-SWAP.csv.gz",
+   "size": 12661415,
+   "sha256": "399db141feac87f27f273bdb66eaa3602db63034468534a002a7761d191cd4a4"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2023-07-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2023-07-01/BTC-USDT-SWAP.csv.gz",
+   "size": 15987723,
+   "sha256": "acaf571e41318d93b0d379eb6f6ca49444b78478aaaedd2110a05df62b6bf69f"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2023-10-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2023-10-01/BTC-USDT-SWAP.csv.gz",
+   "size": 14122748,
+   "sha256": "7260d084520fee9a929bc76e9dcc72b1dae775a3c499b7fb9da9bb9f3a3d9115"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2024-01-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2024-01-01/BTC-USDT-SWAP.csv.gz",
+   "size": 16563345,
+   "sha256": "eab0e4192d3446d45dbf4e621e789d9c5a98c9d14ab967f22b793fc2bdabac1e"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2024-04-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2024-04-01/BTC-USDT-SWAP.csv.gz",
+   "size": 25826795,
+   "sha256": "0490c404964c38da46e6c1e7903ef968e82c4ab0d5f7182b1c3c7c879b739ebb"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2024-07-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2024-07-01/BTC-USDT-SWAP.csv.gz",
+   "size": 28847254,
+   "sha256": "e71b27989de012a58db67ff19099cf99f3fef0b0980b46388034b74c6e04da28"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2024-10-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2024-10-01/BTC-USDT-SWAP.csv.gz",
+   "size": 37070297,
+   "sha256": "bdc38c7e0fa53d734a2898ea29bb9d8f33045cff41dbcb744430ccd982ac60cf"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2025-01-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2025-01-01/BTC-USDT-SWAP.csv.gz",
+   "size": 21527347,
+   "sha256": "c4514bf5d73884b7388eee8d750338d6886ede1f901ea2da957bc20552b61832"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2025-04-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2025-04-01/BTC-USDT-SWAP.csv.gz",
+   "size": 43320710,
+   "sha256": "b2d34ecde586ebedaba9ef1e460b9d3e9799925960ee0bcc7675271f063ee30a"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2025-07-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2025-07-01/BTC-USDT-SWAP.csv.gz",
+   "size": 43303463,
+   "sha256": "32254eb79d4d72d2a387e39ab06f3bf2e8659a79cab3b79095ccdbbafd3bad1c"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2025-10-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2025-10-01/BTC-USDT-SWAP.csv.gz",
+   "size": 33462754,
+   "sha256": "174d094b6bb3daf61f84b4b5b959d128a63d061ee97a6b49db1ef924a2fd7141"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2026-01-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2026-01-01/BTC-USDT-SWAP.csv.gz",
+   "size": 16328273,
+   "sha256": "9d21943c41e3656846ccacb345b858da8e5aa5df302531d51cff346f7622901e"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2026-04-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2026-04-01/BTC-USDT-SWAP.csv.gz",
+   "size": 31974205,
+   "sha256": "b2c0ed523981fe3ad082159e13b8e8a513e0563db750157e25f3911e4b8815f8"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2026-07-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2026-07-01/BTC-USDT-SWAP.csv.gz",
+   "size": 10985622,
+   "sha256": "21dd7bf3c66121ca887d0fa9897149a8ab78c42cf1e551f6fad4b80cdd7e3410"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2026-10-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2026-10-01/BTC-USDT-SWAP.csv.gz",
+   "size": 10353530,
+   "sha256": "cdaa614feafd90940539c798229110a96ed296d475bc539f7e83f86188d5a7c0"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2020-01-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2020-01-01/BTC-USDT-SWAP.csv.gz",
+   "size": 246213,
+   "sha256": "54575b408c342d1ffc091a9889df02ba2ed363124f2e3c4a3dada51069c7753b"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2020-04-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2020-04-01/BTC-USDT-SWAP.csv.gz",
+   "size": 1870276,
+   "sha256": "fbd131b41697ba9d31774d36b28788f1a9d7c9cf918f9603a0915eb2c247be1b"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2020-07-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2020-07-01/BTC-USDT-SWAP.csv.gz",
+   "size": 1010448,
+   "sha256": "221e8cca627e00c8d3f2a14bc8e7c4fd17da94965626813f530ea871114187fd"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2020-10-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2020-10-01/BTC-USDT-SWAP.csv.gz",
+   "size": 1437979,
+   "sha256": "461ba407932c194ec1560a026b75242dd9e298bd8f917b523cbf0dbd83b47e6e"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2021-01-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2021-01-01/BTC-USDT-SWAP.csv.gz",
+   "size": 1519732,
+   "sha256": "82ec7c2059f4e8630f3af231ecac481f98a8256257321e765f7bdcd6a4aa7b8e"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2021-04-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2021-04-01/BTC-USDT-SWAP.csv.gz",
+   "size": 1476986,
+   "sha256": "7e4f08eceadbc06649011594819504ddf92988f44299a43b350d2601096c7991"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2021-07-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2021-07-01/BTC-USDT-SWAP.csv.gz",
+   "size": 4090363,
+   "sha256": "a9fda3b7f1abb7ed2a33e293e62247b38c374021c319693dfc0e564f15191969"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2021-10-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2021-10-01/BTC-USDT-SWAP.csv.gz",
+   "size": 4751719,
+   "sha256": "6dbfe3699c011e35b61fc73905022629c0e3d302a170f148feaa8589d4ac6c8e"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2022-01-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2022-01-01/BTC-USDT-SWAP.csv.gz",
+   "size": 3779159,
+   "sha256": "4dfac86234e26e6cce9198aaeadf2360dc98331f9488f8d382eb0d6e0d932470"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2022-04-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2022-04-01/BTC-USDT-SWAP.csv.gz",
+   "size": 14165066,
+   "sha256": "ceb8c4dd175311560cb88c90b93e038a4b9e238dd3d8cc7f905055be35c5dc90"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2022-07-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2022-07-01/BTC-USDT-SWAP.csv.gz",
+   "size": 15189117,
+   "sha256": "3328b6c9131508377113942674b133265ca38732a6813a853295290affb7cf12"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2022-10-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2022-10-01/BTC-USDT-SWAP.csv.gz",
+   "size": 2994312,
+   "sha256": "058f9f9f52d070b862863ecb7f91111c59210a97b3dadbbbe8cafc05b293dddd"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2023-01-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2023-01-01/BTC-USDT-SWAP.csv.gz",
+   "size": 759290,
+   "sha256": "dc5491d023d224ee7eb5db5e11a0fd9a04af106f119e58573b18f04c8087c6bf"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2023-04-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2023-04-01/BTC-USDT-SWAP.csv.gz",
+   "size": 3948817,
+   "sha256": "07cb92d4fdbbe07e82016e919ca3ae1c7fce6e3f14dcd3aac22bcafdc43275e7"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2023-07-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2023-07-01/BTC-USDT-SWAP.csv.gz",
+   "size": 2452982,
+   "sha256": "1fa067ccbefff04de4728772d82f908fe585679727274b397fd425f90d8805cf"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2023-10-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2023-10-01/BTC-USDT-SWAP.csv.gz",
+   "size": 3845360,
+   "sha256": "31113c1be8b70c4c03b71e03bdbf518acf7eadd94200b07e307b778ae6478fd6"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2024-01-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2024-01-01/BTC-USDT-SWAP.csv.gz",
+   "size": 3749604,
+   "sha256": "887c3155d17a91ebda3a4b35007dfb9c994c891abf7224545e2dcfc1a4a66cfe"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2024-04-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2024-04-01/BTC-USDT-SWAP.csv.gz",
+   "size": 10938569,
+   "sha256": "32d4dbea4361de08cf092df2ad75e636419fffe51f4f1ac79236fbfe854778c8"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2024-07-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2024-07-01/BTC-USDT-SWAP.csv.gz",
+   "size": 9812078,
+   "sha256": "546691cf1196eb0c349bed95a5ccd98233de9a2f3b65775f2d1e268880afae92"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2024-10-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2024-10-01/BTC-USDT-SWAP.csv.gz",
+   "size": 21613196,
+   "sha256": "6ddf37c94fb50ff142ac624d3efa4983ada6e255db83e4b188faeb99a2738801"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2025-01-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2025-01-01/BTC-USDT-SWAP.csv.gz",
+   "size": 9051233,
+   "sha256": "401c427b51a16d66ea11801cc4b5289d1537f029a5c5ebdf828e77b201990d13"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2025-04-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2025-04-01/BTC-USDT-SWAP.csv.gz",
+   "size": 22973876,
+   "sha256": "40efe9bf1de149b678d3c5343adbff9f35fdcbc191993182131e3b244d7bf569"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2025-07-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2025-07-01/BTC-USDT-SWAP.csv.gz",
+   "size": 16393127,
+   "sha256": "b5dbbeadeff639b300c258ff8c27cfcd2c336640a727c72fe6f357f7c178afeb"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2025-10-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2025-10-01/BTC-USDT-SWAP.csv.gz",
+   "size": 20201684,
+   "sha256": "4f0da0c4bc78bcd4d91a006bf599b122d158fa5952b2771841dd42ee93ae7596"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2026-01-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2026-01-01/BTC-USDT-SWAP.csv.gz",
+   "size": 8987684,
+   "sha256": "37996f6562fcba4a7a50f134259c7a2685ce20b68013e11cf3b2f9fc3f8637d0"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2026-04-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2026-04-01/BTC-USDT-SWAP.csv.gz",
+   "size": 31529024,
+   "sha256": "37f3d5e896b36e60e721fe34979309b754cec3d76da7f98c8696049e32080e08"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2026-07-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2026-07-01/BTC-USDT-SWAP.csv.gz",
+   "size": 33017801,
+   "sha256": "4a2b9be2b4f38690a0605ee2bb95fa9bad761c9d8167ea897fcadde5746fabb6"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2026-10-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2026-10-01/BTC-USDT-SWAP.csv.gz",
+   "size": 20176032,
+   "sha256": "ce646e61b99804e6e9c08a7b3d6c16579c68bde72eea4525198d32d216a8c637"
+  }
+ ]
+}

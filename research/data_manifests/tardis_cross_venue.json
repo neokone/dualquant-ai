@@ -1,0 +1,438 @@
+{
+ "source": "https://datasets.tardis.dev/v1",
+ "licence": "Tardis.dev terms: internal research, no redistribution",
+ "files": [
+  {
+   "exchange": "bitget-futures",
+   "data_type": "quotes",
+   "day": "2026-07-01",
+   "symbol": "BTCUSDT",
+   "path": "bitget-futures/quotes/2026-07-01/BTCUSDT.csv.gz",
+   "size": 11469718,
+   "sha256": "74ffcfe06fcadabfd6a51bf03fdc4ccc6640aa7fa4ac2ff74c9554dcf62450cc"
+  },
+  {
+   "exchange": "bitget-futures",
+   "data_type": "quotes",
+   "day": "2026-07-01",
+   "symbol": "ETHUSDT",
+   "path": "bitget-futures/quotes/2026-07-01/ETHUSDT.csv.gz",
+   "size": 12422380,
+   "sha256": "17d3e15799cc643eb61c55a3478db030c64b1381ee2ab9aecea5ccea0d608ba4"
+  },
+  {
+   "exchange": "bitget-futures",
+   "data_type": "quotes",
+   "day": "2026-08-01",
+   "symbol": "BTCUSDT",
+   "path": "bitget-futures/quotes/2026-08-01/BTCUSDT.csv.gz",
+   "size": 6066073,
+   "sha256": "586726c7a0d327b00e3e6e4a87a9a8e6bed0afbe40aba4039f4e60d4391a7f7f"
+  },
+  {
+   "exchange": "bitget-futures",
+   "data_type": "quotes",
+   "day": "2026-08-01",
+   "symbol": "ETHUSDT",
+   "path": "bitget-futures/quotes/2026-08-01/ETHUSDT.csv.gz",
+   "size": 5593063,
+   "sha256": "e42ee599e6cbceb74c61a222821a70e5cc6d497383a3b8f7094987ba1284bc52"
+  },
+  {
+   "exchange": "bitget-futures",
+   "data_type": "quotes",
+   "day": "2026-09-01",
+   "symbol": "BTCUSDT",
+   "path": "bitget-futures/quotes/2026-09-01/BTCUSDT.csv.gz",
+   "size": 9759994,
+   "sha256": "03f5a3185c40feb36b04b9234ab00836b16103c6968ce31134587398d446892a"
+  },
+  {
+   "exchange": "bitget-futures",
+   "data_type": "quotes",
+   "day": "2026-09-01",
+   "symbol": "ETHUSDT",
+   "path": "bitget-futures/quotes/2026-09-01/ETHUSDT.csv.gz",
+   "size": 7999123,
+   "sha256": "1dc5966ee6bd65f94e4bbe4629d14181b8ffba247ec42b9cac4b88b7558dfc95"
+  },
+  {
+   "exchange": "bitget-futures",
+   "data_type": "quotes",
+   "day": "2026-10-01",
+   "symbol": "BTCUSDT",
+   "path": "bitget-futures/quotes/2026-10-01/BTCUSDT.csv.gz",
+   "size": 10068552,
+   "sha256": "5f2496b545c6f733c5daf5715d4d700c145556548ada87c59f9326126abecd09"
+  },
+  {
+   "exchange": "bitget-futures",
+   "data_type": "quotes",
+   "day": "2026-10-01",
+   "symbol": "ETHUSDT",
+   "path": "bitget-futures/quotes/2026-10-01/ETHUSDT.csv.gz",
+   "size": 10924408,
+   "sha256": "cebc5205e27c2686469c02e0ba7e09e0ff136ed27fd0098330af0cea86ed7553"
+  },
+  {
+   "exchange": "bitget-futures",
+   "data_type": "trades",
+   "day": "2026-07-01",
+   "symbol": "BTCUSDT",
+   "path": "bitget-futures/trades/2026-07-01/BTCUSDT.csv.gz",
+   "size": 15026207,
+   "sha256": "45caad9ed98ef627ca6e3b62a19ba2df61b877187a037c930840c905ba7e4c45"
+  },
+  {
+   "exchange": "bitget-futures",
+   "data_type": "trades",
+   "day": "2026-07-01",
+   "symbol": "ETHUSDT",
+   "path": "bitget-futures/trades/2026-07-01/ETHUSDT.csv.gz",
+   "size": 9032415,
+   "sha256": "517460343c75fabdf63aad70deca339406416d40352f714d31059863dcdfcaa9"
+  },
+  {
+   "exchange": "bitget-futures",
+   "data_type": "trades",
+   "day": "2026-08-01",
+   "symbol": "BTCUSDT",
+   "path": "bitget-futures/trades/2026-08-01/BTCUSDT.csv.gz",
+   "size": 3256984,
+   "sha256": "eac7f466d433696e8d74db3ba7873eea9dd8f2141b0e0eae989ba3cfa4af76d7"
+  },
+  {
+   "exchange": "bitget-futures",
+   "data_type": "trades",
+   "day": "2026-08-01",
+   "symbol": "ETHUSDT",
+   "path": "bitget-futures/trades/2026-08-01/ETHUSDT.csv.gz",
+   "size": 2372517,
+   "sha256": "b84f159f4be8fa34b2efd824ce7f4fa5fed20e0aa128de44bce6431511cdb3b8"
+  },
+  {
+   "exchange": "bitget-futures",
+   "data_type": "trades",
+   "day": "2026-09-01",
+   "symbol": "BTCUSDT",
+   "path": "bitget-futures/trades/2026-09-01/BTCUSDT.csv.gz",
+   "size": 10403173,
+   "sha256": "30ed628fa06aef26a4545354eee4a6f981b0d14b6758bcfac0b48c17ef6e6a6c"
+  },
+  {
+   "exchange": "bitget-futures",
+   "data_type": "trades",
+   "day": "2026-09-01",
+   "symbol": "ETHUSDT",
+   "path": "bitget-futures/trades/2026-09-01/ETHUSDT.csv.gz",
+   "size": 5182204,
+   "sha256": "682eeece6349018f078a77272cc03709c79d199a8e019e2c45042e04dc927a2e"
+  },
+  {
+   "exchange": "bitget-futures",
+   "data_type": "trades",
+   "day": "2026-10-01",
+   "symbol": "BTCUSDT",
+   "path": "bitget-futures/trades/2026-10-01/BTCUSDT.csv.gz",
+   "size": 8414897,
+   "sha256": "8fc9840c58a09946fe3fc6b690e683a720f2a46abf87158b959d2b5296580e2b"
+  },
+  {
+   "exchange": "bitget-futures",
+   "data_type": "trades",
+   "day": "2026-10-01",
+   "symbol": "ETHUSDT",
+   "path": "bitget-futures/trades/2026-10-01/ETHUSDT.csv.gz",
+   "size": 4824587,
+   "sha256": "86c4be6c5f2d97e744ecb07eacedff856e8353448f97e84a54a9fab3b1eeb14e"
+  },
+  {
+   "exchange": "mexc-futures",
+   "data_type": "quotes",
+   "day": "2026-07-01",
+   "symbol": "BTC_USDT",
+   "path": "mexc-futures/quotes/2026-07-01/BTC_USDT.csv.gz",
+   "size": 5534767,
+   "sha256": "e1aa50e197132a4d6da7e8416548c47ba01d5727cf3f849f213680e0b82dca32"
+  },
+  {
+   "exchange": "mexc-futures",
+   "data_type": "quotes",
+   "day": "2026-07-01",
+   "symbol": "ETH_USDT",
+   "path": "mexc-futures/quotes/2026-07-01/ETH_USDT.csv.gz",
+   "size": 3178561,
+   "sha256": "6391bdb682a38a40cc304ac6e431f0f3b43b9051674049599314fd9e27f5451c"
+  },
+  {
+   "exchange": "mexc-futures",
+   "data_type": "quotes",
+   "day": "2026-08-01",
+   "symbol": "BTC_USDT",
+   "path": "mexc-futures/quotes/2026-08-01/BTC_USDT.csv.gz",
+   "size": 3683736,
+   "sha256": "b2168ab4fb17ef32b1cf143099c9ab2aa938cb5a04a4ae7bdd80e27e4812aefd"
+  },
+  {
+   "exchange": "mexc-futures",
+   "data_type": "quotes",
+   "day": "2026-08-01",
+   "symbol": "ETH_USDT",
+   "path": "mexc-futures/quotes/2026-08-01/ETH_USDT.csv.gz",
+   "size": 2388083,
+   "sha256": "4458f12659c93919970e0b68734c73c2a569002a9a4a8567a09928b9b924a81e"
+  },
+  {
+   "exchange": "mexc-futures",
+   "data_type": "quotes",
+   "day": "2026-09-01",
+   "symbol": "BTC_USDT",
+   "path": "mexc-futures/quotes/2026-09-01/BTC_USDT.csv.gz",
+   "size": 4861290,
+   "sha256": "0074d3717d08a62bd5e534f2f4c529a43aed037b55308b7c03875d7b65e4f9c7"
+  },
+  {
+   "exchange": "mexc-futures",
+   "data_type": "quotes",
+   "day": "2026-09-01",
+   "symbol": "ETH_USDT",
+   "path": "mexc-futures/quotes/2026-09-01/ETH_USDT.csv.gz",
+   "size": 3038908,
+   "sha256": "ac65727e7872276259b596385530a65561d95b06e8d9a720cc57267b953ee672"
+  },
+  {
+   "exchange": "mexc-futures",
+   "data_type": "quotes",
+   "day": "2026-10-01",
+   "symbol": "BTC_USDT",
+   "path": "mexc-futures/quotes/2026-10-01/BTC_USDT.csv.gz",
+   "size": 3923288,
+   "sha256": "9604de55c75a3b0019b76c9e5fea18addf7975f4b75327a7977642949ccd0676"
+  },
+  {
+   "exchange": "mexc-futures",
+   "data_type": "quotes",
+   "day": "2026-10-01",
+   "symbol": "ETH_USDT",
+   "path": "mexc-futures/quotes/2026-10-01/ETH_USDT.csv.gz",
+   "size": 1820194,
+   "sha256": "39f2c566c496c4473236b7d6201183a2ddd294f895524550e6380ae83aab6963"
+  },
+  {
+   "exchange": "mexc-futures",
+   "data_type": "trades",
+   "day": "2026-07-01",
+   "symbol": "BTC_USDT",
+   "path": "mexc-futures/trades/2026-07-01/BTC_USDT.csv.gz",
+   "size": 8298462,
+   "sha256": "452762aa4ea8b9952fa41cca744997d12a5eaa1a5dc298e69543b94f4d279d1d"
+  },
+  {
+   "exchange": "mexc-futures",
+   "data_type": "trades",
+   "day": "2026-07-01",
+   "symbol": "ETH_USDT",
+   "path": "mexc-futures/trades/2026-07-01/ETH_USDT.csv.gz",
+   "size": 3960881,
+   "sha256": "265f24084e0bcf145fcd7b972e326903f2a268ef7750b7371a0176b423e23af5"
+  },
+  {
+   "exchange": "mexc-futures",
+   "data_type": "trades",
+   "day": "2026-08-01",
+   "symbol": "BTC_USDT",
+   "path": "mexc-futures/trades/2026-08-01/BTC_USDT.csv.gz",
+   "size": 3892815,
+   "sha256": "3dbd8cc59ad3a80904a4bc3a9d8522cdbc607d71bc4c7dbd05b95eaec3783ed6"
+  },
+  {
+   "exchange": "mexc-futures",
+   "data_type": "trades",
+   "day": "2026-08-01",
+   "symbol": "ETH_USDT",
+   "path": "mexc-futures/trades/2026-08-01/ETH_USDT.csv.gz",
+   "size": 3044888,
+   "sha256": "703d01b6ed2211074f4df5bf94b87c260188114c22dd4a68d00b1c95ad3270e8"
+  },
+  {
+   "exchange": "mexc-futures",
+   "data_type": "trades",
+   "day": "2026-09-01",
+   "symbol": "BTC_USDT",
+   "path": "mexc-futures/trades/2026-09-01/BTC_USDT.csv.gz",
+   "size": 7021865,
+   "sha256": "5a150ff423bf7ca1c62949610a3d451aa18131ac3a7cd1d278039b1d4cde9968"
+  },
+  {
+   "exchange": "mexc-futures",
+   "data_type": "trades",
+   "day": "2026-09-01",
+   "symbol": "ETH_USDT",
+   "path": "mexc-futures/trades/2026-09-01/ETH_USDT.csv.gz",
+   "size": 4032163,
+   "sha256": "da8b298a1293c5342cec904c23de4b2e05fcab38a9192694193f1af3d6c49210"
+  },
+  {
+   "exchange": "mexc-futures",
+   "data_type": "trades",
+   "day": "2026-10-01",
+   "symbol": "BTC_USDT",
+   "path": "mexc-futures/trades/2026-10-01/BTC_USDT.csv.gz",
+   "size": 5507268,
+   "sha256": "f928523a3a07f29f7d615eb59701c0930c10cc82ff92886d177c2a176e707d61"
+  },
+  {
+   "exchange": "mexc-futures",
+   "data_type": "trades",
+   "day": "2026-10-01",
+   "symbol": "ETH_USDT",
+   "path": "mexc-futures/trades/2026-10-01/ETH_USDT.csv.gz",
+   "size": 3384241,
+   "sha256": "8e7d8d399f23330e2ede6fe828cc2a136911a2e5432084b05ce237fb67d7ffba"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2026-07-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2026-07-01/BTC-USDT-SWAP.csv.gz",
+   "size": 10985622,
+   "sha256": "21dd7bf3c66121ca887d0fa9897149a8ab78c42cf1e551f6fad4b80cdd7e3410"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2026-07-01",
+   "symbol": "ETH-USDT-SWAP",
+   "path": "okex-swap/quotes/2026-07-01/ETH-USDT-SWAP.csv.gz",
+   "size": 11817678,
+   "sha256": "9f38fba00e775ad608e0d998d6fd68befc6497510677f9bfca71c81a3be07b67"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2026-08-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2026-08-01/BTC-USDT-SWAP.csv.gz",
+   "size": 7193226,
+   "sha256": "b0284af359b2a3d85200e79f9399aaf36d32a93d26b8c484678ac110408a357a"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2026-08-01",
+   "symbol": "ETH-USDT-SWAP",
+   "path": "okex-swap/quotes/2026-08-01/ETH-USDT-SWAP.csv.gz",
+   "size": 8039892,
+   "sha256": "9c0c8acca61b86dfa64482490ec0b508541e84abefa6ab9c18b044901b3b8b27"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2026-09-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2026-09-01/BTC-USDT-SWAP.csv.gz",
+   "size": 9766416,
+   "sha256": "124d40942782d9c082214b6581c1eb4da93fa59205ebcc5a1109c29fe2a10698"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2026-09-01",
+   "symbol": "ETH-USDT-SWAP",
+   "path": "okex-swap/quotes/2026-09-01/ETH-USDT-SWAP.csv.gz",
+   "size": 11250884,
+   "sha256": "8346a180d945130b147ae3909104df5c42cb42c2661c1f89d8b2bfb5798d9c5a"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2026-10-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/quotes/2026-10-01/BTC-USDT-SWAP.csv.gz",
+   "size": 10353530,
+   "sha256": "cdaa614feafd90940539c798229110a96ed296d475bc539f7e83f86188d5a7c0"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "quotes",
+   "day": "2026-10-01",
+   "symbol": "ETH-USDT-SWAP",
+   "path": "okex-swap/quotes/2026-10-01/ETH-USDT-SWAP.csv.gz",
+   "size": 11327825,
+   "sha256": "1b861b02d570c64e3ecc91eabeea46b1742c6a440cb8e629698d1351fc94a02c"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2026-07-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2026-07-01/BTC-USDT-SWAP.csv.gz",
+   "size": 33017801,
+   "sha256": "4a2b9be2b4f38690a0605ee2bb95fa9bad761c9d8167ea897fcadde5746fabb6"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2026-07-01",
+   "symbol": "ETH-USDT-SWAP",
+   "path": "okex-swap/trades/2026-07-01/ETH-USDT-SWAP.csv.gz",
+   "size": 36475899,
+   "sha256": "f1931a725e1a18dc78bec76339a4891b15c6822b7233e2e782fc6d7b9e207cff"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2026-08-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2026-08-01/BTC-USDT-SWAP.csv.gz",
+   "size": 5931280,
+   "sha256": "ae04dea89f04e4b20ad5046f4da651f5090fc29d6cbb2250fc2156f0c262d2eb"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2026-08-01",
+   "symbol": "ETH-USDT-SWAP",
+   "path": "okex-swap/trades/2026-08-01/ETH-USDT-SWAP.csv.gz",
+   "size": 10533273,
+   "sha256": "40e4a1236556cc18393a6e53b14f394e2d49642ea88c4e98fd6a76c9444ec3ab"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2026-09-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2026-09-01/BTC-USDT-SWAP.csv.gz",
+   "size": 21078171,
+   "sha256": "bb061fbc75096a68113898e1b858d6dd5804ca98a673ea2a32174c79ada273fd"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2026-09-01",
+   "symbol": "ETH-USDT-SWAP",
+   "path": "okex-swap/trades/2026-09-01/ETH-USDT-SWAP.csv.gz",
+   "size": 25188932,
+   "sha256": "e092e6013a1d4b0f23a0b4e82e9bf55025d0f7fd5ccaa5f45c0ebeaebdbb5811"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2026-10-01",
+   "symbol": "BTC-USDT-SWAP",
+   "path": "okex-swap/trades/2026-10-01/BTC-USDT-SWAP.csv.gz",
+   "size": 20176032,
+   "sha256": "ce646e61b99804e6e9c08a7b3d6c16579c68bde72eea4525198d32d216a8c637"
+  },
+  {
+   "exchange": "okex-swap",
+   "data_type": "trades",
+   "day": "2026-10-01",
+   "symbol": "ETH-USDT-SWAP",
+   "path": "okex-swap/trades/2026-10-01/ETH-USDT-SWAP.csv.gz",
+   "size": 27024881,
+   "sha256": "4b40ffe85bd9c0432531bfedd91281da08f0fddf1863475f352ce6c73a5f1b21"
+  }
+ ]
+}

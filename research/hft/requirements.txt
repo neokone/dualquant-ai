@@ -1,0 +1,8 @@
+# Isolated research environment for the queue-aware market-making backtest (H-MM_GLFT).
+# hftbacktest pins numpy<2.3, which conflicts with the main Poetry environment, so it runs apart:
+#   python3 -m venv .venv-hft && .venv-hft/bin/pip install -r research/hft/requirements.txt
+#   .venv-hft/bin/python -I research/hft/mm_backtest.py
+hftbacktest==2.4.4  # MIT, https://github.com/nkaz001/hftbacktest
+numpy>=2.0,<2.3
+numba~=0.61
+polars
