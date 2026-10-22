@@ -33,6 +33,7 @@ from dualquant.config.loader import load_config  # noqa: E402
 from dualquant.config.models import ExecutionMode  # noqa: E402
 from dualquant.data.mexc import MexcPublicClient  # noqa: E402
 from dualquant.instruments.specs import load_spec  # noqa: E402
+from dualquant.ops.host_check import pin_to  # noqa: E402
 from dualquant.paper.feed import MexcSource  # noqa: E402
 from dualquant.paper.report import (  # noqa: E402
     evaluate_protocol,
@@ -100,6 +101,7 @@ def main() -> int:  # noqa: PLR0915 (linear command-line flow)
     )
     parser.add_argument("--finish", action="store_true", help="end the session for good at the stop")
     parser.add_argument("--report", type=Path, help="write the measured-differences summary here")
+    parser.add_argument("--cpu", type=int, help="pin the trading loop to this (isolated) core")
     parser.add_argument(
         "--reset-kill-switch", metavar="SCOPE:KEY", help="clear one trip, e.g. ENGINE:ENGINE_A_CRYPTO"
     )
@@ -110,6 +112,8 @@ def main() -> int:  # noqa: PLR0915 (linear command-line flow)
         parser.error("--reset-kill-switch needs --operator and --reason")
 
     require_guards_intact(ROOT)
+    if args.cpu is not None:
+        print(f"pinned to CPU {sorted(pin_to({args.cpu}))}", flush=True)
     cfg = load_config(ROOT / "config")
     mode = ExecutionMode(args.mode)
     journal = args.journal or ROOT / f"reports/paper/{mode}_{args.strategy}_BTC_USDT_{args.interval}.jsonl"
