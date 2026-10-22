@@ -43,7 +43,9 @@ from dualquant.paper.report import (  # noqa: E402
 from dualquant.paper.session import PaperConfig, PaperSession  # noqa: E402
 from dualquant.paper.stream import MexcStream, StreamingMexcSource  # noqa: E402
 from dualquant.research.guards import require_guards_intact  # noqa: E402
-from dualquant.risk.kill_switch import Scope, WatchdogThread  # noqa: E402
+from dualquant.risk.clock_guard import ClockGuard  # noqa: E402
+from dualquant.risk.kill_switch import KillSwitch, PositionPolicy, Scope, WatchdogThread  # noqa: E402
+from dualquant.risk.portfolio import PortfolioSupervisor  # noqa: E402
 from dualquant.simulation.costs import CostScenario  # noqa: E402
 
 _STOP: list[int] = []  # signals received; a list avoids a mutable global
@@ -131,7 +133,32 @@ def main() -> int:  # noqa: PLR0915 (linear command-line flow)
 
     signal.signal(signal.SIGINT, _stop)
     signal.signal(signal.SIGTERM, _stop)
-    session = PaperSession(config, source, spec, cfg.risk_a, journal, clock=_now, on_alert=alert)
+    # one switch for the session, the portfolio supervisor and the clock guard
+    switch = KillSwitch(PositionPolicy(cfg.risk_a.kill_switch_positions))
+    platform = cfg.risk_platform
+    supervisor = PortfolioSupervisor(platform, switch, (str(EngineId.ENGINE_A_CRYPTO),))
+    clock_guard = ClockGuard(
+        switch, platform.max_clock_error_ns, require_kernel_sync=platform.require_kernel_sync
+    )
+    session = PaperSession(
+        config,
+        source,
+        spec,
+        cfg.risk_a,
+        journal,
+        clock=_now,
+        on_alert=alert,
+        kill_switch=switch,
+        supervisor=supervisor,
+        clock_guard=clock_guard,
+    )
+    kernel = clock_guard.kernel
+    print(
+        f"clock: kernel {'synchronised' if kernel.synchronized else 'not disciplined'}"
+        f" (max error {kernel.max_error_ns} ns, PTP devices {list(kernel.ptp_devices) or 'none'})",
+        flush=True,
+    )
+    clock_guard.check_kernel(_now().value)
     print(f"{mode} session on {source.name}, journal {journal} ({len(session.journal)} records)", flush=True)
     if not _kill_switch_startup(session, args):
         session.close()

@@ -221,6 +221,7 @@ class StreamingMexcSource(MexcSource):
         book = self.stream.book()
         if book is not None and 0 <= now.value - book.received_ns <= self.max_age.value:
             self.served["stream"] += 1
+            self.last_received_ns = book.received_ns
             return book.bid, book.ask, book.venue_ms
         self.served["rest"] += 1
-        return super().book(now)
+        return super().book(now)  # sets last_received_ns after the REST round trip

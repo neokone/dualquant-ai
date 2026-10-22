@@ -49,6 +49,7 @@ from dualquant.engines.runner import EngineRunReport, EngineRunSpec, EngineSessi
 from dualquant.instruments.specs import InstrumentSpec
 from dualquant.paper.feed import BAR_COLUMNS, MarketSource
 from dualquant.paper.journal import Journal
+from dualquant.risk.clock_guard import ClockGuard
 from dualquant.risk.kill_switch import HeartbeatWatchdog, KillSwitch, PositionPolicy, Scope
 from dualquant.risk.portfolio import EngineSnapshot, PortfolioSupervisor
 from dualquant.simulation.costs import CostScenario
@@ -118,6 +119,7 @@ class PaperSession:
         on_alert: Callable[[dict[str, Any]], None] | None = None,
         kill_switch: KillSwitch | None = None,
         supervisor: PortfolioSupervisor | None = None,
+        clock_guard: ClockGuard | None = None,
     ) -> None:
         config.check()
         if spec.engine_id is not config.engine_id:
@@ -148,6 +150,9 @@ class PaperSession:
         self.kill_switch = kill_switch
         self.kill_switch.subscribe(self._ks_event)
         self.supervisor = supervisor
+        if clock_guard is not None and clock_guard.switch is not self.kill_switch:
+            raise ConfigurationError("CLOCK_GUARD_SWITCH", "the clock guard must trip this session's switch")
+        self.clock_guard = clock_guard
         self.kill_context = (
             (Scope.ENGINE, str(config.engine_id)),
             (Scope.EXCHANGE, spec.venue),
@@ -596,7 +601,9 @@ class PaperSession:
             return
         tick = float(self.spec.tick_size or 0)
         modelled = float(self.engine.spread)
-        skew_ms = int(now.value // 1_000_000) - venue_ms
+        # a streamed book was received earlier than ``now``: measure the skew at its receipt
+        received_ns = getattr(self.source, "last_received_ns", None) or int(now.value)
+        skew_ms = received_ns // 1_000_000 - venue_ms
         self.journal.append(
             "BOOK",
             {
@@ -605,6 +612,7 @@ class PaperSession:
                 "ask": ask,
                 "venue_ms": venue_ms,
                 "clock_skew_ms": skew_ms,
+                "book_age_ms": (int(now.value) - received_ns) // 1_000_000,
                 "spread": ask - bid,
                 "spread_ticks": (ask - bid) / tick if tick else None,
                 "modelled_spread": modelled,
@@ -612,6 +620,9 @@ class PaperSession:
         )
         if abs(skew_ms) > MAX_CLOCK_SKEW_MS:
             self._alert("CLOCK_SKEW", now, skew_ms=skew_ms)
+        if self.clock_guard is not None:
+            self.clock_guard.check_venue(received_ns, venue_ms * 1_000_000)
+            self._drain_kill_switch(now)
 
     # -- end ---------------------------------------------------------------------------------------
     def close(self) -> None:

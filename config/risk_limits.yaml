@@ -35,3 +35,7 @@ platform:
   max_gross_notional_usd: "200"
   max_gross_leverage: "5"
   max_snapshot_age_ns: 600000000000
+  # horloge (§5) : écart maximal toléré entre l'horloge locale et celle de la venue ou la borne
+  # d'erreur du noyau ; un hôte de production avec PTP doit exiger une horloge disciplinée
+  max_clock_error_ns: 1000000000
+  require_kernel_sync: false

@@ -6,6 +6,7 @@ has no order, account or key path (spec §6.1: data and execution adapters are d
 
 from __future__ import annotations
 
+import time
 from decimal import Decimal
 from typing import Protocol
 
@@ -49,6 +50,7 @@ class MexcSource:
         self.client, self.symbol, self.interval = client, symbol, interval
         self.freq = pd.Timedelta(seconds=INTERVAL_SECONDS[interval])
         self.name = f"MEXC:{symbol}:{interval}"
+        self.last_received_ns: int | None = None  # local receipt time of the last book served
 
     def bars(self, start_open: pd.Timestamp, stop_open: pd.Timestamp) -> pd.DataFrame:
         frame = self.client.klines(
@@ -61,7 +63,10 @@ class MexcSource:
         return _settlements(frame[frame.index <= now])
 
     def book(self, now: pd.Timestamp) -> tuple[float, float, int]:
-        return self.client.top_of_book(self.symbol)
+        book = self.client.top_of_book(self.symbol)
+        # receipt time, taken after the round trip: the venue stamped the book before it
+        self.last_received_ns = time.time_ns()
+        return book
 
 
 class ReplaySource:

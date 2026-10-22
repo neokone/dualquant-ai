@@ -170,6 +170,9 @@ class PlatformLimits(_Strict):
     max_gross_leverage: Annotated[Decimal, Field(ge=1, le=125, allow_inf_nan=False)]
     # an engine whose last snapshot is older than this is treated as lost (its scope trips)
     max_snapshot_age_ns: Annotated[int, Field(gt=0)]
+    # local clock versus venue timestamps and the kernel error bound (ClockGuard)
+    max_clock_error_ns: Annotated[int, Field(gt=0, le=60_000_000_000)]
+    require_kernel_sync: bool
 
     def fingerprint(self) -> str:
         body = json.dumps(self.model_dump(mode="json"), sort_keys=True, separators=(",", ":"))
