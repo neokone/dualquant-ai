@@ -162,11 +162,35 @@ class RiskLimits(_Strict):
         return hashlib.sha256(body.encode()).hexdigest()
 
 
+class PlatformLimits(_Strict):
+    """Protected limits across all engines (warm-path portfolio supervision)."""
+
+    max_daily_loss: Fraction  # combined equity versus combined start-of-day equity
+    max_gross_notional_usd: Money
+    max_gross_leverage: Annotated[Decimal, Field(ge=1, le=125, allow_inf_nan=False)]
+    # an engine whose last snapshot is older than this is treated as lost (its scope trips)
+    max_snapshot_age_ns: Annotated[int, Field(gt=0)]
+
+    def fingerprint(self) -> str:
+        body = json.dumps(self.model_dump(mode="json"), sort_keys=True, separators=(",", ":"))
+        return hashlib.sha256(body.encode()).hexdigest()
+
+
 class DualQuantConfig(_Strict):
     global_: GlobalConfig = Field(alias="global")
     engine_a: EngineAConfig
     engine_b: EngineBConfig
     risk_a: RiskLimits
     risk_b: RiskLimits
+    risk_platform: PlatformLimits
 
     model_config = ConfigDict(extra="forbid", frozen=True, populate_by_name=True)
+
+    @model_validator(mode="after")
+    def _check_platform(self) -> Self:
+        p = self.risk_platform
+        if p.max_gross_notional_usd < max(self.risk_a.max_notional_usd, self.risk_b.max_notional_usd):
+            raise ValueError("platform max_gross_notional_usd is below one engine's own notional limit")
+        if p.max_snapshot_age_ns < max(self.risk_a.heartbeat_timeout_ns, self.risk_b.heartbeat_timeout_ns):
+            raise ValueError("platform max_snapshot_age_ns is shorter than an engine heartbeat timeout")
+        return self

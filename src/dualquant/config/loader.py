@@ -34,9 +34,9 @@ def _read(path: Path) -> dict[str, Any]:
 def load_config(directory: Path) -> DualQuantConfig:
     raw = {key: _read(directory / name) for key, name in FILES.items()}
     risk = raw["risk_limits"]
-    if set(risk) != {"engine_a", "engine_b"}:
+    if set(risk) != {"engine_a", "engine_b", "platform"}:
         raise ConfigurationError(
-            "RISK_SECTIONS", "risk_limits.yaml must define exactly engine_a and engine_b"
+            "RISK_SECTIONS", "risk_limits.yaml must define exactly engine_a, engine_b and platform"
         )
     try:
         return DualQuantConfig.model_validate(
@@ -46,6 +46,7 @@ def load_config(directory: Path) -> DualQuantConfig:
                 "engine_b": raw["engine_b"],
                 "risk_a": risk["engine_a"],
                 "risk_b": risk["engine_b"],
+                "risk_platform": risk["platform"],
             }
         )
     except ValidationError as exc:
