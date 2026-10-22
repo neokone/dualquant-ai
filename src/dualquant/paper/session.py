@@ -567,7 +567,7 @@ class PaperSession:
                 },
             },
         )
-        halt = self.engine.strategy.reject_halt
+        halt = self.engine.strategy.reject_halt or getattr(self.engine.strategy.signal, "halt_reason", None)
         if halt is not None:
             self.kill_switch.trip(Scope.STRATEGY, self.config.strategy, halt, int(decided.value))
             self._drain_kill_switch(decided)
