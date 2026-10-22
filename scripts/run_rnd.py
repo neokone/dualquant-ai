@@ -40,7 +40,12 @@ from dualquant.research.registry import Split, TrialRegistry, load_hypotheses  #
 from dualquant.simulation.costs import CostScenario  # noqa: E402
 from dualquant.statistics.metrics import MIN_TRADES_FOR_STATS  # noqa: E402
 from dualquant.statistics.overfitting import deflated_sharpe, sharpe_per_period  # noqa: E402
-from dualquant.strategies.catalog import RND_BASELINES, RND_CATALOG, signal_strategy_factory  # noqa: E402
+from dualquant.strategies.catalog import (  # noqa: E402
+    RND_BASELINES,
+    RND_CATALOG,
+    CatalogEntry,
+    signal_strategy_factory,
+)
 
 DATASETS = ("mexc_btc_usdt_min60", "mexc_eth_usdt_min60")
 DEV_END = pd.Timestamp("2025-05-01", tz="UTC")
@@ -128,9 +133,15 @@ def _daily_pnl(report: EngineRunReport, start: pd.Timestamp, end: pd.Timestamp) 
     return close.diff().fillna(close.iloc[0] - float(RESEARCH_CAPITAL))
 
 
-def _run_region(
-    ds: RealDataset, spec: InstrumentSpec, segments: list[Segment], names: list[str], cfg, seed: int
-) -> dict[tuple[str, CostScenario], Series]:  # type: ignore[no-untyped-def]
+def _run_region(  # type: ignore[no-untyped-def]
+    ds: RealDataset,
+    spec: InstrumentSpec,
+    segments: list[Segment],
+    names: list[str],
+    cfg,
+    seed: int,
+    catalog: dict[str, CatalogEntry] = RND_CATALOG,
+) -> dict[tuple[str, CostScenario], Series]:
     acc: dict[tuple[str, CostScenario], Series] = {}
     adverse = _adverse(spec)
     for n_seg, seg in enumerate(segments, 1):
@@ -138,7 +149,7 @@ def _run_region(
         frame.attrs.update(ds.bars.attrs)
         funding = ds.funding_between(seg.start, seg.end) or ()
         for name in names:
-            entry = RND_CATALOG[name]
+            entry = catalog[name]
             label = f"{name}:{entry.make_signal().params()}:stop{entry.stop_atr}xATR{entry.atr_period}"
             for scenario in CostScenario:
                 run = EngineRunSpec(

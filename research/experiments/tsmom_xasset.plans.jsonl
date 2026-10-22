@@ -1,0 +1,2 @@
+{"count": 42, "description": "TSMOM cross-asset development: ['flat', 'buy_and_hold_h']", "hypothesis_id": "H-RND_BASELINES", "plan_digest": "9c6e08897684c6ca14317592", "prev_digest": "GENESIS", "recorded_at": "2026-10-22T12:31:50+00:00"}
+{"count": 42, "description": "TSMOM cross-asset development: ['xa_tsmom_4w_long', 'xa_tsmom_4w_ls']", "hypothesis_id": "H-TSMOM_XASSET", "plan_digest": "0dd5fa65b7428ee0968dbf26", "prev_digest": "4364dcc097e23ede8265b7fd9d8350cef9d51d0c4eecf3c32f2f3b28e52cda72", "recorded_at": "2026-10-22T12:31:50+00:00"}

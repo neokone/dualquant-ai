@@ -1,0 +1,16 @@
+hypothesis_id: H-TSMOM_XASSET
+mechanism: "Réplication hors échantillon d'actifs de H-TSMOM : les deux règles à 4 semaines (672 h), seules positives sur BTC en développement (docs/research/RND_HOURLY_MEXC.md), appliquées SANS aucun changement de paramètre à d'autres perpétuels cryptos liquides de MEXC. Si l'effet est un momentum crypto général (Liu et Tsyvinski 2021, RFS 34 ; Moskowitz, Ooi et Pedersen 2012, JFE 104), il doit se retrouver sur la plupart de ces actifs ; s'il est propre à BTC sur 2020-2025, il disparaîtra."
+engines: [ENGINE_A_CRYPTO]
+instruments: [ZEC_USDT.MEXC, SOL_USDT.MEXC, XRP_USDT.MEXC, NEAR_USDT.MEXC, AVAX_USDT.MEXC, AAVE_USDT.MEXC, DOGE_USDT.MEXC]
+expected_regime: "tendances de plusieurs semaines, communes au marché crypto"
+failure_regime: "effet propre à BTC ; retournements rapides ; altcoins dominés par des chocs idiosyncratiques"
+required_features: ["clôture horaire de t et de t-672 h"]
+historical_availability: "MEXC Futures 1 h ; univers fixé le 2026-10-22 par une règle : les 7 perpétuels cryptos USDT les plus échangés sur 24 h hors BTC et ETH, métaux, actions et ETF à levier exclus (contract/ticker MEXC)"
+baselines: [flat, buy_and_hold_h]
+null_model: "flat"
+parameter_ranges: {lookback: [672, 672], allow_short: [0, 1]}
+primary_metric: "portefeuille équipondéré des 7 actifs : net des segments mensuels de développement sous DEGRADED et STRESS, et DSR de ses rendements journaliers ; par actif en complément"
+rejection_criteria: ["portefeuille : net <= 0 ou <= portefeuille buy_and_hold_h sous DEGRADED ou STRESS", "portefeuille : DSR < 0,95 (essais comptés : ceux-ci + les 136 essais horaires et de tendance antérieurs)", "par actif : la règle bat sa référence sous STRESS sur moins de 4 actifs sur 7"]
+max_trials: 96
+assumed_costs: "spec et frais observés le 2026-10-22 pour chaque contrat, scénarios BASE / DEGRADED / STRESS, funding adverse supposé 0,01 %/8 h avant le début du funding observé"
+status: OPEN

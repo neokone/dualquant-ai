@@ -1,0 +1,22 @@
+{
+  "attrs": {
+    "provider": "MEXC",
+    "symbol": "NEAR_USDT",
+    "synthetic": false
+  },
+  "columns": [
+    "funding_rate",
+    "cycle_hours"
+  ],
+  "content_hash": "6ed2101d496acfcfd8ef18b12a2b4a2ab8277e02fe054c29b89c93da1a5bc060",
+  "file": "NEAR_USDT_funding_20250430T1600_20261022T0800.csv.gz",
+  "file_sha256": "7987c5230a223d568d10101250f19bc3ebcc53153e2825d74cef6cee5451de97",
+  "first": "2025-04-30T16:00:00+00:00",
+  "index_name": "settle_time",
+  "last": "2026-10-22T08:00:00+00:00",
+  "name": "NEAR_USDT_funding_20250430T1600_20261022T0800",
+  "provider": "MEXC",
+  "retrieved_at": "2026-10-22T12:27:04+00:00",
+  "rows": 1620,
+  "tool": "scripts/acquire_mexc.py"
+}

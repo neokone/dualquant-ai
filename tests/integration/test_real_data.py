@@ -14,6 +14,7 @@ from dualquant.data.mexc import funding_series
 from dualquant.data.quality import Severity, check_bars
 from dualquant.data.snapshots import latest_snapshot, read_snapshot
 from dualquant.engines.runner import run_engine
+from dualquant.instruments.specs import load_spec
 from dualquant.research.datasets import REAL_DATASETS, load_real_dataset
 from dualquant.strategies.catalog import strategy_factory
 from tests.conftest import ROOT
@@ -78,3 +79,14 @@ def test_named_real_datasets_load_with_complete_funding(name: str) -> None:
 def test_unknown_dataset_is_refused() -> None:
     with pytest.raises(ValueError, match="unknown dataset"):
         load_real_dataset("binance_btc", ROOT)
+
+
+@pytest.mark.parametrize("name", REAL_DATASETS)
+def test_each_dataset_has_a_matching_spec_with_floored_fees(name: str) -> None:
+    ds = load_real_dataset(name, ROOT)
+    spec = load_spec(ROOT / "config/instruments" / ds.spec_file)
+    assert ds.snapshot.startswith(f"{spec.symbol}_") and spec.venue == "MEXC"
+    # history is never made cheaper than the public base fees, even when a contract shows 0 %
+    assert spec.taker_fee >= Decimal("0.0004") and spec.maker_fee >= Decimal("0.0001")
+    cycles = ds.observed_funding["cycle_hours"].unique() if ds.observed_funding is not None else []
+    assert list(cycles) == [spec.carry_interval_hours]

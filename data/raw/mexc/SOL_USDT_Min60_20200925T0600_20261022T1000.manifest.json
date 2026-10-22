@@ -1,0 +1,49 @@
+{
+  "attrs": {
+    "interval": "Min60",
+    "provider": "MEXC",
+    "source": "https://contract.mexc.com/api/v1/contract/kline/SOL_USDT",
+    "symbol": "SOL_USDT",
+    "synthetic": false
+  },
+  "columns": [
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume",
+    "amount_quote",
+    "open_continuous"
+  ],
+  "content_hash": "f299c176615eba315e2493a022b4fb79d1264eb7f92bd6538e1ae5b882aa2af3",
+  "file": "SOL_USDT_Min60_20200925T0600_20261022T1000.csv.gz",
+  "file_sha256": "0c5595e008de04a947f6117fdcc800865e4cb06a8d336a9ed39f893e1eb87b41",
+  "first": "2020-09-25T06:00:00+00:00",
+  "index_name": "bar_open_time",
+  "interval": "Min60",
+  "last": "2026-10-22T10:00:00+00:00",
+  "name": "SOL_USDT_Min60_20200925T0600_20261022T1000",
+  "provider": "MEXC",
+  "quality_findings": [
+    {
+      "action": "flag experiment window; never forward-fill silently",
+      "check": "COVERAGE_GAP",
+      "count": 2,
+      "sample": [
+        "2021-10-16 04:00:00+00:00",
+        "2022-01-09 05:00:00+00:00"
+      ],
+      "severity": "WARNING"
+    },
+    {
+      "action": "keep and flag",
+      "check": "ZERO_VOLUME",
+      "count": 1,
+      "sample": [],
+      "severity": "INFO"
+    }
+  ],
+  "retrieved_at": "2026-10-22T12:25:30+00:00",
+  "rows": 53232,
+  "tool": "scripts/acquire_mexc.py"
+}
