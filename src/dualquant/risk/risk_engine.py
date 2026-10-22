@@ -29,6 +29,8 @@ class RiskReason(StrEnum):
     NOTIONAL = "RISK_NOTIONAL_LIMIT"
     LEVERAGE = "RISK_LEVERAGE_LIMIT"
     POSITION_RISK = "RISK_POSITION_LOSS_LIMIT"
+    NO_REFERENCE_PRICE = "RISK_NO_REFERENCE_PRICE"
+    PRICE_COLLAR = "RISK_PRICE_COLLAR"
     HALTED = "RISK_HALTED"
     CHECK_ERROR = "RISK_CHECK_ERROR"
 
@@ -43,6 +45,8 @@ class OrderIntent:
     stop_price: Decimal | None
     fee_rate: Decimal
     reduces_exposure: bool = False
+    # independent price at decision time (book mid), checked against ``entry_price`` (collar)
+    reference_price: Decimal | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -138,6 +142,12 @@ class RiskEngine:
         notional = order.quantity * order.entry_price
         if order.reduces_exposure:
             return Result.success(Outcome.ORDER_ACCEPTED, RiskApproval(Decimal(0), notional, Decimal(0)))
+        ref = order.reference_price
+        if ref is None or not ref.is_finite() or ref <= 0:
+            return self._refuse(RiskReason.NO_REFERENCE_PRICE, "entry without an independent reference price")
+        deviation = abs(order.entry_price - ref) / ref
+        if deviation > lim.max_price_deviation:
+            return self._refuse(RiskReason.PRICE_COLLAR, f"entry price {deviation:.4%} away from reference")
 
         daily_loss = (account.start_of_day_equity - account.equity) / account.start_of_day_equity
         if daily_loss >= lim.max_daily_loss:

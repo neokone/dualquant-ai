@@ -11,6 +11,7 @@ dependencies = [
     "pandas (>=2.3,<3)",
     "arcticdb (>=6.28,<7)",
     "nautilus_trader (>=1.231,<1.232)",
+    "websockets (>=15,<17)",
 ]
 
 [tool.poetry]

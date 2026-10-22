@@ -11,7 +11,13 @@ delivery of bars differs, and every difference is journaled:
 - funding is the observed settlement: bars reaching a settlement whose rate is not published
   yet are held back (``FUNDING_WAIT``) instead of guessing a rate;
 - a revised bar (the source changed a bar already fed) is journaled, never re-fed;
-- connection losses are journaled and retried on the next cycle.
+- connection losses are journaled and retried on the next cycle;
+- an entry is blocked when the live book mid is more than the protected collar away from the
+  bar close used for sizing (``BLOCKED:PRICE_COLLAR``);
+- the autonomous kill switch (``risk/kill_switch.py``) trips on a source silent for longer than
+  ``heartbeat_timeout_ns`` or on venue rejections above the protected rate; its trips and resets
+  are journaled, survive restarts, and are cleared only by a named operator;
+- every fed bar records the audit trio: data received, decision taken, simulated order time.
 
 Restart: the journal is the source of truth. A new process replays the journaled bars with
 the journaled blocking decisions into a fresh engine and checks every journaled state digest;
@@ -25,6 +31,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import queue
 from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from decimal import Decimal
@@ -42,6 +49,7 @@ from dualquant.engines.runner import EngineRunReport, EngineRunSpec, EngineSessi
 from dualquant.instruments.specs import InstrumentSpec
 from dualquant.paper.feed import BAR_COLUMNS, MarketSource
 from dualquant.paper.journal import Journal
+from dualquant.risk.kill_switch import HeartbeatWatchdog, KillSwitch, PositionPolicy, Scope
 from dualquant.simulation.costs import CostScenario
 from dualquant.strategies.catalog import CATALOG, signal_strategy_factory
 
@@ -124,6 +132,18 @@ class PaperSession:
             "limits": limits.fingerprint(),
             "dualquant": dualquant.__version__,
         }
+        self._ks_events: queue.SimpleQueue[tuple[str, dict[str, Any]]] = queue.SimpleQueue()
+        self._replaying = False
+        self.kill_switch = KillSwitch(PositionPolicy(limits.kill_switch_positions), listener=self._ks_event)
+        self.kill_context = (
+            (Scope.ENGINE, str(config.engine_id)),
+            (Scope.EXCHANGE, spec.venue),
+            (Scope.STRATEGY, config.strategy),
+        )
+        self.heartbeat = HeartbeatWatchdog(
+            self.kill_switch, Scope.ENGINE, str(config.engine_id), limits.heartbeat_timeout_ns
+        )
+        self._pending_flatten: str | None = None
         self.journal = Journal(journal_path)
         self._cooldown = 0
         self._consecutive_errors = 0
@@ -199,6 +219,7 @@ class PaperSession:
         self.engine.feed(warmup)
         self._last_row = _rows(warmup)[-1]
         self.journal.append("STATE", self._state())
+        self.heartbeat.beat(int(now.value))
 
     def _resume(self) -> None:
         records = list(self.journal.records())
@@ -218,15 +239,23 @@ class PaperSession:
         self.engine.feed(warmup)
         self._last_row = start["warmup"][-1]
         checked = 0
+        self._replaying = True  # rebuilt trips are already journaled
         for rec in records[1:]:
             kind, body = rec["kind"], rec["body"]
-            if kind == "FUNDING":
+            if kind == "KILL_SWITCH_TRIP":
+                self.kill_switch.trip(Scope(body["scope"]), body["key"], body["reason"], int(body["at_ns"]))
+            elif kind == "KILL_SWITCH_RESET":
+                self.kill_switch.reset(
+                    Scope(body["scope"]), body["key"], body["operator"], body["reason"], int(body["at_ns"])
+                )
+            elif kind == "FUNDING":
                 self.engine.carry.extend_rates(
                     str(self.engine.instrument.id),
                     tuple((int(t), Decimal(r)) for t, r in body["settlements"]),
                 )
             elif kind == "BARS":
                 self.engine.strategy.entries_blocked = body["blocked"]
+                self.engine.strategy.flatten_requested = body.get("flatten")
                 self.engine.feed(_frame(body["rows"], {"synthetic": False, "source": self.source.name}))
                 self._cooldown = body["cooldown_after"]
                 self._last_row = body["rows"][-1]
@@ -239,10 +268,18 @@ class PaperSession:
                 checked += 1
             elif kind == "SESSION_END":
                 raise SystemFailure("SESSION_ENDED", "this journal belongs to a finished session")
+        self._replaying = False
+        now = self.clock()
         self.journal.append(
             "SESSION_RESUMED",
-            {"at": str(self.clock()), "states_verified": checked, "bars_fed": self.engine.bars_fed},
+            {
+                "at": str(now),
+                "states_verified": checked,
+                "bars_fed": self.engine.bars_fed,
+                "kill_switch_active": [asdict(t) for t in self.kill_switch.active],
+            },
         )
+        self.heartbeat.beat(int(now.value))
 
     # -- helpers ---------------------------------------------------------------------------------
     def _state(self) -> dict[str, Any]:
@@ -277,6 +314,31 @@ class PaperSession:
         if self.on_alert is not None:
             self.on_alert(alert)
 
+    def _ks_event(self, kind: str, body: dict[str, Any]) -> None:
+        """Kill switch listener; may run on the watchdog thread, so it only queues."""
+        if not self._replaying:
+            self._ks_events.put((kind, body))
+
+    def _drain_kill_switch(self, now: pd.Timestamp) -> None:
+        """Journal and alert queued trips and resets on the trading thread (single writer)."""
+        while True:
+            try:
+                kind, body = self._ks_events.get_nowait()
+            except queue.Empty:
+                return
+            self.journal.append(
+                kind, {k: str(v) if isinstance(v, Scope | PositionPolicy) else v for k, v in body.items()}
+            )
+            self._alert(kind, now, scope=str(body["scope"]), key=body["key"], reason=body["reason"])
+            if kind == "KILL_SWITCH_TRIP" and self.kill_switch.policy is PositionPolicy.FLATTEN:
+                self._pending_flatten = "KILL_SWITCH"
+
+    def reset_kill_switch(self, scope: Scope, key: str, operator: str, reason: str) -> None:
+        """Human decision: clear one trip; the operator and the reason are journaled."""
+        now = self.clock()
+        self.kill_switch.reset(scope, key, operator, reason, int(now.value))
+        self._drain_kill_switch(now)
+
     def _sync_funding(self, now: pd.Timestamp) -> None:
         settlements = self.source.funding(now)
         iid = str(self.engine.instrument.id)
@@ -300,6 +362,7 @@ class PaperSession:
         """Fetch and process newly closed bars; returns how many bars were fed (never raises
         on a data or connection problem: it is journaled and retried on the next cycle)."""
         now = self.clock()
+        self._drain_kill_switch(now)  # trips the watchdog thread queued since the last cycle
         last_fed = self.engine.last_bar_open_ns
         assert last_fed is not None
         last_fed_ts = pd.Timestamp(last_fed, tz="UTC")
@@ -309,12 +372,18 @@ class PaperSession:
             self._stale_alerted = True
             self._alert("DATA_STALE", now, detail=f"no new closed bar for {lag}")
         if target <= last_fed_ts:
+            self._liveness(now)
+            self._check_heartbeat(now)
             return 0
         try:
             fetched = self.source.bars(last_fed_ts, target + self.step)
             self._require_quality(fetched)
             self._sync_funding(now)
+            self.heartbeat.beat(int(now.value))
+            received = self.clock()
+            mid = self._book_mid(now)
         except DataError as exc:
+            self._check_heartbeat(now)
             self._consecutive_errors += 1
             self.journal.append(
                 "SOURCE_ERROR",
@@ -332,6 +401,16 @@ class PaperSession:
         new = fetched[fetched.index > last_fed_ts]
         if not len(new):
             return 0
+        return self._feed_new(new, last_fed_ts, now, received, mid)
+
+    def _feed_new(
+        self,
+        new: pd.DataFrame,
+        last_fed_ts: pd.Timestamp,
+        now: pd.Timestamp,
+        received: pd.Timestamp,
+        mid: float | None,
+    ) -> int:
         expected = pd.date_range(last_fed_ts + self.step, new.index[-1], freq=self.step, tz="UTC")
         missing = expected.difference(pd.DatetimeIndex(new.index))
         if len(missing):
@@ -350,7 +429,7 @@ class PaperSession:
         for ts in feedable.index:
             if ts - prev > self.step:
                 self._cooldown = self.config.gap_cooldown_bars
-            fed += self._feed_one(feedable.loc[[ts]], now)
+            fed += self._feed_one(feedable.loc[[ts]], now, received, mid)
             prev = ts
         if fed:
             self._stale_alerted = False
@@ -364,33 +443,88 @@ class PaperSession:
             self.journal.append("BAR_REVISED", {"at": str(now), "fed": self._last_row, "now": current})
             self._last_row = current  # report each revision once
 
-    def _feed_one(self, bar: pd.DataFrame, now: pd.Timestamp) -> int:
+    def _check_heartbeat(self, now: pd.Timestamp) -> None:
+        """After this cycle's reads: a source silent beyond the protected timeout trips the switch.
+
+        Checked after the reads, so a process that was itself suspended is not mistaken for a
+        silent source; the watchdog thread covers a stalled trading loop."""
+        self.heartbeat.check(int(now.value))
+        self._drain_kill_switch(now)
+
+    def _liveness(self, now: pd.Timestamp) -> None:
+        """No bar is due: a cheap public read keeps the heartbeat honest between bars."""
+        try:
+            self.source.book(now)
+        except DataError:
+            return
+        self.heartbeat.beat(int(now.value))
+
+    def _book_mid(self, now: pd.Timestamp) -> float | None:
+        """Live book mid for the price collar; None (collar not applied) if the book is unavailable."""
+        try:
+            bid, ask, _venue_ms = self.source.book(now)
+        except DataError:
+            return None
+        return (bid + ask) / 2 if bid > 0 and ask > 0 else None
+
+    def _blocked(self, close_px: float, lag: pd.Timedelta, mid: float | None) -> str | None:
+        if self.kill_switch.blocking(self.kill_context) is not None:
+            return "KILL_SWITCH"
+        if lag > self.max_lag:
+            return "LATE_DATA"
+        if self._cooldown > 0:
+            return "DATA_GAP"
+        if mid is not None and abs(mid - close_px) / close_px > float(self.limits.max_price_deviation):
+            return "PRICE_COLLAR"
+        return None
+
+    def _feed_one(
+        self, bar: pd.DataFrame, now: pd.Timestamp, received: pd.Timestamp, mid: float | None
+    ) -> int:
         close = bar.index[0] + self.step
         lag = now - close
-        if lag > self.max_lag:
-            blocked: str | None = "LATE_DATA"
-        elif self._cooldown > 0:
-            blocked = "DATA_GAP"
-        else:
-            blocked = None
+        close_px = float(bar["close"].iloc[0])
+        blocked = self._blocked(close_px, lag, mid)
         if self._cooldown > 0:
             self._cooldown -= 1
+        flatten, self._pending_flatten = self._pending_flatten, None
         before = dict(self.engine.state()["decisions"])
         self.journal.append(
             "BARS",
             {
                 "rows": _rows(bar),
                 "blocked": blocked,
+                "flatten": flatten,
                 "lag_s": round(lag.total_seconds(), 3),
                 "processed_at": str(now),
+                "data_received_at": str(received),
+                "book_mid": mid,
                 "cooldown_after": self._cooldown,
             },
         )
         self.engine.strategy.entries_blocked = blocked
+        self.engine.strategy.flatten_requested = flatten
         self.engine.feed(bar)
+        decided = self.clock()
         self._last_row = _rows(bar)[0]
         state = self._state()
-        self.journal.append("STATE", state)
+        self.journal.append(
+            "STATE",
+            {
+                **state,
+                "audit": {
+                    "data_received_at": str(received),
+                    "decided_at": str(decided),
+                    # paper: no order leaves the process; the simulated venue sees it after the
+                    # modelled latency
+                    "simulated_order_at": str(decided + pd.Timedelta(self.config.base_latency_ns, unit="ns")),
+                },
+            },
+        )
+        halt = self.engine.strategy.reject_halt
+        if halt is not None:
+            self.kill_switch.trip(Scope.STRATEGY, self.config.strategy, halt, int(decided.value))
+            self._drain_kill_switch(decided)
         changed = {
             k: v - before.get(k, 0)
             for k, v in state["decisions"].items()

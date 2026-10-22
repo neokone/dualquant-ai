@@ -46,6 +46,9 @@ class PaperSummary:
     alerts: dict[str, int]
     regimes: dict[str, float]  # share of live bars per rule-regime label (protocol diversity)
     decisions: dict[str, int]
+    decision_latency_ms: dict[str, float]  # data received -> decision taken, from the STATE audit
+    kill_switch_trips: list[dict[str, str]]
+    kill_switch_resets: list[dict[str, str]]
     equity: str | None
     net_position: str | None
     head: str
@@ -85,6 +88,17 @@ def summarize(path: Path) -> PaperSummary:
     books = [r["body"] for r in records if r["kind"] == "BOOK"]
     states = [r["body"] for r in records if r["kind"] == "STATE"]
     alerts = Counter(r["body"]["kind"] for r in records if r["kind"] == "ALERT")
+    audits = [s["audit"] for s in states if "audit" in s]
+    trips = [
+        {k: str(r["body"][k]) for k in ("scope", "key", "reason", "policy")}
+        for r in records
+        if r["kind"] == "KILL_SWITCH_TRIP"
+    ]
+    resets = [
+        {k: str(r["body"][k]) for k in ("scope", "key", "operator", "reason")}
+        for r in records
+        if r["kind"] == "KILL_SWITCH_RESET"
+    ]
     tick = None
     ticks = [b["spread_ticks"] for b in books if b["spread_ticks"] is not None]
     if books and books[0]["spread_ticks"]:
@@ -120,6 +134,14 @@ def summarize(path: Path) -> PaperSummary:
         alerts=dict(alerts),
         regimes=_regime_shares(start["warmup"], [row for b in bars for row in b["rows"]]),
         decisions=states[-1]["decisions"] if states else {},
+        decision_latency_ms=_dist(
+            [
+                (pd.Timestamp(a["decided_at"]) - pd.Timestamp(a["data_received_at"])).total_seconds() * 1e3
+                for a in audits
+            ]
+        ),
+        kill_switch_trips=trips,
+        kill_switch_resets=resets,
         equity=states[-1]["equity"] if states else None,
         net_position=states[-1]["net_position"] if states else None,
         head=head,
@@ -136,6 +158,10 @@ def to_markdown(s: PaperSummary) -> str:
         )
 
     modelled = "N/A" if s.modelled_spread_ticks is None else f"{s.modelled_spread_ticks:.3g}"
+    trips = "".join(f" ; {t['scope']}:{t['key']} ({t['reason']})" for t in s.kill_switch_trips)
+    resets = "".join(
+        f" ; {r['scope']}:{r['key']} par {r['operator']} ({r['reason']})" for r in s.kill_switch_resets
+    )
     lines = [
         f"# Session {s.mode} — {s.strategy} sur {s.source}",
         "",
@@ -154,6 +180,9 @@ def to_markdown(s: PaperSummary) -> str:
         f"- Spread observé : {dist(s.spread_ticks, 'ticks')} ; spread modélisé : {modelled} ticks.",
         f"- Horloge locale moins horodatage du carnet : {dist(s.clock_skew_ms, 'ms')}.",
         f"- Alertes : {s.alerts or 'aucune'}.",
+        f"- Latence de décision (données reçues → décision) : {dist(s.decision_latency_ms, 'ms')}.",
+        f"- Kill switch : {len(s.kill_switch_trips)} déclenchement(s){trips} ;"
+        f" {len(s.kill_switch_resets)} remise(s) à zéro{resets}.",
         f"- Régimes (règles causales, part des barres live) : "
         f"{ {k: round(v, 3) for k, v in s.regimes.items()} or 'aucune barre' }.",
         f"- Décisions cumulées : {s.decisions} ; équité virtuelle {s.equity} USD ;"

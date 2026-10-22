@@ -23,7 +23,14 @@ def engine(config: DualQuantConfig) -> RiskEngine:
 
 def order(**kw: object) -> OrderIntent:
     base = OrderIntent(
-        A, "BTCUSDT-PERP", Side.BUY, Decimal("0.001"), Decimal("60000"), Decimal("59900"), Decimal("0.0005")
+        A,
+        "BTCUSDT-PERP",
+        Side.BUY,
+        Decimal("0.001"),
+        Decimal("60000"),
+        Decimal("59900"),
+        Decimal("0.0005"),
+        reference_price=Decimal("60000"),
     )
     return replace(base, **kw)  # type: ignore[arg-type]
 
@@ -58,6 +65,10 @@ def test_reasonable_order_accepted(engine: RiskEngine) -> None:
         ({"stop_price": None}, {}, RiskReason.NO_EXIT_SCENARIO),
         ({"stop_price": Decimal("60100")}, {}, RiskReason.NO_EXIT_SCENARIO),
         ({"quantity": Decimal("0.01")}, {}, RiskReason.NOTIONAL),
+        ({"reference_price": None}, {}, RiskReason.NO_REFERENCE_PRICE),
+        ({"reference_price": Decimal("NaN")}, {}, RiskReason.NO_REFERENCE_PRICE),
+        ({"reference_price": Decimal("60700")}, {}, RiskReason.PRICE_COLLAR),
+        ({"reference_price": Decimal("59300")}, {}, RiskReason.PRICE_COLLAR),
         ({"quantity": Decimal("0.0015")}, {"gross_notional": Decimal("20")}, RiskReason.LEVERAGE),
         ({"quantity": Decimal("0.0015")}, {}, RiskReason.POSITION_RISK),
     ],
@@ -83,6 +94,18 @@ def test_halt_refuses_everything_including_new_entries(engine: RiskEngine) -> No
 def test_reducing_orders_allowed_after_loss_limits(engine: RiskEngine) -> None:
     res = engine.check(order(reduces_exposure=True, stop_price=None), account(equity=Decimal("15")), NOW)
     assert res.ok
+    # an exit never needs a reference price and is never blocked by the collar
+    gap = order(reduces_exposure=True, stop_price=None, reference_price=Decimal("50000"))
+    assert engine.check(gap, account(), NOW).ok
+    assert engine.check(order(reduces_exposure=True, reference_price=None), account(), NOW).ok
+
+
+def test_price_collar_boundary(engine: RiskEngine) -> None:
+    small = Decimal("0.0001")
+    inside = order(quantity=small, entry_price=Decimal("60000"), reference_price=Decimal("60600"))
+    assert engine.check(inside, account(), NOW).ok  # 0.99 % away
+    outside = order(quantity=small, entry_price=Decimal("60000"), reference_price=Decimal("59400"))
+    assert engine.check(outside, account(), NOW).reason_code == RiskReason.PRICE_COLLAR  # 1.01 %
 
 
 def test_limits_cannot_be_mutated(config: DualQuantConfig) -> None:

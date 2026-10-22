@@ -14,7 +14,7 @@ import json
 from decimal import Decimal
 from enum import StrEnum
 from pathlib import Path
-from typing import Annotated, Self
+from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -135,6 +135,17 @@ class RiskLimits(_Strict):
     max_notional_usd: Money
     max_data_staleness_ns: Annotated[int, Field(gt=0)]
     max_consecutive_losses: Annotated[int, Field(ge=1)]
+    # price collar: an entry is refused when its sizing price is this far from an independent
+    # reference price (fat-finger, stale decision data, gap between decision and execution)
+    max_price_deviation: Fraction
+    # autonomous kill switch: this many venue rejections within the window trip it
+    max_order_rejects: Annotated[int, Field(ge=1)]
+    reject_window_ns: Annotated[int, Field(gt=0)]
+    # total silence of the market data source that trips the kill switch (a real outage, longer
+    # than the staleness limit that only blocks entries on late bars)
+    heartbeat_timeout_ns: Annotated[int, Field(gt=0)]
+    # what a tripped kill switch does with open positions (spec §17.6: explicit, tested policy)
+    kill_switch_positions: Literal["KEEP_PROTECTIVE_STOPS", "FLATTEN"]
 
     @model_validator(mode="after")
     def _check(self) -> Self:
@@ -142,6 +153,8 @@ class RiskLimits(_Strict):
             raise ValueError("max_risk_per_position cannot exceed max_daily_loss")
         if self.max_daily_loss > self.max_drawdown:
             raise ValueError("max_daily_loss cannot exceed max_drawdown")
+        if self.heartbeat_timeout_ns < self.max_data_staleness_ns:
+            raise ValueError("heartbeat_timeout_ns cannot be shorter than max_data_staleness_ns")
         return self
 
     def fingerprint(self) -> str:
