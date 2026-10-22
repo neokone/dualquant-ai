@@ -1,0 +1,128 @@
+[
+ {
+  "latency_ms": 5,
+  "half_spread_ticks": 50,
+  "skew_ticks_per_contract": 0.0,
+  "maker_fee": 0.0001,
+  "test": {
+   "2026-09-01": {
+    "net_usdt": -19.625871,
+    "end_position": 8.0,
+    "trades": 11884,
+    "max_abs_position": 11.0
+   },
+   "2026-10-01": {
+    "net_usdt": -21.61335,
+    "end_position": -3.0,
+    "trades": 12621,
+    "max_abs_position": 11.0
+   }
+  },
+  "test_net_usdt": -41.239221
+ },
+ {
+  "latency_ms": 5,
+  "half_spread_ticks": 50,
+  "skew_ticks_per_contract": 0.0,
+  "maker_fee": 0.0,
+  "test": {
+   "2026-09-01": {
+    "net_usdt": -10.3769,
+    "end_position": 8.0,
+    "trades": 11884,
+    "max_abs_position": 11.0
+   },
+   "2026-10-01": {
+    "net_usdt": -11.008035,
+    "end_position": -3.0,
+    "trades": 12621,
+    "max_abs_position": 11.0
+   }
+  },
+  "test_net_usdt": -21.384935
+ },
+ {
+  "latency_ms": 5,
+  "half_spread_ticks": 50,
+  "skew_ticks_per_contract": 0.0,
+  "maker_fee": -5e-05,
+  "test": {
+   "2026-09-01": {
+    "net_usdt": -5.752415,
+    "end_position": 8.0,
+    "trades": 11884,
+    "max_abs_position": 11.0
+   },
+   "2026-10-01": {
+    "net_usdt": -5.705377,
+    "end_position": -3.0,
+    "trades": 12621,
+    "max_abs_position": 11.0
+   }
+  },
+  "test_net_usdt": -11.457792
+ },
+ {
+  "latency_ms": 400,
+  "half_spread_ticks": 50,
+  "skew_ticks_per_contract": 0.0,
+  "maker_fee": 0.0001,
+  "test": {
+   "2026-09-01": {
+    "net_usdt": -18.550303,
+    "end_position": -5.0,
+    "trades": 12105,
+    "max_abs_position": 13.0
+   },
+   "2026-10-01": {
+    "net_usdt": -21.686929,
+    "end_position": -5.0,
+    "trades": 13519,
+    "max_abs_position": 13.0
+   }
+  },
+  "test_net_usdt": -40.237232
+ },
+ {
+  "latency_ms": 400,
+  "half_spread_ticks": 50,
+  "skew_ticks_per_contract": 0.0,
+  "maker_fee": 0.0,
+  "test": {
+   "2026-09-01": {
+    "net_usdt": -9.129065,
+    "end_position": -5.0,
+    "trades": 12105,
+    "max_abs_position": 13.0
+   },
+   "2026-10-01": {
+    "net_usdt": -10.329375,
+    "end_position": -5.0,
+    "trades": 13519,
+    "max_abs_position": 13.0
+   }
+  },
+  "test_net_usdt": -19.45844
+ },
+ {
+  "latency_ms": 400,
+  "half_spread_ticks": 50,
+  "skew_ticks_per_contract": 0.0,
+  "maker_fee": -5e-05,
+  "test": {
+   "2026-09-01": {
+    "net_usdt": -4.418446,
+    "end_position": -5.0,
+    "trades": 12105,
+    "max_abs_position": 13.0
+   },
+   "2026-10-01": {
+    "net_usdt": -4.650598,
+    "end_position": -5.0,
+    "trades": 13519,
+    "max_abs_position": 13.0
+   }
+  },
+  "test_net_usdt": -9.069044
+ }
+]

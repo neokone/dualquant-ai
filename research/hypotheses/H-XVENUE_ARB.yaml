@@ -1,0 +1,17 @@
+hypothesis_id: H-XVENUE_ARB
+mechanism: "Les prix d'un même actif divergent entre plateformes et convergent ensuite (Makarov et Schoar 2020, Journal of Financial Economics 135(2), DOI 10.1016/j.jfineco.2019.07.001) ; une venue peut aussi en précéder une autre de quelques secondes (arbitrage de latence, Budish, Cramton et Shim 2015, QJE 130(4)). On mesure les écarts MEXC contre OKX et Bitget, leur durée, et la venue qui mène."
+engines: [ENGINE_A_CRYPTO]
+instruments: [BTC_USDT.MEXC, ETH_USDT.MEXC]
+expected_regime: "écarts ponctuels lors de mouvements rapides"
+failure_regime: "écarts inférieurs aux frais des deux jambes (environ 18 pb aller-retour) ; avance d'une venue plus courte que notre latence"
+required_features: ["meilleur bid et ask des trois venues, à la seconde (Tardis quotes)"]
+historical_availability: "Tardis.dev 2026-07-01, 08-01, 09-01, 10-01 ; MEXC enregistré à Tokyo, OKX et Bitget selon Tardis"
+baselines: [flat]
+null_model: "flat"
+parameter_ranges: {entry_bps: [5, 50], lag_s: [0, 5]}
+primary_metric: "1) part des secondes où l'écart dépasse les frais des deux jambes ; 2) PnL net d'une règle d'avance (prendre sur MEXC dans le sens de la venue qui mène) sur les jours de test, seuil choisi sur 2026-07-01 et 08-01"
+rejection_criteria: ["écart au-delà des frais pendant moins de 0,1 % des secondes", "règle d'avance : PnL net <= 0 sur les jours de test avec 400 ms de latence"]
+max_trials: 32
+assumed_costs: "taker MEXC 0,04 %, OKX 0,05 %, Bitget 0,06 % par côté (barèmes publics de base, à vérifier le jour du test) ; aucune jambe ne peut être tenue sans compte sur chaque venue"
+status: REJECTED
+result: "Écarts au-delà des frais environ 0,005 % du temps (critère 0,1 %) ; OKX et Bitget mènent MEXC de 100-300 ms ; règle d'avance choisie BTC −4,2 pb à 400 ms (3 transactions), ETH +5,5 pb (1 transaction). Rejetée ; le retard de MEXC reste une piste à 5 ms. docs/research/HFT_STRATEGY_RND.md §5"

@@ -1,0 +1,78 @@
+{
+ "source": "https://datasets.tardis.dev/v1",
+ "licence": "Tardis.dev terms: internal research, no redistribution",
+ "files": [
+  {
+   "exchange": "mexc-futures",
+   "data_type": "incremental_book_L2",
+   "day": "2026-07-01",
+   "symbol": "BTC_USDT",
+   "path": "mexc-futures/incremental_book_L2/2026-07-01/BTC_USDT.csv.gz",
+   "size": 145291242,
+   "sha256": "dd82321b3259940df8b46eb648c59dd56c3025e1d4c1ad53605ace4c85dc2430"
+  },
+  {
+   "exchange": "mexc-futures",
+   "data_type": "incremental_book_L2",
+   "day": "2026-08-01",
+   "symbol": "BTC_USDT",
+   "path": "mexc-futures/incremental_book_L2/2026-08-01/BTC_USDT.csv.gz",
+   "size": 75335342,
+   "sha256": "e7424d5f47322d2383cd17998e9cd54247a7f3eb6773f191df3db974bfbddfaa"
+  },
+  {
+   "exchange": "mexc-futures",
+   "data_type": "incremental_book_L2",
+   "day": "2026-09-01",
+   "symbol": "BTC_USDT",
+   "path": "mexc-futures/incremental_book_L2/2026-09-01/BTC_USDT.csv.gz",
+   "size": 114735353,
+   "sha256": "041ca70c1ace3bda62707b73e65aae4a51b0ea59bd728ee25ced6389512cd6a6"
+  },
+  {
+   "exchange": "mexc-futures",
+   "data_type": "incremental_book_L2",
+   "day": "2026-10-01",
+   "symbol": "BTC_USDT",
+   "path": "mexc-futures/incremental_book_L2/2026-10-01/BTC_USDT.csv.gz",
+   "size": 99831309,
+   "sha256": "e499651104179301ce2815770689ec596357ba5790f8d84ba2d9d14d2a917860"
+  },
+  {
+   "exchange": "mexc-futures",
+   "data_type": "trades",
+   "day": "2026-07-01",
+   "symbol": "BTC_USDT",
+   "path": "mexc-futures/trades/2026-07-01/BTC_USDT.csv.gz",
+   "size": 8298462,
+   "sha256": "452762aa4ea8b9952fa41cca744997d12a5eaa1a5dc298e69543b94f4d279d1d"
+  },
+  {
+   "exchange": "mexc-futures",
+   "data_type": "trades",
+   "day": "2026-08-01",
+   "symbol": "BTC_USDT",
+   "path": "mexc-futures/trades/2026-08-01/BTC_USDT.csv.gz",
+   "size": 3892815,
+   "sha256": "3dbd8cc59ad3a80904a4bc3a9d8522cdbc607d71bc4c7dbd05b95eaec3783ed6"
+  },
+  {
+   "exchange": "mexc-futures",
+   "data_type": "trades",
+   "day": "2026-09-01",
+   "symbol": "BTC_USDT",
+   "path": "mexc-futures/trades/2026-09-01/BTC_USDT.csv.gz",
+   "size": 7021865,
+   "sha256": "5a150ff423bf7ca1c62949610a3d451aa18131ac3a7cd1d278039b1d4cde9968"
+  },
+  {
+   "exchange": "mexc-futures",
+   "data_type": "trades",
+   "day": "2026-10-01",
+   "symbol": "BTC_USDT",
+   "path": "mexc-futures/trades/2026-10-01/BTC_USDT.csv.gz",
+   "size": 5507268,
+   "sha256": "f928523a3a07f29f7d615eb59701c0930c10cc82ff92886d177c2a176e707d61"
+  }
+ ]
+}

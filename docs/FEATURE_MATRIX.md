@@ -25,4 +25,5 @@ Statuts : `terminé`, `partiel`, `non implémenté`, `bloqué`, `non validé`.
 | — | Passerelle d'exécution or (FIX 4.4, document HFT §6.1) | partiel : codec, session avec séquences persistées et récupération, passerelle derrière le risque et le kill switch, LP simulé ; transport réel refusé, aucun compte courtier | `docs/architecture/FIX_GATEWAY.md` |
 | — | Hôte basse latence (document HFT §5) | partiel : script de réglage (isolcpus, HugePages, C-states, PTP via chrony), vérificateur en lecture seule, épinglage CPU ; aucun serveur loué | `deploy/host/README.md` |
 | — | Inférence ONNX (document HFT §6.2) | partiel : modèle épinglé, budget de latence supervisé ; aucun modèle validé | `src/dualquant/strategies/onnx_signal.py` |
+| — | R&D des stratégies HFT sur données tick (MEXC, OKX, Bitget) | fait : client Tardis vérifié par SHA-256, OFI causal, backtest preneur à la latence, backtest maker avec file d'attente (hftbacktest) ; OFI preneur, micro-price, market making GLFT et arbitrage inter-venues rejetés, aucune stratégie HFT validée | `docs/research/HFT_STRATEGY_RND.md` |
 | 4, 14-15, 19, 21-29, 31, 35-38 | Reste du périmètre | non implémenté | — |

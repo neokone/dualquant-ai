@@ -1,0 +1,2947 @@
+{
+ "data_digest": "a4440c73a4d1a63d5582b68a0c7b0aee93c49da3f68bb577acbb47ce3c458e5b",
+ "dev_days": [
+  "2026-07-01",
+  "2026-08-01"
+ ],
+ "test_days": [
+  "2026-09-01",
+  "2026-10-01"
+ ],
+ "venues": [
+  {
+   "venue": "mexc-futures",
+   "asset": "BTC",
+   "day": "2026-07-01",
+   "updates": 341826,
+   "dropped": 0,
+   "median_spread_bps": 0.0169,
+   "median_top_depth_usd": 767606.0
+  },
+  {
+   "venue": "mexc-futures",
+   "asset": "BTC",
+   "day": "2026-08-01",
+   "updates": 242890,
+   "dropped": 0,
+   "median_spread_bps": 0.0159,
+   "median_top_depth_usd": 1883313.0
+  },
+  {
+   "venue": "mexc-futures",
+   "asset": "BTC",
+   "day": "2026-09-01",
+   "updates": 307653,
+   "dropped": 0,
+   "median_spread_bps": 0.0128,
+   "median_top_depth_usd": 1112779.0
+  },
+  {
+   "venue": "mexc-futures",
+   "asset": "BTC",
+   "day": "2026-10-01",
+   "updates": 256084,
+   "dropped": 0,
+   "median_spread_bps": 0.0119,
+   "median_top_depth_usd": 234392.0
+  },
+  {
+   "venue": "mexc-futures",
+   "asset": "ETH",
+   "day": "2026-07-01",
+   "updates": 196390,
+   "dropped": 0,
+   "median_spread_bps": 0.063,
+   "median_top_depth_usd": 433327.0
+  },
+  {
+   "venue": "mexc-futures",
+   "asset": "ETH",
+   "day": "2026-08-01",
+   "updates": 154333,
+   "dropped": 0,
+   "median_spread_bps": 0.0536,
+   "median_top_depth_usd": 662617.0
+  },
+  {
+   "venue": "mexc-futures",
+   "asset": "ETH",
+   "day": "2026-09-01",
+   "updates": 191476,
+   "dropped": 0,
+   "median_spread_bps": 0.0409,
+   "median_top_depth_usd": 662873.0
+  },
+  {
+   "venue": "mexc-futures",
+   "asset": "ETH",
+   "day": "2026-10-01",
+   "updates": 114427,
+   "dropped": 0,
+   "median_spread_bps": 0.0371,
+   "median_top_depth_usd": 675748.0
+  },
+  {
+   "venue": "okex-swap",
+   "asset": "BTC",
+   "day": "2026-07-01",
+   "updates": 725144,
+   "dropped": 0,
+   "median_spread_bps": 0.0169,
+   "median_top_depth_usd": 324838.0
+  },
+  {
+   "venue": "okex-swap",
+   "asset": "BTC",
+   "day": "2026-08-01",
+   "updates": 553437,
+   "dropped": 0,
+   "median_spread_bps": 0.0159,
+   "median_top_depth_usd": 511840.0
+  },
+  {
+   "venue": "okex-swap",
+   "asset": "BTC",
+   "day": "2026-09-01",
+   "updates": 698508,
+   "dropped": 0,
+   "median_spread_bps": 0.0128,
+   "median_top_depth_usd": 295489.0
+  },
+  {
+   "venue": "okex-swap",
+   "asset": "BTC",
+   "day": "2026-10-01",
+   "updates": 733362,
+   "dropped": 0,
+   "median_spread_bps": 0.0119,
+   "median_top_depth_usd": 490220.0
+  },
+  {
+   "venue": "okex-swap",
+   "asset": "ETH",
+   "day": "2026-07-01",
+   "updates": 743707,
+   "dropped": 0,
+   "median_spread_bps": 0.0628,
+   "median_top_depth_usd": 272720.0
+  },
+  {
+   "venue": "okex-swap",
+   "asset": "ETH",
+   "day": "2026-08-01",
+   "updates": 584079,
+   "dropped": 0,
+   "median_spread_bps": 0.0536,
+   "median_top_depth_usd": 400378.0
+  },
+  {
+   "venue": "okex-swap",
+   "asset": "ETH",
+   "day": "2026-09-01",
+   "updates": 754614,
+   "dropped": 0,
+   "median_spread_bps": 0.0408,
+   "median_top_depth_usd": 284988.0
+  },
+  {
+   "venue": "okex-swap",
+   "asset": "ETH",
+   "day": "2026-10-01",
+   "updates": 761542,
+   "dropped": 0,
+   "median_spread_bps": 0.0371,
+   "median_top_depth_usd": 335457.0
+  },
+  {
+   "venue": "bitget-futures",
+   "asset": "BTC",
+   "day": "2026-07-01",
+   "updates": 819752,
+   "dropped": 0,
+   "median_spread_bps": 0.0169,
+   "median_top_depth_usd": 236099.0
+  },
+  {
+   "venue": "bitget-futures",
+   "asset": "BTC",
+   "day": "2026-08-01",
+   "updates": 498090,
+   "dropped": 0,
+   "median_spread_bps": 0.0159,
+   "median_top_depth_usd": 347098.0
+  },
+  {
+   "venue": "bitget-futures",
+   "asset": "BTC",
+   "day": "2026-09-01",
+   "updates": 723088,
+   "dropped": 0,
+   "median_spread_bps": 0.0128,
+   "median_top_depth_usd": 309453.0
+  },
+  {
+   "venue": "bitget-futures",
+   "asset": "BTC",
+   "day": "2026-10-01",
+   "updates": 761056,
+   "dropped": 1,
+   "median_spread_bps": 0.0119,
+   "median_top_depth_usd": 241990.0
+  },
+  {
+   "venue": "bitget-futures",
+   "asset": "ETH",
+   "day": "2026-07-01",
+   "updates": 894806,
+   "dropped": 0,
+   "median_spread_bps": 0.0628,
+   "median_top_depth_usd": 88498.0
+  },
+  {
+   "venue": "bitget-futures",
+   "asset": "ETH",
+   "day": "2026-08-01",
+   "updates": 436544,
+   "dropped": 7,
+   "median_spread_bps": 0.0536,
+   "median_top_depth_usd": 154024.0
+  },
+  {
+   "venue": "bitget-futures",
+   "asset": "ETH",
+   "day": "2026-09-01",
+   "updates": 597629,
+   "dropped": 1,
+   "median_spread_bps": 0.0409,
+   "median_top_depth_usd": 79085.0
+  },
+  {
+   "venue": "bitget-futures",
+   "asset": "ETH",
+   "day": "2026-10-01",
+   "updates": 840853,
+   "dropped": 0,
+   "median_spread_bps": 0.0371,
+   "median_top_depth_usd": 128979.0
+  }
+ ],
+ "ofi_regressions": [
+  {
+   "venue": "mexc-futures",
+   "asset": "BTC",
+   "interval_s": 1,
+   "r2_contemporaneous_dev": 0.229,
+   "r2_contemporaneous_test": 0.2469,
+   "r2_predictive_dev": 0.01452,
+   "r2_predictive_test_oos": 0.02532,
+   "slope_bps_per_unit": 0.0344,
+   "abs_next_move_bps_p90": 0.709
+  },
+  {
+   "venue": "mexc-futures",
+   "asset": "BTC",
+   "interval_s": 10,
+   "r2_contemporaneous_dev": 0.3289,
+   "r2_contemporaneous_test": 0.4353,
+   "r2_predictive_dev": 0.00174,
+   "r2_predictive_test_oos": 0.00431,
+   "slope_bps_per_unit": 0.0141,
+   "abs_next_move_bps_p90": 3.153
+  },
+  {
+   "venue": "mexc-futures",
+   "asset": "BTC",
+   "interval_s": 60,
+   "r2_contemporaneous_dev": 0.2683,
+   "r2_contemporaneous_test": 0.3757,
+   "r2_predictive_dev": 0.00096,
+   "r2_predictive_test_oos": -0.00416,
+   "slope_bps_per_unit": -0.01,
+   "abs_next_move_bps_p90": 7.891
+  },
+  {
+   "venue": "mexc-futures",
+   "asset": "ETH",
+   "interval_s": 1,
+   "r2_contemporaneous_dev": 0.3753,
+   "r2_contemporaneous_test": 0.5059,
+   "r2_predictive_dev": 0.00855,
+   "r2_predictive_test_oos": 0.01452,
+   "slope_bps_per_unit": 0.0337,
+   "abs_next_move_bps_p90": 1.068
+  },
+  {
+   "venue": "mexc-futures",
+   "asset": "ETH",
+   "interval_s": 10,
+   "r2_contemporaneous_dev": 0.4184,
+   "r2_contemporaneous_test": 0.6086,
+   "r2_predictive_dev": 0.0028,
+   "r2_predictive_test_oos": -0.00057,
+   "slope_bps_per_unit": 0.0215,
+   "abs_next_move_bps_p90": 3.888
+  },
+  {
+   "venue": "mexc-futures",
+   "asset": "ETH",
+   "interval_s": 60,
+   "r2_contemporaneous_dev": 0.3125,
+   "r2_contemporaneous_test": 0.5343,
+   "r2_predictive_dev": 0.0,
+   "r2_predictive_test_oos": -0.00014,
+   "slope_bps_per_unit": 0.0002,
+   "abs_next_move_bps_p90": 9.384
+  },
+  {
+   "venue": "okex-swap",
+   "asset": "BTC",
+   "interval_s": 1,
+   "r2_contemporaneous_dev": 0.453,
+   "r2_contemporaneous_test": 0.47,
+   "r2_predictive_dev": 0.01466,
+   "r2_predictive_test_oos": 0.02474,
+   "slope_bps_per_unit": 0.0346,
+   "abs_next_move_bps_p90": 0.854
+  },
+  {
+   "venue": "okex-swap",
+   "asset": "BTC",
+   "interval_s": 10,
+   "r2_contemporaneous_dev": 0.5512,
+   "r2_contemporaneous_test": 0.608,
+   "r2_predictive_dev": 0.00223,
+   "r2_predictive_test_oos": 0.00403,
+   "slope_bps_per_unit": 0.0129,
+   "abs_next_move_bps_p90": 3.241
+  },
+  {
+   "venue": "okex-swap",
+   "asset": "BTC",
+   "interval_s": 60,
+   "r2_contemporaneous_dev": 0.5028,
+   "r2_contemporaneous_test": 0.5996,
+   "r2_predictive_dev": 7e-05,
+   "r2_predictive_test_oos": 0.00048,
+   "slope_bps_per_unit": 0.0021,
+   "abs_next_move_bps_p90": 7.902
+  },
+  {
+   "venue": "okex-swap",
+   "asset": "ETH",
+   "interval_s": 1,
+   "r2_contemporaneous_dev": 0.454,
+   "r2_contemporaneous_test": 0.4728,
+   "r2_predictive_dev": 0.01135,
+   "r2_predictive_test_oos": 0.02165,
+   "slope_bps_per_unit": 0.0357,
+   "abs_next_move_bps_p90": 1.096
+  },
+  {
+   "venue": "okex-swap",
+   "asset": "ETH",
+   "interval_s": 10,
+   "r2_contemporaneous_dev": 0.5406,
+   "r2_contemporaneous_test": 0.5981,
+   "r2_predictive_dev": 0.00158,
+   "r2_predictive_test_oos": 0.0017,
+   "slope_bps_per_unit": 0.0126,
+   "abs_next_move_bps_p90": 3.867
+  },
+  {
+   "venue": "okex-swap",
+   "asset": "ETH",
+   "interval_s": 60,
+   "r2_contemporaneous_dev": 0.399,
+   "r2_contemporaneous_test": 0.5484,
+   "r2_predictive_dev": 0.00048,
+   "r2_predictive_test_oos": -0.00267,
+   "slope_bps_per_unit": -0.0065,
+   "abs_next_move_bps_p90": 9.482
+  },
+  {
+   "venue": "bitget-futures",
+   "asset": "BTC",
+   "interval_s": 1,
+   "r2_contemporaneous_dev": 0.4927,
+   "r2_contemporaneous_test": 0.4572,
+   "r2_predictive_dev": 0.01332,
+   "r2_predictive_test_oos": 0.02144,
+   "slope_bps_per_unit": 0.0359,
+   "abs_next_move_bps_p90": 0.877
+  },
+  {
+   "venue": "bitget-futures",
+   "asset": "BTC",
+   "interval_s": 10,
+   "r2_contemporaneous_dev": 0.6006,
+   "r2_contemporaneous_test": 0.6092,
+   "r2_predictive_dev": 0.00118,
+   "r2_predictive_test_oos": 0.00188,
+   "slope_bps_per_unit": 0.0103,
+   "abs_next_move_bps_p90": 3.274
+  },
+  {
+   "venue": "bitget-futures",
+   "asset": "BTC",
+   "interval_s": 60,
+   "r2_contemporaneous_dev": 0.575,
+   "r2_contemporaneous_test": 0.5712,
+   "r2_predictive_dev": 0.00021,
+   "r2_predictive_test_oos": -0.00116,
+   "slope_bps_per_unit": -0.004,
+   "abs_next_move_bps_p90": 8.129
+  },
+  {
+   "venue": "bitget-futures",
+   "asset": "ETH",
+   "interval_s": 1,
+   "r2_contemporaneous_dev": 0.4167,
+   "r2_contemporaneous_test": 0.4454,
+   "r2_predictive_dev": 0.00676,
+   "r2_predictive_test_oos": 0.0113,
+   "slope_bps_per_unit": 0.0241,
+   "abs_next_move_bps_p90": 1.19
+  },
+  {
+   "venue": "bitget-futures",
+   "asset": "ETH",
+   "interval_s": 10,
+   "r2_contemporaneous_dev": 0.4815,
+   "r2_contemporaneous_test": 0.5519,
+   "r2_predictive_dev": 0.00023,
+   "r2_predictive_test_oos": -0.0,
+   "slope_bps_per_unit": 0.0044,
+   "abs_next_move_bps_p90": 3.948
+  },
+  {
+   "venue": "bitget-futures",
+   "asset": "ETH",
+   "interval_s": 60,
+   "r2_contemporaneous_dev": 0.4083,
+   "r2_contemporaneous_test": 0.4613,
+   "r2_predictive_dev": 3e-05,
+   "r2_predictive_test_oos": -0.0001,
+   "slope_bps_per_unit": -0.0014,
+   "abs_next_move_bps_p90": 9.543
+  }
+ ],
+ "ofi_taker": [
+  {
+   "asset": "BTC",
+   "grid": [
+    {
+     "interval_s": 1,
+     "horizon_s": 1,
+     "threshold_bps": 0.0,
+     "dev_100ms": {
+      "trades": 86389,
+      "net_total_bps": -689042.2,
+      "gross_per_trade_bps": 0.024
+     },
+     "dev_400ms": {
+      "trades": 86389,
+      "net_total_bps": -690133.1,
+      "gross_per_trade_bps": 0.011
+     },
+     "test_100ms": {
+      "trades": 86388,
+      "net_total_bps": -686936.9,
+      "gross_per_trade_bps": 0.048
+     },
+     "test_400ms": {
+      "trades": 86388,
+      "net_total_bps": -688450.1,
+      "gross_per_trade_bps": 0.031
+     }
+    },
+    {
+     "interval_s": 1,
+     "horizon_s": 1,
+     "threshold_bps": 2.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 1,
+     "horizon_s": 1,
+     "threshold_bps": 5.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 1,
+     "horizon_s": 1,
+     "threshold_bps": 10.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 1,
+     "horizon_s": 3,
+     "threshold_bps": 0.0,
+     "dev_100ms": {
+      "trades": 43194,
+      "net_total_bps": -343054.6,
+      "gross_per_trade_bps": 0.058
+     },
+     "dev_400ms": {
+      "trades": 43194,
+      "net_total_bps": -343761.4,
+      "gross_per_trade_bps": 0.041
+     },
+     "test_100ms": {
+      "trades": 43194,
+      "net_total_bps": -341117.7,
+      "gross_per_trade_bps": 0.103
+     },
+     "test_400ms": {
+      "trades": 43194,
+      "net_total_bps": -342190.7,
+      "gross_per_trade_bps": 0.078
+     }
+    },
+    {
+     "interval_s": 1,
+     "horizon_s": 3,
+     "threshold_bps": 2.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 1,
+     "horizon_s": 3,
+     "threshold_bps": 5.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 1,
+     "horizon_s": 3,
+     "threshold_bps": 10.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 5,
+     "horizon_s": 5,
+     "threshold_bps": 0.0,
+     "dev_100ms": {
+      "trades": 17269,
+      "net_total_bps": -136896.3,
+      "gross_per_trade_bps": 0.073
+     },
+     "dev_400ms": {
+      "trades": 17269,
+      "net_total_bps": -137119.3,
+      "gross_per_trade_bps": 0.06
+     },
+     "test_100ms": {
+      "trades": 17268,
+      "net_total_bps": -135762.6,
+      "gross_per_trade_bps": 0.138
+     },
+     "test_400ms": {
+      "trades": 17268,
+      "net_total_bps": -136038.4,
+      "gross_per_trade_bps": 0.122
+     }
+    },
+    {
+     "interval_s": 5,
+     "horizon_s": 5,
+     "threshold_bps": 2.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 5,
+     "horizon_s": 5,
+     "threshold_bps": 5.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 5,
+     "horizon_s": 5,
+     "threshold_bps": 10.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 5,
+     "horizon_s": 15,
+     "threshold_bps": 0.0,
+     "dev_100ms": {
+      "trades": 8634,
+      "net_total_bps": -68430.5,
+      "gross_per_trade_bps": 0.074
+     },
+     "dev_400ms": {
+      "trades": 8634,
+      "net_total_bps": -68597.8,
+      "gross_per_trade_bps": 0.055
+     },
+     "test_100ms": {
+      "trades": 8634,
+      "net_total_bps": -67502.2,
+      "gross_per_trade_bps": 0.182
+     },
+     "test_400ms": {
+      "trades": 8634,
+      "net_total_bps": -67670.6,
+      "gross_per_trade_bps": 0.162
+     }
+    },
+    {
+     "interval_s": 5,
+     "horizon_s": 15,
+     "threshold_bps": 2.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 5,
+     "horizon_s": 15,
+     "threshold_bps": 5.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 5,
+     "horizon_s": 15,
+     "threshold_bps": 10.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 30,
+     "horizon_s": 30,
+     "threshold_bps": 0.0,
+     "dev_100ms": {
+      "trades": 2869,
+      "net_total_bps": -22895.4,
+      "gross_per_trade_bps": 0.02
+     },
+     "dev_400ms": {
+      "trades": 2869,
+      "net_total_bps": -22894.4,
+      "gross_per_trade_bps": 0.02
+     },
+     "test_100ms": {
+      "trades": 2868,
+      "net_total_bps": -22865.2,
+      "gross_per_trade_bps": 0.027
+     },
+     "test_400ms": {
+      "trades": 2868,
+      "net_total_bps": -22872.3,
+      "gross_per_trade_bps": 0.025
+     }
+    },
+    {
+     "interval_s": 30,
+     "horizon_s": 30,
+     "threshold_bps": 2.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 30,
+     "horizon_s": 30,
+     "threshold_bps": 5.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 30,
+     "horizon_s": 30,
+     "threshold_bps": 10.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 30,
+     "horizon_s": 90,
+     "threshold_bps": 0.0,
+     "dev_100ms": {
+      "trades": 1434,
+      "net_total_bps": -11230.6,
+      "gross_per_trade_bps": 0.168
+     },
+     "dev_400ms": {
+      "trades": 1434,
+      "net_total_bps": -11222.5,
+      "gross_per_trade_bps": 0.174
+     },
+     "test_100ms": {
+      "trades": 1434,
+      "net_total_bps": -11785.9,
+      "gross_per_trade_bps": -0.219
+     },
+     "test_400ms": {
+      "trades": 1434,
+      "net_total_bps": -11805.2,
+      "gross_per_trade_bps": -0.232
+     }
+    },
+    {
+     "interval_s": 30,
+     "horizon_s": 90,
+     "threshold_bps": 2.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 30,
+     "horizon_s": 90,
+     "threshold_bps": 5.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 30,
+     "horizon_s": 90,
+     "threshold_bps": 10.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    }
+   ],
+   "chosen_on_dev": {
+    "interval_s": 1,
+    "horizon_s": 1,
+    "threshold_bps": 2.0,
+    "dev_100ms": {
+     "trades": 0,
+     "net_total_bps": 0.0,
+     "gross_per_trade_bps": 0.0
+    },
+    "dev_400ms": {
+     "trades": 0,
+     "net_total_bps": 0.0,
+     "gross_per_trade_bps": 0.0
+    },
+    "test_100ms": {
+     "trades": 0,
+     "net_total_bps": 0.0,
+     "gross_per_trade_bps": 0.0
+    },
+    "test_400ms": {
+     "trades": 0,
+     "net_total_bps": 0.0,
+     "gross_per_trade_bps": 0.0
+    }
+   }
+  },
+  {
+   "asset": "ETH",
+   "grid": [
+    {
+     "interval_s": 1,
+     "horizon_s": 1,
+     "threshold_bps": 0.0,
+     "dev_100ms": {
+      "trades": 86388,
+      "net_total_bps": -693833.8,
+      "gross_per_trade_bps": -0.032
+     },
+     "dev_400ms": {
+      "trades": 86388,
+      "net_total_bps": -695467.4,
+      "gross_per_trade_bps": -0.051
+     },
+     "test_100ms": {
+      "trades": 86387,
+      "net_total_bps": -691004.5,
+      "gross_per_trade_bps": 0.001
+     },
+     "test_400ms": {
+      "trades": 86387,
+      "net_total_bps": -692674.4,
+      "gross_per_trade_bps": -0.018
+     }
+    },
+    {
+     "interval_s": 1,
+     "horizon_s": 1,
+     "threshold_bps": 2.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 1,
+     "horizon_s": 1,
+     "threshold_bps": 5.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 1,
+     "horizon_s": 1,
+     "threshold_bps": 10.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 1,
+     "horizon_s": 3,
+     "threshold_bps": 0.0,
+     "dev_100ms": {
+      "trades": 43194,
+      "net_total_bps": -346034.7,
+      "gross_per_trade_bps": -0.011
+     },
+     "dev_400ms": {
+      "trades": 43194,
+      "net_total_bps": -346770.2,
+      "gross_per_trade_bps": -0.028
+     },
+     "test_100ms": {
+      "trades": 43193,
+      "net_total_bps": -343924.3,
+      "gross_per_trade_bps": 0.037
+     },
+     "test_400ms": {
+      "trades": 43193,
+      "net_total_bps": -345020.2,
+      "gross_per_trade_bps": 0.012
+     }
+    },
+    {
+     "interval_s": 1,
+     "horizon_s": 3,
+     "threshold_bps": 2.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 1,
+     "horizon_s": 3,
+     "threshold_bps": 5.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 1,
+     "horizon_s": 3,
+     "threshold_bps": 10.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 5,
+     "horizon_s": 5,
+     "threshold_bps": 0.0,
+     "dev_100ms": {
+      "trades": 17268,
+      "net_total_bps": -137529.1,
+      "gross_per_trade_bps": 0.036
+     },
+     "dev_400ms": {
+      "trades": 17268,
+      "net_total_bps": -137852.2,
+      "gross_per_trade_bps": 0.017
+     },
+     "test_100ms": {
+      "trades": 17268,
+      "net_total_bps": -136723.6,
+      "gross_per_trade_bps": 0.082
+     },
+     "test_400ms": {
+      "trades": 17268,
+      "net_total_bps": -137124.2,
+      "gross_per_trade_bps": 0.059
+     }
+    },
+    {
+     "interval_s": 5,
+     "horizon_s": 5,
+     "threshold_bps": 2.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 5,
+     "horizon_s": 5,
+     "threshold_bps": 5.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 5,
+     "horizon_s": 5,
+     "threshold_bps": 10.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 5,
+     "horizon_s": 15,
+     "threshold_bps": 0.0,
+     "dev_100ms": {
+      "trades": 8634,
+      "net_total_bps": -68540.3,
+      "gross_per_trade_bps": 0.062
+     },
+     "dev_400ms": {
+      "trades": 8634,
+      "net_total_bps": -68707.8,
+      "gross_per_trade_bps": 0.042
+     },
+     "test_100ms": {
+      "trades": 8634,
+      "net_total_bps": -68660.0,
+      "gross_per_trade_bps": 0.048
+     },
+     "test_400ms": {
+      "trades": 8634,
+      "net_total_bps": -68843.5,
+      "gross_per_trade_bps": 0.026
+     }
+    },
+    {
+     "interval_s": 5,
+     "horizon_s": 15,
+     "threshold_bps": 2.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 5,
+     "horizon_s": 15,
+     "threshold_bps": 5.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 5,
+     "horizon_s": 15,
+     "threshold_bps": 10.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 30,
+     "horizon_s": 30,
+     "threshold_bps": 0.0,
+     "dev_100ms": {
+      "trades": 2868,
+      "net_total_bps": -22832.2,
+      "gross_per_trade_bps": 0.039
+     },
+     "dev_400ms": {
+      "trades": 2868,
+      "net_total_bps": -22826.2,
+      "gross_per_trade_bps": 0.041
+     },
+     "test_100ms": {
+      "trades": 2868,
+      "net_total_bps": -23114.8,
+      "gross_per_trade_bps": -0.06
+     },
+     "test_400ms": {
+      "trades": 2868,
+      "net_total_bps": -23111.3,
+      "gross_per_trade_bps": -0.058
+     }
+    },
+    {
+     "interval_s": 30,
+     "horizon_s": 30,
+     "threshold_bps": 2.0,
+     "dev_100ms": {
+      "trades": 1,
+      "net_total_bps": 0.9,
+      "gross_per_trade_bps": 8.879
+     },
+     "dev_400ms": {
+      "trades": 1,
+      "net_total_bps": 4.7,
+      "gross_per_trade_bps": 12.735
+     },
+     "test_100ms": {
+      "trades": 1,
+      "net_total_bps": -1.0,
+      "gross_per_trade_bps": 6.952
+     },
+     "test_400ms": {
+      "trades": 1,
+      "net_total_bps": -2.2,
+      "gross_per_trade_bps": 5.757
+     }
+    },
+    {
+     "interval_s": 30,
+     "horizon_s": 30,
+     "threshold_bps": 5.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 30,
+     "horizon_s": 30,
+     "threshold_bps": 10.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 30,
+     "horizon_s": 90,
+     "threshold_bps": 0.0,
+     "dev_100ms": {
+      "trades": 1434,
+      "net_total_bps": -11361.0,
+      "gross_per_trade_bps": 0.077
+     },
+     "dev_400ms": {
+      "trades": 1434,
+      "net_total_bps": -11392.3,
+      "gross_per_trade_bps": 0.056
+     },
+     "test_100ms": {
+      "trades": 1434,
+      "net_total_bps": -11607.9,
+      "gross_per_trade_bps": -0.095
+     },
+     "test_400ms": {
+      "trades": 1434,
+      "net_total_bps": -11625.3,
+      "gross_per_trade_bps": -0.107
+     }
+    },
+    {
+     "interval_s": 30,
+     "horizon_s": 90,
+     "threshold_bps": 2.0,
+     "dev_100ms": {
+      "trades": 1,
+      "net_total_bps": -60.1,
+      "gross_per_trade_bps": -52.115
+     },
+     "dev_400ms": {
+      "trades": 1,
+      "net_total_bps": -56.1,
+      "gross_per_trade_bps": -48.11
+     },
+     "test_100ms": {
+      "trades": 1,
+      "net_total_bps": -13.3,
+      "gross_per_trade_bps": -5.308
+     },
+     "test_400ms": {
+      "trades": 1,
+      "net_total_bps": -14.5,
+      "gross_per_trade_bps": -6.505
+     }
+    },
+    {
+     "interval_s": 30,
+     "horizon_s": 90,
+     "threshold_bps": 5.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    },
+    {
+     "interval_s": 30,
+     "horizon_s": 90,
+     "threshold_bps": 10.0,
+     "dev_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "dev_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_100ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     },
+     "test_400ms": {
+      "trades": 0,
+      "net_total_bps": 0.0,
+      "gross_per_trade_bps": 0.0
+     }
+    }
+   ],
+   "chosen_on_dev": {
+    "interval_s": 30,
+    "horizon_s": 30,
+    "threshold_bps": 2.0,
+    "dev_100ms": {
+     "trades": 1,
+     "net_total_bps": 0.9,
+     "gross_per_trade_bps": 8.879
+    },
+    "dev_400ms": {
+     "trades": 1,
+     "net_total_bps": 4.7,
+     "gross_per_trade_bps": 12.735
+    },
+    "test_100ms": {
+     "trades": 1,
+     "net_total_bps": -1.0,
+     "gross_per_trade_bps": 6.952
+    },
+    "test_400ms": {
+     "trades": 1,
+     "net_total_bps": -2.2,
+     "gross_per_trade_bps": 5.757
+    }
+   }
+  }
+ ],
+ "micro_price": [
+  {
+   "asset": "BTC",
+   "horizon_s": 1,
+   "rmse_mid_bps": 0.5196,
+   "rmse_weighted_mid_bps": 0.5191,
+   "improvement_pct": 0.102
+  },
+  {
+   "asset": "BTC",
+   "horizon_s": 10,
+   "rmse_mid_bps": 1.9793,
+   "rmse_weighted_mid_bps": 1.9784,
+   "improvement_pct": 0.047
+  },
+  {
+   "asset": "ETH",
+   "horizon_s": 1,
+   "rmse_mid_bps": 0.7153,
+   "rmse_weighted_mid_bps": 0.7138,
+   "improvement_pct": 0.213
+  },
+  {
+   "asset": "ETH",
+   "horizon_s": 10,
+   "rmse_mid_bps": 2.4707,
+   "rmse_weighted_mid_bps": 2.4697,
+   "improvement_pct": 0.042
+  }
+ ],
+ "cross_venue": [
+  {
+   "asset": "BTC",
+   "deviations": [
+    {
+     "day": "2026-07-01",
+     "pair": "mexc-okex-swap",
+     "median_abs_dev_bps": 0.609,
+     "p99_abs_dev_bps": 2.303,
+     "share_above_round_trip_fees": 4.514003828801196e-05,
+     "round_trip_fees_bps": 18.0,
+     "lead_lag_corr_100ms": {
+      "-10": 0.007,
+      "-9": 0.008,
+      "-8": 0.011,
+      "-7": 0.001,
+      "-6": 0.014,
+      "-5": 0.013,
+      "-4": 0.022,
+      "-3": 0.022,
+      "-2": 0.032,
+      "-1": 0.082,
+      "0": 0.224,
+      "1": 0.321,
+      "2": 0.241,
+      "3": 0.146,
+      "4": 0.076,
+      "5": 0.058,
+      "6": 0.039,
+      "7": 0.028,
+      "8": 0.02,
+      "9": 0.018,
+      "10": 0.024
+     }
+    },
+    {
+     "day": "2026-07-01",
+     "pair": "mexc-bitget-futures",
+     "median_abs_dev_bps": 0.665,
+     "p99_abs_dev_bps": 2.487,
+     "share_above_round_trip_fees": 3.356566949621402e-05,
+     "round_trip_fees_bps": 20.0,
+     "lead_lag_corr_100ms": {
+      "-10": 0.007,
+      "-9": 0.004,
+      "-8": 0.009,
+      "-7": 0.007,
+      "-6": 0.003,
+      "-5": 0.007,
+      "-4": 0.01,
+      "-3": 0.019,
+      "-2": 0.012,
+      "-1": 0.032,
+      "0": 0.135,
+      "1": 0.288,
+      "2": 0.319,
+      "3": 0.198,
+      "4": 0.1,
+      "5": 0.062,
+      "6": 0.05,
+      "7": 0.029,
+      "8": 0.023,
+      "9": 0.02,
+      "10": 0.019
+     }
+    },
+    {
+     "day": "2026-08-01",
+     "pair": "mexc-okex-swap",
+     "median_abs_dev_bps": 0.508,
+     "p99_abs_dev_bps": 1.634,
+     "share_above_round_trip_fees": 0.0,
+     "round_trip_fees_bps": 18.0,
+     "lead_lag_corr_100ms": {
+      "-10": 0.011,
+      "-9": 0.012,
+      "-8": 0.006,
+      "-7": 0.007,
+      "-6": 0.007,
+      "-5": 0.013,
+      "-4": 0.015,
+      "-3": 0.027,
+      "-2": 0.034,
+      "-1": 0.092,
+      "0": 0.189,
+      "1": 0.267,
+      "2": 0.227,
+      "3": 0.111,
+      "4": 0.081,
+      "5": 0.061,
+      "6": 0.032,
+      "7": 0.051,
+      "8": 0.022,
+      "9": 0.024,
+      "10": 0.011
+     }
+    },
+    {
+     "day": "2026-08-01",
+     "pair": "mexc-bitget-futures",
+     "median_abs_dev_bps": 0.349,
+     "p99_abs_dev_bps": 1.398,
+     "share_above_round_trip_fees": 0.0,
+     "round_trip_fees_bps": 20.0,
+     "lead_lag_corr_100ms": {
+      "-10": 0.011,
+      "-9": 0.003,
+      "-8": -0.003,
+      "-7": 0.004,
+      "-6": 0.001,
+      "-5": 0.009,
+      "-4": 0.015,
+      "-3": 0.009,
+      "-2": 0.005,
+      "-1": 0.049,
+      "0": 0.135,
+      "1": 0.292,
+      "2": 0.291,
+      "3": 0.146,
+      "4": 0.117,
+      "5": 0.046,
+      "6": 0.046,
+      "7": 0.037,
+      "8": 0.05,
+      "9": 0.022,
+      "10": 0.022
+     }
+    },
+    {
+     "day": "2026-09-01",
+     "pair": "mexc-okex-swap",
+     "median_abs_dev_bps": 0.371,
+     "p99_abs_dev_bps": 1.579,
+     "share_above_round_trip_fees": 2.893598896265637e-05,
+     "round_trip_fees_bps": 18.0,
+     "lead_lag_corr_100ms": {
+      "-10": 0.008,
+      "-9": 0.006,
+      "-8": 0.013,
+      "-7": 0.015,
+      "-6": 0.018,
+      "-5": 0.02,
+      "-4": 0.017,
+      "-3": 0.021,
+      "-2": 0.027,
+      "-1": 0.05,
+      "0": 0.136,
+      "1": 0.261,
+      "2": 0.24,
+      "3": 0.169,
+      "4": 0.109,
+      "5": 0.078,
+      "6": 0.053,
+      "7": 0.043,
+      "8": 0.034,
+      "9": 0.031,
+      "10": 0.033
+     }
+    },
+    {
+     "day": "2026-09-01",
+     "pair": "mexc-bitget-futures",
+     "median_abs_dev_bps": 0.474,
+     "p99_abs_dev_bps": 2.13,
+     "share_above_round_trip_fees": 1.5046714260581312e-05,
+     "round_trip_fees_bps": 20.0,
+     "lead_lag_corr_100ms": {
+      "-10": 0.003,
+      "-9": 0.005,
+      "-8": 0.008,
+      "-7": 0.007,
+      "-6": 0.011,
+      "-5": 0.012,
+      "-4": 0.007,
+      "-3": 0.014,
+      "-2": 0.018,
+      "-1": 0.033,
+      "0": 0.083,
+      "1": 0.227,
+      "2": 0.254,
+      "3": 0.184,
+      "4": 0.126,
+      "5": 0.088,
+      "6": 0.073,
+      "7": 0.047,
+      "8": 0.037,
+      "9": 0.03,
+      "10": 0.026
+     }
+    },
+    {
+     "day": "2026-10-01",
+     "pair": "mexc-okex-swap",
+     "median_abs_dev_bps": 0.515,
+     "p99_abs_dev_bps": 1.858,
+     "share_above_round_trip_fees": 0.0,
+     "round_trip_fees_bps": 18.0,
+     "lead_lag_corr_100ms": {
+      "-10": 0.011,
+      "-9": 0.014,
+      "-8": 0.014,
+      "-7": 0.015,
+      "-6": 0.016,
+      "-5": 0.017,
+      "-4": 0.024,
+      "-3": 0.026,
+      "-2": 0.039,
+      "-1": 0.057,
+      "0": 0.157,
+      "1": 0.263,
+      "2": 0.215,
+      "3": 0.161,
+      "4": 0.106,
+      "5": 0.077,
+      "6": 0.057,
+      "7": 0.048,
+      "8": 0.038,
+      "9": 0.033,
+      "10": 0.025
+     }
+    },
+    {
+     "day": "2026-10-01",
+     "pair": "mexc-bitget-futures",
+     "median_abs_dev_bps": 2.028,
+     "p99_abs_dev_bps": 4.858,
+     "share_above_round_trip_fees": 0.0,
+     "round_trip_fees_bps": 20.0,
+     "lead_lag_corr_100ms": {
+      "-10": 0.01,
+      "-9": 0.01,
+      "-8": 0.013,
+      "-7": 0.011,
+      "-6": 0.016,
+      "-5": 0.019,
+      "-4": 0.02,
+      "-3": 0.023,
+      "-2": 0.029,
+      "-1": 0.062,
+      "0": 0.128,
+      "1": 0.26,
+      "2": 0.251,
+      "3": 0.18,
+      "4": 0.122,
+      "5": 0.091,
+      "6": 0.067,
+      "7": 0.057,
+      "8": 0.042,
+      "9": 0.037,
+      "10": 0.029
+     }
+    }
+   ],
+   "lead_rule_grid": [
+    {
+     "leader": "okex-swap",
+     "threshold_bps": 2.0,
+     "horizon_s": 1,
+     "dev_100ms": {
+      "trades": 444,
+      "net_total_bps": -2977.9
+     },
+     "dev_400ms": {
+      "trades": 444,
+      "net_total_bps": -3340.2
+     },
+     "test_100ms": {
+      "trades": 617,
+      "net_total_bps": -4233.4
+     },
+     "test_400ms": {
+      "trades": 617,
+      "net_total_bps": -4672.6
+     }
+    },
+    {
+     "leader": "okex-swap",
+     "threshold_bps": 2.0,
+     "horizon_s": 5,
+     "dev_100ms": {
+      "trades": 387,
+      "net_total_bps": -2518.4
+     },
+     "dev_400ms": {
+      "trades": 387,
+      "net_total_bps": -2872.5
+     },
+     "test_100ms": {
+      "trades": 561,
+      "net_total_bps": -3761.1
+     },
+     "test_400ms": {
+      "trades": 561,
+      "net_total_bps": -4187.4
+     }
+    },
+    {
+     "leader": "okex-swap",
+     "threshold_bps": 5.0,
+     "horizon_s": 1,
+     "dev_100ms": {
+      "trades": 50,
+      "net_total_bps": -230.4
+     },
+     "dev_400ms": {
+      "trades": 50,
+      "net_total_bps": -306.6
+     },
+     "test_100ms": {
+      "trades": 29,
+      "net_total_bps": -134.5
+     },
+     "test_400ms": {
+      "trades": 29,
+      "net_total_bps": -189.5
+     }
+    },
+    {
+     "leader": "okex-swap",
+     "threshold_bps": 5.0,
+     "horizon_s": 5,
+     "dev_100ms": {
+      "trades": 39,
+      "net_total_bps": -106.8
+     },
+     "dev_400ms": {
+      "trades": 39,
+      "net_total_bps": -190.8
+     },
+     "test_100ms": {
+      "trades": 26,
+      "net_total_bps": -111.3
+     },
+     "test_400ms": {
+      "trades": 26,
+      "net_total_bps": -168.3
+     }
+    },
+    {
+     "leader": "okex-swap",
+     "threshold_bps": 10.0,
+     "horizon_s": 1,
+     "dev_100ms": {
+      "trades": 13,
+      "net_total_bps": -55.4
+     },
+     "dev_400ms": {
+      "trades": 13,
+      "net_total_bps": -70.0
+     },
+     "test_100ms": {
+      "trades": 4,
+      "net_total_bps": 3.1
+     },
+     "test_400ms": {
+      "trades": 4,
+      "net_total_bps": -9.5
+     }
+    },
+    {
+     "leader": "okex-swap",
+     "threshold_bps": 10.0,
+     "horizon_s": 5,
+     "dev_100ms": {
+      "trades": 8,
+      "net_total_bps": -17.9
+     },
+     "dev_400ms": {
+      "trades": 8,
+      "net_total_bps": -17.5
+     },
+     "test_100ms": {
+      "trades": 3,
+      "net_total_bps": 16.4
+     },
+     "test_400ms": {
+      "trades": 3,
+      "net_total_bps": 2.5
+     }
+    },
+    {
+     "leader": "okex-swap",
+     "threshold_bps": 20.0,
+     "horizon_s": 1,
+     "dev_100ms": {
+      "trades": 2,
+      "net_total_bps": -7.0
+     },
+     "dev_400ms": {
+      "trades": 2,
+      "net_total_bps": -19.8
+     },
+     "test_100ms": {
+      "trades": 2,
+      "net_total_bps": 3.1
+     },
+     "test_400ms": {
+      "trades": 2,
+      "net_total_bps": 1.2
+     }
+    },
+    {
+     "leader": "okex-swap",
+     "threshold_bps": 20.0,
+     "horizon_s": 5,
+     "dev_100ms": {
+      "trades": 2,
+      "net_total_bps": -1.1
+     },
+     "dev_400ms": {
+      "trades": 2,
+      "net_total_bps": -8.6
+     },
+     "test_100ms": {
+      "trades": 2,
+      "net_total_bps": 13.1
+     },
+     "test_400ms": {
+      "trades": 2,
+      "net_total_bps": 9.1
+     }
+    },
+    {
+     "leader": "bitget-futures",
+     "threshold_bps": 2.0,
+     "horizon_s": 1,
+     "dev_100ms": {
+      "trades": 729,
+      "net_total_bps": -4895.3
+     },
+     "dev_400ms": {
+      "trades": 729,
+      "net_total_bps": -5548.0
+     },
+     "test_100ms": {
+      "trades": 706,
+      "net_total_bps": -4825.2
+     },
+     "test_400ms": {
+      "trades": 706,
+      "net_total_bps": -5336.5
+     }
+    },
+    {
+     "leader": "bitget-futures",
+     "threshold_bps": 2.0,
+     "horizon_s": 5,
+     "dev_100ms": {
+      "trades": 636,
+      "net_total_bps": -4310.2
+     },
+     "dev_400ms": {
+      "trades": 636,
+      "net_total_bps": -4944.8
+     },
+     "test_100ms": {
+      "trades": 650,
+      "net_total_bps": -4342.1
+     },
+     "test_400ms": {
+      "trades": 650,
+      "net_total_bps": -4845.6
+     }
+    },
+    {
+     "leader": "bitget-futures",
+     "threshold_bps": 5.0,
+     "horizon_s": 1,
+     "dev_100ms": {
+      "trades": 62,
+      "net_total_bps": -308.2
+     },
+     "dev_400ms": {
+      "trades": 62,
+      "net_total_bps": -388.1
+     },
+     "test_100ms": {
+      "trades": 32,
+      "net_total_bps": -130.4
+     },
+     "test_400ms": {
+      "trades": 32,
+      "net_total_bps": -195.0
+     }
+    },
+    {
+     "leader": "bitget-futures",
+     "threshold_bps": 5.0,
+     "horizon_s": 5,
+     "dev_100ms": {
+      "trades": 48,
+      "net_total_bps": -115.9
+     },
+     "dev_400ms": {
+      "trades": 48,
+      "net_total_bps": -235.6
+     },
+     "test_100ms": {
+      "trades": 28,
+      "net_total_bps": -106.8
+     },
+     "test_400ms": {
+      "trades": 28,
+      "net_total_bps": -170.7
+     }
+    },
+    {
+     "leader": "bitget-futures",
+     "threshold_bps": 10.0,
+     "horizon_s": 1,
+     "dev_100ms": {
+      "trades": 15,
+      "net_total_bps": -51.2
+     },
+     "dev_400ms": {
+      "trades": 15,
+      "net_total_bps": -62.5
+     },
+     "test_100ms": {
+      "trades": 4,
+      "net_total_bps": 14.1
+     },
+     "test_400ms": {
+      "trades": 4,
+      "net_total_bps": 3.6
+     }
+    },
+    {
+     "leader": "bitget-futures",
+     "threshold_bps": 10.0,
+     "horizon_s": 5,
+     "dev_100ms": {
+      "trades": 8,
+      "net_total_bps": 38.5
+     },
+     "dev_400ms": {
+      "trades": 8,
+      "net_total_bps": 36.6
+     },
+     "test_100ms": {
+      "trades": 3,
+      "net_total_bps": 8.2
+     },
+     "test_400ms": {
+      "trades": 3,
+      "net_total_bps": -4.2
+     }
+    },
+    {
+     "leader": "bitget-futures",
+     "threshold_bps": 20.0,
+     "horizon_s": 1,
+     "dev_100ms": {
+      "trades": 2,
+      "net_total_bps": -7.0
+     },
+     "dev_400ms": {
+      "trades": 2,
+      "net_total_bps": -19.8
+     },
+     "test_100ms": {
+      "trades": 1,
+      "net_total_bps": 23.6
+     },
+     "test_400ms": {
+      "trades": 1,
+      "net_total_bps": 24.4
+     }
+    },
+    {
+     "leader": "bitget-futures",
+     "threshold_bps": 20.0,
+     "horizon_s": 5,
+     "dev_100ms": {
+      "trades": 2,
+      "net_total_bps": -1.1
+     },
+     "dev_400ms": {
+      "trades": 2,
+      "net_total_bps": -8.6
+     },
+     "test_100ms": {
+      "trades": 1,
+      "net_total_bps": 2.8
+     },
+     "test_400ms": {
+      "trades": 1,
+      "net_total_bps": 0.4
+     }
+    }
+   ],
+   "chosen_on_dev": {
+    "leader": "bitget-futures",
+    "threshold_bps": 10.0,
+    "horizon_s": 5,
+    "dev_100ms": {
+     "trades": 8,
+     "net_total_bps": 38.5
+    },
+    "dev_400ms": {
+     "trades": 8,
+     "net_total_bps": 36.6
+    },
+    "test_100ms": {
+     "trades": 3,
+     "net_total_bps": 8.2
+    },
+    "test_400ms": {
+     "trades": 3,
+     "net_total_bps": -4.2
+    }
+   }
+  },
+  {
+   "asset": "ETH",
+   "deviations": [
+    {
+     "day": "2026-07-01",
+     "pair": "mexc-okex-swap",
+     "median_abs_dev_bps": 0.572,
+     "p99_abs_dev_bps": 2.105,
+     "share_above_round_trip_fees": 4.166777587829306e-05,
+     "round_trip_fees_bps": 18.0,
+     "lead_lag_corr_100ms": {
+      "-10": 0.002,
+      "-9": 0.003,
+      "-8": 0.007,
+      "-7": 0.002,
+      "-6": 0.01,
+      "-5": 0.01,
+      "-4": 0.026,
+      "-3": 0.03,
+      "-2": 0.039,
+      "-1": 0.092,
+      "0": 0.224,
+      "1": 0.331,
+      "2": 0.203,
+      "3": 0.123,
+      "4": 0.06,
+      "5": 0.039,
+      "6": 0.039,
+      "7": 0.02,
+      "8": 0.021,
+      "9": 0.015,
+      "10": 0.016
+     }
+    },
+    {
+     "day": "2026-07-01",
+     "pair": "mexc-bitget-futures",
+     "median_abs_dev_bps": 0.572,
+     "p99_abs_dev_bps": 2.479,
+     "share_above_round_trip_fees": 4.86124051913419e-05,
+     "round_trip_fees_bps": 20.0,
+     "lead_lag_corr_100ms": {
+      "-10": -0.003,
+      "-9": 0.001,
+      "-8": 0.001,
+      "-7": 0.002,
+      "-6": 0.003,
+      "-5": 0.005,
+      "-4": 0.011,
+      "-3": 0.013,
+      "-2": 0.014,
+      "-1": 0.027,
+      "0": 0.124,
+      "1": 0.288,
+      "2": 0.322,
+      "3": 0.156,
+      "4": 0.085,
+      "5": 0.051,
+      "6": 0.049,
+      "7": 0.037,
+      "8": 0.018,
+      "9": 0.019,
+      "10": 0.013
+     }
+    },
+    {
+     "day": "2026-08-01",
+     "pair": "mexc-okex-swap",
+     "median_abs_dev_bps": 0.484,
+     "p99_abs_dev_bps": 1.796,
+     "share_above_round_trip_fees": 1.736167375794586e-05,
+     "round_trip_fees_bps": 18.0,
+     "lead_lag_corr_100ms": {
+      "-10": 0.021,
+      "-9": 0.004,
+      "-8": 0.018,
+      "-7": 0.017,
+      "-6": 0.004,
+      "-5": 0.02,
+      "-4": 0.012,
+      "-3": 0.028,
+      "-2": 0.019,
+      "-1": 0.088,
+      "0": 0.209,
+      "1": 0.376,
+      "2": 0.173,
+      "3": 0.078,
+      "4": 0.038,
+      "5": 0.032,
+      "6": 0.012,
+      "7": 0.029,
+      "8": 0.018,
+      "9": 0.017,
+      "10": 0.009
+     }
+    },
+    {
+     "day": "2026-08-01",
+     "pair": "mexc-bitget-futures",
+     "median_abs_dev_bps": 1.033,
+     "p99_abs_dev_bps": 2.514,
+     "share_above_round_trip_fees": 2.3148898343927814e-05,
+     "round_trip_fees_bps": 20.0,
+     "lead_lag_corr_100ms": {
+      "-10": 0.005,
+      "-9": -0.006,
+      "-8": 0.0,
+      "-7": 0.007,
+      "-6": 0.006,
+      "-5": 0.005,
+      "-4": 0.0,
+      "-3": 0.008,
+      "-2": 0.018,
+      "-1": 0.029,
+      "0": 0.137,
+      "1": 0.323,
+      "2": 0.351,
+      "3": 0.121,
+      "4": 0.052,
+      "5": 0.026,
+      "6": 0.031,
+      "7": 0.02,
+      "8": 0.015,
+      "9": 0.009,
+      "10": 0.017
+     }
+    },
+    {
+     "day": "2026-09-01",
+     "pair": "mexc-okex-swap",
+     "median_abs_dev_bps": 0.703,
+     "p99_abs_dev_bps": 2.495,
+     "share_above_round_trip_fees": 2.1991122531062462e-05,
+     "round_trip_fees_bps": 18.0,
+     "lead_lag_corr_100ms": {
+      "-10": 0.004,
+      "-9": 0.006,
+      "-8": 0.001,
+      "-7": 0.011,
+      "-6": 0.017,
+      "-5": 0.016,
+      "-4": 0.018,
+      "-3": 0.008,
+      "-2": 0.03,
+      "-1": 0.062,
+      "0": 0.146,
+      "1": 0.28,
+      "2": 0.23,
+      "3": 0.133,
+      "4": 0.101,
+      "5": 0.052,
+      "6": 0.039,
+      "7": 0.001,
+      "8": 0.026,
+      "9": 0.014,
+      "10": 0.004
+     }
+    },
+    {
+     "day": "2026-09-01",
+     "pair": "mexc-bitget-futures",
+     "median_abs_dev_bps": 1.821,
+     "p99_abs_dev_bps": 4.114,
+     "share_above_round_trip_fees": 1.273170251798353e-05,
+     "round_trip_fees_bps": 20.0,
+     "lead_lag_corr_100ms": {
+      "-10": 0.005,
+      "-9": -0.001,
+      "-8": -0.001,
+      "-7": 0.004,
+      "-6": 0.009,
+      "-5": 0.001,
+      "-4": 0.015,
+      "-3": 0.003,
+      "-2": 0.01,
+      "-1": 0.034,
+      "0": 0.091,
+      "1": 0.218,
+      "2": 0.287,
+      "3": 0.166,
+      "4": 0.103,
+      "5": 0.058,
+      "6": 0.049,
+      "7": 0.024,
+      "8": 0.008,
+      "9": 0.01,
+      "10": 0.016
+     }
+    },
+    {
+     "day": "2026-10-01",
+     "pair": "mexc-okex-swap",
+     "median_abs_dev_bps": 0.557,
+     "p99_abs_dev_bps": 1.973,
+     "share_above_round_trip_fees": 0.0,
+     "round_trip_fees_bps": 18.0,
+     "lead_lag_corr_100ms": {
+      "-10": 0.007,
+      "-9": 0.009,
+      "-8": 0.009,
+      "-7": 0.013,
+      "-6": 0.012,
+      "-5": 0.014,
+      "-4": 0.024,
+      "-3": 0.028,
+      "-2": 0.041,
+      "-1": 0.078,
+      "0": 0.181,
+      "1": 0.374,
+      "2": 0.221,
+      "3": 0.113,
+      "4": 0.07,
+      "5": 0.047,
+      "6": 0.039,
+      "7": 0.026,
+      "8": 0.022,
+      "9": 0.015,
+      "10": 0.012
+     }
+    },
+    {
+     "day": "2026-10-01",
+     "pair": "mexc-bitget-futures",
+     "median_abs_dev_bps": 0.887,
+     "p99_abs_dev_bps": 3.954,
+     "share_above_round_trip_fees": 0.0,
+     "round_trip_fees_bps": 20.0,
+     "lead_lag_corr_100ms": {
+      "-10": 0.004,
+      "-9": 0.003,
+      "-8": 0.006,
+      "-7": 0.005,
+      "-6": 0.005,
+      "-5": 0.007,
+      "-4": 0.01,
+      "-3": 0.014,
+      "-2": 0.016,
+      "-1": 0.04,
+      "0": 0.127,
+      "1": 0.317,
+      "2": 0.328,
+      "3": 0.137,
+      "4": 0.088,
+      "5": 0.054,
+      "6": 0.046,
+      "7": 0.033,
+      "8": 0.026,
+      "9": 0.02,
+      "10": 0.014
+     }
+    }
+   ],
+   "lead_rule_grid": [
+    {
+     "leader": "okex-swap",
+     "threshold_bps": 2.0,
+     "horizon_s": 1,
+     "dev_100ms": {
+      "trades": 787,
+      "net_total_bps": -5650.1
+     },
+     "dev_400ms": {
+      "trades": 787,
+      "net_total_bps": -6134.8
+     },
+     "test_100ms": {
+      "trades": 698,
+      "net_total_bps": -4904.2
+     },
+     "test_400ms": {
+      "trades": 698,
+      "net_total_bps": -5520.1
+     }
+    },
+    {
+     "leader": "okex-swap",
+     "threshold_bps": 2.0,
+     "horizon_s": 5,
+     "dev_100ms": {
+      "trades": 680,
+      "net_total_bps": -4976.3
+     },
+     "dev_400ms": {
+      "trades": 680,
+      "net_total_bps": -5434.2
+     },
+     "test_100ms": {
+      "trades": 624,
+      "net_total_bps": -4347.4
+     },
+     "test_400ms": {
+      "trades": 624,
+      "net_total_bps": -4927.3
+     }
+    },
+    {
+     "leader": "okex-swap",
+     "threshold_bps": 5.0,
+     "horizon_s": 1,
+     "dev_100ms": {
+      "trades": 59,
+      "net_total_bps": -246.5
+     },
+     "dev_400ms": {
+      "trades": 59,
+      "net_total_bps": -368.7
+     },
+     "test_100ms": {
+      "trades": 49,
+      "net_total_bps": -293.7
+     },
+     "test_400ms": {
+      "trades": 49,
+      "net_total_bps": -368.5
+     }
+    },
+    {
+     "leader": "okex-swap",
+     "threshold_bps": 5.0,
+     "horizon_s": 5,
+     "dev_100ms": {
+      "trades": 46,
+      "net_total_bps": -200.1
+     },
+     "dev_400ms": {
+      "trades": 46,
+      "net_total_bps": -314.0
+     },
+     "test_100ms": {
+      "trades": 45,
+      "net_total_bps": -218.7
+     },
+     "test_400ms": {
+      "trades": 45,
+      "net_total_bps": -315.6
+     }
+    },
+    {
+     "leader": "okex-swap",
+     "threshold_bps": 10.0,
+     "horizon_s": 1,
+     "dev_100ms": {
+      "trades": 20,
+      "net_total_bps": -28.5
+     },
+     "dev_400ms": {
+      "trades": 20,
+      "net_total_bps": -72.3
+     },
+     "test_100ms": {
+      "trades": 5,
+      "net_total_bps": -35.2
+     },
+     "test_400ms": {
+      "trades": 5,
+      "net_total_bps": -40.2
+     }
+    },
+    {
+     "leader": "okex-swap",
+     "threshold_bps": 10.0,
+     "horizon_s": 5,
+     "dev_100ms": {
+      "trades": 12,
+      "net_total_bps": -16.3
+     },
+     "dev_400ms": {
+      "trades": 12,
+      "net_total_bps": -35.4
+     },
+     "test_100ms": {
+      "trades": 4,
+      "net_total_bps": 19.4
+     },
+     "test_400ms": {
+      "trades": 4,
+      "net_total_bps": -2.6
+     }
+    },
+    {
+     "leader": "okex-swap",
+     "threshold_bps": 20.0,
+     "horizon_s": 1,
+     "dev_100ms": {
+      "trades": 6,
+      "net_total_bps": -29.3
+     },
+     "dev_400ms": {
+      "trades": 6,
+      "net_total_bps": -28.5
+     },
+     "test_100ms": {
+      "trades": 2,
+      "net_total_bps": -25.4
+     },
+     "test_400ms": {
+      "trades": 2,
+      "net_total_bps": -19.0
+     }
+    },
+    {
+     "leader": "okex-swap",
+     "threshold_bps": 20.0,
+     "horizon_s": 5,
+     "dev_100ms": {
+      "trades": 4,
+      "net_total_bps": -14.0
+     },
+     "dev_400ms": {
+      "trades": 4,
+      "net_total_bps": -12.1
+     },
+     "test_100ms": {
+      "trades": 1,
+      "net_total_bps": 20.1
+     },
+     "test_400ms": {
+      "trades": 1,
+      "net_total_bps": 10.1
+     }
+    },
+    {
+     "leader": "bitget-futures",
+     "threshold_bps": 2.0,
+     "horizon_s": 1,
+     "dev_100ms": {
+      "trades": 1245,
+      "net_total_bps": -8737.3
+     },
+     "dev_400ms": {
+      "trades": 1245,
+      "net_total_bps": -9746.4
+     },
+     "test_100ms": {
+      "trades": 1182,
+      "net_total_bps": -8206.9
+     },
+     "test_400ms": {
+      "trades": 1182,
+      "net_total_bps": -9130.4
+     }
+    },
+    {
+     "leader": "bitget-futures",
+     "threshold_bps": 2.0,
+     "horizon_s": 5,
+     "dev_100ms": {
+      "trades": 1073,
+      "net_total_bps": -7443.5
+     },
+     "dev_400ms": {
+      "trades": 1073,
+      "net_total_bps": -8328.1
+     },
+     "test_100ms": {
+      "trades": 1048,
+      "net_total_bps": -7093.3
+     },
+     "test_400ms": {
+      "trades": 1048,
+      "net_total_bps": -7985.8
+     }
+    },
+    {
+     "leader": "bitget-futures",
+     "threshold_bps": 5.0,
+     "horizon_s": 1,
+     "dev_100ms": {
+      "trades": 87,
+      "net_total_bps": -397.0
+     },
+     "dev_400ms": {
+      "trades": 87,
+      "net_total_bps": -574.7
+     },
+     "test_100ms": {
+      "trades": 62,
+      "net_total_bps": -331.8
+     },
+     "test_400ms": {
+      "trades": 62,
+      "net_total_bps": -442.6
+     }
+    },
+    {
+     "leader": "bitget-futures",
+     "threshold_bps": 5.0,
+     "horizon_s": 5,
+     "dev_100ms": {
+      "trades": 69,
+      "net_total_bps": -260.6
+     },
+     "dev_400ms": {
+      "trades": 69,
+      "net_total_bps": -411.0
+     },
+     "test_100ms": {
+      "trades": 59,
+      "net_total_bps": -292.2
+     },
+     "test_400ms": {
+      "trades": 59,
+      "net_total_bps": -438.6
+     }
+    },
+    {
+     "leader": "bitget-futures",
+     "threshold_bps": 10.0,
+     "horizon_s": 1,
+     "dev_100ms": {
+      "trades": 24,
+      "net_total_bps": -44.2
+     },
+     "dev_400ms": {
+      "trades": 24,
+      "net_total_bps": -99.6
+     },
+     "test_100ms": {
+      "trades": 4,
+      "net_total_bps": -33.9
+     },
+     "test_400ms": {
+      "trades": 4,
+      "net_total_bps": -34.4
+     }
+    },
+    {
+     "leader": "bitget-futures",
+     "threshold_bps": 10.0,
+     "horizon_s": 5,
+     "dev_100ms": {
+      "trades": 14,
+      "net_total_bps": -30.5
+     },
+     "dev_400ms": {
+      "trades": 14,
+      "net_total_bps": -53.3
+     },
+     "test_100ms": {
+      "trades": 3,
+      "net_total_bps": 16.8
+     },
+     "test_400ms": {
+      "trades": 3,
+      "net_total_bps": -1.6
+     }
+    },
+    {
+     "leader": "bitget-futures",
+     "threshold_bps": 20.0,
+     "horizon_s": 1,
+     "dev_100ms": {
+      "trades": 10,
+      "net_total_bps": -5.2
+     },
+     "dev_400ms": {
+      "trades": 10,
+      "net_total_bps": -16.6
+     },
+     "test_100ms": {
+      "trades": 1,
+      "net_total_bps": 27.7
+     },
+     "test_400ms": {
+      "trades": 1,
+      "net_total_bps": 12.2
+     }
+    },
+    {
+     "leader": "bitget-futures",
+     "threshold_bps": 20.0,
+     "horizon_s": 5,
+     "dev_100ms": {
+      "trades": 7,
+      "net_total_bps": 4.6
+     },
+     "dev_400ms": {
+      "trades": 7,
+      "net_total_bps": -20.5
+     },
+     "test_100ms": {
+      "trades": 1,
+      "net_total_bps": 20.9
+     },
+     "test_400ms": {
+      "trades": 1,
+      "net_total_bps": 5.5
+     }
+    }
+   ],
+   "chosen_on_dev": {
+    "leader": "bitget-futures",
+    "threshold_bps": 20.0,
+    "horizon_s": 5,
+    "dev_100ms": {
+     "trades": 7,
+     "net_total_bps": 4.6
+    },
+    "dev_400ms": {
+     "trades": 7,
+     "net_total_bps": -20.5
+    },
+    "test_100ms": {
+     "trades": 1,
+     "net_total_bps": 20.9
+    },
+    "test_400ms": {
+     "trades": 1,
+     "net_total_bps": 5.5
+    }
+   }
+  }
+ ]
+}

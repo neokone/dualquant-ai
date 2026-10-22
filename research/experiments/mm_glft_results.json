@@ -1,0 +1,937 @@
+{
+ "data_sha256": "fd81de6c1369951bf3f165b297bfd13462fa062298659e4aa13e6dbae6c220d6",
+ "grid": [
+  {
+   "latency_ms": 5,
+   "half_spread_ticks": 1,
+   "skew_ticks_per_contract": 0.0,
+   "2026-07-01": {
+    "net_usdt": -82.77651,
+    "end_position": 5.0,
+    "trades": 71017,
+    "max_abs_position": 11.0
+   },
+   "2026-08-01": {
+    "net_usdt": -11.311528,
+    "end_position": 0.0,
+    "trades": 9114,
+    "max_abs_position": 11.0
+   },
+   "dev_net_usdt": -94.088038
+  },
+  {
+   "latency_ms": 5,
+   "half_spread_ticks": 1,
+   "skew_ticks_per_contract": 0.5,
+   "2026-07-01": {
+    "net_usdt": -89.756963,
+    "end_position": 4.0,
+    "trades": 79158,
+    "max_abs_position": 11.0
+   },
+   "2026-08-01": {
+    "net_usdt": -13.240478,
+    "end_position": -1.0,
+    "trades": 11451,
+    "max_abs_position": 10.0
+   },
+   "dev_net_usdt": -102.997441
+  },
+  {
+   "latency_ms": 5,
+   "half_spread_ticks": 1,
+   "skew_ticks_per_contract": 1.0,
+   "2026-07-01": {
+    "net_usdt": -88.412519,
+    "end_position": 3.0,
+    "trades": 77865,
+    "max_abs_position": 11.0
+   },
+   "2026-08-01": {
+    "net_usdt": -12.95226,
+    "end_position": -1.0,
+    "trades": 11197,
+    "max_abs_position": 10.0
+   },
+   "dev_net_usdt": -101.364779
+  },
+  {
+   "latency_ms": 5,
+   "half_spread_ticks": 1,
+   "skew_ticks_per_contract": 2.0,
+   "2026-07-01": {
+    "net_usdt": -86.133963,
+    "end_position": 2.0,
+    "trades": 75606,
+    "max_abs_position": 11.0
+   },
+   "2026-08-01": {
+    "net_usdt": -12.501705,
+    "end_position": 0.0,
+    "trades": 10752,
+    "max_abs_position": 10.0
+   },
+   "dev_net_usdt": -98.635668
+  },
+  {
+   "latency_ms": 5,
+   "half_spread_ticks": 2,
+   "skew_ticks_per_contract": 0.0,
+   "2026-07-01": {
+    "net_usdt": -80.106807,
+    "end_position": 4.0,
+    "trades": 68330,
+    "max_abs_position": 11.0
+   },
+   "2026-08-01": {
+    "net_usdt": -10.889256,
+    "end_position": -4.0,
+    "trades": 8736,
+    "max_abs_position": 11.0
+   },
+   "dev_net_usdt": -90.996063
+  },
+  {
+   "latency_ms": 5,
+   "half_spread_ticks": 2,
+   "skew_ticks_per_contract": 0.5,
+   "2026-07-01": {
+    "net_usdt": -87.830603,
+    "end_position": 2.0,
+    "trades": 76912,
+    "max_abs_position": 11.0
+   },
+   "2026-08-01": {
+    "net_usdt": -12.773725,
+    "end_position": -2.0,
+    "trades": 10870,
+    "max_abs_position": 10.0
+   },
+   "dev_net_usdt": -100.604328
+  },
+  {
+   "latency_ms": 5,
+   "half_spread_ticks": 2,
+   "skew_ticks_per_contract": 1.0,
+   "2026-07-01": {
+    "net_usdt": -87.015877,
+    "end_position": 2.0,
+    "trades": 76210,
+    "max_abs_position": 11.0
+   },
+   "2026-08-01": {
+    "net_usdt": -12.625808,
+    "end_position": -1.0,
+    "trades": 10789,
+    "max_abs_position": 10.0
+   },
+   "dev_net_usdt": -99.641685
+  },
+  {
+   "latency_ms": 5,
+   "half_spread_ticks": 2,
+   "skew_ticks_per_contract": 2.0,
+   "2026-07-01": {
+    "net_usdt": -85.17391,
+    "end_position": 2.0,
+    "trades": 74690,
+    "max_abs_position": 11.0
+   },
+   "2026-08-01": {
+    "net_usdt": -12.314991,
+    "end_position": 0.0,
+    "trades": 10596,
+    "max_abs_position": 10.0
+   },
+   "dev_net_usdt": -97.488901
+  },
+  {
+   "latency_ms": 5,
+   "half_spread_ticks": 5,
+   "skew_ticks_per_contract": 0.0,
+   "2026-07-01": {
+    "net_usdt": -74.007218,
+    "end_position": 2.0,
+    "trades": 62534,
+    "max_abs_position": 11.0
+   },
+   "2026-08-01": {
+    "net_usdt": -9.90119,
+    "end_position": -1.0,
+    "trades": 7943,
+    "max_abs_position": 11.0
+   },
+   "dev_net_usdt": -83.908408
+  },
+  {
+   "latency_ms": 5,
+   "half_spread_ticks": 5,
+   "skew_ticks_per_contract": 0.5,
+   "2026-07-01": {
+    "net_usdt": -79.729493,
+    "end_position": 1.0,
+    "trades": 68367,
+    "max_abs_position": 11.0
+   },
+   "2026-08-01": {
+    "net_usdt": -11.036013,
+    "end_position": 0.0,
+    "trades": 9054,
+    "max_abs_position": 11.0
+   },
+   "dev_net_usdt": -90.765506
+  },
+  {
+   "latency_ms": 5,
+   "half_spread_ticks": 5,
+   "skew_ticks_per_contract": 1.0,
+   "2026-07-01": {
+    "net_usdt": -81.683896,
+    "end_position": 1.0,
+    "trades": 70469,
+    "max_abs_position": 11.0
+   },
+   "2026-08-01": {
+    "net_usdt": -11.456061,
+    "end_position": -1.0,
+    "trades": 9601,
+    "max_abs_position": 10.0
+   },
+   "dev_net_usdt": -93.139957
+  },
+  {
+   "latency_ms": 5,
+   "half_spread_ticks": 5,
+   "skew_ticks_per_contract": 2.0,
+   "2026-07-01": {
+    "net_usdt": -80.800999,
+    "end_position": 1.0,
+    "trades": 70063,
+    "max_abs_position": 11.0
+   },
+   "2026-08-01": {
+    "net_usdt": -11.35241,
+    "end_position": -2.0,
+    "trades": 9604,
+    "max_abs_position": 11.0
+   },
+   "dev_net_usdt": -92.153409
+  },
+  {
+   "latency_ms": 5,
+   "half_spread_ticks": 10,
+   "skew_ticks_per_contract": 0.0,
+   "2026-07-01": {
+    "net_usdt": -65.091591,
+    "end_position": 3.0,
+    "trades": 54703,
+    "max_abs_position": 11.0
+   },
+   "2026-08-01": {
+    "net_usdt": -8.495499,
+    "end_position": 2.0,
+    "trades": 6950,
+    "max_abs_position": 11.0
+   },
+   "dev_net_usdt": -73.58709
+  },
+  {
+   "latency_ms": 5,
+   "half_spread_ticks": 10,
+   "skew_ticks_per_contract": 0.5,
+   "2026-07-01": {
+    "net_usdt": -68.455492,
+    "end_position": 3.0,
+    "trades": 57483,
+    "max_abs_position": 11.0
+   },
+   "2026-08-01": {
+    "net_usdt": -8.993824,
+    "end_position": 1.0,
+    "trades": 7277,
+    "max_abs_position": 10.0
+   },
+   "dev_net_usdt": -77.449316
+  },
+  {
+   "latency_ms": 5,
+   "half_spread_ticks": 10,
+   "skew_ticks_per_contract": 1.0,
+   "2026-07-01": {
+    "net_usdt": -70.971946,
+    "end_position": 3.0,
+    "trades": 60107,
+    "max_abs_position": 11.0
+   },
+   "2026-08-01": {
+    "net_usdt": -9.395342,
+    "end_position": 0.0,
+    "trades": 7708,
+    "max_abs_position": 11.0
+   },
+   "dev_net_usdt": -80.367288
+  },
+  {
+   "latency_ms": 5,
+   "half_spread_ticks": 10,
+   "skew_ticks_per_contract": 2.0,
+   "2026-07-01": {
+    "net_usdt": -72.712014,
+    "end_position": 1.0,
+    "trades": 62421,
+    "max_abs_position": 11.0
+   },
+   "2026-08-01": {
+    "net_usdt": -9.802448,
+    "end_position": -2.0,
+    "trades": 8182,
+    "max_abs_position": 10.0
+   },
+   "dev_net_usdt": -82.514462
+  },
+  {
+   "latency_ms": 5,
+   "half_spread_ticks": 20,
+   "skew_ticks_per_contract": 0.0,
+   "2026-07-01": {
+    "net_usdt": -50.506523,
+    "end_position": -1.0,
+    "trades": 42475,
+    "max_abs_position": 11.0
+   },
+   "2026-08-01": {
+    "net_usdt": -6.17988,
+    "end_position": -7.0,
+    "trades": 5409,
+    "max_abs_position": 11.0
+   },
+   "dev_net_usdt": -56.686403
+  },
+  {
+   "latency_ms": 5,
+   "half_spread_ticks": 20,
+   "skew_ticks_per_contract": 0.5,
+   "2026-07-01": {
+    "net_usdt": -52.624951,
+    "end_position": 2.0,
+    "trades": 44420,
+    "max_abs_position": 11.0
+   },
+   "2026-08-01": {
+    "net_usdt": -6.574567,
+    "end_position": -4.0,
+    "trades": 5628,
+    "max_abs_position": 10.0
+   },
+   "dev_net_usdt": -59.199518
+  },
+  {
+   "latency_ms": 5,
+   "half_spread_ticks": 20,
+   "skew_ticks_per_contract": 1.0,
+   "2026-07-01": {
+    "net_usdt": -53.81177,
+    "end_position": 2.0,
+    "trades": 45326,
+    "max_abs_position": 11.0
+   },
+   "2026-08-01": {
+    "net_usdt": -6.792682,
+    "end_position": -2.0,
+    "trades": 5704,
+    "max_abs_position": 10.0
+   },
+   "dev_net_usdt": -60.604452
+  },
+  {
+   "latency_ms": 5,
+   "half_spread_ticks": 20,
+   "skew_ticks_per_contract": 2.0,
+   "2026-07-01": {
+    "net_usdt": -55.695542,
+    "end_position": 3.0,
+    "trades": 46965,
+    "max_abs_position": 11.0
+   },
+   "2026-08-01": {
+    "net_usdt": -7.095523,
+    "end_position": -1.0,
+    "trades": 5803,
+    "max_abs_position": 10.0
+   },
+   "dev_net_usdt": -62.791065
+  },
+  {
+   "latency_ms": 5,
+   "half_spread_ticks": 50,
+   "skew_ticks_per_contract": 0.0,
+   "2026-07-01": {
+    "net_usdt": -21.188196,
+    "end_position": 8.0,
+    "trades": 16570,
+    "max_abs_position": 11.0
+   },
+   "2026-08-01": {
+    "net_usdt": -2.000426,
+    "end_position": -9.0,
+    "trades": 1793,
+    "max_abs_position": 10.0
+   },
+   "dev_net_usdt": -23.188622
+  },
+  {
+   "latency_ms": 5,
+   "half_spread_ticks": 50,
+   "skew_ticks_per_contract": 0.5,
+   "2026-07-01": {
+    "net_usdt": -22.312109,
+    "end_position": 4.0,
+    "trades": 17726,
+    "max_abs_position": 11.0
+   },
+   "2026-08-01": {
+    "net_usdt": -2.259544,
+    "end_position": -5.0,
+    "trades": 1957,
+    "max_abs_position": 11.0
+   },
+   "dev_net_usdt": -24.571653
+  },
+  {
+   "latency_ms": 5,
+   "half_spread_ticks": 50,
+   "skew_ticks_per_contract": 1.0,
+   "2026-07-01": {
+    "net_usdt": -22.963988,
+    "end_position": 4.0,
+    "trades": 18194,
+    "max_abs_position": 10.0
+   },
+   "2026-08-01": {
+    "net_usdt": -2.301094,
+    "end_position": -2.0,
+    "trades": 2010,
+    "max_abs_position": 11.0
+   },
+   "dev_net_usdt": -25.265082
+  },
+  {
+   "latency_ms": 5,
+   "half_spread_ticks": 50,
+   "skew_ticks_per_contract": 2.0,
+   "2026-07-01": {
+    "net_usdt": -23.620499,
+    "end_position": 5.0,
+    "trades": 18845,
+    "max_abs_position": 11.0
+   },
+   "2026-08-01": {
+    "net_usdt": -2.334316,
+    "end_position": -1.0,
+    "trades": 2117,
+    "max_abs_position": 10.0
+   },
+   "dev_net_usdt": -25.954815
+  },
+  {
+   "latency_ms": 400,
+   "half_spread_ticks": 1,
+   "skew_ticks_per_contract": 0.0,
+   "2026-07-01": {
+    "net_usdt": -46.302252,
+    "end_position": 1.0,
+    "trades": 41115,
+    "max_abs_position": 12.0
+   },
+   "2026-08-01": {
+    "net_usdt": -7.187749,
+    "end_position": 2.0,
+    "trades": 6006,
+    "max_abs_position": 12.0
+   },
+   "dev_net_usdt": -53.490001
+  },
+  {
+   "latency_ms": 400,
+   "half_spread_ticks": 1,
+   "skew_ticks_per_contract": 0.5,
+   "2026-07-01": {
+    "net_usdt": -49.898961,
+    "end_position": 2.0,
+    "trades": 45316,
+    "max_abs_position": 12.0
+   },
+   "2026-08-01": {
+    "net_usdt": -8.647026,
+    "end_position": 0.0,
+    "trades": 7652,
+    "max_abs_position": 12.0
+   },
+   "dev_net_usdt": -58.545987
+  },
+  {
+   "latency_ms": 400,
+   "half_spread_ticks": 1,
+   "skew_ticks_per_contract": 1.0,
+   "2026-07-01": {
+    "net_usdt": -49.940089,
+    "end_position": 2.0,
+    "trades": 45386,
+    "max_abs_position": 13.0
+   },
+   "2026-08-01": {
+    "net_usdt": -8.706554,
+    "end_position": 0.0,
+    "trades": 7552,
+    "max_abs_position": 13.0
+   },
+   "dev_net_usdt": -58.646643
+  },
+  {
+   "latency_ms": 400,
+   "half_spread_ticks": 1,
+   "skew_ticks_per_contract": 2.0,
+   "2026-07-01": {
+    "net_usdt": -49.039585,
+    "end_position": 1.0,
+    "trades": 44837,
+    "max_abs_position": 13.0
+   },
+   "2026-08-01": {
+    "net_usdt": -8.408577,
+    "end_position": 0.0,
+    "trades": 7308,
+    "max_abs_position": 12.0
+   },
+   "dev_net_usdt": -57.448162
+  },
+  {
+   "latency_ms": 400,
+   "half_spread_ticks": 2,
+   "skew_ticks_per_contract": 0.0,
+   "2026-07-01": {
+    "net_usdt": -45.322499,
+    "end_position": -1.0,
+    "trades": 40039,
+    "max_abs_position": 12.0
+   },
+   "2026-08-01": {
+    "net_usdt": -6.98764,
+    "end_position": -1.0,
+    "trades": 5805,
+    "max_abs_position": 12.0
+   },
+   "dev_net_usdt": -52.310139
+  },
+  {
+   "latency_ms": 400,
+   "half_spread_ticks": 2,
+   "skew_ticks_per_contract": 0.5,
+   "2026-07-01": {
+    "net_usdt": -49.688973,
+    "end_position": 2.0,
+    "trades": 44516,
+    "max_abs_position": 13.0
+   },
+   "2026-08-01": {
+    "net_usdt": -8.373713,
+    "end_position": -1.0,
+    "trades": 7223,
+    "max_abs_position": 12.0
+   },
+   "dev_net_usdt": -58.062686
+  },
+  {
+   "latency_ms": 400,
+   "half_spread_ticks": 2,
+   "skew_ticks_per_contract": 1.0,
+   "2026-07-01": {
+    "net_usdt": -49.550124,
+    "end_position": 1.0,
+    "trades": 44983,
+    "max_abs_position": 13.0
+   },
+   "2026-08-01": {
+    "net_usdt": -8.456128,
+    "end_position": -1.0,
+    "trades": 7325,
+    "max_abs_position": 13.0
+   },
+   "dev_net_usdt": -58.006252
+  },
+  {
+   "latency_ms": 400,
+   "half_spread_ticks": 2,
+   "skew_ticks_per_contract": 2.0,
+   "2026-07-01": {
+    "net_usdt": -48.493159,
+    "end_position": 1.0,
+    "trades": 44495,
+    "max_abs_position": 14.0
+   },
+   "2026-08-01": {
+    "net_usdt": -8.308398,
+    "end_position": 0.0,
+    "trades": 7230,
+    "max_abs_position": 13.0
+   },
+   "dev_net_usdt": -56.801557
+  },
+  {
+   "latency_ms": 400,
+   "half_spread_ticks": 5,
+   "skew_ticks_per_contract": 0.0,
+   "2026-07-01": {
+    "net_usdt": -43.382827,
+    "end_position": -3.0,
+    "trades": 37879,
+    "max_abs_position": 12.0
+   },
+   "2026-08-01": {
+    "net_usdt": -6.524738,
+    "end_position": 1.0,
+    "trades": 5415,
+    "max_abs_position": 12.0
+   },
+   "dev_net_usdt": -49.907565
+  },
+  {
+   "latency_ms": 400,
+   "half_spread_ticks": 5,
+   "skew_ticks_per_contract": 0.5,
+   "2026-07-01": {
+    "net_usdt": -47.61098,
+    "end_position": -2.0,
+    "trades": 41808,
+    "max_abs_position": 13.0
+   },
+   "2026-08-01": {
+    "net_usdt": -7.374717,
+    "end_position": 0.0,
+    "trades": 6182,
+    "max_abs_position": 12.0
+   },
+   "dev_net_usdt": -54.985697
+  },
+  {
+   "latency_ms": 400,
+   "half_spread_ticks": 5,
+   "skew_ticks_per_contract": 1.0,
+   "2026-07-01": {
+    "net_usdt": -48.151397,
+    "end_position": 1.0,
+    "trades": 43287,
+    "max_abs_position": 14.0
+   },
+   "2026-08-01": {
+    "net_usdt": -7.814324,
+    "end_position": 1.0,
+    "trades": 6583,
+    "max_abs_position": 13.0
+   },
+   "dev_net_usdt": -55.965721
+  },
+  {
+   "latency_ms": 400,
+   "half_spread_ticks": 5,
+   "skew_ticks_per_contract": 2.0,
+   "2026-07-01": {
+    "net_usdt": -46.962526,
+    "end_position": -1.0,
+    "trades": 43133,
+    "max_abs_position": 14.0
+   },
+   "2026-08-01": {
+    "net_usdt": -7.740091,
+    "end_position": 0.0,
+    "trades": 6622,
+    "max_abs_position": 12.0
+   },
+   "dev_net_usdt": -54.702617
+  },
+  {
+   "latency_ms": 400,
+   "half_spread_ticks": 10,
+   "skew_ticks_per_contract": 0.0,
+   "2026-07-01": {
+    "net_usdt": -40.290769,
+    "end_position": -5.0,
+    "trades": 34895,
+    "max_abs_position": 12.0
+   },
+   "2026-08-01": {
+    "net_usdt": -5.752246,
+    "end_position": 0.0,
+    "trades": 4896,
+    "max_abs_position": 12.0
+   },
+   "dev_net_usdt": -46.043015
+  },
+  {
+   "latency_ms": 400,
+   "half_spread_ticks": 10,
+   "skew_ticks_per_contract": 0.5,
+   "2026-07-01": {
+    "net_usdt": -43.03404,
+    "end_position": -1.0,
+    "trades": 37751,
+    "max_abs_position": 13.0
+   },
+   "2026-08-01": {
+    "net_usdt": -6.31625,
+    "end_position": 3.0,
+    "trades": 5211,
+    "max_abs_position": 12.0
+   },
+   "dev_net_usdt": -49.35029
+  },
+  {
+   "latency_ms": 400,
+   "half_spread_ticks": 10,
+   "skew_ticks_per_contract": 1.0,
+   "2026-07-01": {
+    "net_usdt": -45.436375,
+    "end_position": -1.0,
+    "trades": 40221,
+    "max_abs_position": 14.0
+   },
+   "2026-08-01": {
+    "net_usdt": -6.786474,
+    "end_position": 2.0,
+    "trades": 5606,
+    "max_abs_position": 14.0
+   },
+   "dev_net_usdt": -52.222849
+  },
+  {
+   "latency_ms": 400,
+   "half_spread_ticks": 10,
+   "skew_ticks_per_contract": 2.0,
+   "2026-07-01": {
+    "net_usdt": -44.809454,
+    "end_position": 0.0,
+    "trades": 40636,
+    "max_abs_position": 13.0
+   },
+   "2026-08-01": {
+    "net_usdt": -6.997484,
+    "end_position": 1.0,
+    "trades": 5827,
+    "max_abs_position": 13.0
+   },
+   "dev_net_usdt": -51.806938
+  },
+  {
+   "latency_ms": 400,
+   "half_spread_ticks": 20,
+   "skew_ticks_per_contract": 0.0,
+   "2026-07-01": {
+    "net_usdt": -34.06033,
+    "end_position": -9.0,
+    "trades": 30113,
+    "max_abs_position": 12.0
+   },
+   "2026-08-01": {
+    "net_usdt": -4.386234,
+    "end_position": 5.0,
+    "trades": 4119,
+    "max_abs_position": 12.0
+   },
+   "dev_net_usdt": -38.446564
+  },
+  {
+   "latency_ms": 400,
+   "half_spread_ticks": 20,
+   "skew_ticks_per_contract": 0.5,
+   "2026-07-01": {
+    "net_usdt": -36.935114,
+    "end_position": -7.0,
+    "trades": 32453,
+    "max_abs_position": 13.0
+   },
+   "2026-08-01": {
+    "net_usdt": -4.979094,
+    "end_position": 0.0,
+    "trades": 4358,
+    "max_abs_position": 13.0
+   },
+   "dev_net_usdt": -41.914208
+  },
+  {
+   "latency_ms": 400,
+   "half_spread_ticks": 20,
+   "skew_ticks_per_contract": 1.0,
+   "2026-07-01": {
+    "net_usdt": -39.02778,
+    "end_position": -6.0,
+    "trades": 33948,
+    "max_abs_position": 14.0
+   },
+   "2026-08-01": {
+    "net_usdt": -5.201254,
+    "end_position": 1.0,
+    "trades": 4483,
+    "max_abs_position": 12.0
+   },
+   "dev_net_usdt": -44.229034
+  },
+  {
+   "latency_ms": 400,
+   "half_spread_ticks": 20,
+   "skew_ticks_per_contract": 2.0,
+   "2026-07-01": {
+    "net_usdt": -40.015366,
+    "end_position": -1.0,
+    "trades": 34677,
+    "max_abs_position": 14.0
+   },
+   "2026-08-01": {
+    "net_usdt": -5.50831,
+    "end_position": 1.0,
+    "trades": 4495,
+    "max_abs_position": 14.0
+   },
+   "dev_net_usdt": -45.523676
+  },
+  {
+   "latency_ms": 400,
+   "half_spread_ticks": 50,
+   "skew_ticks_per_contract": 0.0,
+   "2026-07-01": {
+    "net_usdt": -20.894166,
+    "end_position": 6.0,
+    "trades": 16554,
+    "max_abs_position": 13.0
+   },
+   "2026-08-01": {
+    "net_usdt": -1.958863,
+    "end_position": 0.0,
+    "trades": 1680,
+    "max_abs_position": 12.0
+   },
+   "dev_net_usdt": -22.853029
+  },
+  {
+   "latency_ms": 400,
+   "half_spread_ticks": 50,
+   "skew_ticks_per_contract": 0.5,
+   "2026-07-01": {
+    "net_usdt": -22.774553,
+    "end_position": 2.0,
+    "trades": 17836,
+    "max_abs_position": 14.0
+   },
+   "2026-08-01": {
+    "net_usdt": -2.337671,
+    "end_position": 2.0,
+    "trades": 1884,
+    "max_abs_position": 13.0
+   },
+   "dev_net_usdt": -25.112224
+  },
+  {
+   "latency_ms": 400,
+   "half_spread_ticks": 50,
+   "skew_ticks_per_contract": 1.0,
+   "2026-07-01": {
+    "net_usdt": -23.437559,
+    "end_position": 2.0,
+    "trades": 18806,
+    "max_abs_position": 14.0
+   },
+   "2026-08-01": {
+    "net_usdt": -2.393705,
+    "end_position": 2.0,
+    "trades": 1968,
+    "max_abs_position": 13.0
+   },
+   "dev_net_usdt": -25.831264
+  },
+  {
+   "latency_ms": 400,
+   "half_spread_ticks": 50,
+   "skew_ticks_per_contract": 2.0,
+   "2026-07-01": {
+    "net_usdt": -23.862461,
+    "end_position": 3.0,
+    "trades": 19369,
+    "max_abs_position": 14.0
+   },
+   "2026-08-01": {
+    "net_usdt": -2.371411,
+    "end_position": 0.0,
+    "trades": 2034,
+    "max_abs_position": 14.0
+   },
+   "dev_net_usdt": -26.233872
+  }
+ ],
+ "chosen": {
+  "5": {
+   "latency_ms": 5,
+   "half_spread_ticks": 50,
+   "skew_ticks_per_contract": 0.0,
+   "2026-07-01": {
+    "net_usdt": -21.188196,
+    "end_position": 8.0,
+    "trades": 16570,
+    "max_abs_position": 11.0
+   },
+   "2026-08-01": {
+    "net_usdt": -2.000426,
+    "end_position": -9.0,
+    "trades": 1793,
+    "max_abs_position": 10.0
+   },
+   "dev_net_usdt": -23.188622,
+   "test": {
+    "2026-09-01": {
+     "net_usdt": -19.625871,
+     "end_position": 8.0,
+     "trades": 11884,
+     "max_abs_position": 11.0
+    },
+    "2026-10-01": {
+     "net_usdt": -21.61335,
+     "end_position": -3.0,
+     "trades": 12621,
+     "max_abs_position": 11.0
+    }
+   },
+   "test_net_usdt": -41.239221
+  },
+  "400": {
+   "latency_ms": 400,
+   "half_spread_ticks": 50,
+   "skew_ticks_per_contract": 0.0,
+   "2026-07-01": {
+    "net_usdt": -20.894166,
+    "end_position": 6.0,
+    "trades": 16554,
+    "max_abs_position": 13.0
+   },
+   "2026-08-01": {
+    "net_usdt": -1.958863,
+    "end_position": 0.0,
+    "trades": 1680,
+    "max_abs_position": 12.0
+   },
+   "dev_net_usdt": -22.853029,
+   "test": {
+    "2026-09-01": {
+     "net_usdt": -18.550303,
+     "end_position": -5.0,
+     "trades": 12105,
+     "max_abs_position": 13.0
+    },
+    "2026-10-01": {
+     "net_usdt": -21.686929,
+     "end_position": -5.0,
+     "trades": 13519,
+     "max_abs_position": 13.0
+    }
+   },
+   "test_net_usdt": -40.237232
+  }
+ }
+}

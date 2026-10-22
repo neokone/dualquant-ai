@@ -69,10 +69,14 @@ Impossible d'ici, et sans effet sur le résultat tant que la venue n'est pas col
   sous licence ; aucun de ces éléments n'est dans ce conteneur ;
 - un module HLS non synthétisé et non mesuré sur la carte serait du code non vérifié, présenté
   comme fini ; la règle du projet l'interdit ;
-- MEXC n'offre pas de colocation : le réseau (centaines de ms) pèse 10⁵ fois les 0,5 µs promis.
+- MEXC n'offre pas de colocation au sens des bourses ; ses serveurs sont dans AWS ap-northeast-1
+  (Tokyo, d'après Tardis.dev), comme ceux de Bitget et d'OKX. Depuis ce conteneur, le réseau
+  (centaines de ms) pèse 10⁵ fois les 0,5 µs promis.
 
 Débloqué par : un compte cloud avec F2, une venue colocalisée (CME Aurora, Equinix LD4) et une
-stratégie validée dont le gain dépend de la latence.
+stratégie validée dont le gain dépend de la latence. Les stratégies HFT testées sur données tick
+(OFI, micro-price, market making GLFT, arbitrage inter-venues) sont rejetées, y compris à 5 ms :
+voir `docs/research/HFT_STRATEGY_RND.md`.
 
 ## §5 Infrastructure et noyau
 

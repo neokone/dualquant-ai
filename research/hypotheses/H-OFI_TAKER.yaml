@@ -1,0 +1,17 @@
+hypothesis_id: H-OFI_TAKER
+mechanism: "Le déséquilibre du flux d'ordres au meilleur prix (OFI, Cont, Kukanov et Stoikov 2014, J. Financial Econometrics 12(1), DOI 10.1093/jjfinec/nbt003) explique les variations du mid sur de courts intervalles ; le micro-price (Stoikov 2018, Quantitative Finance 18(12), DOI 10.1080/14697688.2018.1489139) prédit le mid futur mieux que le mid. Sur un perpétuel crypto, une règle preneuse (ordre au marché) qui suit l'OFI de l'intervalle passé ne gagne que si le mouvement prédit dépasse les frais taker aller-retour et le demi-spread."
+engines: [ENGINE_A_CRYPTO]
+instruments: [BTC_USDT.MEXC, ETH_USDT.MEXC]
+expected_regime: "carnet actif, flux d'ordres persistant à l'échelle de quelques secondes"
+failure_regime: "OFI seulement contemporain (aucune prédiction) ; mouvements prédits inférieurs à 8 pb de frais aller-retour"
+required_features: ["meilleur bid et ask avec quantités, horodatés (Tardis quotes)", "transactions signées (Tardis trades)"]
+historical_availability: "Tardis.dev, jours gratuits (1er du mois) : MEXC Futures 2026-07-01 à 2026-10-01 ; OKX et Bitget les mêmes jours ; OKX BTC trimestriel depuis 2020-01 pour la stabilité"
+baselines: [flat]
+null_model: "flat"
+parameter_ranges: {interval_s: [1, 60], horizon_s: [1, 60], threshold_bps: [0, 20]}
+primary_metric: "PnL net par transaction (pb) et PnL net total sur les jours de test 2026-09-01 et 2026-10-01, règle et seuil choisis uniquement sur 2026-07-01 et 2026-08-01, frais taker observés"
+rejection_criteria: ["PnL net <= 0 sur les jours de test, sur BTC ou ETH", "R² prédictif hors échantillon <= 0", "moins de 100 transactions sur les jours de test"]
+max_trials: 48
+assumed_costs: "taker 0,04 % par côté (MEXC, 2026-10-22) ; exécution au meilleur prix opposé observé après une latence de 100 ms puis 400 ms (aller-retour REST mesuré 370-680 ms)"
+status: REJECTED
+result: "OFI contemporain R² 0,23-0,61 (Cont reproduit), prédictif hors échantillon ≤ 0,025 ; gain brut 0,02-0,17 pb par transaction contre 8 pb de frais ; réglage choisi : BTC 0 transaction, ETH 1 transaction nette −1,0 pb (100 ms) / −2,2 pb (400 ms) sur les jours de test. Rejetée : PnL ≤ 0 et moins de 100 transactions. docs/research/HFT_STRATEGY_RND.md §3"
