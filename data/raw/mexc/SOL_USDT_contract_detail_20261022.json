@@ -1,0 +1,142 @@
+{
+  "contract_detail": {
+    "amountScale": 4,
+    "apiAllowed": true,
+    "appraisal": 0,
+    "askLimitPriceRate": 0.1,
+    "automaticDelivery": 0,
+    "baseCoin": "SOL",
+    "baseCoinIconUrl": "https://public.mocortech.com/coin/F20250215193518264H6zzNm9ofQqCcy.png",
+    "baseCoinId": "8dedc95886d14867ad9a1668a38666db",
+    "baseCoinName": "SOL",
+    "bidLimitPriceRate": 0.1,
+    "conceptPlate": [
+      "mc-trade-zone-mainly",
+      "mc-trade-zone-layer2",
+      "mc-trade-zone-pow"
+    ],
+    "conceptPlateId": [
+      50,
+      5,
+      12
+    ],
+    "contractSize": 0.1,
+    "countryConfigContractMaxLeverage": 0,
+    "createTime": 1601014066000,
+    "depthStepList": [
+      "0.01",
+      "0.1",
+      "1"
+    ],
+    "displayName": "SOL_USDT永续",
+    "displayNameEn": "SOL_USDT PERPETUAL",
+    "feeRateMode": "NORMAL",
+    "feeRateType": "BASE",
+    "fn": "SOL_USDT永续",
+    "futureType": 1,
+    "id": 51,
+    "indexOrigin": [
+      "BITGET",
+      "BYBIT",
+      "BINANCE",
+      "HTX",
+      "OKX",
+      "MEXC",
+      "KUCOIN"
+    ],
+    "initialMarginRate": 0.00333333,
+    "isHidden": false,
+    "isHot": true,
+    "isMaxLeverage": true,
+    "isNew": false,
+    "isZeroFeeRate": false,
+    "isZeroFeeSymbol": false,
+    "leverageFeeRates": [],
+    "limitMaxVol": 1600000,
+    "liquidationFeeRate": 0.0001,
+    "maintenanceMarginRate": 0.0023,
+    "makerFeeRate": 0,
+    "marketOrderMaxLevel": 20,
+    "marketOrderPriceLimitRate1": 0.2,
+    "marketOrderPriceLimitRate2": 0.005,
+    "maxLeverage": 300,
+    "maxNumOrders": [
+      200,
+      50
+    ],
+    "maxVol": 1600000,
+    "minLeverage": 1,
+    "minVol": 1,
+    "openingCountdownOption": 1,
+    "openingTime": 0,
+    "positionOpenType": 3,
+    "preMarket": false,
+    "priceCoefficientVariation": 0.4,
+    "priceScale": 2,
+    "priceUnit": 0.01,
+    "quoteCoin": "USDT",
+    "quoteCoinName": "USDT",
+    "regularMaxLeverage": 300,
+    "riskBaseVol": 1520000,
+    "riskIncrImr": 0,
+    "riskIncrMmr": 0,
+    "riskIncrVol": 0,
+    "riskLevelLimit": 1,
+    "riskLimitCustom": [
+      {
+        "imr": 0.00333333,
+        "level": 1,
+        "maxLeverage": 300,
+        "maxVol": 69000,
+        "mmr": 0.0023
+      },
+      {
+        "imr": 0.005,
+        "level": 2,
+        "maxLeverage": 200,
+        "maxVol": 1185000,
+        "mmr": 0.004
+      },
+      {
+        "imr": 0.05,
+        "level": 3,
+        "maxLeverage": 20,
+        "maxVol": 1520000,
+        "mmr": 0.02
+      }
+    ],
+    "riskLimitMode": "CUSTOM",
+    "riskLimitType": "BY_VOLUME",
+    "riskLongShortSwitch": 0,
+    "settleCoin": "USDT",
+    "showAppraisalCountdown": 0,
+    "showBeforeOpen": true,
+    "state": 0,
+    "stopOnlyFair": false,
+    "symbol": "SOL_USDT",
+    "tagIdList": [
+      5,
+      8
+    ],
+    "takerFeeRate": 0.0002,
+    "tempMaxLeverageLimited": false,
+    "threshold": 0,
+    "tieredFeeRates": [],
+    "triggerProtect": 0.1,
+    "type": 1,
+    "typeLabel": 0,
+    "vid": "128f589271cb4951b03e71e6323eb7be",
+    "volScale": 0,
+    "volUnit": 1
+  },
+  "endpoint": "contract/detail",
+  "provider": "MEXC",
+  "retrieved_at": "2026-10-22T12:25:30+00:00",
+  "tool": "scripts/acquire_mexc.py",
+  "top_of_book_spread_ticks": {
+    "max": 1,
+    "median": 1.0,
+    "note": "instantaneous sample at retrieval time, not a historical spread",
+    "samples": 20
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "attrs": {
+    "provider": "MEXC",
+    "symbol": "SOL_USDT",
+    "synthetic": false
+  },
+  "columns": [
+    "funding_rate",
+    "cycle_hours"
+  ],
+  "content_hash": "c507c508e8f88fa53a168f6c8d44071c88ead8c764bcc3f50ebc690a45f82554",
+  "file": "SOL_USDT_funding_20250430T1600_20261022T0800.csv.gz",
+  "file_sha256": "e7129438f88216c976a3b1d6c071bc2e77483dcb5035c0b8117bc502f5d74ce6",
+  "first": "2025-04-30T16:00:00+00:00",
+  "index_name": "settle_time",
+  "last": "2026-10-22T08:00:00+00:00",
+  "name": "SOL_USDT_funding_20250430T1600_20261022T0800",
+  "provider": "MEXC",
+  "retrieved_at": "2026-10-22T12:25:30+00:00",
+  "rows": 1620,
+  "tool": "scripts/acquire_mexc.py"
+}

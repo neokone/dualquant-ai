@@ -1,0 +1,22 @@
+{
+  "attrs": {
+    "provider": "MEXC",
+    "symbol": "ZEC_USDT",
+    "synthetic": false
+  },
+  "columns": [
+    "funding_rate",
+    "cycle_hours"
+  ],
+  "content_hash": "aae8121c2c0c68316786c08686293ef812de10df0f63001d411ce243efb3da30",
+  "file": "ZEC_USDT_funding_20250430T1600_20261022T0800.csv.gz",
+  "file_sha256": "ad6f33897b8e17fa7c2dca20b4476ecf7f5e4bb16674d8b66302f022f0f13630",
+  "first": "2025-04-30T16:00:00+00:00",
+  "index_name": "settle_time",
+  "last": "2026-10-22T08:00:00+00:00",
+  "name": "ZEC_USDT_funding_20250430T1600_20261022T0800",
+  "provider": "MEXC",
+  "retrieved_at": "2026-10-22T12:24:41+00:00",
+  "rows": 1620,
+  "tool": "scripts/acquire_mexc.py"
+}

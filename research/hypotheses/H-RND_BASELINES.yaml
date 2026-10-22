@@ -1,7 +1,7 @@
 hypothesis_id: H-RND_BASELINES
 mechanism: "Références des recherches horaires : à plat (modèle nul) et achat passif re-entré après stop, mêmes segments mensuels que les candidats."
 engines: [ENGINE_A_CRYPTO]
-instruments: [BTC_USDT.MEXC, ETH_USDT.MEXC]
+instruments: [BTC_USDT.MEXC, ETH_USDT.MEXC, ZEC_USDT.MEXC, SOL_USDT.MEXC, XRP_USDT.MEXC, NEAR_USDT.MEXC, AVAX_USDT.MEXC, AAVE_USDT.MEXC, DOGE_USDT.MEXC]
 expected_regime: "aucun (référence)"
 failure_regime: "aucun (référence)"
 required_features: ["barres horaires closes"]
@@ -11,6 +11,6 @@ null_model: "flat"
 parameter_ranges: {}
 primary_metric: "net cumulé des segments sous DEGRADED et STRESS"
 rejection_criteria: ["référence : jamais acceptée ni rejetée"]
-max_trials: 48
+max_trials: 96  # références jamais promues ; étude multi-actifs : 2 x 7 actifs x 3 scénarios x 2 régions = 84, un registre par étude
 assumed_costs: "spec observée le 2026-10-22 (taker 0,04 %), funding adverse supposé 0,01 %/8 h payé par toute position avant 2025-04-30, observé ensuite"
 status: OPEN

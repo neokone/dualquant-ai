@@ -1,0 +1,51 @@
+{
+  "attrs": {
+    "interval": "Min60",
+    "provider": "MEXC",
+    "source": "https://contract.mexc.com/api/v1/contract/kline/ZEC_USDT",
+    "symbol": "ZEC_USDT",
+    "synthetic": false
+  },
+  "columns": [
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume",
+    "amount_quote",
+    "open_continuous"
+  ],
+  "content_hash": "5bfe37361fa9a8a5fd20fb3c28e22796c4fd2947757baba4671920868f4babcc",
+  "file": "ZEC_USDT_Min60_20200629T1000_20261022T1000.csv.gz",
+  "file_sha256": "481f24146c3cd9c69c0a363099e070296e49d243a1e013c818acdeeb2cb68079",
+  "first": "2020-06-29T10:00:00+00:00",
+  "index_name": "bar_open_time",
+  "interval": "Min60",
+  "last": "2026-10-22T10:00:00+00:00",
+  "name": "ZEC_USDT_Min60_20200629T1000_20261022T1000",
+  "provider": "MEXC",
+  "quality_findings": [
+    {
+      "action": "flag experiment window; never forward-fill silently",
+      "check": "COVERAGE_GAP",
+      "count": 4,
+      "sample": [
+        "2020-10-13 06:00:00+00:00",
+        "2021-10-16 05:00:00+00:00",
+        "2022-01-09 05:00:00+00:00",
+        "2023-08-26 21:00:00+00:00"
+      ],
+      "severity": "WARNING"
+    },
+    {
+      "action": "keep and flag",
+      "check": "ZERO_VOLUME",
+      "count": 2,
+      "sample": [],
+      "severity": "INFO"
+    }
+  ],
+  "retrieved_at": "2026-10-22T12:24:41+00:00",
+  "rows": 53826,
+  "tool": "scripts/acquire_mexc.py"
+}

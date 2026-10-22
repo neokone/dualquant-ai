@@ -1,0 +1,22 @@
+{
+  "attrs": {
+    "provider": "MEXC",
+    "symbol": "DOGE_USDT",
+    "synthetic": false
+  },
+  "columns": [
+    "funding_rate",
+    "cycle_hours"
+  ],
+  "content_hash": "5bad7c8d72c376d92fdfacb888c219b072bfe0270b88f7660f77ff7ee2011668",
+  "file": "DOGE_USDT_funding_20250430T1600_20261022T0800.csv.gz",
+  "file_sha256": "cfa24c094d80e9ec940a0e25c59e3f29fc45ceaccf79c86ecbefa0a759988ae0",
+  "first": "2025-04-30T16:00:00+00:00",
+  "index_name": "settle_time",
+  "last": "2026-10-22T08:00:00+00:00",
+  "name": "DOGE_USDT_funding_20250430T1600_20261022T0800",
+  "provider": "MEXC",
+  "retrieved_at": "2026-10-22T12:29:25+00:00",
+  "rows": 1620,
+  "tool": "scripts/acquire_mexc.py"
+}

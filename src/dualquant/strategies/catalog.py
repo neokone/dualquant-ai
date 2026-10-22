@@ -76,6 +76,15 @@ RND_CATALOG: dict[str, CatalogEntry] = {
     "reversal_4h_ls": _hourly("H-ST_REVERSAL", lambda: ShortTermReversal(4, 2.0, True)),
 }
 
+# Cross-asset replication (research/hypotheses/H-TSMOM_XASSET.yaml): the BTC four-week rules,
+# parameters unchanged, plus the same baselines. Kept apart so the hourly R&D plan is unchanged.
+XASSET_CATALOG: dict[str, CatalogEntry] = {
+    "flat": RND_CATALOG["flat"],
+    "buy_and_hold_h": RND_CATALOG["buy_and_hold_h"],
+    "xa_tsmom_4w_long": _daily("H-TSMOM_XASSET", lambda: TimeSeriesMomentum(672, False)),
+    "xa_tsmom_4w_ls": _daily("H-TSMOM_XASSET", lambda: TimeSeriesMomentum(672, True)),
+}
+
 
 def signal_strategy_factory(  # type: ignore[no-untyped-def]
     make_signal: Callable[[], SignalModel],

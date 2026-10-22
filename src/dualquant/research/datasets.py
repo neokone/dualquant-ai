@@ -49,6 +49,17 @@ _REAL = {
     # hourly history reaches back to 2020 while MEXC publishes about 18 months of funding
     "mexc_btc_usdt_min60": ("BTC_USDT_Min60_", pd.Timedelta(hours=1), "BTC_USDT", "btc", False),
     "mexc_eth_usdt_min60": ("ETH_USDT_Min60_", pd.Timedelta(hours=1), "ETH_USDT", "eth", False),
+    # cross-asset replication universe (research/hypotheses/H-TSMOM_XASSET.yaml), fixed 2026-10-22
+    **{
+        f"mexc_{a}_usdt_min60": (
+            f"{a.upper()}_USDT_Min60_",
+            pd.Timedelta(hours=1),
+            f"{a.upper()}_USDT",
+            a,
+            False,
+        )
+        for a in ("zec", "sol", "xrp", "near", "avax", "aave", "doge")
+    },
 }
 REAL_DATASETS = tuple(_REAL)
 

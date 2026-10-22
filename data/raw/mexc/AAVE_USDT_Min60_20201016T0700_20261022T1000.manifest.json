@@ -1,0 +1,43 @@
+{
+  "attrs": {
+    "interval": "Min60",
+    "provider": "MEXC",
+    "source": "https://contract.mexc.com/api/v1/contract/kline/AAVE_USDT",
+    "symbol": "AAVE_USDT",
+    "synthetic": false
+  },
+  "columns": [
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume",
+    "amount_quote",
+    "open_continuous"
+  ],
+  "content_hash": "eb3d3f3bd65bf08683e591e7b408756ed1d98b42e95547e9d32ea36136d7fde1",
+  "file": "AAVE_USDT_Min60_20201016T0700_20261022T1000.csv.gz",
+  "file_sha256": "51b88f283833447053cb5bfeafd0d9050f3897b590aca4f97d56fd52c9167e49",
+  "first": "2020-10-16T07:00:00+00:00",
+  "index_name": "bar_open_time",
+  "interval": "Min60",
+  "last": "2026-10-22T10:00:00+00:00",
+  "name": "AAVE_USDT_Min60_20201016T0700_20261022T1000",
+  "provider": "MEXC",
+  "quality_findings": [
+    {
+      "action": "flag experiment window; never forward-fill silently",
+      "check": "COVERAGE_GAP",
+      "count": 3,
+      "sample": [
+        "2021-10-16 04:00:00+00:00",
+        "2022-01-09 05:00:00+00:00",
+        "2023-08-26 21:00:00+00:00"
+      ],
+      "severity": "WARNING"
+    }
+  ],
+  "retrieved_at": "2026-10-22T12:28:38+00:00",
+  "rows": 52725,
+  "tool": "scripts/acquire_mexc.py"
+}

@@ -1,0 +1,50 @@
+{
+  "attrs": {
+    "interval": "Min60",
+    "provider": "MEXC",
+    "source": "https://contract.mexc.com/api/v1/contract/kline/NEAR_USDT",
+    "symbol": "NEAR_USDT",
+    "synthetic": false
+  },
+  "columns": [
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume",
+    "amount_quote",
+    "open_continuous"
+  ],
+  "content_hash": "cd58313aa9c3185a6487294ffa9f8eff108212a141e06cf3bf10bd1ee8b363dc",
+  "file": "NEAR_USDT_Min60_20201015T0800_20261022T1000.csv.gz",
+  "file_sha256": "adb742956b5a95b1c680ec8fbd6e542f8a6559a732b50396a5df4bbd0002e7ac",
+  "first": "2020-10-15T08:00:00+00:00",
+  "index_name": "bar_open_time",
+  "interval": "Min60",
+  "last": "2026-10-22T10:00:00+00:00",
+  "name": "NEAR_USDT_Min60_20201015T0800_20261022T1000",
+  "provider": "MEXC",
+  "quality_findings": [
+    {
+      "action": "flag experiment window; never forward-fill silently",
+      "check": "COVERAGE_GAP",
+      "count": 3,
+      "sample": [
+        "2021-10-16 04:00:00+00:00",
+        "2022-01-09 05:00:00+00:00",
+        "2023-08-26 21:00:00+00:00"
+      ],
+      "severity": "WARNING"
+    },
+    {
+      "action": "keep and flag",
+      "check": "ZERO_VOLUME",
+      "count": 1,
+      "sample": [],
+      "severity": "INFO"
+    }
+  ],
+  "retrieved_at": "2026-10-22T12:27:04+00:00",
+  "rows": 52749,
+  "tool": "scripts/acquire_mexc.py"
+}

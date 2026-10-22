@@ -1,0 +1,22 @@
+{
+  "attrs": {
+    "provider": "MEXC",
+    "symbol": "XRP_USDT",
+    "synthetic": false
+  },
+  "columns": [
+    "funding_rate",
+    "cycle_hours"
+  ],
+  "content_hash": "6c48f955fd55b8bede0032f7ea59181a31c774ffa033416cd56eea92db1cc9ce",
+  "file": "XRP_USDT_funding_20250430T1600_20261022T0800.csv.gz",
+  "file_sha256": "38a8286637aaa33b0e5b4772f39b51eecc6b33be3230a13196b6495bd0f5d837",
+  "first": "2025-04-30T16:00:00+00:00",
+  "index_name": "settle_time",
+  "last": "2026-10-22T08:00:00+00:00",
+  "name": "XRP_USDT_funding_20250430T1600_20261022T0800",
+  "provider": "MEXC",
+  "retrieved_at": "2026-10-22T12:26:17+00:00",
+  "rows": 1620,
+  "tool": "scripts/acquire_mexc.py"
+}

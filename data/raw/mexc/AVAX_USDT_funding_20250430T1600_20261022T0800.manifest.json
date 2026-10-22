@@ -1,0 +1,22 @@
+{
+  "attrs": {
+    "provider": "MEXC",
+    "symbol": "AVAX_USDT",
+    "synthetic": false
+  },
+  "columns": [
+    "funding_rate",
+    "cycle_hours"
+  ],
+  "content_hash": "2c4f363b0fd18409f3cd2da112b71ea84f7186e40954b1f8b5c9c625a428349c",
+  "file": "AVAX_USDT_funding_20250430T1600_20261022T0800.csv.gz",
+  "file_sha256": "ef7c020fd66d39ebf5124e3fcbc03c02a9c3f0e8cf0ce8f7cc3be6ecda825135",
+  "first": "2025-04-30T16:00:00+00:00",
+  "index_name": "settle_time",
+  "last": "2026-10-22T08:00:00+00:00",
+  "name": "AVAX_USDT_funding_20250430T1600_20261022T0800",
+  "provider": "MEXC",
+  "retrieved_at": "2026-10-22T12:27:51+00:00",
+  "rows": 1620,
+  "tool": "scripts/acquire_mexc.py"
+}

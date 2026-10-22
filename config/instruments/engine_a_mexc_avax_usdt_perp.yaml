@@ -1,0 +1,48 @@
+# Moteur A. Généré par scripts/spec_from_detail.py depuis data/raw/mexc/AVAX_USDT_contract_detail_20261022.json
+# (API publique MEXC Futures contract/detail, 2026-10-22). Valeurs appliquées aux données antérieures :
+# le runner le signale (SPEC_APPLIED_RETROACTIVELY).
+spec_version: "1.0.0-observed"
+effective_date: 2026-10-22
+source: "OBSERVED: MEXC contract/detail AVAX_USDT, 2026-10-22 (data/raw/mexc/AVAX_USDT_contract_detail_20261022.json)"
+engine_id: ENGINE_A_CRYPTO
+kind: CRYPTO_PERPETUAL
+venue: MEXC
+symbol: AVAX_USDT
+base_currency: AVAX
+quote_currency: USDT
+settlement_currency: USDT
+quantity_unit: contract
+tick_size: "0.001"
+contract_size: "0.1"
+quantity_step: "1"
+min_quantity: "1"
+max_quantity: "1856600"
+maker_fee: "0.0001"
+taker_fee: "0.0004"
+margin_init: "0.05"
+margin_maint: "0.004"
+carry_interval_hours: 8
+carry_anchor_hour_utc: 0
+carry_rate_long: "0.000008"
+carry_rate_short: "-0.000008"
+typical_spread_ticks: "1"
+provenance:
+  tick_size: OBSERVED
+  contract_size: OBSERVED
+  quantity_step: OBSERVED
+  min_quantity: OBSERVED
+  max_quantity: OBSERVED
+  maker_fee: ASSUMPTION
+  taker_fee: ASSUMPTION
+  margin_init: ASSUMPTION
+  margin_maint: OBSERVED
+  carry_interval_hours: OBSERVED
+  carry_rate_long: ESTIMATED
+  carry_rate_short: ESTIMATED
+  typical_spread_ticks: ESTIMATED
+notes: >-
+  margin_init 5 % = levier choisi 20x (levier max observé 200x) ; margin_maint observée au
+  premier palier de risque. Funding constant = moyenne des 1620 taux observés
+  (2025-04-30 → 2026-10-22) ; les runs sur données réelles utilisent la
+  série observée elle-même. Spread : 20 échantillons du carnet le 2026-10-22 (médiane
+  1 tick, max 2), pas un historique. Frais observés maker 0 / taker 0 (promotion) : relevés au plancher des frais publics de base 0,01 % / 0,04 % pour ne pas embellir l'historique.
