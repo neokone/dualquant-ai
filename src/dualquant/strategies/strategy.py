@@ -17,7 +17,7 @@ import pandas as pd
 from nautilus_trader.config import StrategyConfig
 from nautilus_trader.model.data import Bar, BarType
 from nautilus_trader.model.enums import OrderSide
-from nautilus_trader.model.events import OrderFilled, OrderRejected, PositionClosed
+from nautilus_trader.model.events import OrderCanceled, OrderFilled, OrderRejected, PositionClosed
 from nautilus_trader.model.identifiers import InstrumentId
 from nautilus_trader.model.instruments import Instrument
 from nautilus_trader.trading.strategy import Strategy
@@ -92,6 +92,11 @@ class DualQuantStrategy(MarginGateMixin, Strategy):  # type: ignore[misc]
         self.cancel_all_orders(self.config.instrument_id)
         self.close_all_positions(self.config.instrument_id)
 
+    @property
+    def start_of_day_equity(self) -> Decimal:
+        """Equity at the first decision of the current UTC day (0 before trading starts)."""
+        return self._start_of_day
+
     # -- helpers -----------------------------------------------------------------------------
     def _equity(self) -> Decimal:
         account = self.portfolio.account(self.config.instrument_id.venue)
@@ -156,6 +161,8 @@ class DualQuantStrategy(MarginGateMixin, Strategy):  # type: ignore[misc]
                 self.close_all_positions(self.config.instrument_id)
                 self.decisions[f"FLATTEN:{breach}"] += 1
                 return
+        if self.entries_blocked == "KILL_SWITCH":
+            self.cancel_open_entries("KILL_SWITCH")
         if target is None:
             self.decisions["INSUFFICIENT_DATA"] += 1
             return
@@ -232,6 +239,26 @@ class DualQuantStrategy(MarginGateMixin, Strategy):  # type: ignore[misc]
         if capped:
             self.decisions["SIZE_CAPPED"] += 1
 
+    def cancel_open_entries(self, reason: str) -> int:
+        """Cancel every working order that would add exposure; reduce-only stops stay in place.
+
+        Called by a tripped kill switch (spec §7.3: cancel open orders, reduce-only mode). A
+        cancel can lose the race against a fill already under way at the venue, so the counter
+        records requests; positions that do open keep their protective stop."""
+        iid = self.config.instrument_id
+        orders = [*self.cache.orders_open(instrument_id=iid), *self.cache.orders_inflight(instrument_id=iid)]
+        cancelled = 0
+        for order in orders:
+            if order.is_reduce_only or order.is_closed:
+                continue
+            # the pending stop is kept until the venue confirms the cancel: if the fill wins the
+            # race, the new position still gets its protective stop
+            self.cancel_order(order)
+            cancelled += 1
+        if cancelled:
+            self.decisions[f"CANCEL_REQUESTED:{reason}"] += cancelled
+        return cancelled
+
     def on_order_filled(self, event: OrderFilled) -> None:
         stop = self._pending_stop.pop(str(event.client_order_id), None)
         if stop is None or self.instrument is None:
@@ -245,6 +272,9 @@ class DualQuantStrategy(MarginGateMixin, Strategy):  # type: ignore[misc]
             reduce_only=True,
         )
         self.submit_order(stop_order)
+
+    def on_order_canceled(self, event: OrderCanceled) -> None:
+        self._pending_stop.pop(str(event.client_order_id), None)
 
     def on_order_rejected(self, event: OrderRejected) -> None:
         self.decisions["ORDER_REJECTED"] += 1

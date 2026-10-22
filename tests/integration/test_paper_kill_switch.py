@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from decimal import Decimal
 from pathlib import Path
 
 import pandas as pd
@@ -11,7 +12,8 @@ from dualquant.config.models import DualQuantConfig
 from dualquant.paper.feed import ReplaySource
 from dualquant.paper.report import summarize, to_markdown
 from dualquant.paper.session import PaperSession
-from dualquant.risk.kill_switch import Scope
+from dualquant.risk.kill_switch import KillSwitch, PositionPolicy, Scope
+from dualquant.risk.portfolio import EngineSnapshot, PortfolioSupervisor
 from tests.integration import test_paper
 from tests.integration.test_paper import (
     SPEC,
@@ -157,3 +159,63 @@ def test_bodies_helper_reads_closed_journals(
     session = _session(tmp_path / "j.jsonl", ReplaySource(bars, STEP, funding), clock, config.risk_a)
     session.close()
     assert next(_bodies(tmp_path / "j.jsonl", "SESSION_START"))["simulated"] is True
+
+
+def test_a_trip_cancels_working_entries_and_keeps_protective_stops(
+    tmp_path: Path, market: tuple[pd.DataFrame, pd.DataFrame], config: DualQuantConfig
+) -> None:
+    bars, funding = market
+    path = tmp_path / "j.jsonl"
+    clock = Clock(_close(bars, WARMUP - 1) + pd.Timedelta(seconds=6))
+    session = _session(path, ReplaySource(bars, STEP, funding), clock, config.risk_a, strategy="buy_and_hold")
+    _drive(session, clock, bars, WARMUP + 1)
+    state = list(_bodies_open(session, "STATE"))[-1]
+    assert state["decisions"].get("ENTRY") == 1 and state["net_position"] == "0"  # decided, in flight
+    session.kill_switch.trip(Scope.EXCHANGE, "MEXC", "venue incident", int(clock.at.value))
+    _drive(session, clock, bars, WARMUP + 6, start=WARMUP + 1)
+    state = list(_bodies_open(session, "STATE"))[-1]
+    # the market entry left before the trip: the cancel is requested, the venue fill wins the race,
+    # and the position keeps its reduce-only protective stop; nothing new is entered
+    assert state["decisions"].get("CANCEL_REQUESTED:KILL_SWITCH") == 1, state["decisions"]
+    assert state["decisions"].get("ENTRY") == 1 and state["net_position"] != "0"
+    strategy = session.engine.strategy
+    working = strategy.cache.orders_open(instrument_id=strategy.config.instrument_id)
+    assert len(working) == 1 and working[0].is_reduce_only
+    assert strategy.cancel_open_entries("KILL_SWITCH") == 0  # stops are never cancelled
+    assert [b["cancel_entries"] for b in _bodies_open(session, "BARS")].count("KILL_SWITCH") == 1
+    session.close()
+    # the cancel request is journaled with its bar: a restart replays it and every state matches
+    session = _session(path, ReplaySource(bars, STEP, funding), clock, config.risk_a, strategy="buy_and_hold")
+    assert list(_bodies_open(session, "SESSION_RESUMED"))[-1]["states_verified"] >= 6
+    session.close()
+
+
+def test_portfolio_supervisor_stops_entries_on_every_engine_sharing_the_switch(
+    tmp_path: Path, market: tuple[pd.DataFrame, pd.DataFrame], config: DualQuantConfig
+) -> None:
+    bars, funding = market
+    switch = KillSwitch(PositionPolicy.KEEP_PROTECTIVE_STOPS)
+    sup = PortfolioSupervisor(config.risk_platform, switch, ("ENGINE_A_CRYPTO", "ENGINE_B_GOLD"))
+    clock = Clock(_close(bars, WARMUP - 1) + pd.Timedelta(seconds=6))
+    session = PaperSession(
+        _config(),
+        ReplaySource(bars, STEP, funding),
+        SPEC,
+        config.risk_a,
+        tmp_path / "j.jsonl",
+        clock=clock,
+        kill_switch=switch,
+        supervisor=sup,
+    )
+    _drive(session, clock, bars, WARMUP + 3)
+    view = sup.view()
+    assert view is not None and view.start_of_day_equity == Decimal("20") and switch.active == []
+    # the other engine reports a large loss: the platform trips, this engine stops entering
+    sup.update(EngineSnapshot("ENGINE_B_GOLD", Decimal("20"), Decimal("23"), Decimal(0), int(clock.at.value)))
+    _drive(session, clock, bars, WARMUP + 8, start=WARMUP + 3)
+    trips = list(_bodies_open(session, "KILL_SWITCH_TRIP"))
+    assert trips[0]["scope"] == "PLATFORM" and "daily loss" in trips[0]["reason"]
+    # engine B then went silent: its own scope trips too, and this journal records it
+    assert [(t["scope"], t["key"]) for t in trips[1:]] == [("ENGINE", "ENGINE_B_GOLD")]
+    assert {b["blocked"] for b in _bodies_open(session, "BARS")[-4:]} == {"KILL_SWITCH"}
+    session.close()

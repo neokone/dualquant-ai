@@ -64,7 +64,7 @@ Listener = Callable[[str, dict[str, Any]], None]  # ("KILL_SWITCH_TRIP" | "..._R
 class KillSwitch:
     def __init__(self, policy: PositionPolicy, listener: Listener | None = None) -> None:
         self.policy = policy
-        self._listener = listener
+        self._listeners: list[Listener] = [] if listener is None else [listener]
         self._lock = threading.Lock()
         self._active: dict[tuple[Scope, str], Trip] = {}
         self.history: list[Trip | Reset] = []
@@ -79,8 +79,7 @@ class KillSwitch:
             trip = Trip(scope, key, reason, at_ns)
             self._active[(scope, key)] = trip
             self.history.append(trip)
-        if self._listener is not None:
-            self._listener("KILL_SWITCH_TRIP", {**asdict(trip), "policy": self.policy})
+        self._notify("KILL_SWITCH_TRIP", {**asdict(trip), "policy": self.policy})
         return True
 
     def reset(self, scope: Scope, key: str, operator: str, reason: str, at_ns: int) -> None:
@@ -93,8 +92,18 @@ class KillSwitch:
             del self._active[(scope, key)]
             reset = Reset(scope, key, operator, reason, at_ns)
             self.history.append(reset)
-        if self._listener is not None:
-            self._listener("KILL_SWITCH_RESET", asdict(reset))
+        self._notify("KILL_SWITCH_RESET", asdict(reset))
+
+    def subscribe(self, listener: Listener) -> None:
+        """Add a listener: one switch can be shared by every engine session and the supervisor."""
+        with self._lock:
+            self._listeners.append(listener)
+
+    def _notify(self, kind: str, body: dict[str, Any]) -> None:
+        with self._lock:
+            listeners = list(self._listeners)
+        for listener in listeners:
+            listener(kind, dict(body))
 
     def blocking(self, context: Iterable[tuple[Scope, str]]) -> Trip | None:
         """The first active trip that covers this context (the platform covers everything)."""

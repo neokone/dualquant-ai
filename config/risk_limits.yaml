@@ -28,3 +28,14 @@ engine_b:
   reject_window_ns: 3600000000000
   heartbeat_timeout_ns: 600000000000
   kill_switch_positions: KEEP_PROTECTIVE_STOPS
+# Supervision de portefeuille (chemin tiède, document HFT §7.2) : sur l'ensemble des moteurs.
+# Un dépassement déclenche le kill switch PLATFORM (plus aucune nouvelle entrée nulle part).
+platform:
+  max_daily_loss: "0.05"
+  max_gross_notional_usd: "200"
+  max_gross_leverage: "5"
+  max_snapshot_age_ns: 600000000000
+  # horloge (§5) : écart maximal toléré entre l'horloge locale et celle de la venue ou la borne
+  # d'erreur du noyau ; un hôte de production avec PTP doit exiger une horloge disciplinée
+  max_clock_error_ns: 1000000000
+  require_kernel_sync: false

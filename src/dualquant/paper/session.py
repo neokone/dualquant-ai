@@ -49,7 +49,9 @@ from dualquant.engines.runner import EngineRunReport, EngineRunSpec, EngineSessi
 from dualquant.instruments.specs import InstrumentSpec
 from dualquant.paper.feed import BAR_COLUMNS, MarketSource
 from dualquant.paper.journal import Journal
+from dualquant.risk.clock_guard import ClockGuard
 from dualquant.risk.kill_switch import HeartbeatWatchdog, KillSwitch, PositionPolicy, Scope
+from dualquant.risk.portfolio import EngineSnapshot, PortfolioSupervisor
 from dualquant.simulation.costs import CostScenario
 from dualquant.strategies.catalog import CATALOG, signal_strategy_factory
 
@@ -115,6 +117,9 @@ class PaperSession:
         *,
         clock: Callable[[], pd.Timestamp],
         on_alert: Callable[[dict[str, Any]], None] | None = None,
+        kill_switch: KillSwitch | None = None,
+        supervisor: PortfolioSupervisor | None = None,
+        clock_guard: ClockGuard | None = None,
     ) -> None:
         config.check()
         if spec.engine_id is not config.engine_id:
@@ -134,7 +139,20 @@ class PaperSession:
         }
         self._ks_events: queue.SimpleQueue[tuple[str, dict[str, Any]]] = queue.SimpleQueue()
         self._replaying = False
-        self.kill_switch = KillSwitch(PositionPolicy(limits.kill_switch_positions), listener=self._ks_event)
+        policy = PositionPolicy(limits.kill_switch_positions)
+        if kill_switch is None:
+            kill_switch = KillSwitch(policy)
+        elif kill_switch.policy is not policy:
+            raise ConfigurationError(
+                "KILL_SWITCH_POLICY", f"shared switch policy {kill_switch.policy} != limits {policy}"
+            )
+        # a switch may be shared by every engine session and the portfolio supervisor
+        self.kill_switch = kill_switch
+        self.kill_switch.subscribe(self._ks_event)
+        self.supervisor = supervisor
+        if clock_guard is not None and clock_guard.switch is not self.kill_switch:
+            raise ConfigurationError("CLOCK_GUARD_SWITCH", "the clock guard must trip this session's switch")
+        self.clock_guard = clock_guard
         self.kill_context = (
             (Scope.ENGINE, str(config.engine_id)),
             (Scope.EXCHANGE, spec.venue),
@@ -144,6 +162,7 @@ class PaperSession:
             self.kill_switch, Scope.ENGINE, str(config.engine_id), limits.heartbeat_timeout_ns
         )
         self._pending_flatten: str | None = None
+        self._pending_cancel: str | None = None
         self.journal = Journal(journal_path)
         self._cooldown = 0
         self._consecutive_errors = 0
@@ -256,6 +275,8 @@ class PaperSession:
             elif kind == "BARS":
                 self.engine.strategy.entries_blocked = body["blocked"]
                 self.engine.strategy.flatten_requested = body.get("flatten")
+                if body.get("cancel_entries"):
+                    self.engine.strategy.cancel_open_entries(body["cancel_entries"])
                 self.engine.feed(_frame(body["rows"], {"synthetic": False, "source": self.source.name}))
                 self._cooldown = body["cooldown_after"]
                 self._last_row = body["rows"][-1]
@@ -330,8 +351,29 @@ class PaperSession:
                 kind, {k: str(v) if isinstance(v, Scope | PositionPolicy) else v for k, v in body.items()}
             )
             self._alert(kind, now, scope=str(body["scope"]), key=body["key"], reason=body["reason"])
-            if kind == "KILL_SWITCH_TRIP" and self.kill_switch.policy is PositionPolicy.FLATTEN:
-                self._pending_flatten = "KILL_SWITCH"
+            if kind == "KILL_SWITCH_TRIP" and self.kill_switch.blocking(self.kill_context) is not None:
+                # working entries are cancelled before the next bar is fed (journaled, so a
+                # replay cancels at the same point); stops stay unless the policy is FLATTEN
+                self._pending_cancel = "KILL_SWITCH"
+                if self.kill_switch.policy is PositionPolicy.FLATTEN:
+                    self._pending_flatten = "KILL_SWITCH"
+
+    def _supervise(self, state: dict[str, Any], close_px: float, now: pd.Timestamp) -> None:
+        """Publish this engine's snapshot to the portfolio supervisor and apply its verdict."""
+        if self.supervisor is None:
+            return
+        mult = self.engine.instrument.multiplier.as_decimal()
+        self.supervisor.update(
+            EngineSnapshot(
+                str(self.config.engine_id),
+                Decimal(state["equity"]),
+                self.engine.strategy.start_of_day_equity,
+                abs(Decimal(state["net_position"])) * Decimal(str(close_px)) * mult,
+                int(now.value),
+            )
+        )
+        self.supervisor.check(int(now.value))
+        self._drain_kill_switch(now)
 
     def reset_kill_switch(self, scope: Scope, key: str, operator: str, reason: str) -> None:
         """Human decision: clear one trip; the operator and the reason are journaled."""
@@ -488,6 +530,7 @@ class PaperSession:
         if self._cooldown > 0:
             self._cooldown -= 1
         flatten, self._pending_flatten = self._pending_flatten, None
+        cancel, self._pending_cancel = self._pending_cancel, None
         before = dict(self.engine.state()["decisions"])
         self.journal.append(
             "BARS",
@@ -495,6 +538,7 @@ class PaperSession:
                 "rows": _rows(bar),
                 "blocked": blocked,
                 "flatten": flatten,
+                "cancel_entries": cancel,
                 "lag_s": round(lag.total_seconds(), 3),
                 "processed_at": str(now),
                 "data_received_at": str(received),
@@ -504,6 +548,8 @@ class PaperSession:
         )
         self.engine.strategy.entries_blocked = blocked
         self.engine.strategy.flatten_requested = flatten
+        if cancel:
+            self.engine.strategy.cancel_open_entries(cancel)
         self.engine.feed(bar)
         decided = self.clock()
         self._last_row = _rows(bar)[0]
@@ -521,10 +567,11 @@ class PaperSession:
                 },
             },
         )
-        halt = self.engine.strategy.reject_halt
+        halt = self.engine.strategy.reject_halt or getattr(self.engine.strategy.signal, "halt_reason", None)
         if halt is not None:
             self.kill_switch.trip(Scope.STRATEGY, self.config.strategy, halt, int(decided.value))
             self._drain_kill_switch(decided)
+        self._supervise(state, close_px, decided)
         changed = {
             k: v - before.get(k, 0)
             for k, v in state["decisions"].items()
@@ -554,7 +601,9 @@ class PaperSession:
             return
         tick = float(self.spec.tick_size or 0)
         modelled = float(self.engine.spread)
-        skew_ms = int(now.value // 1_000_000) - venue_ms
+        # a streamed book was received earlier than ``now``: measure the skew at its receipt
+        received_ns = getattr(self.source, "last_received_ns", None) or int(now.value)
+        skew_ms = received_ns // 1_000_000 - venue_ms
         self.journal.append(
             "BOOK",
             {
@@ -563,6 +612,7 @@ class PaperSession:
                 "ask": ask,
                 "venue_ms": venue_ms,
                 "clock_skew_ms": skew_ms,
+                "book_age_ms": (int(now.value) - received_ns) // 1_000_000,
                 "spread": ask - bid,
                 "spread_ticks": (ask - bid) / tick if tick else None,
                 "modelled_spread": modelled,
@@ -570,6 +620,9 @@ class PaperSession:
         )
         if abs(skew_ms) > MAX_CLOCK_SKEW_MS:
             self._alert("CLOCK_SKEW", now, skew_ms=skew_ms)
+        if self.clock_guard is not None:
+            self.clock_guard.check_venue(received_ns, venue_ms * 1_000_000)
+            self._drain_kill_switch(now)
 
     # -- end ---------------------------------------------------------------------------------------
     def close(self) -> None:

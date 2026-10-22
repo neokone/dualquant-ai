@@ -42,6 +42,27 @@ Les ordres qui réduisent l'exposition restent autorisés après une limite de p
 
 Le watchdog est vérifié après les lectures de chaque cycle, et par un thread séparé dans `scripts/run_paper.py`, pour qu'une boucle bloquée déclenche aussi. Détails et mesures : `docs/architecture/HFT_ASSESSMENT.md`.
 
+Un déclenchement qui couvre le moteur annule aussi ses ordres d'entrée ouverts ou en vol (`CANCEL_REQUESTED:KILL_SWITCH`) ; les stops de protection restent en place. L'annulation est journalisée (`BARS.cancel_entries`) et rejouée à l'identique au redémarrage.
+
+Un seul kill switch est partagé par les sessions des moteurs, le superviseur de portefeuille, la garde horloge et la passerelle FIX (`docs/architecture/FIX_GATEWAY.md`).
+
+## Limites de plateforme (document HFT §7.2)
+
+Section `platform` de `config/risk_limits.yaml` (protégée, empreinte incluse). `PortfolioSupervisor` (`src/dualquant/risk/portfolio.py`) reçoit l'instantané de chaque moteur (equity, equity de début de journée, notionnel brut, horodatage) à chaque cycle et vérifie l'ensemble :
+
+| Déclencheur | Limite | Périmètre |
+|---|---|---|
+| Perte du jour cumulée des moteurs | `max_daily_loss` (5 %) | plateforme |
+| Notionnel brut cumulé | `max_gross_notional_usd` (200 USD, ≥ notionnel de chaque moteur) | plateforme |
+| Levier brut cumulé | `max_gross_leverage` (5) | plateforme |
+| Equity totale ≤ 0 | — | plateforme |
+| Instantané d'un moteur plus vieux que `max_snapshot_age_ns` (10 min) | — | moteur |
+| Instantané malformé (non fini, négatif) | — | moteur |
+
+## Garde horloge (document HFT §5)
+
+`ClockGuard` (`src/dualquant/risk/clock_guard.py`) déclenche la plateforme quand l'horloge locale n'est plus fiable : retard sur la venue au-delà de `max_clock_error_ns` (1 s), avance au-delà sur les 5 derniers carnets, borne d'erreur du noyau supérieure, ou noyau non discipliné si `require_kernel_sync` est vrai. L'écart à la venue est mesuré à la réception du carnet, latence réseau comprise.
+
 ## Limites franchies avec une position ouverte
 
 `RiskEngine.breach` est évalué à chaque barre par `DualQuantStrategy` : si la perte du jour ou le drawdown atteint sa limite alors qu'une position est ouverte, la position est fermée et ses ordres annulés. Le dépassement observé reste borné par l'exécution après la barre qui a franchi la limite (environ +0,3 point de drawdown dans les essais synthétiques).
