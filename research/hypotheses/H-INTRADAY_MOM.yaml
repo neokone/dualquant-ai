@@ -1,0 +1,16 @@
+hypothesis_id: H-INTRADAY_MOM
+mechanism: "Momentum intrajournalier : le rendement de la première heure UTC prédit celui de la dernière heure (apport de liquidité). Source : Shen, Urquhart et Wang (2022, Financial Review 57), version horaire en horloge calendaire, pas en horloge de volume."
+engines: [ENGINE_A_CRYPTO]
+instruments: [BTC_USDT.MEXC, ETH_USDT.MEXC]
+expected_regime: "séances volatiles et de fort volume"
+failure_regime: "faible volatilité : le gain d'une heure ne couvre pas les frais aller-retour"
+required_features: ["barre 00:00-01:00 UTC close"]
+historical_availability: "MEXC Futures 1 h, 2020-06-05 → 2026-10-22"
+baselines: [flat, buy_and_hold_h]
+null_model: "flat"
+parameter_ranges: {allow_short: [1, 1]}
+primary_metric: "net cumulé des segments mensuels de développement sous DEGRADED et STRESS ; DSR des rendements journaliers"
+rejection_criteria: ["net <= 0 ou <= meilleure baseline sous DEGRADED ou STRESS", "moins de 30 transactions", "net positif sur moins de la moitié des années", "DSR < 0,95"]
+max_trials: 24
+assumed_costs: "spec observée le 2026-10-22 (taker 0,04 %), scénarios BASE / DEGRADED / STRESS, funding adverse supposé avant 2025-04-30"
+status: OPEN

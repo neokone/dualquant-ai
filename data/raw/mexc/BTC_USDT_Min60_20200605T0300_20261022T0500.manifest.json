@@ -1,0 +1,49 @@
+{
+  "attrs": {
+    "interval": "Min60",
+    "provider": "MEXC",
+    "source": "https://contract.mexc.com/api/v1/contract/kline/BTC_USDT",
+    "symbol": "BTC_USDT",
+    "synthetic": false
+  },
+  "columns": [
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume",
+    "amount_quote",
+    "open_continuous"
+  ],
+  "content_hash": "c2a96958a642c442a391076b3d501a7e7006add39779cc0d1fb160af997272f2",
+  "file": "BTC_USDT_Min60_20200605T0300_20261022T0500.csv.gz",
+  "file_sha256": "20ccfc561252fbdef3b7d9cf1b3662dc722c0491df9148a9506117bca8cad4d8",
+  "first": "2020-06-05T03:00:00+00:00",
+  "index_name": "bar_open_time",
+  "interval": "Min60",
+  "last": "2026-10-22T05:00:00+00:00",
+  "name": "BTC_USDT_Min60_20200605T0300_20261022T0500",
+  "provider": "MEXC",
+  "quality_findings": [
+    {
+      "action": "flag experiment window; never forward-fill silently",
+      "check": "COVERAGE_GAP",
+      "count": 2,
+      "sample": [
+        "2021-10-16 04:00:00+00:00",
+        "2022-01-09 05:00:00+00:00"
+      ],
+      "severity": "WARNING"
+    },
+    {
+      "action": "keep and flag",
+      "check": "ZERO_VOLUME",
+      "count": 1,
+      "sample": [],
+      "severity": "INFO"
+    }
+  ],
+  "retrieved_at": "2026-10-22T07:07:11+00:00",
+  "rows": 55918,
+  "tool": "scripts/acquire_mexc.py"
+}

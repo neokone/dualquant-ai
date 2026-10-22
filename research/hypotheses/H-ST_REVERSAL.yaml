@@ -1,0 +1,16 @@
+hypothesis_id: H-ST_REVERSAL
+mechanism: "Retour à la moyenne de court terme : autocorrélation négative des rendements à 1-4 h, plus forte après les grands mouvements et après les baisses (sur-réaction, liquidations en cascade). Sources : De Nicola (2021, Ledger 6) ; Corbet et Katsiampa (2018) pour l'asymétrie."
+engines: [ENGINE_A_CRYPTO]
+instruments: [BTC_USDT.MEXC, ETH_USDT.MEXC]
+expected_regime: "chocs de liquidation puis rebond"
+failure_regime: "tendances fortes : le mouvement continue au lieu de revenir"
+required_features: ["rendement log sur 1 h ou 4 h", "écart-type des rendements horaires des 720 h précédentes"]
+historical_availability: "MEXC Futures 1 h, 2020-06-05 → 2026-10-22"
+baselines: [flat, buy_and_hold_h]
+null_model: "flat"
+parameter_ranges: {horizon: [1, 4], k: [2.0, 3.0], allow_short: [0, 1]}
+primary_metric: "net cumulé des segments mensuels de développement sous DEGRADED et STRESS ; DSR des rendements journaliers"
+rejection_criteria: ["net <= 0 ou <= meilleure baseline sous DEGRADED ou STRESS", "moins de 30 transactions", "net positif sur moins de la moitié des années", "DSR < 0,95"]
+max_trials: 96
+assumed_costs: "spec observée le 2026-10-22 (taker 0,04 %), scénarios BASE / DEGRADED / STRESS, funding adverse supposé avant 2025-04-30"
+status: OPEN

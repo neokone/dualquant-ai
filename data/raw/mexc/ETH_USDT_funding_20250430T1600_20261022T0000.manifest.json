@@ -1,0 +1,22 @@
+{
+  "attrs": {
+    "provider": "MEXC",
+    "symbol": "ETH_USDT",
+    "synthetic": false
+  },
+  "columns": [
+    "funding_rate",
+    "cycle_hours"
+  ],
+  "content_hash": "6ad489c500cd2367b452ec54afa00b9789699de8b3b4eddeb9af40d3e770c1b6",
+  "file": "ETH_USDT_funding_20250430T1600_20261022T0000.csv.gz",
+  "file_sha256": "92030a960dd0146fb9a0e6c5ddeaa4ac6bb3c4f77777e0e84888e01452a824dd",
+  "first": "2025-04-30T16:00:00+00:00",
+  "index_name": "settle_time",
+  "last": "2026-10-22T00:00:00+00:00",
+  "name": "ETH_USDT_funding_20250430T1600_20261022T0000",
+  "provider": "MEXC",
+  "retrieved_at": "2026-10-22T07:08:01+00:00",
+  "rows": 1619,
+  "tool": "scripts/acquire_mexc.py"
+}

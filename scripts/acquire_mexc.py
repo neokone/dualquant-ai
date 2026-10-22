@@ -4,7 +4,7 @@ Read-only public endpoints; no key is used or accepted. For each interval the sc
 from the last closed bar until the venue returns an empty window (MEXC keeps ~30 days of
 1-minute bars), checks quality, and writes ``data/raw/mexc/<name>.csv.gz`` + manifest.
 Funding history and the contract detail (with a short top-of-book spread sample) are frozen
-too. Usage: poetry run python -I scripts/acquire_mexc.py [--symbol BTC_USDT] [--intervals Min1,Min5]
+too. Usage: poetry run python -I scripts/acquire_mexc.py [--symbol BTC_USDT] [--intervals Min1,Min5] [--max-days 800]
 """
 
 from __future__ import annotations
@@ -30,11 +30,13 @@ from dualquant.data.snapshots import write_snapshot  # noqa: E402
 MAX_DAYS_BACK = 800
 
 
-def _walk_back(client: MexcPublicClient, symbol: str, interval: str, end_s: int) -> pd.DataFrame:
+def _walk_back(
+    client: MexcPublicClient, symbol: str, interval: str, end_s: int, max_days: int = MAX_DAYS_BACK
+) -> pd.DataFrame:
     step = INTERVAL_SECONDS[interval]
     window = MAX_BARS_PER_REQUEST * step
     chunks, stop = [], end_s
-    while end_s - stop < MAX_DAYS_BACK * 86_400:
+    while end_s - stop < max_days * 86_400:
         part = client.klines(symbol, interval, stop - window, stop)
         if part.empty:
             break
@@ -54,6 +56,7 @@ def main() -> int:
     parser.add_argument("--intervals", default="Min1,Min5")
     parser.add_argument("--out", type=Path, default=ROOT / "data/raw/mexc")
     parser.add_argument("--spread-samples", type=int, default=20)
+    parser.add_argument("--max-days", type=int, default=MAX_DAYS_BACK, help="history walked back, in days")
     args = parser.parse_args()
     client = MexcPublicClient()
     retrieved = datetime.now(UTC).replace(microsecond=0)
@@ -62,7 +65,7 @@ def main() -> int:
     for interval in args.intervals.split(","):
         step = INTERVAL_SECONDS[interval]
         end_s = int(time.time()) // step * step - step  # last bar is closed and settled
-        frame = _walk_back(client, args.symbol, interval, end_s)
+        frame = _walk_back(client, args.symbol, interval, end_s, args.max_days)
         quality = check_bars(frame, pd.Timedelta(seconds=step))
         critical = [f for f in quality.findings if f.severity is Severity.CRITICAL]
         if critical:

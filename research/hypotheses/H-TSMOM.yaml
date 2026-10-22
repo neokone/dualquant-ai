@@ -1,0 +1,16 @@
+hypothesis_id: H-TSMOM
+mechanism: "Momentum en série temporelle : le signe du rendement passé sur 1 à 4 semaines prédit le signe du rendement suivant (sous-réaction puis sur-réaction). Sources : Moskowitz, Ooi et Pedersen (2012, JFE 104) ; Liu et Tsyvinski (2021, RFS 34) pour les cryptos."
+engines: [ENGINE_A_CRYPTO]
+instruments: [BTC_USDT.MEXC, ETH_USDT.MEXC]
+expected_regime: "tendances de plusieurs semaines"
+failure_regime: "retournements rapides et marchés sans tendance ; l'effet publié repose en partie sur la pondération par la volatilité (Kim, Tse et Wald), absente ici car le notionnel est plafonné"
+required_features: ["clôture horaire de t et de t-168 h ou t-672 h"]
+historical_availability: "MEXC Futures 1 h, 2020-06-05 → 2026-10-22"
+baselines: [flat, buy_and_hold_h]
+null_model: "flat"
+parameter_ranges: {lookback: [168, 672], allow_short: [0, 1]}
+primary_metric: "net cumulé des segments mensuels de développement sous DEGRADED et STRESS ; DSR des rendements journaliers"
+rejection_criteria: ["net <= 0 ou <= meilleure baseline sous DEGRADED ou STRESS", "moins de 30 transactions", "net positif sur moins de la moitié des années", "DSR < 0,95"]
+max_trials: 96
+assumed_costs: "spec observée le 2026-10-22 (taker 0,04 %), scénarios BASE / DEGRADED / STRESS, funding adverse supposé avant 2025-04-30"
+status: OPEN

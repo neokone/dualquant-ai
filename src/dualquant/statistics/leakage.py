@@ -32,11 +32,21 @@ class LeakFinding:
     first_difference: int
 
 
+def _close_times(frame: pd.DataFrame) -> list[int]:
+    """Bar close times (ns) from an open-time index; zeros when the index carries no clock."""
+    index = frame.index
+    if not isinstance(index, pd.DatetimeIndex) or len(index) < 2:
+        return [0] * len(frame)
+    opens = index.as_unit("ns").asi8  # type: ignore[attr-defined]
+    step = int(np.median(np.diff(opens)))
+    return [int(t) + step for t in opens]
+
+
 def _outputs(model: Updatable, frame: pd.DataFrame) -> list[object]:
     cols = [frame[c].to_numpy(dtype=float) for c in ("open", "high", "low", "close")]
     return [
-        model.update(BarView(float(o), float(h), float(lo), float(c)))
-        for o, h, lo, c in zip(*cols, strict=True)
+        model.update(BarView(float(o), float(h), float(lo), float(c), ts))
+        for o, h, lo, c, ts in zip(*cols, _close_times(frame), strict=True)
     ]
 
 
