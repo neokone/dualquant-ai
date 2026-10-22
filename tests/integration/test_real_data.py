@@ -59,12 +59,20 @@ def test_named_real_datasets_load_with_complete_funding(name: str) -> None:
     assert ds.engine_id is EngineId.ENGINE_A_CRYPTO and ds.bars.attrs["synthetic"] is False
     assert ds.bars.index.is_monotonic_increasing and ds.bars.index.is_unique
     assert (ds.bars.index.to_series().diff().dropna() >= ds.freq).all()
+    assert ds.snapshot in ds.description
+    if not ds.funding:  # hourly history predates published funding: windows are checked instead
+        observed = ds.observed_funding
+        assert observed is not None and observed.index[0] > ds.bars.index[0]
+        assert ds.funding_between(ds.bars.index[0], ds.bars.index[0] + pd.Timedelta(days=30)) is None
+        start = observed.index[0].ceil("D")
+        window = ds.funding_between(start, start + pd.Timedelta(days=30))
+        assert window is not None and len(window) == 91  # 30 days of 8 h cycles, both ends included
+        return
     stamps = [t for t, _ in ds.funding]
     assert stamps == sorted(stamps) and len(stamps) >= (ds.bars.index[-1] - ds.bars.index[0]) // pd.Timedelta(
         "8h"
     )
     assert ds.bars.index[0].value <= stamps[0] and stamps[-1] <= (ds.bars.index[-1] + ds.freq).value
-    assert ds.snapshot in ds.description
 
 
 def test_unknown_dataset_is_refused() -> None:

@@ -218,7 +218,9 @@ class EngineSession:
         self.carry = _carry_module(spec, self.instrument, self.value_multiplier, self.mult.carry, run.funding)
         self.spread = spec.typical_spread_ticks * spec.tick_size * self.mult.spread
         self.latency_ns = int(run.base_latency_ns * self.mult.latency)
-        self.bar_type = BarType.from_str(f"{self.instrument.id}-{self.minutes}-MINUTE-MID-INTERNAL")
+        # Nautilus refuses minute steps of 60 or more: whole hours are spelled in hours
+        step = f"{self.minutes // 60}-HOUR" if self.minutes % 60 == 0 else f"{self.minutes}-MINUTE"
+        self.bar_type = BarType.from_str(f"{self.instrument.id}-{step}-MID-INTERNAL")
         self.strategy = run.strategy_factory(self.instrument.id, self.bar_type)
         if not isinstance(self.strategy, MarginGateMixin):
             raise ConfigurationError("STRATEGY_UNGUARDED", "strategies must submit through MarginGateMixin")

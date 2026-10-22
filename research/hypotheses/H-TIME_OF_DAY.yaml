@@ -1,0 +1,16 @@
+hypothesis_id: H-TIME_OF_DAY
+mechanism: "Saisonnalité horaire : achat 21:00-23:00 UTC (règle in-sample publiée par Quantpedia). Test de falsification : Baur, Cahill, Godfrey et Liu ne trouvent aucun effet horaire persistant."
+engines: [ENGINE_A_CRYPTO]
+instruments: [BTC_USDT.MEXC, ETH_USDT.MEXC]
+expected_regime: "aucun en particulier"
+failure_regime: "effet inexistant ou disparu après publication ; frais d'un aller-retour quotidien"
+required_features: ["heure UTC de clôture de la barre"]
+historical_availability: "MEXC Futures 1 h, 2020-06-05 → 2026-10-22"
+baselines: [flat, buy_and_hold_h]
+null_model: "flat"
+parameter_ranges: {enter_hour: [21, 21], exit_hour: [23, 23]}
+primary_metric: "net cumulé des segments mensuels de développement sous DEGRADED et STRESS ; DSR des rendements journaliers"
+rejection_criteria: ["net <= 0 ou <= meilleure baseline sous DEGRADED ou STRESS", "moins de 30 transactions", "net positif sur moins de la moitié des années", "DSR < 0,95"]
+max_trials: 24
+assumed_costs: "spec observée le 2026-10-22 (taker 0,04 %), scénarios BASE / DEGRADED / STRESS, funding adverse supposé avant 2025-04-30"
+status: OPEN

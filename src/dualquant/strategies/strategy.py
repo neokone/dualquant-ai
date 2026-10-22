@@ -114,7 +114,7 @@ class DualQuantStrategy(MarginGateMixin, Strategy):  # type: ignore[misc]
     # -- events ------------------------------------------------------------------------------
     def on_bar(self, bar: Bar) -> None:
         assert self.instrument is not None
-        view = BarView(float(bar.open), float(bar.high), float(bar.low), float(bar.close))
+        view = BarView(float(bar.open), float(bar.high), float(bar.low), float(bar.close), bar.ts_event)
         self.atr.update(view.high, view.low, view.close)
         target = self.signal.update(view)
         if bar.ts_event < self.config.trade_start_ns:

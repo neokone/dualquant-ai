@@ -1,0 +1,48 @@
+# Moteur A. Valeurs OBSERVÉES le 2026-10-22 via l'API publique MEXC Futures (contract/detail),
+# figées dans data/raw/mexc/ETH_USDT_contract_detail_20261022.json. Elles sont appliquées aux
+# données antérieures à cette date : le runner le signale (SPEC_APPLIED_RETROACTIVELY).
+spec_version: "1.0.0-observed"
+effective_date: 2026-10-22
+source: "OBSERVED: MEXC contract/detail ETH_USDT, 2026-10-22 (data/raw/mexc/ETH_USDT_contract_detail_20261022.json)"
+engine_id: ENGINE_A_CRYPTO
+kind: CRYPTO_PERPETUAL
+venue: MEXC
+symbol: ETH_USDT
+base_currency: ETH
+quote_currency: USDT
+settlement_currency: USDT
+quantity_unit: contract
+tick_size: "0.01"
+contract_size: "0.01"
+quantity_step: "1"
+min_quantity: "1"
+max_quantity: "70000"
+maker_fee: "0.0001"
+taker_fee: "0.0004"
+margin_init: "0.05"
+margin_maint: "0.001"
+carry_interval_hours: 8
+carry_anchor_hour_utc: 0
+carry_rate_long: "0.000029"
+carry_rate_short: "-0.000029"
+typical_spread_ticks: "1"
+provenance:
+  tick_size: OBSERVED
+  contract_size: OBSERVED
+  quantity_step: OBSERVED
+  min_quantity: OBSERVED
+  max_quantity: OBSERVED
+  maker_fee: OBSERVED
+  taker_fee: OBSERVED
+  margin_init: ASSUMPTION
+  margin_maint: OBSERVED
+  carry_interval_hours: OBSERVED
+  carry_rate_long: ESTIMATED
+  carry_rate_short: ESTIMATED
+  typical_spread_ticks: ESTIMATED
+notes: >-
+  margin_init 5 % = levier choisi 20x (minimum observé 0,2 %, levier max 500x) ; margin_maint observée au
+  premier palier de risque. Funding constant = moyenne des 1619 taux observés (2025-04-30 → 2026-10-22) ;
+  les runs sur données réelles utilisent la série observée elle-même. Spread : 20 échantillons du carnet
+  le 2026-10-22 (médiane 1 tick, max 10), pas un historique ; maker 0,01 % et taker 0,04 % sont les frais
+  publics de base, pas ceux d'un compte particulier.

@@ -23,8 +23,23 @@ L'historique 1 minute disparaît après environ 30 jours. Chaque acquisition est
 | `BTC_USDT_Min5_20251021T1905_20261016T2340` | 103 736 | 2025-10-21 19:05 → 2026-10-16 23:40 | 22 barres à volume nul (INFO) |
 | `BTC_USDT_funding_20250425T1600_20261016T1600` | 1 618 | 2025-04-25 16:00 → 2026-10-16 16:00 | cycles de 8 h uniquement |
 | `BTC_USDT_contract_detail_20261016.json` | — | réponse brute + échantillon de spread | — |
+| `BTC_USDT_Min60_20200605T0300_20261022T0500` | 55 918 | 2020-06-05 03:00 → 2026-10-22 05:00 | 2 trous de couverture (2021-10-16, 2022-01-09, WARNING), 1 barre à volume nul |
+| `ETH_USDT_Min60_20200605T0300_20261022T0500` | 55 918 | 2020-06-05 03:00 → 2026-10-22 05:00 | mêmes 2 trous, 2 barres à volume nul |
+| `BTC_USDT_funding_20250430T1600_20261022T0000`, `ETH_USDT_funding_20250430T1600_20261022T0000` | 1 619 chacun | 2025-04-30 16:00 → 2026-10-22 00:00 | cycles de 8 h uniquement |
+| `BTC_USDT_contract_detail_20261022.json`, `ETH_USDT_contract_detail_20261022.json` | — | réponse brute + spread | — |
 
 Reproduire ou prolonger : `poetry run python -I scripts/acquire_mexc.py`. Une nouvelle acquisition crée de nouveaux instantanés, et les anciens restent intacts.
+
+## Changement de frais du 2026-10-22
+
+Le relevé du 2026-10-22 donne taker 0,04 % et maker 0,01 % pour BTC_USDT et ETH_USDT, contre 0,02 % et
+0 % le 2026-10-16. La spec BTC passe en 1.1.0 et la spec ETH est créée (1.0.0), toutes deux avec ces
+frais. Les rapports des Phases 5 à 7 restent calculés avec les frais du 2026-10-16 : comme aucune
+stratégie n'y passait avec des frais plus bas, des frais plus hauts ne changent aucun verdict.
+
+L'historique horaire remonte à 2020-06 (`--max-days 2400`), mais le funding publié ne couvre que
+les 18 derniers mois environ. La R&D horaire suppose donc un funding adverse avant le 2025-04-30
+(`docs/research/RND_HOURLY.md`).
 
 ## Limites déclarées
 

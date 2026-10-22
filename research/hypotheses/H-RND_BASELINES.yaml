@@ -1,0 +1,16 @@
+hypothesis_id: H-RND_BASELINES
+mechanism: "Références des recherches horaires : à plat (modèle nul) et achat passif re-entré après stop, mêmes segments mensuels que les candidats."
+engines: [ENGINE_A_CRYPTO]
+instruments: [BTC_USDT.MEXC, ETH_USDT.MEXC]
+expected_regime: "aucun (référence)"
+failure_regime: "aucun (référence)"
+required_features: ["barres horaires closes"]
+historical_availability: "MEXC Futures 1 h, 2020-06-05 → 2026-10-22 (instantanés data/raw/mexc), funding observé seulement depuis 2025-04-30"
+baselines: [flat, buy_and_hold_h]
+null_model: "flat"
+parameter_ranges: {}
+primary_metric: "net cumulé des segments sous DEGRADED et STRESS"
+rejection_criteria: ["référence : jamais acceptée ni rejetée"]
+max_trials: 48
+assumed_costs: "spec observée le 2026-10-22 (taker 0,04 %), funding adverse supposé 0,01 %/8 h payé par toute position avant 2025-04-30, observé ensuite"
+status: OPEN
