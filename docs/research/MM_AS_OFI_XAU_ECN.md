@@ -224,6 +224,13 @@ position est soldée. Sans transactions réelles, seules les traversées remplis
 1. Or : une source de ticks XAU/USD légale (accord écrit Dukascopy, ou flux d'un courtier ou
    fournisseur de liquidité ECN), idéalement avec les transactions ; un compte chez ce
    fournisseur pour la session FIX ; un hébergement à LD4 pour mesurer la latence.
+   Voie ouverte le 2026-10-23 : un compte démo MetaTrader 5 (par exemple Tickmill, qui ne
+   donne pas de FIX en démo : FIX réservé aux comptes d'au moins 500 000, « We do not offer a
+   demo version », FAQ Tickmill consultée le 2026-10-23). `scripts/export_mt5_ticks.py`
+   exporte les ticks XAU/USD du terminal (Windows, compte démo exigé, lecture seule) et
+   `scripts/run_xau_ecn.py --mt5 DIR` les rejoue avec le spread réel du courtier. Les ticks
+   MT5 n'ont pas de tailles : l'OFI ne voit que les mouvements de prix. Une hypothèse sera
+   pré-enregistrée avant le premier rejeu de vraies données.
 2. Crypto : un serveur AWS ap-northeast-1 (Tokyo) pour enregistrer en continu les carnets MEXC
    Spot et Futures pendant des semaines (6 h ne suffisent pas pour une validation positive) et
    pour mesurer la vraie latence d'ordre.
@@ -238,5 +245,7 @@ poetry run python -I scripts/reserve_mm_as_ofi.py --hypothesis H-MM_SPOT_MEXC --
 <venv hftbacktest>/bin/python -I research/hft/run_mm_as_ofi.py --spot 20261023
 <venv hftbacktest>/bin/python -I research/hft/run_mm_as_ofi.py          # futures
 poetry run python -I scripts/run_xau_ecn.py --hours 6                   # Or, synthétique
+python export_mt5_ticks.py --days 30                  # Or, sur le PC Windows du terminal MT5 démo
+poetry run python -I scripts/run_xau_ecn.py --mt5 xau_mt5/<courtier>_<serveur>
 (cd native/dq_core && cargo run --release --example bench)
 ```
