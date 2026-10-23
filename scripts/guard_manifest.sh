@@ -11,6 +11,8 @@ cd "$(dirname "$0")/.."
     src/dualquant/risk/risk_engine.py \
     src/dualquant/risk/native.py \
     native/dq_core/src/risk.rs \
+    native/dq_core/src/mm.rs \
+    src/dualquant/risk/mm_guard.py \
     src/dualquant/engines/order_gate.py \
     src/dualquant/research/registry.py \
     src/dualquant/research/ablation.py \

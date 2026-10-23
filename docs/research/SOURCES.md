@@ -53,3 +53,16 @@ d'éligibilité de Binance) : elle n'est pas utilisée, et aucun contournement n
 | Hummingbot `hummingbot/strategy/avellaneda_market_making/` (master, raw.githubusercontent.com) et https://hummingbot.org/strategies/v1-strategies/avellaneda-market-making/ | code open source | paramètres γ, α, κ, cible d'inventaire |
 | Nautilus Trader 1.231.0, `nautilus_trader/examples/strategies/` (`orderbook_imbalance.py`, `market_maker.py`, `volatility_market_maker.py`, `grid_market_maker.py`) | code open source (paquet installé) | implémentations de référence |
 | Tardis.dev, https://docs.tardis.dev/historical-data-details/ (mexc-futures, okex-swap, bitget-futures) | fournisseur de données | jours gratuits, emplacement des serveurs (AWS ap-northeast-1) |
+
+## Market making et moteur Or (consultées le 2026-10-23 ; détail dans `docs/research/MM_AS_OFI_XAU_ECN.md`)
+
+| Source | Type | Usage |
+|---|---|---|
+| Cont, Kukanov, Stoikov (2014), DOI 10.1093/jjfinec/nbt003 | article à comité | OFI de protection des cotations (H-MM_AS_OFI, H-MM_SPOT_MEXC) |
+| Guéant, Lehalle, Fernandez-Tapia (2013), DOI 10.1007/s11579-012-0087-0 | article à comité | forme fermée GLFT |
+| Lee, Ready (1991), « Inferring Trade Direction from Intraday Data », *J. Finance* 46(2), DOI 10.1111/j.1540-6261.1991.tb02683.x | article à comité | sens des transactions MEXC Spot (règle des cotations et du tick) |
+| MEXC Spot API v3, `/api/v3/exchangeInfo` et `/api/v3/depth` | officiel | frais maker 0 % / taker 0,05 %, tick 0,01, instantanés du carnet |
+| MEXC, https://github.com/mexcdevelop/websocket-proto (Apache 2.0) | officiel, code | schémas protobuf du WebSocket spot (diffs agrégés, transactions) |
+| Dukascopy, conditions d'utilisation (sections 2 à 4) | officiel | interdiction des robots et de la constitution de bases : aucune donnée téléchargée |
+| Coreware llfix, édition open source (MIT) | code open source | moteur FIX C++ envisagé, non intégré |
+| OnixS FIX Engine | commercial | non retenu (licence) |

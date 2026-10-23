@@ -1,9 +1,11 @@
-//! Latency of the level-1 risk check and of one ring push + pop, in this process.
+//! Latency of the level-1 risk check, the market-making inventory guard and one ring push +
+//! pop, in this process.
 //! Run: cargo run --release --example bench
 
 use std::hint::black_box;
 use std::time::Instant;
 
+use dq_core::mm::{mm_check, MmLimits, MmState, MM_BUY};
 use dq_core::risk::{Account, Limits, Order, RiskCore, SCALE, SIDE_BUY};
 use dq_core::spsc::{Ring, Role};
 
@@ -63,6 +65,57 @@ fn main() {
     }
     let (p50, p99, p999) = percentiles(samples);
     println!("risk check: mean {per:.1} ns over {N}; single-call p50 {p50} ns p99 {p99} ns p99.9 {p999} ns (timer included)");
+
+    let mm_limits = MmLimits {
+        max_order_qty: s,
+        max_inventory: 10 * s,
+        max_notional: 1_000_000 * s,
+        collar_bps: 50,
+        max_orders_per_window: i64::MAX,
+        window_ns: 1_000_000_000,
+        kill_inventory: 12 * s,
+        kill_drawdown: 50 * s,
+    };
+    let mut samples = Vec::with_capacity(100_000);
+    let start = Instant::now();
+    for i in 0..N {
+        // a fresh state each call: the guard charges open quantity on acceptance
+        let mut st = MmState {
+            mid: 60_000 * s,
+            equity: 1_000 * s,
+            peak_equity: 1_000 * s,
+            ..Default::default()
+        };
+        black_box(mm_check(
+            &mm_limits,
+            black_box(&mut st),
+            MM_BUY,
+            60_000 * s,
+            s,
+            i as i64,
+        ));
+    }
+    let per = start.elapsed().as_nanos() as f64 / N as f64;
+    for i in 0..100_000 {
+        let mut st = MmState {
+            mid: 60_000 * s,
+            equity: 1_000 * s,
+            peak_equity: 1_000 * s,
+            ..Default::default()
+        };
+        let t = Instant::now();
+        black_box(mm_check(
+            &mm_limits,
+            black_box(&mut st),
+            MM_BUY,
+            60_000 * s,
+            s,
+            i as i64,
+        ));
+        samples.push(t.elapsed().as_nanos() as u64);
+    }
+    let (p50, p99, p999) = percentiles(samples);
+    println!("mm inventory guard: mean {per:.1} ns over {N}; single-call p50 {p50} ns p99 {p99} ns p99.9 {p999} ns (timer included)");
 
     let path = std::env::temp_dir().join(format!("dq_bench_{}", std::process::id()));
     Ring::create(&path, 1024, 64).unwrap();

@@ -1,0 +1,94 @@
+{
+  "session": "20261023",
+  "source": "MEXC Spot public WebSocket (aggre.depth / aggre.deals, 10 ms) + REST depth",
+  "files": {
+    "frames.bin": {
+      "sha256": "ade5ea46769bc7274e25f4afb7b3d8e94ade9797a14135c49f3e4f7c815c9997",
+      "bytes": 806697311
+    },
+    "snapshots.jsonl": {
+      "sha256": "bbc42b6b85ece588b4332ea4a27d5b3b2cce6cba2413d8a6b17c3f1834789283",
+      "bytes": 7499920
+    }
+  },
+  "feeds": {
+    "recorded": null,
+    "colo": 2500
+  },
+  "windows": [
+    {
+      "name": "dev",
+      "start_ns": 1792729877449776799,
+      "end_ns": 1792740671334503339
+    },
+    {
+      "name": "test",
+      "start_ns": 1792740671334503339,
+      "end_ns": 1792751465219229881
+    }
+  ],
+  "rebuild": {
+    "BTCUSDT": {
+      "diffs": 1446524,
+      "applied": 1446504,
+      "stale": 0,
+      "gaps": 2,
+      "unsynced_diffs": 20,
+      "resyncs": 3,
+      "verified": 33,
+      "mismatched": 0,
+      "deep_mismatched": 32,
+      "crossed": 0,
+      "deals": 67759,
+      "depth_rows": 15444068,
+      "trade_rows": 67731,
+      "trades_at_ask": 29823,
+      "trades_at_bid": 28746,
+      "trades_inside": 9162,
+      "trade_type_agrees": 36368,
+      "first_recv_ns": 1792729867449776799,
+      "last_recv_ns": 1792751465219229880,
+      "mismatch_examples": []
+    },
+    "ETHUSDT": {
+      "diffs": 698556,
+      "applied": 698507,
+      "stale": 0,
+      "gaps": 2,
+      "unsynced_diffs": 49,
+      "resyncs": 3,
+      "verified": 33,
+      "mismatched": 0,
+      "deep_mismatched": 30,
+      "crossed": 0,
+      "deals": 48838,
+      "depth_rows": 9421686,
+      "trade_rows": 48836,
+      "trades_at_ask": 17633,
+      "trades_at_bid": 17363,
+      "trades_inside": 13840,
+      "trade_type_agrees": 25836,
+      "first_recv_ns": 1792729867449789520,
+      "last_recv_ns": 1792751465196321580,
+      "mismatch_examples": []
+    }
+  },
+  "outputs": {
+    "BTCUSDT_dev_0_colo.npz": "f8b15801a4400214bc449dfabbfdc3fdcd8f4245fc989c62e86c92ea7c1eb1af",
+    "BTCUSDT_dev_0_recorded.npz": "a755a0b80ccba26a77b7faf0348e31e42de0d7d3cdf9b876f5313c4487381e04",
+    "BTCUSDT_dev_1_colo.npz": "90236cabd93000a441d0ef3a272adef98b2abbe0ffa9b15366c9ff4e2bd495e7",
+    "BTCUSDT_dev_1_recorded.npz": "23a7b4e7926a12463149804a3055a5dee0c7b7da67daf3b538f57d134f33d04f",
+    "BTCUSDT_test_0_colo.npz": "56a9f65c6361216008a1725ed579ab7febb6e055186ca9b5a184f1a19da975cf",
+    "BTCUSDT_test_0_recorded.npz": "db8d55af2733964810922a44e7ed4e03c2db6a56c036f77aa577d5eea40a091a",
+    "BTCUSDT_test_1_colo.npz": "d747a4ba311c003b73f711210211963c0218168b7bdc2e6116098a1b94472089",
+    "BTCUSDT_test_1_recorded.npz": "78f160a70943c5ad5c38e4bf3a1018a45b83662579108623dbc92e9ed8c46af5",
+    "ETHUSDT_dev_0_colo.npz": "4d012ccf7c88d87f5aed09b60565c63b9972948bb28cb42ba095c775069e76a3",
+    "ETHUSDT_dev_0_recorded.npz": "8d620ddba03d0a7be3f44be6a9def1fe94de53fcc39e2e793a9dd12c60368b70",
+    "ETHUSDT_dev_1_colo.npz": "ce38aeb18361330b32a7828ee5621f2dce865cdb369b4a2b361db9af4774ecd3",
+    "ETHUSDT_dev_1_recorded.npz": "1ada025c04ce34293ebfb1e84157c2c989892f12562ec8c928e65de1ef815491",
+    "ETHUSDT_test_0_colo.npz": "cd448efe759b4e116ae055c9389846f61801d1219d9d46aa6090600b3258c146",
+    "ETHUSDT_test_0_recorded.npz": "1b09c476d9ff1a2d334005aa342a1d0e025127a170205c77de5e35213be7566b",
+    "ETHUSDT_test_1_colo.npz": "2359835ce1015de72e03e465c54c34aba986ba7c5ed843f620673d8d0833fe47",
+    "ETHUSDT_test_1_recorded.npz": "0512f8ebf1827e55ad35f7b27e8292e9f69ad32fdc0e34734d16e55c89e121c4"
+  }
+}

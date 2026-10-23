@@ -62,6 +62,7 @@ class Tag:
     SIDE = 54
     ORDER_QTY = 38
     ORD_TYPE = 40
+    EXEC_INST = 18
     PRICE = 44
     TIME_IN_FORCE = 59
     TRANSACT_TIME = 60

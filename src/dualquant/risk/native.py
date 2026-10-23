@@ -1,4 +1,5 @@
-"""Python binding of the Rust hot path (``native/dq_core``): level-1 risk check and SPSC ring.
+"""Python binding of the Rust hot path (``native/dq_core``): level-1 risk check, market-making
+inventory guard (``dualquant.risk.mm_guard``) and SPSC ring.
 
 The library is built with ``cargo build --release --manifest-path native/dq_core/Cargo.toml``
 and loaded through ctypes (C ABI, no Python headers needed). ``DQ_NATIVE_LIB`` overrides its
@@ -29,7 +30,7 @@ from dualquant.common.results import Outcome, Result
 from dualquant.config.models import RiskLimits
 from dualquant.risk.risk_engine import AccountState, OrderIntent, RiskApproval, RiskEngine, RiskReason
 
-ABI_VERSION = 1
+ABI_VERSION = 2
 SCALE = 10**8
 _QUANTUM = Decimal(1).scaleb(-8)
 _I64_MAX = 2**63 - 1
@@ -160,6 +161,11 @@ def load(path: Path | None = None) -> ctypes.CDLL:
     lib.dq_ring_push.restype = ctypes.c_int32
     lib.dq_ring_pop.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_size_t]
     lib.dq_ring_pop.restype = ctypes.c_int64
+    i64 = ctypes.c_int64
+    lib.dq_mm_guard.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+    lib.dq_mm_guard.restype = ctypes.c_uint32
+    lib.dq_mm_check.argtypes = [ctypes.c_void_p, ctypes.c_void_p, i64, i64, i64, i64]
+    lib.dq_mm_check.restype = ctypes.c_uint32
     if path is None:
         _lib = lib
     return lib

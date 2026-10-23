@@ -1,0 +1,4771 @@
+{
+ "hypothesis": "H-MM_SPOT_MEXC",
+ "session": "20261023",
+ "BTCUSDT": {
+  "instrument": {
+   "name": "BTCUSDT",
+   "tick": 0.01,
+   "lot": 1e-06,
+   "contract": 1.0,
+   "order_lots": 0.0001,
+   "max_inventory_lots": 10,
+   "kill_inventory_lots": 12,
+   "kill_drawdown": 30.0,
+   "taker_fee": 0.0005,
+   "requote_tolerance": 0.25
+  },
+  "calibration": {
+   "A": 0.14057036014048171,
+   "k": 0.007433198963668575,
+   "sigma": 54.037489870422014,
+   "ofi_slope": 1.9744009496888821,
+   "seconds": 10791.41
+  },
+  "grid": [
+   {
+    "gamma": 0.01,
+    "ofi_weight": 0.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": -0.030385,
+      "fees": 0.0,
+      "fills": 44,
+      "maker_value": 359.62,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 297.6023,
+      "markout_1s_ticks": -472.7727,
+      "markout_10s_ticks": -597.4886,
+      "markout_60s_ticks": -946.5227,
+      "spread_pnl": 0.013095,
+      "sharpe_per_minute": -0.0898,
+      "sharpe_annualised": -65.1
+     },
+     "BTCUSDT_dev_1": {
+      "net": -0.00793,
+      "fees": 0.0,
+      "fills": 26,
+      "maker_value": 212.73,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 295.2308,
+      "markout_1s_ticks": -371.25,
+      "markout_10s_ticks": -318.7115,
+      "markout_60s_ticks": -352.9038,
+      "spread_pnl": 0.007676,
+      "sharpe_per_minute": -0.0645,
+      "sharpe_annualised": -46.75
+     }
+    },
+    "dev_net": -0.038315
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 0.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": -0.030586,
+      "fees": 0.0,
+      "fills": 44,
+      "maker_value": 359.62,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 293.0341,
+      "markout_1s_ticks": -477.3409,
+      "markout_10s_ticks": -602.0568,
+      "markout_60s_ticks": -951.0909,
+      "spread_pnl": 0.012894,
+      "sharpe_per_minute": -0.0899,
+      "sharpe_annualised": -65.16
+     },
+     "BTCUSDT_dev_1": {
+      "net": -0.00793,
+      "fees": 0.0,
+      "fills": 26,
+      "maker_value": 212.73,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 295.2308,
+      "markout_1s_ticks": -371.25,
+      "markout_10s_ticks": -318.7115,
+      "markout_60s_ticks": -352.9038,
+      "spread_pnl": 0.007676,
+      "sharpe_per_minute": -0.0645,
+      "sharpe_annualised": -46.75
+     }
+    },
+    "dev_net": -0.038516
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 1.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": -0.028715,
+      "fees": 0.0,
+      "fills": 40,
+      "maker_value": 326.92,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 310.4125,
+      "markout_1s_ticks": -484.4375,
+      "markout_10s_ticks": -616.1875,
+      "markout_60s_ticks": -999.425,
+      "spread_pnl": 0.012417,
+      "sharpe_per_minute": -0.086,
+      "sharpe_annualised": -62.37
+     },
+     "BTCUSDT_dev_1": {
+      "net": -0.00737,
+      "fees": 0.0,
+      "fills": 24,
+      "maker_value": 196.35,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 319.5833,
+      "markout_1s_ticks": -372.0625,
+      "markout_10s_ticks": -380.0208,
+      "markout_60s_ticks": -376.0625,
+      "spread_pnl": 0.00767,
+      "sharpe_per_minute": -0.0621,
+      "sharpe_annualised": -44.99
+     }
+    },
+    "dev_net": -0.036085
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 1.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": -0.029146,
+      "fees": 0.0,
+      "fills": 40,
+      "maker_value": 326.92,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 299.6375,
+      "markout_1s_ticks": -495.2125,
+      "markout_10s_ticks": -626.9625,
+      "markout_60s_ticks": -1010.2,
+      "spread_pnl": 0.011986,
+      "sharpe_per_minute": -0.0865,
+      "sharpe_annualised": -62.72
+     },
+     "BTCUSDT_dev_1": {
+      "net": -0.00737,
+      "fees": 0.0,
+      "fills": 24,
+      "maker_value": 196.35,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 319.5833,
+      "markout_1s_ticks": -372.0625,
+      "markout_10s_ticks": -380.0208,
+      "markout_60s_ticks": -376.0625,
+      "spread_pnl": 0.00767,
+      "sharpe_per_minute": -0.0621,
+      "sharpe_annualised": -44.99
+     }
+    },
+    "dev_net": -0.036516
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 3.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": -0.022531,
+      "fees": 0.0,
+      "fills": 36,
+      "maker_value": 294.24,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 316.3472,
+      "markout_1s_ticks": -444.9722,
+      "markout_10s_ticks": -542.8889,
+      "markout_60s_ticks": -955.2778,
+      "spread_pnl": 0.011389,
+      "sharpe_per_minute": -0.075,
+      "sharpe_annualised": -54.36
+     },
+     "BTCUSDT_dev_1": {
+      "net": -0.008293,
+      "fees": 0.0,
+      "fills": 26,
+      "maker_value": 212.72,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 283.4808,
+      "markout_1s_ticks": -365.9038,
+      "markout_10s_ticks": -365.1154,
+      "markout_60s_ticks": -344.5,
+      "spread_pnl": 0.007371,
+      "sharpe_per_minute": -0.0645,
+      "sharpe_annualised": -46.75
+     }
+    },
+    "dev_net": -0.030824
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 3.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": -0.022844,
+      "fees": 0.0,
+      "fills": 36,
+      "maker_value": 294.24,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 307.6528,
+      "markout_1s_ticks": -453.6667,
+      "markout_10s_ticks": -551.5833,
+      "markout_60s_ticks": -963.9722,
+      "spread_pnl": 0.011076,
+      "sharpe_per_minute": -0.0753,
+      "sharpe_annualised": -54.56
+     },
+     "BTCUSDT_dev_1": {
+      "net": -0.008293,
+      "fees": 0.0,
+      "fills": 26,
+      "maker_value": 212.72,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 283.4808,
+      "markout_1s_ticks": -365.9038,
+      "markout_10s_ticks": -365.1154,
+      "markout_60s_ticks": -344.5,
+      "spread_pnl": 0.007371,
+      "sharpe_per_minute": -0.0645,
+      "sharpe_annualised": -46.75
+     }
+    },
+    "dev_net": -0.031137
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 0.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": -0.00364,
+      "fees": 0.0,
+      "fills": 4,
+      "maker_value": 32.71,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 638.0,
+      "markout_1s_ticks": -736.875,
+      "markout_10s_ticks": 50.0,
+      "markout_60s_ticks": -936.75,
+      "spread_pnl": 0.002552,
+      "sharpe_per_minute": -0.0335,
+      "sharpe_annualised": -24.27
+     },
+     "BTCUSDT_dev_1": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": -0.00364
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 0.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": -0.00364,
+      "fees": 0.0,
+      "fills": 4,
+      "maker_value": 32.71,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 638.0,
+      "markout_1s_ticks": -736.875,
+      "markout_10s_ticks": 50.0,
+      "markout_60s_ticks": -936.75,
+      "spread_pnl": 0.002552,
+      "sharpe_per_minute": -0.0335,
+      "sharpe_annualised": -24.27
+     },
+     "BTCUSDT_dev_1": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": -0.00364
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 1.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": -0.002865,
+      "fees": 0.0,
+      "fills": 2,
+      "maker_value": 16.33,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 420.0,
+      "markout_1s_ticks": -1490.5,
+      "markout_10s_ticks": 487.5,
+      "markout_60s_ticks": -1487.0,
+      "spread_pnl": 0.00084,
+      "sharpe_per_minute": -0.0258,
+      "sharpe_annualised": -18.73
+     },
+     "BTCUSDT_dev_1": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": -0.002865
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 1.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": -0.002865,
+      "fees": 0.0,
+      "fills": 2,
+      "maker_value": 16.33,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 420.0,
+      "markout_1s_ticks": -1490.5,
+      "markout_10s_ticks": 487.5,
+      "markout_60s_ticks": -1487.0,
+      "spread_pnl": 0.00084,
+      "sharpe_per_minute": -0.0258,
+      "sharpe_annualised": -18.73
+     },
+     "BTCUSDT_dev_1": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": -0.002865
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 3.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": -0.003614,
+      "fees": 0.0,
+      "fills": 4,
+      "maker_value": 32.71,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 644.5,
+      "markout_1s_ticks": -730.375,
+      "markout_10s_ticks": 56.5,
+      "markout_60s_ticks": -930.25,
+      "spread_pnl": 0.002578,
+      "sharpe_per_minute": -0.0333,
+      "sharpe_annualised": -24.16
+     },
+     "BTCUSDT_dev_1": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": -0.003614
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 3.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": -0.003614,
+      "fees": 0.0,
+      "fills": 4,
+      "maker_value": 32.71,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 644.5,
+      "markout_1s_ticks": -730.375,
+      "markout_10s_ticks": 56.5,
+      "markout_60s_ticks": -930.25,
+      "spread_pnl": 0.002578,
+      "sharpe_per_minute": -0.0333,
+      "sharpe_annualised": -24.16
+     },
+     "BTCUSDT_dev_1": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": -0.003614
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 0.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     },
+     "BTCUSDT_dev_1": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": 0.0
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 0.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     },
+     "BTCUSDT_dev_1": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": 0.0
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 1.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     },
+     "BTCUSDT_dev_1": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": 0.0
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 1.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     },
+     "BTCUSDT_dev_1": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": 0.0
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 3.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     },
+     "BTCUSDT_dev_1": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": 0.0
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 3.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     },
+     "BTCUSDT_dev_1": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": 0.0
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 0.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     },
+     "BTCUSDT_dev_1": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": 0.0
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 0.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     },
+     "BTCUSDT_dev_1": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": 0.0
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 1.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     },
+     "BTCUSDT_dev_1": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": 0.0
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 1.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     },
+     "BTCUSDT_dev_1": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": 0.0
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 3.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     },
+     "BTCUSDT_dev_1": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": 0.0
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 3.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     },
+     "BTCUSDT_dev_1": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": 0.0
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 0.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.31976,
+      "fees": 0.098053,
+      "fills": 48,
+      "maker_value": 384.01,
+      "kills": 1,
+      "guard_rejects": 12,
+      "reject_reasons": {
+       "4": 12
+      },
+      "feed_latency_ms": 105.1,
+      "end_position_lots": 23.0,
+      "spread_capture_ticks": 138.1596,
+      "markout_1s_ticks": -166.734,
+      "markout_10s_ticks": -1402.6277,
+      "markout_60s_ticks": -3442.7553,
+      "spread_pnl": 0.006494,
+      "sharpe_per_minute": 0.0129,
+      "sharpe_annualised": 9.34
+     },
+     "BTCUSDT_dev_1": {
+      "net": -0.365993,
+      "fees": 0.090082,
+      "fills": 44,
+      "maker_value": 352.12,
+      "kills": 1,
+      "guard_rejects": 156,
+      "reject_reasons": {
+       "4": 62,
+       "7": 94
+      },
+      "feed_latency_ms": 81.9,
+      "end_position_lots": 21.000000000000004,
+      "spread_capture_ticks": 121.1977,
+      "markout_1s_ticks": -345.3372,
+      "markout_10s_ticks": -150.407,
+      "markout_60s_ticks": -1140.314,
+      "spread_pnl": 0.005212,
+      "sharpe_per_minute": -0.0258,
+      "sharpe_annualised": -18.69
+     }
+    },
+    "dev_net": -0.046233
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 0.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.31976,
+      "fees": 0.098053,
+      "fills": 48,
+      "maker_value": 384.01,
+      "kills": 1,
+      "guard_rejects": 12,
+      "reject_reasons": {
+       "4": 12
+      },
+      "feed_latency_ms": 105.1,
+      "end_position_lots": 23.0,
+      "spread_capture_ticks": 138.1596,
+      "markout_1s_ticks": -166.734,
+      "markout_10s_ticks": -1402.6277,
+      "markout_60s_ticks": -3442.7553,
+      "spread_pnl": 0.006494,
+      "sharpe_per_minute": 0.0129,
+      "sharpe_annualised": 9.34
+     },
+     "BTCUSDT_dev_1": {
+      "net": -0.365992,
+      "fees": 0.090082,
+      "fills": 44,
+      "maker_value": 352.12,
+      "kills": 1,
+      "guard_rejects": 138,
+      "reject_reasons": {
+       "4": 44,
+       "7": 94
+      },
+      "feed_latency_ms": 81.9,
+      "end_position_lots": 21.000000000000004,
+      "spread_capture_ticks": 121.2209,
+      "markout_1s_ticks": -345.314,
+      "markout_10s_ticks": -150.3837,
+      "markout_60s_ticks": -1140.2907,
+      "spread_pnl": 0.005213,
+      "sharpe_per_minute": -0.0258,
+      "sharpe_annualised": -18.69
+     }
+    },
+    "dev_net": -0.046232
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 1.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.31976,
+      "fees": 0.098053,
+      "fills": 48,
+      "maker_value": 384.01,
+      "kills": 1,
+      "guard_rejects": 12,
+      "reject_reasons": {
+       "4": 12
+      },
+      "feed_latency_ms": 105.1,
+      "end_position_lots": 23.0,
+      "spread_capture_ticks": 138.1596,
+      "markout_1s_ticks": -166.734,
+      "markout_10s_ticks": -1402.6277,
+      "markout_60s_ticks": -3442.7553,
+      "spread_pnl": 0.006494,
+      "sharpe_per_minute": 0.0129,
+      "sharpe_annualised": 9.34
+     },
+     "BTCUSDT_dev_1": {
+      "net": -0.348765,
+      "fees": 0.085987,
+      "fills": 42,
+      "maker_value": 335.74,
+      "kills": 1,
+      "guard_rejects": 150,
+      "reject_reasons": {
+       "4": 56,
+       "7": 94
+      },
+      "feed_latency_ms": 81.9,
+      "end_position_lots": 20.000000000000004,
+      "spread_capture_ticks": 121.2439,
+      "markout_1s_ticks": -345.061,
+      "markout_10s_ticks": -149.9146,
+      "markout_60s_ticks": -1137.8171,
+      "spread_pnl": 0.004971,
+      "sharpe_per_minute": -0.0258,
+      "sharpe_annualised": -18.7
+     }
+    },
+    "dev_net": -0.029005
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 1.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.31976,
+      "fees": 0.098053,
+      "fills": 48,
+      "maker_value": 384.01,
+      "kills": 1,
+      "guard_rejects": 12,
+      "reject_reasons": {
+       "4": 12
+      },
+      "feed_latency_ms": 105.1,
+      "end_position_lots": 23.0,
+      "spread_capture_ticks": 138.1596,
+      "markout_1s_ticks": -166.734,
+      "markout_10s_ticks": -1402.6277,
+      "markout_60s_ticks": -3442.7553,
+      "spread_pnl": 0.006494,
+      "sharpe_per_minute": 0.0129,
+      "sharpe_annualised": 9.34
+     },
+     "BTCUSDT_dev_1": {
+      "net": -0.348764,
+      "fees": 0.085987,
+      "fills": 42,
+      "maker_value": 335.74,
+      "kills": 1,
+      "guard_rejects": 158,
+      "reject_reasons": {
+       "4": 64,
+       "7": 94
+      },
+      "feed_latency_ms": 81.9,
+      "end_position_lots": 20.000000000000004,
+      "spread_capture_ticks": 121.2683,
+      "markout_1s_ticks": -345.0366,
+      "markout_10s_ticks": -149.8902,
+      "markout_60s_ticks": -1137.7927,
+      "spread_pnl": 0.004972,
+      "sharpe_per_minute": -0.0258,
+      "sharpe_annualised": -18.7
+     }
+    },
+    "dev_net": -0.029004
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 3.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.31976,
+      "fees": 0.098053,
+      "fills": 48,
+      "maker_value": 384.01,
+      "kills": 1,
+      "guard_rejects": 12,
+      "reject_reasons": {
+       "4": 12
+      },
+      "feed_latency_ms": 105.1,
+      "end_position_lots": 23.0,
+      "spread_capture_ticks": 138.1596,
+      "markout_1s_ticks": -166.734,
+      "markout_10s_ticks": -1402.6277,
+      "markout_60s_ticks": -3442.7553,
+      "spread_pnl": 0.006494,
+      "sharpe_per_minute": 0.0129,
+      "sharpe_annualised": 9.34
+     },
+     "BTCUSDT_dev_1": {
+      "net": -0.348745,
+      "fees": 0.085987,
+      "fills": 42,
+      "maker_value": 335.74,
+      "kills": 1,
+      "guard_rejects": 163,
+      "reject_reasons": {
+       "4": 69,
+       "7": 94
+      },
+      "feed_latency_ms": 81.9,
+      "end_position_lots": 20.000000000000004,
+      "spread_capture_ticks": 121.7317,
+      "markout_1s_ticks": -344.5732,
+      "markout_10s_ticks": -149.4268,
+      "markout_60s_ticks": -1137.3293,
+      "spread_pnl": 0.004991,
+      "sharpe_per_minute": -0.0258,
+      "sharpe_annualised": -18.69
+     }
+    },
+    "dev_net": -0.028985
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 3.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.31976,
+      "fees": 0.098053,
+      "fills": 48,
+      "maker_value": 384.01,
+      "kills": 1,
+      "guard_rejects": 12,
+      "reject_reasons": {
+       "4": 12
+      },
+      "feed_latency_ms": 105.1,
+      "end_position_lots": 23.0,
+      "spread_capture_ticks": 138.1596,
+      "markout_1s_ticks": -166.734,
+      "markout_10s_ticks": -1402.6277,
+      "markout_60s_ticks": -3442.7553,
+      "spread_pnl": 0.006494,
+      "sharpe_per_minute": 0.0129,
+      "sharpe_annualised": 9.34
+     },
+     "BTCUSDT_dev_1": {
+      "net": -0.361683,
+      "fees": 0.085987,
+      "fills": 43,
+      "maker_value": 343.93,
+      "kills": 1,
+      "guard_rejects": 144,
+      "reject_reasons": {
+       "4": 50,
+       "7": 94
+      },
+      "feed_latency_ms": 81.9,
+      "end_position_lots": 21.000000000000004,
+      "spread_capture_ticks": 122.8214,
+      "markout_1s_ticks": -348.4286,
+      "markout_10s_ticks": -157.9286,
+      "markout_60s_ticks": -1188.9286,
+      "spread_pnl": 0.005159,
+      "sharpe_per_minute": -0.0255,
+      "sharpe_annualised": -18.52
+     }
+    },
+    "dev_net": -0.041923
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 0.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.33198,
+      "fees": 0.098053,
+      "fills": 48,
+      "maker_value": 384.01,
+      "kills": 1,
+      "guard_rejects": 12,
+      "reject_reasons": {
+       "4": 12
+      },
+      "feed_latency_ms": 105.1,
+      "end_position_lots": 23.0,
+      "spread_capture_ticks": 198.0106,
+      "markout_1s_ticks": -740.117,
+      "markout_10s_ticks": -1142.6277,
+      "markout_60s_ticks": -3182.7553,
+      "spread_pnl": 0.009307,
+      "sharpe_per_minute": 0.0134,
+      "sharpe_annualised": 9.72
+     },
+     "BTCUSDT_dev_1": {
+      "net": -0.237376,
+      "fees": 0.061419,
+      "fills": 30,
+      "maker_value": 237.48,
+      "kills": 1,
+      "guard_rejects": 508,
+      "reject_reasons": {
+       "4": 414,
+       "7": 94
+      },
+      "feed_latency_ms": 81.9,
+      "end_position_lots": 14.000000000000004,
+      "spread_capture_ticks": -17.9138,
+      "markout_1s_ticks": -48.4655,
+      "markout_10s_ticks": 113.431,
+      "markout_60s_ticks": -856.6379,
+      "spread_pnl": -0.00052,
+      "sharpe_per_minute": -0.0252,
+      "sharpe_annualised": -18.29
+     }
+    },
+    "dev_net": 0.094604
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 0.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.33198,
+      "fees": 0.098053,
+      "fills": 48,
+      "maker_value": 384.01,
+      "kills": 1,
+      "guard_rejects": 12,
+      "reject_reasons": {
+       "4": 12
+      },
+      "feed_latency_ms": 105.1,
+      "end_position_lots": 23.0,
+      "spread_capture_ticks": 198.0106,
+      "markout_1s_ticks": -740.117,
+      "markout_10s_ticks": -1142.6277,
+      "markout_60s_ticks": -3182.7553,
+      "spread_pnl": 0.009307,
+      "sharpe_per_minute": 0.0134,
+      "sharpe_annualised": 9.72
+     },
+     "BTCUSDT_dev_1": {
+      "net": -0.237375,
+      "fees": 0.061419,
+      "fills": 30,
+      "maker_value": 237.48,
+      "kills": 1,
+      "guard_rejects": 508,
+      "reject_reasons": {
+       "4": 414,
+       "7": 94
+      },
+      "feed_latency_ms": 81.9,
+      "end_position_lots": 14.000000000000004,
+      "spread_capture_ticks": -17.8793,
+      "markout_1s_ticks": -48.431,
+      "markout_10s_ticks": 113.4655,
+      "markout_60s_ticks": -856.6034,
+      "spread_pnl": -0.000519,
+      "sharpe_per_minute": -0.0252,
+      "sharpe_annualised": -18.29
+     }
+    },
+    "dev_net": 0.094605
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 1.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.33198,
+      "fees": 0.098053,
+      "fills": 48,
+      "maker_value": 384.01,
+      "kills": 1,
+      "guard_rejects": 12,
+      "reject_reasons": {
+       "4": 12
+      },
+      "feed_latency_ms": 105.1,
+      "end_position_lots": 23.0,
+      "spread_capture_ticks": 198.0106,
+      "markout_1s_ticks": -740.117,
+      "markout_10s_ticks": -1142.6277,
+      "markout_60s_ticks": -3182.7553,
+      "spread_pnl": 0.009307,
+      "sharpe_per_minute": 0.0134,
+      "sharpe_annualised": 9.72
+     },
+     "BTCUSDT_dev_1": {
+      "net": -0.237396,
+      "fees": 0.061419,
+      "fills": 30,
+      "maker_value": 237.48,
+      "kills": 1,
+      "guard_rejects": 508,
+      "reject_reasons": {
+       "4": 414,
+       "7": 94
+      },
+      "feed_latency_ms": 81.9,
+      "end_position_lots": 14.000000000000004,
+      "spread_capture_ticks": -18.6034,
+      "markout_1s_ticks": -49.1552,
+      "markout_10s_ticks": 112.7414,
+      "markout_60s_ticks": -857.3276,
+      "spread_pnl": -0.00054,
+      "sharpe_per_minute": -0.0252,
+      "sharpe_annualised": -18.29
+     }
+    },
+    "dev_net": 0.094584
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 1.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.33198,
+      "fees": 0.098053,
+      "fills": 48,
+      "maker_value": 384.01,
+      "kills": 1,
+      "guard_rejects": 12,
+      "reject_reasons": {
+       "4": 12
+      },
+      "feed_latency_ms": 105.1,
+      "end_position_lots": 23.0,
+      "spread_capture_ticks": 198.0106,
+      "markout_1s_ticks": -740.117,
+      "markout_10s_ticks": -1142.6277,
+      "markout_60s_ticks": -3182.7553,
+      "spread_pnl": 0.009307,
+      "sharpe_per_minute": 0.0134,
+      "sharpe_annualised": 9.72
+     },
+     "BTCUSDT_dev_1": {
+      "net": -0.237372,
+      "fees": 0.061419,
+      "fills": 30,
+      "maker_value": 237.48,
+      "kills": 1,
+      "guard_rejects": 508,
+      "reject_reasons": {
+       "4": 414,
+       "7": 94
+      },
+      "feed_latency_ms": 81.9,
+      "end_position_lots": 14.000000000000004,
+      "spread_capture_ticks": -17.7759,
+      "markout_1s_ticks": -48.3276,
+      "markout_10s_ticks": 113.569,
+      "markout_60s_ticks": -856.5,
+      "spread_pnl": -0.000516,
+      "sharpe_per_minute": -0.0252,
+      "sharpe_annualised": -18.29
+     }
+    },
+    "dev_net": 0.094608
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 3.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.33198,
+      "fees": 0.098053,
+      "fills": 48,
+      "maker_value": 384.01,
+      "kills": 1,
+      "guard_rejects": 12,
+      "reject_reasons": {
+       "4": 12
+      },
+      "feed_latency_ms": 105.1,
+      "end_position_lots": 23.0,
+      "spread_capture_ticks": 198.0106,
+      "markout_1s_ticks": -740.117,
+      "markout_10s_ticks": -1142.6277,
+      "markout_60s_ticks": -3182.7553,
+      "spread_pnl": 0.009307,
+      "sharpe_per_minute": 0.0134,
+      "sharpe_annualised": 9.72
+     },
+     "BTCUSDT_dev_1": {
+      "net": -0.237431,
+      "fees": 0.061419,
+      "fills": 30,
+      "maker_value": 237.48,
+      "kills": 1,
+      "guard_rejects": 508,
+      "reject_reasons": {
+       "4": 414,
+       "7": 94
+      },
+      "feed_latency_ms": 81.9,
+      "end_position_lots": 14.000000000000004,
+      "spread_capture_ticks": -19.8103,
+      "markout_1s_ticks": -50.3621,
+      "markout_10s_ticks": 111.5345,
+      "markout_60s_ticks": -858.5345,
+      "spread_pnl": -0.000575,
+      "sharpe_per_minute": -0.0252,
+      "sharpe_annualised": -18.29
+     }
+    },
+    "dev_net": 0.094549
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 3.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.33198,
+      "fees": 0.098053,
+      "fills": 48,
+      "maker_value": 384.01,
+      "kills": 1,
+      "guard_rejects": 12,
+      "reject_reasons": {
+       "4": 12
+      },
+      "feed_latency_ms": 105.1,
+      "end_position_lots": 23.0,
+      "spread_capture_ticks": 198.0106,
+      "markout_1s_ticks": -740.117,
+      "markout_10s_ticks": -1142.6277,
+      "markout_60s_ticks": -3182.7553,
+      "spread_pnl": 0.009307,
+      "sharpe_per_minute": 0.0134,
+      "sharpe_annualised": 9.72
+     },
+     "BTCUSDT_dev_1": {
+      "net": -0.237395,
+      "fees": 0.061419,
+      "fills": 30,
+      "maker_value": 237.48,
+      "kills": 1,
+      "guard_rejects": 508,
+      "reject_reasons": {
+       "4": 414,
+       "7": 94
+      },
+      "feed_latency_ms": 81.9,
+      "end_position_lots": 14.000000000000004,
+      "spread_capture_ticks": -18.569,
+      "markout_1s_ticks": -49.1207,
+      "markout_10s_ticks": 112.7759,
+      "markout_60s_ticks": -857.2931,
+      "spread_pnl": -0.000539,
+      "sharpe_per_minute": -0.0252,
+      "sharpe_annualised": -18.29
+     }
+    },
+    "dev_net": 0.094585
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 0.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.1418,
+      "fees": 0.08583,
+      "fills": 60,
+      "maker_value": 482.2,
+      "kills": 1,
+      "guard_rejects": 2950,
+      "reject_reasons": {
+       "4": 1661,
+       "6": 1288,
+       "7": 1
+      },
+      "feed_latency_ms": 105.1,
+      "end_position_lots": 14.000000000000004,
+      "spread_capture_ticks": 287.8475,
+      "markout_1s_ticks": -214.2627,
+      "markout_10s_ticks": -230.7034,
+      "markout_60s_ticks": -2287.4322,
+      "spread_pnl": 0.016983,
+      "sharpe_per_minute": 0.0091,
+      "sharpe_annualised": 6.62
+     },
+     "BTCUSDT_dev_1": {
+      "net": 0.158035,
+      "fees": 0.077771,
+      "fills": 37,
+      "maker_value": 294.78,
+      "kills": 1,
+      "guard_rejects": 814,
+      "reject_reasons": {
+       "4": 720,
+       "7": 94
+      },
+      "feed_latency_ms": 81.9,
+      "end_position_lots": -17.000000000000004,
+      "spread_capture_ticks": 225.5,
+      "markout_1s_ticks": -245.1111,
+      "markout_10s_ticks": -197.6528,
+      "markout_60s_ticks": -1080.1111,
+      "spread_pnl": 0.008118,
+      "sharpe_per_minute": 0.0157,
+      "sharpe_annualised": 11.35
+     }
+    },
+    "dev_net": 0.299835
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 0.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.140414,
+      "fees": 0.08583,
+      "fills": 60,
+      "maker_value": 482.21,
+      "kills": 1,
+      "guard_rejects": 2950,
+      "reject_reasons": {
+       "4": 1661,
+       "6": 1288,
+       "7": 1
+      },
+      "feed_latency_ms": 105.1,
+      "end_position_lots": 14.000000000000004,
+      "spread_capture_ticks": 247.2288,
+      "markout_1s_ticks": -223.9322,
+      "markout_10s_ticks": -299.0085,
+      "markout_60s_ticks": -2344.7881,
+      "spread_pnl": 0.014587,
+      "sharpe_per_minute": 0.009,
+      "sharpe_annualised": 6.55
+     },
+     "BTCUSDT_dev_1": {
+      "net": 0.161126,
+      "fees": 0.090051,
+      "fills": 41,
+      "maker_value": 327.53,
+      "kills": 1,
+      "guard_rejects": 812,
+      "reject_reasons": {
+       "4": 718,
+       "7": 94
+      },
+      "feed_latency_ms": 81.9,
+      "end_position_lots": -18.000000000000004,
+      "spread_capture_ticks": 199.375,
+      "markout_1s_ticks": -215.925,
+      "markout_10s_ticks": -125.6,
+      "markout_60s_ticks": -1003.825,
+      "spread_pnl": 0.007975,
+      "sharpe_per_minute": 0.015,
+      "sharpe_annualised": 10.84
+     }
+    },
+    "dev_net": 0.30154
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 1.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.164234,
+      "fees": 0.061307,
+      "fills": 54,
+      "maker_value": 433.16,
+      "kills": 1,
+      "guard_rejects": 2878,
+      "reject_reasons": {
+       "4": 1589,
+       "6": 1288,
+       "7": 1
+      },
+      "feed_latency_ms": 105.1,
+      "end_position_lots": 14.000000000000004,
+      "spread_capture_ticks": 298.2925,
+      "markout_1s_ticks": -214.0,
+      "markout_10s_ticks": -237.6887,
+      "markout_60s_ticks": -2256.1604,
+      "spread_pnl": 0.01581,
+      "sharpe_per_minute": 0.0107,
+      "sharpe_annualised": 7.78
+     },
+     "BTCUSDT_dev_1": {
+      "net": 0.160122,
+      "fees": 0.090051,
+      "fills": 41,
+      "maker_value": 327.53,
+      "kills": 1,
+      "guard_rejects": 813,
+      "reject_reasons": {
+       "4": 719,
+       "7": 94
+      },
+      "feed_latency_ms": 81.9,
+      "end_position_lots": -18.000000000000004,
+      "spread_capture_ticks": 201.925,
+      "markout_1s_ticks": -233.65,
+      "markout_10s_ticks": -150.65,
+      "markout_60s_ticks": -1028.925,
+      "spread_pnl": 0.008077,
+      "sharpe_per_minute": 0.0148,
+      "sharpe_annualised": 10.76
+     }
+    },
+    "dev_net": 0.324356
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 1.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.166546,
+      "fees": 0.061307,
+      "fills": 54,
+      "maker_value": 433.16,
+      "kills": 1,
+      "guard_rejects": 2866,
+      "reject_reasons": {
+       "4": 1577,
+       "6": 1288,
+       "7": 1
+      },
+      "feed_latency_ms": 105.1,
+      "end_position_lots": 14.000000000000004,
+      "spread_capture_ticks": 331.3019,
+      "markout_1s_ticks": -210.066,
+      "markout_10s_ticks": -198.4245,
+      "markout_60s_ticks": -2217.0283,
+      "spread_pnl": 0.017559,
+      "sharpe_per_minute": 0.0109,
+      "sharpe_annualised": 7.9
+     },
+     "BTCUSDT_dev_1": {
+      "net": 0.149594,
+      "fees": 0.085958,
+      "fills": 39,
+      "maker_value": 311.15,
+      "kills": 1,
+      "guard_rejects": 816,
+      "reject_reasons": {
+       "4": 722,
+       "7": 94
+      },
+      "feed_latency_ms": 81.9,
+      "end_position_lots": -17.000000000000004,
+      "spread_capture_ticks": 209.1316,
+      "markout_1s_ticks": -238.8947,
+      "markout_10s_ticks": -165.0395,
+      "markout_60s_ticks": -1047.3684,
+      "spread_pnl": 0.007947,
+      "sharpe_per_minute": 0.0147,
+      "sharpe_annualised": 10.62
+     }
+    },
+    "dev_net": 0.31614
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 3.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.161196,
+      "fees": 0.061307,
+      "fills": 54,
+      "maker_value": 433.16,
+      "kills": 1,
+      "guard_rejects": 2838,
+      "reject_reasons": {
+       "4": 1570,
+       "6": 1267,
+       "7": 1
+      },
+      "feed_latency_ms": 105.1,
+      "end_position_lots": 14.000000000000004,
+      "spread_capture_ticks": 272.5755,
+      "markout_1s_ticks": -208.3774,
+      "markout_10s_ticks": -236.4057,
+      "markout_60s_ticks": -2280.2736,
+      "spread_pnl": 0.014447,
+      "sharpe_per_minute": 0.0105,
+      "sharpe_annualised": 7.63
+     },
+     "BTCUSDT_dev_1": {
+      "net": 0.157605,
+      "fees": 0.077771,
+      "fills": 37,
+      "maker_value": 294.78,
+      "kills": 1,
+      "guard_rejects": 813,
+      "reject_reasons": {
+       "4": 719,
+       "7": 94
+      },
+      "feed_latency_ms": 81.9,
+      "end_position_lots": -17.000000000000004,
+      "spread_capture_ticks": 213.5556,
+      "markout_1s_ticks": -257.0556,
+      "markout_10s_ticks": -209.5972,
+      "markout_60s_ticks": -1092.0556,
+      "spread_pnl": 0.007688,
+      "sharpe_per_minute": 0.0156,
+      "sharpe_annualised": 11.32
+     }
+    },
+    "dev_net": 0.318801
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 3.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": 0.050224,
+      "fees": 0.163486,
+      "fills": 79,
+      "maker_value": 637.53,
+      "kills": 1,
+      "guard_rejects": 2883,
+      "reject_reasons": {
+       "4": 1603,
+       "6": 1267,
+       "7": 13
+      },
+      "feed_latency_ms": 105.1,
+      "end_position_lots": 14.000000000000004,
+      "spread_capture_ticks": 175.7756,
+      "markout_1s_ticks": -195.3526,
+      "markout_10s_ticks": -196.5256,
+      "markout_60s_ticks": -2418.141,
+      "spread_pnl": 0.013711,
+      "sharpe_per_minute": 0.003,
+      "sharpe_annualised": 2.18
+     },
+     "BTCUSDT_dev_1": {
+      "net": 0.159798,
+      "fees": 0.090051,
+      "fills": 41,
+      "maker_value": 327.53,
+      "kills": 1,
+      "guard_rejects": 787,
+      "reject_reasons": {
+       "4": 693,
+       "7": 94
+      },
+      "feed_latency_ms": 81.9,
+      "end_position_lots": -18.000000000000004,
+      "spread_capture_ticks": 193.825,
+      "markout_1s_ticks": -241.75,
+      "markout_10s_ticks": -158.75,
+      "markout_60s_ticks": -1037.025,
+      "spread_pnl": 0.007753,
+      "sharpe_per_minute": 0.0148,
+      "sharpe_annualised": 10.74
+     }
+    },
+    "dev_net": 0.210022
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 0.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": -1.115657,
+      "fees": 0.0,
+      "fills": 64,
+      "maker_value": 522.56,
+      "kills": 1,
+      "guard_rejects": 14764,
+      "reject_reasons": {
+       "4": 1287,
+       "6": 13477
+      },
+      "feed_latency_ms": 105.1,
+      "end_position_lots": -47.99999999999999,
+      "spread_capture_ticks": 998.2891,
+      "markout_1s_ticks": -860.9531,
+      "markout_10s_ticks": -989.1562,
+      "markout_60s_ticks": -2596.9531,
+      "spread_pnl": 0.063891,
+      "sharpe_per_minute": -0.0245,
+      "sharpe_annualised": -17.8
+     },
+     "BTCUSDT_dev_1": {
+      "net": -0.180154,
+      "fees": 0.081834,
+      "fills": 95,
+      "maker_value": 769.16,
+      "kills": 1,
+      "guard_rejects": 3563,
+      "reject_reasons": {
+       "4": 3169,
+       "6": 300,
+       "7": 94
+      },
+      "feed_latency_ms": 81.9,
+      "end_position_lots": 14.000000000000004,
+      "spread_capture_ticks": 118.633,
+      "markout_1s_ticks": -437.9202,
+      "markout_10s_ticks": -342.8617,
+      "markout_60s_ticks": -97.6383,
+      "spread_pnl": 0.011152,
+      "sharpe_per_minute": -0.019,
+      "sharpe_annualised": -13.78
+     }
+    },
+    "dev_net": -1.295811
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 0.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": -0.27517,
+      "fees": 0.142716,
+      "fills": 49,
+      "maker_value": 391.65,
+      "kills": 1,
+      "guard_rejects": 4637,
+      "reject_reasons": {
+       "4": 1281,
+       "6": 3356
+      },
+      "feed_latency_ms": 105.1,
+      "end_position_lots": -9.000000000000002,
+      "spread_capture_ticks": 83.6562,
+      "markout_1s_ticks": -474.3958,
+      "markout_10s_ticks": -533.8958,
+      "markout_60s_ticks": -3304.6667,
+      "spread_pnl": 0.004016,
+      "sharpe_per_minute": -0.0268,
+      "sharpe_annualised": -19.45
+     },
+     "BTCUSDT_dev_1": {
+      "net": -0.058456,
+      "fees": 0.069549,
+      "fills": 22,
+      "maker_value": 171.8,
+      "kills": 1,
+      "guard_rejects": 1912,
+      "reject_reasons": {
+       "4": 1727,
+       "6": 91,
+       "7": 94
+      },
+      "feed_latency_ms": 81.9,
+      "end_position_lots": 2.0,
+      "spread_capture_ticks": 135.881,
+      "markout_1s_ticks": -27.7857,
+      "markout_10s_ticks": 48.7381,
+      "markout_60s_ticks": -216.3571,
+      "spread_pnl": 0.002854,
+      "sharpe_per_minute": -0.0216,
+      "sharpe_annualised": -15.66
+     }
+    },
+    "dev_net": -0.333626
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 1.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": -0.220508,
+      "fees": 0.097941,
+      "fills": 53,
+      "maker_value": 424.69,
+      "kills": 1,
+      "guard_rejects": 1574,
+      "reject_reasons": {
+       "4": 1221,
+       "6": 353
+      },
+      "feed_latency_ms": 105.1,
+      "end_position_lots": -14.000000000000004,
+      "spread_capture_ticks": 178.9808,
+      "markout_1s_ticks": -537.2692,
+      "markout_10s_ticks": 1907.4038,
+      "markout_60s_ticks": 2746.0769,
+      "spread_pnl": 0.009307,
+      "sharpe_per_minute": -0.0162,
+      "sharpe_annualised": -11.77
+     },
+     "BTCUSDT_dev_1": {
+      "net": 0.1267,
+      "fees": 0.0,
+      "fills": 59,
+      "maker_value": 482.75,
+      "kills": 1,
+      "guard_rejects": 3295,
+      "reject_reasons": {
+       "4": 1820,
+       "6": 1381,
+       "7": 94
+      },
+      "feed_latency_ms": 81.9,
+      "end_position_lots": -19.000000000000007,
+      "spread_capture_ticks": 96.3305,
+      "markout_1s_ticks": -522.0424,
+      "markout_10s_ticks": -305.7373,
+      "markout_60s_ticks": 449.161,
+      "spread_pnl": 0.005684,
+      "sharpe_per_minute": 0.0105,
+      "sharpe_annualised": 7.6
+     }
+    },
+    "dev_net": -0.093808
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 1.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": -0.127987,
+      "fees": 0.057132,
+      "fills": 35,
+      "maker_value": 277.71,
+      "kills": 1,
+      "guard_rejects": 1217,
+      "reject_reasons": {
+       "4": 1170,
+       "6": 47
+      },
+      "feed_latency_ms": 105.1,
+      "end_position_lots": -10.000000000000002,
+      "spread_capture_ticks": 177.8824,
+      "markout_1s_ticks": -526.8235,
+      "markout_10s_ticks": 1564.3529,
+      "markout_60s_ticks": 2406.6912,
+      "spread_pnl": 0.006048,
+      "sharpe_per_minute": -0.0134,
+      "sharpe_annualised": -9.74
+     },
+     "BTCUSDT_dev_1": {
+      "net": -0.058661,
+      "fees": 0.061367,
+      "fills": 23,
+      "maker_value": 180.0,
+      "kills": 1,
+      "guard_rejects": 1955,
+      "reject_reasons": {
+       "4": 1804,
+       "6": 57,
+       "7": 94
+      },
+      "feed_latency_ms": 81.9,
+      "end_position_lots": 1.0,
+      "spread_capture_ticks": 112.1136,
+      "markout_1s_ticks": -80.3636,
+      "markout_10s_ticks": 103.9091,
+      "markout_60s_ticks": -398.8409,
+      "spread_pnl": 0.002467,
+      "sharpe_per_minute": -0.0249,
+      "sharpe_annualised": -18.09
+     }
+    },
+    "dev_net": -0.186648
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 3.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": -0.276899,
+      "fees": 0.106033,
+      "fills": 49,
+      "maker_value": 391.8,
+      "kills": 1,
+      "guard_rejects": 3264,
+      "reject_reasons": {
+       "4": 1174,
+       "6": 2090
+      },
+      "feed_latency_ms": 105.1,
+      "end_position_lots": -12.000000000000004,
+      "spread_capture_ticks": 559.8125,
+      "markout_1s_ticks": -502.7083,
+      "markout_10s_ticks": 99.3333,
+      "markout_60s_ticks": -2751.3125,
+      "spread_pnl": 0.026871,
+      "sharpe_per_minute": -0.0298,
+      "sharpe_annualised": -21.57
+     },
+     "BTCUSDT_dev_1": {
+      "net": -0.168136,
+      "fees": 0.065467,
+      "fills": 95,
+      "maker_value": 769.16,
+      "kills": 1,
+      "guard_rejects": 3556,
+      "reject_reasons": {
+       "4": 2248,
+       "6": 1214,
+       "7": 94
+      },
+      "feed_latency_ms": 81.9,
+      "end_position_lots": 14.000000000000004,
+      "spread_capture_ticks": 119.2021,
+      "markout_1s_ticks": -434.2181,
+      "markout_10s_ticks": -339.766,
+      "markout_60s_ticks": -131.383,
+      "spread_pnl": 0.011205,
+      "sharpe_per_minute": -0.018,
+      "sharpe_annualised": -13.08
+     }
+    },
+    "dev_net": -0.445035
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 3.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "BTCUSDT_dev_0": {
+      "net": -0.154311,
+      "fees": 0.126682,
+      "fills": 42,
+      "maker_value": 335.01,
+      "kills": 1,
+      "guard_rejects": 45392,
+      "reject_reasons": {
+       "4": 2863,
+       "6": 42523,
+       "7": 6
+      },
+      "feed_latency_ms": 105.1,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 280.0366,
+      "markout_1s_ticks": -214.6098,
+      "markout_10s_ticks": -295.2805,
+      "markout_60s_ticks": 1209.9146,
+      "spread_pnl": 0.011482,
+      "sharpe_per_minute": -0.0288,
+      "sharpe_annualised": -20.86
+     },
+     "BTCUSDT_dev_1": {
+      "net": -0.167749,
+      "fees": 0.065467,
+      "fills": 97,
+      "maker_value": 785.53,
+      "kills": 1,
+      "guard_rejects": 3445,
+      "reject_reasons": {
+       "4": 2133,
+       "6": 1218,
+       "7": 94
+      },
+      "feed_latency_ms": 81.9,
+      "end_position_lots": 14.000000000000004,
+      "spread_capture_ticks": 125.6979,
+      "markout_1s_ticks": -444.625,
+      "markout_10s_ticks": -338.1458,
+      "markout_60s_ticks": -107.0,
+      "spread_pnl": 0.012067,
+      "sharpe_per_minute": -0.018,
+      "sharpe_annualised": -13.06
+     }
+    },
+    "dev_net": -0.32206
+   }
+  ],
+  "chosen": {
+   "5": {
+    "gamma": 0.2,
+    "ofi_weight": 0.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev_net": 0.0,
+    "test": {
+     "maker_0.0": {
+      "days": {
+       "BTCUSDT_test_0": {
+        "net": 0.0,
+        "fees": 0.0,
+        "fills": 0,
+        "maker_value": 0.0,
+        "kills": 0,
+        "guard_rejects": 0,
+        "reject_reasons": {},
+        "feed_latency_ms": 2.5,
+        "end_position_lots": 0.0,
+        "sharpe_per_minute": 0.0,
+        "sharpe_annualised": 0.0
+       },
+       "BTCUSDT_test_1": {
+        "net": 0.0,
+        "fees": 0.0,
+        "fills": 0,
+        "maker_value": 0.0,
+        "kills": 0,
+        "guard_rejects": 0,
+        "reject_reasons": {},
+        "feed_latency_ms": 2.5,
+        "end_position_lots": 0.0,
+        "sharpe_per_minute": 0.0,
+        "sharpe_annualised": 0.0
+       }
+      },
+      "net": 0.0
+     },
+     "maker_0.0001": {
+      "days": {
+       "BTCUSDT_test_0": {
+        "net": 0.0,
+        "fees": 0.0,
+        "fills": 0,
+        "maker_value": 0.0,
+        "kills": 0,
+        "guard_rejects": 0,
+        "reject_reasons": {},
+        "feed_latency_ms": 2.5,
+        "end_position_lots": 0.0,
+        "sharpe_per_minute": 0.0,
+        "sharpe_annualised": 0.0
+       },
+       "BTCUSDT_test_1": {
+        "net": 0.0,
+        "fees": 0.0,
+        "fills": 0,
+        "maker_value": 0.0,
+        "kills": 0,
+        "guard_rejects": 0,
+        "reject_reasons": {},
+        "feed_latency_ms": 2.5,
+        "end_position_lots": 0.0,
+        "sharpe_per_minute": 0.0,
+        "sharpe_annualised": 0.0
+       }
+      },
+      "net": 0.0
+     }
+    }
+   },
+   "400": {
+    "gamma": 0.2,
+    "ofi_weight": 1.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev_net": 0.324356,
+    "test": {
+     "maker_0.0": {
+      "days": {
+       "BTCUSDT_test_0": {
+        "net": 0.023496,
+        "fees": 0.081775,
+        "fills": 40,
+        "maker_value": 318.85,
+        "kills": 1,
+        "guard_rejects": 154,
+        "reject_reasons": {
+         "4": 142,
+         "7": 12
+        },
+        "feed_latency_ms": 86.5,
+        "end_position_lots": 19.000000000000007,
+        "spread_capture_ticks": 371.8333,
+        "markout_1s_ticks": -784.3205,
+        "markout_10s_ticks": -865.6795,
+        "markout_60s_ticks": -2954.5256,
+        "spread_pnl": 0.014502,
+        "sharpe_per_minute": 0.0016,
+        "sharpe_annualised": 1.16
+       },
+       "BTCUSDT_test_1": {
+        "net": -0.103351,
+        "fees": 0.057263,
+        "fills": 57,
+        "maker_value": 458.12,
+        "kills": 1,
+        "guard_rejects": 1460,
+        "reject_reasons": {
+         "4": 1364,
+         "7": 96
+        },
+        "feed_latency_ms": 84.5,
+        "end_position_lots": 4.0,
+        "spread_capture_ticks": 20.5,
+        "markout_1s_ticks": -584.7946,
+        "markout_10s_ticks": -632.375,
+        "markout_60s_ticks": 50.0536,
+        "spread_pnl": 0.001148,
+        "sharpe_per_minute": -0.018,
+        "sharpe_annualised": -13.03
+       }
+      },
+      "net": -0.079855
+     },
+     "maker_0.0001": {
+      "days": {
+       "BTCUSDT_test_0": {
+        "net": -0.008389,
+        "fees": 0.11366,
+        "fills": 40,
+        "maker_value": 318.85,
+        "kills": 1,
+        "guard_rejects": 154,
+        "reject_reasons": {
+         "4": 142,
+         "7": 12
+        },
+        "feed_latency_ms": 86.5,
+        "end_position_lots": 19.000000000000007,
+        "spread_capture_ticks": 371.8333,
+        "markout_1s_ticks": -784.3205,
+        "markout_10s_ticks": -865.6795,
+        "markout_60s_ticks": -2954.5256,
+        "spread_pnl": 0.014502,
+        "sharpe_per_minute": -0.0006,
+        "sharpe_annualised": -0.41
+       },
+       "BTCUSDT_test_1": {
+        "net": -0.235121,
+        "fees": 0.157064,
+        "fills": 98,
+        "maker_value": 793.47,
+        "kills": 1,
+        "guard_rejects": 10172,
+        "reject_reasons": {
+         "4": 4241,
+         "6": 5835,
+         "7": 96
+        },
+        "feed_latency_ms": 84.5,
+        "end_position_lots": 2.0,
+        "spread_capture_ticks": 135.6031,
+        "markout_1s_ticks": -844.2887,
+        "markout_10s_ticks": -1635.5309,
+        "markout_60s_ticks": -2499.6649,
+        "spread_pnl": 0.013154,
+        "sharpe_per_minute": -0.0402,
+        "sharpe_annualised": -29.13
+       }
+      },
+      "net": -0.24351
+     }
+    }
+   }
+  }
+ },
+ "ETHUSDT": {
+  "instrument": {
+   "name": "ETHUSDT",
+   "tick": 0.01,
+   "lot": 1e-06,
+   "contract": 1.0,
+   "order_lots": 0.003,
+   "max_inventory_lots": 10,
+   "kill_inventory_lots": 12,
+   "kill_drawdown": 30.0,
+   "taker_fee": 0.0005,
+   "requote_tolerance": 0.25
+  },
+  "calibration": {
+   "A": 0.12019521245885763,
+   "k": 0.11885442542436528,
+   "sigma": 2.914268462216138,
+   "ofi_slope": 0.23073292544990456,
+   "seconds": 10790.682
+  },
+  "grid": [
+   {
+    "gamma": 0.01,
+    "ofi_weight": 0.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.07824,
+      "fees": 0.0,
+      "fills": 86,
+      "maker_value": 619.55,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 2.8912057932946783e-16,
+      "spread_capture_ticks": 10.6163,
+      "markout_1s_ticks": -19.5814,
+      "markout_10s_ticks": -25.7733,
+      "markout_60s_ticks": -26.6744,
+      "spread_pnl": 0.02739,
+      "sharpe_per_minute": -0.1063,
+      "sharpe_annualised": -77.03
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.013815,
+      "fees": 0.0,
+      "fills": 29,
+      "maker_value": 209.44,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": -1.0000000000000002,
+      "spread_capture_ticks": 16.2759,
+      "markout_1s_ticks": -22.6897,
+      "markout_10s_ticks": -20.1034,
+      "markout_60s_ticks": -19.4655,
+      "spread_pnl": 0.01416,
+      "sharpe_per_minute": -0.0288,
+      "sharpe_annualised": -20.89
+     }
+    },
+    "dev_net": -0.092055
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 0.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.0771,
+      "fees": 0.0,
+      "fills": 84,
+      "maker_value": 605.14,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 2.8912057932946783e-16,
+      "spread_capture_ticks": 10.6607,
+      "markout_1s_ticks": -19.25,
+      "markout_10s_ticks": -26.4464,
+      "markout_60s_ticks": -26.5536,
+      "spread_pnl": 0.026865,
+      "sharpe_per_minute": -0.1051,
+      "sharpe_annualised": -76.21
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.013905,
+      "fees": 0.0,
+      "fills": 29,
+      "maker_value": 209.44,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": -1.0000000000000002,
+      "spread_capture_ticks": 16.5517,
+      "markout_1s_ticks": -23.069,
+      "markout_10s_ticks": -20.069,
+      "markout_60s_ticks": -20.9138,
+      "spread_pnl": 0.0144,
+      "sharpe_per_minute": -0.029,
+      "sharpe_annualised": -21.03
+     }
+    },
+    "dev_net": -0.091005
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 1.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.07716,
+      "fees": 0.0,
+      "fills": 82,
+      "maker_value": 590.81,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 2.8912057932946783e-16,
+      "spread_capture_ticks": 9.6829,
+      "markout_1s_ticks": -18.0915,
+      "markout_10s_ticks": -24.5732,
+      "markout_60s_ticks": -28.372,
+      "spread_pnl": 0.02382,
+      "sharpe_per_minute": -0.1063,
+      "sharpe_annualised": -77.04
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.01254,
+      "fees": 0.0,
+      "fills": 26,
+      "maker_value": 187.74,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 12.5385,
+      "markout_1s_ticks": -19.4808,
+      "markout_10s_ticks": -20.9231,
+      "markout_60s_ticks": -18.6923,
+      "spread_pnl": 0.00978,
+      "sharpe_per_minute": -0.03,
+      "sharpe_annualised": -21.77
+     }
+    },
+    "dev_net": -0.0897
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 1.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.07713,
+      "fees": 0.0,
+      "fills": 82,
+      "maker_value": 590.81,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 2.8912057932946783e-16,
+      "spread_capture_ticks": 9.7561,
+      "markout_1s_ticks": -18.0793,
+      "markout_10s_ticks": -24.4817,
+      "markout_60s_ticks": -28.3354,
+      "spread_pnl": 0.024,
+      "sharpe_per_minute": -0.1064,
+      "sharpe_annualised": -77.11
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.01254,
+      "fees": 0.0,
+      "fills": 26,
+      "maker_value": 187.74,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 12.5385,
+      "markout_1s_ticks": -19.4808,
+      "markout_10s_ticks": -20.9231,
+      "markout_60s_ticks": -18.6923,
+      "spread_pnl": 0.00978,
+      "sharpe_per_minute": -0.03,
+      "sharpe_annualised": -21.77
+     }
+    },
+    "dev_net": -0.08967
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 3.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.07242,
+      "fees": 0.0,
+      "fills": 92,
+      "maker_value": 662.85,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 2.8912057932946783e-16,
+      "spread_capture_ticks": 8.587,
+      "markout_1s_ticks": -18.2935,
+      "markout_10s_ticks": -20.1467,
+      "markout_60s_ticks": -20.8098,
+      "spread_pnl": 0.0237,
+      "sharpe_per_minute": -0.0923,
+      "sharpe_annualised": -66.89
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.01008,
+      "fees": 0.0,
+      "fills": 30,
+      "maker_value": 216.6,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 11.9833,
+      "markout_1s_ticks": -13.8167,
+      "markout_10s_ticks": -16.3333,
+      "markout_60s_ticks": -9.3167,
+      "spread_pnl": 0.010785,
+      "sharpe_per_minute": -0.0212,
+      "sharpe_annualised": -15.39
+     }
+    },
+    "dev_net": -0.0825
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 3.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.07239,
+      "fees": 0.0,
+      "fills": 92,
+      "maker_value": 662.85,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 2.8912057932946783e-16,
+      "spread_capture_ticks": 8.5978,
+      "markout_1s_ticks": -18.2826,
+      "markout_10s_ticks": -20.1359,
+      "markout_60s_ticks": -20.7989,
+      "spread_pnl": 0.02373,
+      "sharpe_per_minute": -0.0923,
+      "sharpe_annualised": -66.94
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.01008,
+      "fees": 0.0,
+      "fills": 30,
+      "maker_value": 216.6,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 11.9833,
+      "markout_1s_ticks": -13.8167,
+      "markout_10s_ticks": -16.3333,
+      "markout_60s_ticks": -9.3167,
+      "spread_pnl": 0.010785,
+      "sharpe_per_minute": -0.0212,
+      "sharpe_annualised": -15.39
+     }
+    },
+    "dev_net": -0.08247
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 0.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.0435,
+      "fees": 0.0,
+      "fills": 70,
+      "maker_value": 504.2,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 11.6857,
+      "markout_1s_ticks": -16.4357,
+      "markout_10s_ticks": -24.1143,
+      "markout_60s_ticks": -22.1,
+      "spread_pnl": 0.02454,
+      "sharpe_per_minute": -0.1072,
+      "sharpe_annualised": -77.75
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.00561,
+      "fees": 0.0,
+      "fills": 18,
+      "maker_value": 129.97,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 17.4722,
+      "markout_1s_ticks": -20.6944,
+      "markout_10s_ticks": -22.0,
+      "markout_60s_ticks": -12.5833,
+      "spread_pnl": 0.009435,
+      "sharpe_per_minute": -0.0146,
+      "sharpe_annualised": -10.58
+     }
+    },
+    "dev_net": -0.04911
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 0.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.04278,
+      "fees": 0.0,
+      "fills": 68,
+      "maker_value": 489.81,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 11.4926,
+      "markout_1s_ticks": -16.2279,
+      "markout_10s_ticks": -24.2206,
+      "markout_60s_ticks": -20.0588,
+      "spread_pnl": 0.023445,
+      "sharpe_per_minute": -0.1089,
+      "sharpe_annualised": -78.95
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.00561,
+      "fees": 0.0,
+      "fills": 18,
+      "maker_value": 129.97,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 17.4722,
+      "markout_1s_ticks": -20.6944,
+      "markout_10s_ticks": -22.0,
+      "markout_60s_ticks": -12.5833,
+      "spread_pnl": 0.009435,
+      "sharpe_per_minute": -0.0146,
+      "sharpe_annualised": -10.58
+     }
+    },
+    "dev_net": -0.04839
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 1.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.03762,
+      "fees": 0.0,
+      "fills": 66,
+      "maker_value": 475.4,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 12.1439,
+      "markout_1s_ticks": -14.2045,
+      "markout_10s_ticks": -21.2576,
+      "markout_60s_ticks": -19.5833,
+      "spread_pnl": 0.024045,
+      "sharpe_per_minute": -0.1013,
+      "sharpe_annualised": -73.45
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.00741,
+      "fees": 0.0,
+      "fills": 18,
+      "maker_value": 129.97,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 18.1111,
+      "markout_1s_ticks": -19.75,
+      "markout_10s_ticks": -21.9722,
+      "markout_60s_ticks": -16.3611,
+      "spread_pnl": 0.00978,
+      "sharpe_per_minute": -0.0205,
+      "sharpe_annualised": -14.83
+     }
+    },
+    "dev_net": -0.04503
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 1.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.03765,
+      "fees": 0.0,
+      "fills": 66,
+      "maker_value": 475.4,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 12.1136,
+      "markout_1s_ticks": -14.1288,
+      "markout_10s_ticks": -23.4545,
+      "markout_60s_ticks": -20.0379,
+      "spread_pnl": 0.023985,
+      "sharpe_per_minute": -0.1021,
+      "sharpe_annualised": -74.0
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.00741,
+      "fees": 0.0,
+      "fills": 18,
+      "maker_value": 129.97,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 18.1111,
+      "markout_1s_ticks": -19.75,
+      "markout_10s_ticks": -21.9722,
+      "markout_60s_ticks": -16.3611,
+      "spread_pnl": 0.00978,
+      "sharpe_per_minute": -0.0205,
+      "sharpe_annualised": -14.83
+     }
+    },
+    "dev_net": -0.04506
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 3.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.03828,
+      "fees": 0.0,
+      "fills": 70,
+      "maker_value": 504.24,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 10.0071,
+      "markout_1s_ticks": -12.9929,
+      "markout_10s_ticks": -20.8786,
+      "markout_60s_ticks": -18.7071,
+      "spread_pnl": 0.021015,
+      "sharpe_per_minute": -0.1034,
+      "sharpe_annualised": -74.99
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.00726,
+      "fees": 0.0,
+      "fills": 14,
+      "maker_value": 101.11,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 19.0357,
+      "markout_1s_ticks": -21.6071,
+      "markout_10s_ticks": -27.8929,
+      "markout_60s_ticks": -20.6786,
+      "spread_pnl": 0.007995,
+      "sharpe_per_minute": -0.0211,
+      "sharpe_annualised": -15.28
+     }
+    },
+    "dev_net": -0.04554
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 3.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.03828,
+      "fees": 0.0,
+      "fills": 70,
+      "maker_value": 504.24,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 10.0071,
+      "markout_1s_ticks": -12.9929,
+      "markout_10s_ticks": -20.8786,
+      "markout_60s_ticks": -18.7071,
+      "spread_pnl": 0.021015,
+      "sharpe_per_minute": -0.1034,
+      "sharpe_annualised": -74.99
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.00726,
+      "fees": 0.0,
+      "fills": 14,
+      "maker_value": 101.11,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 19.0357,
+      "markout_1s_ticks": -21.6071,
+      "markout_10s_ticks": -27.8929,
+      "markout_60s_ticks": -20.6786,
+      "spread_pnl": 0.007995,
+      "sharpe_per_minute": -0.0211,
+      "sharpe_annualised": -15.28
+     }
+    },
+    "dev_net": -0.04554
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 0.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.02232,
+      "fees": 0.0,
+      "fills": 36,
+      "maker_value": 259.22,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 15.6944,
+      "markout_1s_ticks": -14.4028,
+      "markout_10s_ticks": -19.9167,
+      "markout_60s_ticks": -23.8611,
+      "spread_pnl": 0.01695,
+      "sharpe_per_minute": -0.0768,
+      "sharpe_annualised": -55.68
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.00387,
+      "fees": 0.0,
+      "fills": 6,
+      "maker_value": 43.32,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 15.3333,
+      "markout_1s_ticks": -28.6667,
+      "markout_10s_ticks": -30.0833,
+      "markout_60s_ticks": -24.4167,
+      "spread_pnl": 0.00276,
+      "sharpe_per_minute": -0.0249,
+      "sharpe_annualised": -18.09
+     }
+    },
+    "dev_net": -0.02619
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 0.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.0228,
+      "fees": 0.0,
+      "fills": 36,
+      "maker_value": 259.22,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 15.25,
+      "markout_1s_ticks": -14.8472,
+      "markout_10s_ticks": -20.3611,
+      "markout_60s_ticks": -24.3056,
+      "spread_pnl": 0.01647,
+      "sharpe_per_minute": -0.0771,
+      "sharpe_annualised": -55.9
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.00387,
+      "fees": 0.0,
+      "fills": 6,
+      "maker_value": 43.32,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 15.3333,
+      "markout_1s_ticks": -28.6667,
+      "markout_10s_ticks": -30.0833,
+      "markout_60s_ticks": -24.4167,
+      "spread_pnl": 0.00276,
+      "sharpe_per_minute": -0.0249,
+      "sharpe_annualised": -18.09
+     }
+    },
+    "dev_net": -0.02667
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 1.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.01596,
+      "fees": 0.0,
+      "fills": 30,
+      "maker_value": 216.02,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 16.2833,
+      "markout_1s_ticks": -15.7833,
+      "markout_10s_ticks": -17.4167,
+      "markout_60s_ticks": -26.2833,
+      "spread_pnl": 0.014655,
+      "sharpe_per_minute": -0.0667,
+      "sharpe_annualised": -48.34
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.00378,
+      "fees": 0.0,
+      "fills": 6,
+      "maker_value": 43.32,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 15.8333,
+      "markout_1s_ticks": -28.1667,
+      "markout_10s_ticks": -29.5833,
+      "markout_60s_ticks": -23.9167,
+      "spread_pnl": 0.00285,
+      "sharpe_per_minute": -0.0246,
+      "sharpe_annualised": -17.8
+     }
+    },
+    "dev_net": -0.01974
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 1.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.01905,
+      "fees": 0.0,
+      "fills": 30,
+      "maker_value": 216.03,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 15.5,
+      "markout_1s_ticks": -17.2167,
+      "markout_10s_ticks": -20.3,
+      "markout_60s_ticks": -27.8167,
+      "spread_pnl": 0.01395,
+      "sharpe_per_minute": -0.0741,
+      "sharpe_annualised": -53.72
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.0039,
+      "fees": 0.0,
+      "fills": 6,
+      "maker_value": 43.32,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 15.1667,
+      "markout_1s_ticks": -28.8333,
+      "markout_10s_ticks": -30.25,
+      "markout_60s_ticks": -24.5833,
+      "spread_pnl": 0.00273,
+      "sharpe_per_minute": -0.0246,
+      "sharpe_annualised": -17.83
+     }
+    },
+    "dev_net": -0.02295
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 3.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.02049,
+      "fees": 0.0,
+      "fills": 34,
+      "maker_value": 244.91,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 14.0294,
+      "markout_1s_ticks": -13.9265,
+      "markout_10s_ticks": -19.1176,
+      "markout_60s_ticks": -28.8971,
+      "spread_pnl": 0.01431,
+      "sharpe_per_minute": -0.0695,
+      "sharpe_annualised": -50.39
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.00324,
+      "fees": 0.0,
+      "fills": 6,
+      "maker_value": 43.32,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 18.8333,
+      "markout_1s_ticks": -25.1667,
+      "markout_10s_ticks": -26.5833,
+      "markout_60s_ticks": -20.9167,
+      "spread_pnl": 0.00339,
+      "sharpe_per_minute": -0.0217,
+      "sharpe_annualised": -15.73
+     }
+    },
+    "dev_net": -0.02373
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 3.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.01731,
+      "fees": 0.0,
+      "fills": 34,
+      "maker_value": 244.91,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 14.7794,
+      "markout_1s_ticks": -12.5735,
+      "markout_10s_ticks": -16.4853,
+      "markout_60s_ticks": -27.4559,
+      "spread_pnl": 0.015075,
+      "sharpe_per_minute": -0.0623,
+      "sharpe_annualised": -45.15
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.00324,
+      "fees": 0.0,
+      "fills": 6,
+      "maker_value": 43.32,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 18.8333,
+      "markout_1s_ticks": -25.1667,
+      "markout_10s_ticks": -26.5833,
+      "markout_60s_ticks": -20.9167,
+      "spread_pnl": 0.00339,
+      "sharpe_per_minute": -0.0217,
+      "sharpe_annualised": -15.73
+     }
+    },
+    "dev_net": -0.02055
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 0.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     },
+     "ETHUSDT_dev_1": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": 0.0
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 0.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     },
+     "ETHUSDT_dev_1": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": 0.0
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 1.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     },
+     "ETHUSDT_dev_1": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": 0.0
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 1.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     },
+     "ETHUSDT_dev_1": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": 0.0
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 3.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     },
+     "ETHUSDT_dev_1": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": 0.0
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 3.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     },
+     "ETHUSDT_dev_1": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 2.5,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": 0.0
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 0.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": 0.24135,
+      "fees": 0.054075,
+      "fills": 83,
+      "maker_value": 591.15,
+      "kills": 1,
+      "guard_rejects": 891,
+      "reject_reasons": {
+       "4": 889,
+       "7": 2
+      },
+      "feed_latency_ms": 106.7,
+      "end_position_lots": 27.00000000000001,
+      "spread_capture_ticks": 0.8902,
+      "markout_1s_ticks": -18.5,
+      "markout_10s_ticks": -20.8232,
+      "markout_60s_ticks": -26.0,
+      "spread_pnl": 0.00219,
+      "sharpe_per_minute": 0.0069,
+      "sharpe_annualised": 4.98
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.039938,
+      "fees": 0.090248,
+      "fills": 46,
+      "maker_value": 324.94,
+      "kills": 1,
+      "guard_rejects": 87,
+      "reject_reasons": {
+       "4": 87
+      },
+      "feed_latency_ms": 82.2,
+      "end_position_lots": -20.000000000000007,
+      "spread_capture_ticks": 10.9889,
+      "markout_1s_ticks": -13.2333,
+      "markout_10s_ticks": -3.0111,
+      "markout_60s_ticks": 33.2111,
+      "spread_pnl": 0.014835,
+      "sharpe_per_minute": -0.0025,
+      "sharpe_annualised": -1.81
+     }
+    },
+    "dev_net": 0.201412
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 0.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.217592,
+      "fees": 0.046847,
+      "fills": 123,
+      "maker_value": 879.54,
+      "kills": 1,
+      "guard_rejects": 658,
+      "reject_reasons": {
+       "4": 656,
+       "7": 2
+      },
+      "feed_latency_ms": 106.7,
+      "end_position_lots": -10.999999999999998,
+      "spread_capture_ticks": 1.8811,
+      "markout_1s_ticks": -13.3893,
+      "markout_10s_ticks": -12.2664,
+      "markout_60s_ticks": -15.2049,
+      "spread_pnl": 0.006885,
+      "sharpe_per_minute": -0.0186,
+      "sharpe_annualised": -13.46
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.035283,
+      "fees": 0.083028,
+      "fills": 43,
+      "maker_value": 303.27,
+      "kills": 1,
+      "guard_rejects": 117,
+      "reject_reasons": {
+       "4": 117
+      },
+      "feed_latency_ms": 82.2,
+      "end_position_lots": -19.000000000000004,
+      "spread_capture_ticks": 10.4762,
+      "markout_1s_ticks": -13.6429,
+      "markout_10s_ticks": -3.5238,
+      "markout_60s_ticks": 33.4524,
+      "spread_pnl": 0.0132,
+      "sharpe_per_minute": -0.0023,
+      "sharpe_annualised": -1.69
+     }
+    },
+    "dev_net": -0.252875
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 1.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": 0.17059,
+      "fees": 0.046865,
+      "fills": 89,
+      "maker_value": 634.39,
+      "kills": 1,
+      "guard_rejects": 235,
+      "reject_reasons": {
+       "4": 233,
+       "7": 2
+      },
+      "feed_latency_ms": 106.7,
+      "end_position_lots": 19.000000000000004,
+      "spread_capture_ticks": 2.1023,
+      "markout_1s_ticks": -19.3011,
+      "markout_10s_ticks": -20.5739,
+      "markout_60s_ticks": -26.4545,
+      "spread_pnl": 0.00555,
+      "sharpe_per_minute": 0.0069,
+      "sharpe_annualised": 5.0
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.019399,
+      "fees": 0.050539,
+      "fills": 27,
+      "maker_value": 187.74,
+      "kills": 1,
+      "guard_rejects": 242,
+      "reject_reasons": {
+       "4": 242
+      },
+      "feed_latency_ms": 82.2,
+      "end_position_lots": -11.999999999999998,
+      "spread_capture_ticks": 11.1923,
+      "markout_1s_ticks": -12.8077,
+      "markout_10s_ticks": -2.8077,
+      "markout_60s_ticks": 35.0385,
+      "spread_pnl": 0.00873,
+      "sharpe_per_minute": -0.002,
+      "sharpe_annualised": -1.48
+     }
+    },
+    "dev_net": 0.151191
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 1.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.048945,
+      "fees": 0.0,
+      "fills": 123,
+      "maker_value": 886.72,
+      "kills": 1,
+      "guard_rejects": 706,
+      "reject_reasons": {
+       "4": 704,
+       "7": 2
+      },
+      "feed_latency_ms": 106.7,
+      "end_position_lots": -5.0,
+      "spread_capture_ticks": 6.7927,
+      "markout_1s_ticks": -12.2236,
+      "markout_10s_ticks": -7.9146,
+      "markout_60s_ticks": 12.8943,
+      "spread_pnl": 0.025065,
+      "sharpe_per_minute": -0.008,
+      "sharpe_annualised": -5.79
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.008709,
+      "fees": 0.057759,
+      "fills": 35,
+      "maker_value": 245.51,
+      "kills": 1,
+      "guard_rejects": 177,
+      "reject_reasons": {
+       "4": 177
+      },
+      "feed_latency_ms": 82.2,
+      "end_position_lots": -18.000000000000004,
+      "spread_capture_ticks": 9.6176,
+      "markout_1s_ticks": -13.5,
+      "markout_10s_ticks": -4.3824,
+      "markout_60s_ticks": 39.9118,
+      "spread_pnl": 0.00981,
+      "sharpe_per_minute": -0.0006,
+      "sharpe_annualised": -0.45
+     }
+    },
+    "dev_net": -0.057654
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 3.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.055023,
+      "fees": 0.050463,
+      "fills": 77,
+      "maker_value": 547.9,
+      "kills": 1,
+      "guard_rejects": 1703,
+      "reject_reasons": {
+       "4": 1701,
+       "7": 2
+      },
+      "feed_latency_ms": 106.7,
+      "end_position_lots": 2.0,
+      "spread_capture_ticks": -1.1316,
+      "markout_1s_ticks": -21.6908,
+      "markout_10s_ticks": -23.3947,
+      "markout_60s_ticks": -33.1184,
+      "spread_pnl": -0.00258,
+      "sharpe_per_minute": -0.0138,
+      "sharpe_annualised": -10.0
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.023799,
+      "fees": 0.046929,
+      "fills": 48,
+      "maker_value": 339.37,
+      "kills": 1,
+      "guard_rejects": 362,
+      "reject_reasons": {
+       "4": 362
+      },
+      "feed_latency_ms": 82.2,
+      "end_position_lots": -12.000000000000002,
+      "spread_capture_ticks": 5.8298,
+      "markout_1s_ticks": -10.3298,
+      "markout_10s_ticks": 1.0319,
+      "markout_60s_ticks": -3.7553,
+      "spread_pnl": 0.00822,
+      "sharpe_per_minute": -0.0025,
+      "sharpe_annualised": -1.8
+     }
+    },
+    "dev_net": -0.078822
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 3.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.014536,
+      "fees": 0.068461,
+      "fills": 167,
+      "maker_value": 1196.54,
+      "kills": 1,
+      "guard_rejects": 2099,
+      "reject_reasons": {
+       "4": 2089,
+       "7": 10
+      },
+      "feed_latency_ms": 106.7,
+      "end_position_lots": 3.0000000000000004,
+      "spread_capture_ticks": 0.9247,
+      "markout_1s_ticks": -16.6235,
+      "markout_10s_ticks": -8.5422,
+      "markout_60s_ticks": 2.8524,
+      "spread_pnl": 0.004605,
+      "sharpe_per_minute": -0.0016,
+      "sharpe_annualised": -1.15
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.011589,
+      "fees": 0.046929,
+      "fills": 42,
+      "maker_value": 296.06,
+      "kills": 1,
+      "guard_rejects": 265,
+      "reject_reasons": {
+       "4": 265
+      },
+      "feed_latency_ms": 82.2,
+      "end_position_lots": -9.999999999999998,
+      "spread_capture_ticks": 14.878,
+      "markout_1s_ticks": -23.1585,
+      "markout_10s_ticks": -11.6463,
+      "markout_60s_ticks": 14.2073,
+      "spread_pnl": 0.0183,
+      "sharpe_per_minute": -0.0016,
+      "sharpe_annualised": -1.15
+     }
+    },
+    "dev_net": -0.026125
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 0.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.321961,
+      "fees": 0.050431,
+      "fills": 167,
+      "maker_value": 1196.56,
+      "kills": 1,
+      "guard_rejects": 1609,
+      "reject_reasons": {
+       "4": 1607,
+       "7": 2
+      },
+      "feed_latency_ms": 106.7,
+      "end_position_lots": -16.0,
+      "spread_capture_ticks": 8.6235,
+      "markout_1s_ticks": -16.1175,
+      "markout_10s_ticks": -15.2139,
+      "markout_60s_ticks": -20.1687,
+      "spread_pnl": 0.042945,
+      "sharpe_per_minute": -0.0176,
+      "sharpe_annualised": -12.77
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.009814,
+      "fees": 0.050539,
+      "fills": 30,
+      "maker_value": 209.4,
+      "kills": 1,
+      "guard_rejects": 182,
+      "reject_reasons": {
+       "4": 182
+      },
+      "feed_latency_ms": 82.2,
+      "end_position_lots": -15.000000000000002,
+      "spread_capture_ticks": 10.0862,
+      "markout_1s_ticks": -13.1897,
+      "markout_10s_ticks": -3.9138,
+      "markout_60s_ticks": 39.2241,
+      "spread_pnl": 0.008775,
+      "sharpe_per_minute": -0.0008,
+      "sharpe_annualised": -0.6
+     }
+    },
+    "dev_net": -0.331775
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 0.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.144171,
+      "fees": 0.050451,
+      "fills": 363,
+      "maker_value": 2608.05,
+      "kills": 1,
+      "guard_rejects": 4333,
+      "reject_reasons": {
+       "4": 4302,
+       "7": 31
+      },
+      "feed_latency_ms": 106.7,
+      "end_position_lots": -4.0,
+      "spread_capture_ticks": 7.5401,
+      "markout_1s_ticks": -2.3011,
+      "markout_10s_ticks": -6.239,
+      "markout_60s_ticks": -13.7997,
+      "spread_pnl": 0.081885,
+      "sharpe_per_minute": -0.0222,
+      "sharpe_annualised": -16.11
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.008434,
+      "fees": 0.072199,
+      "fills": 44,
+      "maker_value": 310.5,
+      "kills": 1,
+      "guard_rejects": 95,
+      "reject_reasons": {
+       "4": 95
+      },
+      "feed_latency_ms": 82.2,
+      "end_position_lots": -23.000000000000007,
+      "spread_capture_ticks": 10.1744,
+      "markout_1s_ticks": -12.8721,
+      "markout_10s_ticks": -3.8256,
+      "markout_60s_ticks": 40.9884,
+      "spread_pnl": 0.013125,
+      "sharpe_per_minute": -0.0005,
+      "sharpe_annualised": -0.34
+     }
+    },
+    "dev_net": -0.152605
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 1.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": 0.039166,
+      "fees": 0.046784,
+      "fills": 216,
+      "maker_value": 1549.21,
+      "kills": 1,
+      "guard_rejects": 2417,
+      "reject_reasons": {
+       "4": 2415,
+       "7": 2
+      },
+      "feed_latency_ms": 106.7,
+      "end_position_lots": 4.0,
+      "spread_capture_ticks": 7.2674,
+      "markout_1s_ticks": -7.1744,
+      "markout_10s_ticks": -11.6698,
+      "markout_60s_ticks": -20.7186,
+      "spread_pnl": 0.046875,
+      "sharpe_per_minute": 0.0064,
+      "sharpe_annualised": 4.65
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.016914,
+      "fees": 0.057759,
+      "fills": 32,
+      "maker_value": 223.84,
+      "kills": 1,
+      "guard_rejects": 183,
+      "reject_reasons": {
+       "4": 183
+      },
+      "feed_latency_ms": 82.2,
+      "end_position_lots": -15.000000000000002,
+      "spread_capture_ticks": 11.9839,
+      "markout_1s_ticks": -11.7258,
+      "markout_10s_ticks": -2.0161,
+      "markout_60s_ticks": 37.9516,
+      "spread_pnl": 0.011145,
+      "sharpe_per_minute": -0.0014,
+      "sharpe_annualised": -1.04
+     }
+    },
+    "dev_net": 0.022252
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 1.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.194719,
+      "fees": 0.050449,
+      "fills": 109,
+      "maker_value": 778.6,
+      "kills": 1,
+      "guard_rejects": 662,
+      "reject_reasons": {
+       "4": 660,
+       "7": 2
+      },
+      "feed_latency_ms": 106.7,
+      "end_position_lots": -9.999999999999996,
+      "spread_capture_ticks": 5.3565,
+      "markout_1s_ticks": -12.6111,
+      "markout_10s_ticks": -15.8333,
+      "markout_60s_ticks": -22.7083,
+      "spread_pnl": 0.017355,
+      "sharpe_per_minute": -0.0179,
+      "sharpe_annualised": -12.95
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.12071,
+      "fees": 0.054155,
+      "fills": 89,
+      "maker_value": 635.39,
+      "kills": 1,
+      "guard_rejects": 1063,
+      "reject_reasons": {
+       "4": 1063
+      },
+      "feed_latency_ms": 82.2,
+      "end_position_lots": 25.000000000000007,
+      "spread_capture_ticks": 5.0511,
+      "markout_1s_ticks": -22.5739,
+      "markout_10s_ticks": -6.3068,
+      "markout_60s_ticks": -5.3068,
+      "spread_pnl": 0.013335,
+      "sharpe_per_minute": -0.0062,
+      "sharpe_annualised": -4.52
+     }
+    },
+    "dev_net": -0.315429
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 3.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.195302,
+      "fees": 0.046847,
+      "fills": 113,
+      "maker_value": 807.43,
+      "kills": 1,
+      "guard_rejects": 821,
+      "reject_reasons": {
+       "4": 819,
+       "7": 2
+      },
+      "feed_latency_ms": 106.7,
+      "end_position_lots": -10.999999999999998,
+      "spread_capture_ticks": 4.7812,
+      "markout_1s_ticks": -9.4286,
+      "markout_10s_ticks": -12.0536,
+      "markout_60s_ticks": -17.2723,
+      "spread_pnl": 0.016065,
+      "sharpe_per_minute": -0.0165,
+      "sharpe_annualised": -12.0
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.106555,
+      "fees": 0.046915,
+      "fills": 234,
+      "maker_value": 1682.08,
+      "kills": 1,
+      "guard_rejects": 4137,
+      "reject_reasons": {
+       "4": 4112,
+       "7": 25
+      },
+      "feed_latency_ms": 82.2,
+      "end_position_lots": -1.9999999999999991,
+      "spread_capture_ticks": 4.8734,
+      "markout_1s_ticks": -23.5236,
+      "markout_10s_ticks": -21.2253,
+      "markout_60s_ticks": -18.5987,
+      "spread_pnl": 0.034065,
+      "sharpe_per_minute": -0.0243,
+      "sharpe_annualised": -17.63
+     }
+    },
+    "dev_net": -0.301857
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 3.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.305612,
+      "fees": 0.046832,
+      "fills": 124,
+      "maker_value": 886.62,
+      "kills": 1,
+      "guard_rejects": 1539,
+      "reject_reasons": {
+       "4": 1537,
+       "7": 2
+      },
+      "feed_latency_ms": 106.7,
+      "end_position_lots": -16.000000000000004,
+      "spread_capture_ticks": 3.6789,
+      "markout_1s_ticks": -23.4675,
+      "markout_10s_ticks": -23.5163,
+      "markout_60s_ticks": -17.5691,
+      "spread_pnl": 0.013575,
+      "sharpe_per_minute": -0.017,
+      "sharpe_annualised": -12.32
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.016644,
+      "fees": 0.068589,
+      "fills": 51,
+      "maker_value": 361.05,
+      "kills": 1,
+      "guard_rejects": 293,
+      "reject_reasons": {
+       "4": 293
+      },
+      "feed_latency_ms": 82.2,
+      "end_position_lots": -17.000000000000007,
+      "spread_capture_ticks": 16.09,
+      "markout_1s_ticks": -16.47,
+      "markout_10s_ticks": -8.14,
+      "markout_60s_ticks": 15.04,
+      "spread_pnl": 0.024135,
+      "sharpe_per_minute": -0.0013,
+      "sharpe_annualised": -0.95
+     }
+    },
+    "dev_net": -0.322256
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 0.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.268273,
+      "fees": 0.079168,
+      "fills": 232,
+      "maker_value": 1664.1,
+      "kills": 1,
+      "guard_rejects": 1640,
+      "reject_reasons": {
+       "4": 1638,
+       "7": 2
+      },
+      "feed_latency_ms": 106.7,
+      "end_position_lots": -10.999999999999998,
+      "spread_capture_ticks": 4.4697,
+      "markout_1s_ticks": -2.3009,
+      "markout_10s_ticks": -5.9134,
+      "markout_60s_ticks": 8.132,
+      "spread_pnl": 0.030975,
+      "sharpe_per_minute": -0.0199,
+      "sharpe_annualised": -14.46
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.010184,
+      "fees": 0.064979,
+      "fills": 38,
+      "maker_value": 267.17,
+      "kills": 1,
+      "guard_rejects": 152,
+      "reject_reasons": {
+       "4": 152
+      },
+      "feed_latency_ms": 82.2,
+      "end_position_lots": -19.000000000000004,
+      "spread_capture_ticks": 13.1757,
+      "markout_1s_ticks": -10.1486,
+      "markout_10s_ticks": -0.8243,
+      "markout_60s_ticks": 41.9595,
+      "spread_pnl": 0.014625,
+      "sharpe_per_minute": -0.0007,
+      "sharpe_annualised": -0.5
+     }
+    },
+    "dev_net": -0.278457
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 0.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.342454,
+      "fees": 0.054034,
+      "fills": 142,
+      "maker_value": 1016.34,
+      "kills": 1,
+      "guard_rejects": 1638,
+      "reject_reasons": {
+       "4": 1636,
+       "7": 2
+      },
+      "feed_latency_ms": 106.7,
+      "end_position_lots": -18.000000000000004,
+      "spread_capture_ticks": 6.6312,
+      "markout_1s_ticks": -14.4184,
+      "markout_10s_ticks": -21.9397,
+      "markout_60s_ticks": -7.0319,
+      "spread_pnl": 0.02805,
+      "sharpe_per_minute": -0.0161,
+      "sharpe_annualised": -11.69
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.012659,
+      "fees": 0.075809,
+      "fills": 44,
+      "maker_value": 310.5,
+      "kills": 1,
+      "guard_rejects": 91,
+      "reject_reasons": {
+       "4": 91
+      },
+      "feed_latency_ms": 82.2,
+      "end_position_lots": -22.000000000000004,
+      "spread_capture_ticks": 13.0349,
+      "markout_1s_ticks": -10.314,
+      "markout_10s_ticks": -0.9651,
+      "markout_60s_ticks": 41.6395,
+      "spread_pnl": 0.016815,
+      "sharpe_per_minute": -0.0007,
+      "sharpe_annualised": -0.53
+     }
+    },
+    "dev_net": -0.355113
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 1.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": 0.023884,
+      "fees": 0.046781,
+      "fills": 245,
+      "maker_value": 1758.01,
+      "kills": 1,
+      "guard_rejects": 2035,
+      "reject_reasons": {
+       "4": 2033,
+       "7": 2
+      },
+      "feed_latency_ms": 106.7,
+      "end_position_lots": 3.0000000000000084,
+      "spread_capture_ticks": 4.3607,
+      "markout_1s_ticks": -9.502,
+      "markout_10s_ticks": -4.334,
+      "markout_60s_ticks": 2.9201,
+      "spread_pnl": 0.03192,
+      "sharpe_per_minute": 0.0048,
+      "sharpe_annualised": 3.46
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.002094,
+      "fees": 0.057759,
+      "fills": 36,
+      "maker_value": 252.73,
+      "kills": 1,
+      "guard_rejects": 179,
+      "reject_reasons": {
+       "4": 179
+      },
+      "feed_latency_ms": 82.2,
+      "end_position_lots": -19.000000000000004,
+      "spread_capture_ticks": 12.6143,
+      "markout_1s_ticks": -10.3286,
+      "markout_10s_ticks": -1.3857,
+      "markout_60s_ticks": 44.1857,
+      "spread_pnl": 0.013245,
+      "sharpe_per_minute": -0.0001,
+      "sharpe_annualised": -0.1
+     }
+    },
+    "dev_net": 0.02179
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 1.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.293485,
+      "fees": 0.05038,
+      "fills": 208,
+      "maker_value": 1491.44,
+      "kills": 1,
+      "guard_rejects": 2025,
+      "reject_reasons": {
+       "4": 2023,
+       "7": 2
+      },
+      "feed_latency_ms": 106.7,
+      "end_position_lots": -13.0,
+      "spread_capture_ticks": 6.4082,
+      "markout_1s_ticks": -5.1473,
+      "markout_10s_ticks": -3.6256,
+      "markout_60s_ticks": -2.8261,
+      "spread_pnl": 0.039795,
+      "sharpe_per_minute": -0.0194,
+      "sharpe_annualised": -14.05
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.024153,
+      "fees": 0.083028,
+      "fills": 45,
+      "maker_value": 317.71,
+      "kills": 1,
+      "guard_rejects": 86,
+      "reject_reasons": {
+       "4": 86
+      },
+      "feed_latency_ms": 82.2,
+      "end_position_lots": -21.000000000000004,
+      "spread_capture_ticks": 13.6136,
+      "markout_1s_ticks": -10.1818,
+      "markout_10s_ticks": -0.3864,
+      "markout_60s_ticks": 38.9545,
+      "spread_pnl": 0.01797,
+      "sharpe_per_minute": -0.0015,
+      "sharpe_annualised": -1.06
+     }
+    },
+    "dev_net": -0.317638
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 3.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": -0.168561,
+      "fees": 0.050361,
+      "fills": 477,
+      "maker_value": 3427.95,
+      "kills": 1,
+      "guard_rejects": 8293,
+      "reject_reasons": {
+       "4": 8290,
+       "7": 3
+      },
+      "feed_latency_ms": 106.7,
+      "end_position_lots": 3.999999999999998,
+      "spread_capture_ticks": 3.7332,
+      "markout_1s_ticks": -14.4947,
+      "markout_10s_ticks": -21.1439,
+      "markout_60s_ticks": -17.7836,
+      "spread_pnl": 0.05331,
+      "sharpe_per_minute": -0.0225,
+      "sharpe_annualised": -16.29
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.007384,
+      "fees": 0.050539,
+      "fills": 30,
+      "maker_value": 209.41,
+      "kills": 1,
+      "guard_rejects": 322,
+      "reject_reasons": {
+       "4": 322
+      },
+      "feed_latency_ms": 82.2,
+      "end_position_lots": -15.000000000000002,
+      "spread_capture_ticks": 12.8793,
+      "markout_1s_ticks": -10.3966,
+      "markout_10s_ticks": -1.1207,
+      "markout_60s_ticks": 42.0172,
+      "spread_pnl": 0.011205,
+      "sharpe_per_minute": -0.0006,
+      "sharpe_annualised": -0.46
+     }
+    },
+    "dev_net": -0.175945
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 3.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": 0.541113,
+      "fees": 0.046782,
+      "fills": 285,
+      "maker_value": 2045.78,
+      "kills": 1,
+      "guard_rejects": 1611,
+      "reject_reasons": {
+       "4": 1609,
+       "7": 2
+      },
+      "feed_latency_ms": 106.7,
+      "end_position_lots": 17.000000000000004,
+      "spread_capture_ticks": 7.6232,
+      "markout_1s_ticks": -7.338,
+      "markout_10s_ticks": -12.2359,
+      "markout_60s_ticks": -7.6039,
+      "spread_pnl": 0.06495,
+      "sharpe_per_minute": 0.0254,
+      "sharpe_annualised": 18.43
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.030927,
+      "fees": 0.064962,
+      "fills": 116,
+      "maker_value": 830.36,
+      "kills": 1,
+      "guard_rejects": 1390,
+      "reject_reasons": {
+       "4": 1390
+      },
+      "feed_latency_ms": 82.2,
+      "end_position_lots": -23.000000000000007,
+      "spread_capture_ticks": 7.1957,
+      "markout_1s_ticks": -20.5739,
+      "markout_10s_ticks": -2.613,
+      "markout_60s_ticks": 5.5,
+      "spread_pnl": 0.024825,
+      "sharpe_per_minute": -0.0018,
+      "sharpe_annualised": -1.34
+     }
+    },
+    "dev_net": 0.510186
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 0.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": 0.143022,
+      "fees": 0.046863,
+      "fills": 31,
+      "maker_value": 216.26,
+      "kills": 1,
+      "guard_rejects": 75,
+      "reject_reasons": {
+       "4": 75
+      },
+      "feed_latency_ms": 106.7,
+      "end_position_lots": 15.000000000000002,
+      "spread_capture_ticks": 15.7667,
+      "markout_1s_ticks": -25.2167,
+      "markout_10s_ticks": -30.9667,
+      "markout_60s_ticks": -56.4667,
+      "spread_pnl": 0.01419,
+      "sharpe_per_minute": 0.0073,
+      "sharpe_annualised": 5.31
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.167759,
+      "fees": 0.054119,
+      "fills": 296,
+      "maker_value": 2129.44,
+      "kills": 1,
+      "guard_rejects": 5250,
+      "reject_reasons": {
+       "4": 5250
+      },
+      "feed_latency_ms": 82.2,
+      "end_position_lots": -11.999999999999998,
+      "spread_capture_ticks": 2.1695,
+      "markout_1s_ticks": -10.7983,
+      "markout_10s_ticks": -12.4288,
+      "markout_60s_ticks": -12.1085,
+      "spread_pnl": 0.0192,
+      "sharpe_per_minute": -0.0176,
+      "sharpe_annualised": -12.78
+     }
+    },
+    "dev_net": -0.024737
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 0.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": 0.218152,
+      "fees": 0.050468,
+      "fills": 35,
+      "maker_value": 245.08,
+      "kills": 1,
+      "guard_rejects": 98,
+      "reject_reasons": {
+       "4": 98
+      },
+      "feed_latency_ms": 106.7,
+      "end_position_lots": 20.000000000000007,
+      "spread_capture_ticks": 11.7941,
+      "markout_1s_ticks": -41.4706,
+      "markout_10s_ticks": -39.0882,
+      "markout_60s_ticks": -94.5588,
+      "spread_pnl": 0.01203,
+      "sharpe_per_minute": 0.0084,
+      "sharpe_annualised": 6.1
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.106032,
+      "fees": 0.057762,
+      "fills": 107,
+      "maker_value": 765.31,
+      "kills": 1,
+      "guard_rejects": 2092,
+      "reject_reasons": {
+       "4": 2092
+      },
+      "feed_latency_ms": 82.2,
+      "end_position_lots": 18.000000000000004,
+      "spread_capture_ticks": 5.9198,
+      "markout_1s_ticks": -27.8113,
+      "markout_10s_ticks": -16.8962,
+      "markout_60s_ticks": -4.1557,
+      "spread_pnl": 0.018825,
+      "sharpe_per_minute": -0.0081,
+      "sharpe_annualised": -5.86
+     }
+    },
+    "dev_net": 0.11212
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 1.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": 0.109113,
+      "fees": 0.064887,
+      "fills": 33,
+      "maker_value": 230.68,
+      "kills": 1,
+      "guard_rejects": 73,
+      "reject_reasons": {
+       "4": 73
+      },
+      "feed_latency_ms": 106.7,
+      "end_position_lots": 14.0,
+      "spread_capture_ticks": 14.6875,
+      "markout_1s_ticks": -23.8438,
+      "markout_10s_ticks": -32.7812,
+      "markout_60s_ticks": -37.9062,
+      "spread_pnl": 0.0141,
+      "sharpe_per_minute": 0.006,
+      "sharpe_annualised": 4.32
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.083288,
+      "fees": 0.050528,
+      "fills": 147,
+      "maker_value": 1054.03,
+      "kills": 1,
+      "guard_rejects": 2835,
+      "reject_reasons": {
+       "4": 2835
+      },
+      "feed_latency_ms": 82.2,
+      "end_position_lots": -5.999999999999999,
+      "spread_capture_ticks": 3.5685,
+      "markout_1s_ticks": -22.8836,
+      "markout_10s_ticks": -19.1952,
+      "markout_60s_ticks": -5.5068,
+      "spread_pnl": 0.01563,
+      "sharpe_per_minute": -0.0159,
+      "sharpe_annualised": -11.56
+     }
+    },
+    "dev_net": 0.025825
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 1.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": 0.106978,
+      "fees": 0.068492,
+      "fills": 34,
+      "maker_value": 237.89,
+      "kills": 1,
+      "guard_rejects": 84,
+      "reject_reasons": {
+       "4": 84
+      },
+      "feed_latency_ms": 106.7,
+      "end_position_lots": 14.0,
+      "spread_capture_ticks": 12.0303,
+      "markout_1s_ticks": -28.0303,
+      "markout_10s_ticks": -36.0455,
+      "markout_60s_ticks": -41.9848,
+      "spread_pnl": 0.01191,
+      "sharpe_per_minute": 0.0058,
+      "sharpe_annualised": 4.23
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.037943,
+      "fees": 0.050528,
+      "fills": 122,
+      "maker_value": 873.62,
+      "kills": 1,
+      "guard_rejects": 2260,
+      "reject_reasons": {
+       "4": 2260
+      },
+      "feed_latency_ms": 82.2,
+      "end_position_lots": -8.999999999999998,
+      "spread_capture_ticks": 5.4959,
+      "markout_1s_ticks": -35.2273,
+      "markout_10s_ticks": -23.8306,
+      "markout_60s_ticks": -5.7603,
+      "spread_pnl": 0.01995,
+      "sharpe_per_minute": -0.0057,
+      "sharpe_annualised": -4.15
+     }
+    },
+    "dev_net": 0.069035
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 3.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": 0.152312,
+      "fees": 0.054073,
+      "fills": 35,
+      "maker_value": 245.09,
+      "kills": 1,
+      "guard_rejects": 95,
+      "reject_reasons": {
+       "4": 95
+      },
+      "feed_latency_ms": 106.7,
+      "end_position_lots": 15.000000000000002,
+      "spread_capture_ticks": 14.6471,
+      "markout_1s_ticks": -31.1471,
+      "markout_10s_ticks": -33.0294,
+      "markout_60s_ticks": -64.2941,
+      "spread_pnl": 0.01494,
+      "sharpe_per_minute": 0.0078,
+      "sharpe_annualised": 5.66
+     },
+     "ETHUSDT_dev_1": {
+      "net": 0.010881,
+      "fees": 0.057744,
+      "fills": 164,
+      "maker_value": 1176.8,
+      "kills": 1,
+      "guard_rejects": 3331,
+      "reject_reasons": {
+       "4": 2842,
+       "6": 489
+      },
+      "feed_latency_ms": 82.2,
+      "end_position_lots": -15.000000000000002,
+      "spread_capture_ticks": 7.0429,
+      "markout_1s_ticks": -16.954,
+      "markout_10s_ticks": -17.8834,
+      "markout_60s_ticks": 8.4202,
+      "spread_pnl": 0.03444,
+      "sharpe_per_minute": 0.001,
+      "sharpe_annualised": 0.75
+     }
+    },
+    "dev_net": 0.163193
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 3.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "ETHUSDT_dev_0": {
+      "net": 0.109937,
+      "fees": 0.054073,
+      "fills": 32,
+      "maker_value": 223.46,
+      "kills": 1,
+      "guard_rejects": 80,
+      "reject_reasons": {
+       "4": 80
+      },
+      "feed_latency_ms": 106.7,
+      "end_position_lots": 11.999999999999998,
+      "spread_capture_ticks": 12.7742,
+      "markout_1s_ticks": -31.629,
+      "markout_10s_ticks": -35.4677,
+      "markout_60s_ticks": -55.6935,
+      "spread_pnl": 0.01188,
+      "sharpe_per_minute": 0.007,
+      "sharpe_annualised": 5.09
+     },
+     "ETHUSDT_dev_1": {
+      "net": -0.127618,
+      "fees": 0.057748,
+      "fills": 205,
+      "maker_value": 1472.71,
+      "kills": 1,
+      "guard_rejects": 3271,
+      "reject_reasons": {
+       "4": 3225,
+       "6": 46
+      },
+      "feed_latency_ms": 82.2,
+      "end_position_lots": 7.999999999999999,
+      "spread_capture_ticks": 3.1985,
+      "markout_1s_ticks": -15.5196,
+      "markout_10s_ticks": -20.3284,
+      "markout_60s_ticks": -26.6985,
+      "spread_pnl": 0.019575,
+      "sharpe_per_minute": -0.0179,
+      "sharpe_annualised": -12.95
+     }
+    },
+    "dev_net": -0.017681
+   }
+  ],
+  "chosen": {
+   "5": {
+    "gamma": 1.0,
+    "ofi_weight": 0.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev_net": 0.0,
+    "test": {
+     "maker_0.0": {
+      "days": {
+       "ETHUSDT_test_0": {
+        "net": 0.0,
+        "fees": 0.0,
+        "fills": 0,
+        "maker_value": 0.0,
+        "kills": 0,
+        "guard_rejects": 0,
+        "reject_reasons": {},
+        "feed_latency_ms": 2.5,
+        "end_position_lots": 0.0,
+        "sharpe_per_minute": 0.0,
+        "sharpe_annualised": 0.0
+       },
+       "ETHUSDT_test_1": {
+        "net": 0.0,
+        "fees": 0.0,
+        "fills": 0,
+        "maker_value": 0.0,
+        "kills": 0,
+        "guard_rejects": 0,
+        "reject_reasons": {},
+        "feed_latency_ms": 2.5,
+        "end_position_lots": 0.0,
+        "sharpe_per_minute": 0.0,
+        "sharpe_annualised": 0.0
+       }
+      },
+      "net": 0.0
+     },
+     "maker_0.0001": {
+      "days": {
+       "ETHUSDT_test_0": {
+        "net": 0.0,
+        "fees": 0.0,
+        "fills": 0,
+        "maker_value": 0.0,
+        "kills": 0,
+        "guard_rejects": 0,
+        "reject_reasons": {},
+        "feed_latency_ms": 2.5,
+        "end_position_lots": 0.0,
+        "sharpe_per_minute": 0.0,
+        "sharpe_annualised": 0.0
+       },
+       "ETHUSDT_test_1": {
+        "net": 0.0,
+        "fees": 0.0,
+        "fills": 0,
+        "maker_value": 0.0,
+        "kills": 0,
+        "guard_rejects": 0,
+        "reject_reasons": {},
+        "feed_latency_ms": 2.5,
+        "end_position_lots": 0.0,
+        "sharpe_per_minute": 0.0,
+        "sharpe_annualised": 0.0
+       }
+      },
+      "net": 0.0
+     }
+    }
+   },
+   "400": {
+    "gamma": 0.2,
+    "ofi_weight": 3.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev_net": 0.510186,
+    "test": {
+     "maker_0.0": {
+      "days": {
+       "ETHUSDT_test_0": {
+        "net": 0.104978,
+        "fees": 0.061372,
+        "fills": 34,
+        "maker_value": 238.19,
+        "kills": 1,
+        "guard_rejects": 200,
+        "reject_reasons": {
+         "4": 200
+        },
+        "feed_latency_ms": 87.3,
+        "end_position_lots": 16.000000000000004,
+        "spread_capture_ticks": 14.4091,
+        "markout_1s_ticks": -57.1212,
+        "markout_10s_ticks": -53.7727,
+        "markout_60s_ticks": -105.5909,
+        "spread_pnl": 0.014265,
+        "sharpe_per_minute": 0.0068,
+        "sharpe_annualised": 4.9
+       },
+       "ETHUSDT_test_1": {
+        "net": 0.099365,
+        "fees": 0.068695,
+        "fills": 142,
+        "maker_value": 1019.5,
+        "kills": 1,
+        "guard_rejects": 1513,
+        "reject_reasons": {
+         "4": 1513
+        },
+        "feed_latency_ms": 84.8,
+        "end_position_lots": -4.0,
+        "spread_capture_ticks": 3.1383,
+        "markout_1s_ticks": -10.3617,
+        "markout_10s_ticks": -4.6135,
+        "markout_60s_ticks": -14.9184,
+        "spread_pnl": 0.013275,
+        "sharpe_per_minute": 0.0142,
+        "sharpe_annualised": 10.27
+       }
+      },
+      "net": 0.204343
+     },
+     "maker_0.0001": {
+      "days": {
+       "ETHUSDT_test_0": {
+        "net": 0.081159,
+        "fees": 0.085191,
+        "fills": 34,
+        "maker_value": 238.19,
+        "kills": 1,
+        "guard_rejects": 200,
+        "reject_reasons": {
+         "4": 200
+        },
+        "feed_latency_ms": 87.3,
+        "end_position_lots": 16.000000000000004,
+        "spread_capture_ticks": 14.4091,
+        "markout_1s_ticks": -57.1212,
+        "markout_10s_ticks": -53.7727,
+        "markout_60s_ticks": -105.5909,
+        "spread_pnl": 0.014265,
+        "sharpe_per_minute": 0.0052,
+        "sharpe_annualised": 3.76
+       },
+       "ETHUSDT_test_1": {
+        "net": -0.612531,
+        "fees": 0.125811,
+        "fills": 105,
+        "maker_value": 751.94,
+        "kills": 1,
+        "guard_rejects": 1566,
+        "reject_reasons": {
+         "4": 1566
+        },
+        "feed_latency_ms": 84.8,
+        "end_position_lots": 16.000000000000004,
+        "spread_capture_ticks": 2.5433,
+        "markout_1s_ticks": -12.7596,
+        "markout_10s_ticks": -12.8173,
+        "markout_60s_ticks": -6.9471,
+        "spread_pnl": 0.007935,
+        "sharpe_per_minute": -0.0253,
+        "sharpe_annualised": -18.35
+       }
+      },
+      "net": -0.531372
+     }
+    }
+   }
+  }
+ }
+}

@@ -102,7 +102,8 @@ un hôte de production avec PTP, pas ici où le noyau n'est pas discipliné.
 | Proposition | Statut | Où |
 |---|---|---|
 | §6.1 or et forex en FIX 4.4 | fait : codec, session (logon, heartbeat, TestRequest, séquences persistées, récupération de trou, PossDup, GapFill), passerelle d'ordres derrière le risque et le kill switch, fournisseur de liquidité simulé | `src/dualquant/fix/`, `docs/architecture/FIX_GATEWAY.md`, `tests/integration/test_fix_gateway.py` |
-| §6.1 OnixS ou llfix | non retenu : licence payante (OnixS) ; notre codec est vérifié par ses tests et le moteur reste remplaçable derrière `Transport` | — |
+| §6.1 cotations market making en FIX | fait (2026-10-23) : ordres limit post-only (ExecInst 6) via `submit_quote`, garde d'inventaire Tier 1 avant chaque cotation, latence aller simulée (`DelayedTransport`, LD4 supposé 100 µs ± 20 µs), rejeu XAU/USD avec spread ECN dynamique 0,10 à 0,30 USD ; données synthétiques seulement (Dukascopy interdit l'aspiration) | `src/dualquant/simulation/xau_ecn.py`, `docs/research/MM_AS_OFI_XAU_ECN.md` |
+| §6.1 OnixS ou llfix | non retenu : licence payante (OnixS) ; llfix a une édition open source (MIT, C++), sans intérêt tant qu'aucun hébergement LD4 n'existe ; notre codec est vérifié par ses tests et le moteur reste remplaçable derrière `Transport` | — |
 | §6.1 colocation Equinix LD4, LPs (Integral, Swissquote, LMAX) | impossible d'ici : contrat avec un courtier ou un LP au nom de Roi | — |
 | §6.1 cryptos en WebSocket | fait : flux public MEXC, ping, reconnexion, validation, repli REST | `src/dualquant/paper/stream.py` |
 | §6.2 inférence ONNX < 500 µs sur le flux | fait : modèle épinglé par SHA-256, un thread, tampon préalloué, budget de latence supervisé ; p99 mesuré 16 µs | `src/dualquant/strategies/onnx_signal.py`, `tests/unit/test_onnx_signal.py` |
@@ -119,6 +120,7 @@ modèle n'est chargé que si son empreinte correspond à celle de son entrée au
 | Niveau | Statut | Où |
 |---|---|---|
 | §7.1 pré-trade sur chaque ordre : notionnel, levier, garde-fou de prix, perte au stop, données périmées | fait : Python 15 µs, Rust 21 ns, double contrôle sur la passerelle FIX | `risk/risk_engine.py`, `native/dq_core/src/risk.rs`, `risk/native.py` |
+| §7.1 garde d'inventaire des teneurs de marché, kill switch inventaire et drawdown | fait (2026-10-23) : Rust 11 ns (p99 53 ns), miroir Python avec verrou à la première divergence, inventaire au pire cas avec ordres ouverts, collier de prix, débit d'ordres ; branchée dans le backtest crypto et dans la passerelle FIX | `native/dq_core/src/mm.rs`, `risk/mm_guard.py`, `tests/integration/test_mm_guard.py` |
 | §7.2 supervision asynchrone du portefeuille | fait : chaque moteur publie un instantané ; perte du jour plateforme (5 %), notionnel brut (200 USD), levier brut (5), instantané périmé ou malformé | `src/dualquant/risk/portfolio.py`, `tests/unit/test_portfolio_supervisor.py` |
 | §7.2 surveillance des rejets | fait : 3 rejets en 1 h coupent la stratégie ; la passerelle FIX coupe la venue | `risk/kill_switch.py`, `fix/gateway.py` |
 | §7.3 disjoncteur autonome | fait : thread watchdog indépendant de la boucle, kill switch partagé par tous les moteurs, la passerelle et le superviseur ; un déclenchement annule les ordres d'entrée en cours, garde les stops et sorties ; remise à zéro nominative journalisée | `risk/kill_switch.py`, `strategies/strategy.py`, `tests/integration/test_paper_kill_switch.py` |

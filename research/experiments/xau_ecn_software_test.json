@@ -1,0 +1,50 @@
+{
+ "verdict": "SOFTWARE_TEST_ONLY",
+ "source": "synthetic seed 20261023",
+ "ticks": 86400,
+ "spread_usd": {
+  "min": 0.11999999999989086,
+  "median": 0.15000000000009095,
+  "max": 0.3000000000001819
+ },
+ "config": {
+  "order_oz": "0.01",
+  "max_inventory_oz": "0.04",
+  "kill_inventory_oz": "0.05",
+  "kill_drawdown_usd": "5",
+  "collar_bps": 20,
+  "max_quotes_per_s": 20,
+  "commission_per_million": 10.0,
+  "latency_mean_ns": 100000,
+  "latency_jitter_ns": 20000,
+  "seed": 7
+ },
+ "quoter": {
+  "gamma": 0.1,
+  "a": 0.5,
+  "k": 0.3,
+  "sigma0": 3.5,
+  "ofi_slope": 0.5,
+  "ofi_weight": 1.0,
+  "pull": true,
+  "tau_s": 1.0,
+  "vol_half_life_s": 300.0
+ },
+ "metrics": {
+  "net_usd": -0.150694,
+  "commission_usd": 0.003994,
+  "fills": 10,
+  "quotes_sent": 70137,
+  "kills": 0,
+  "guard_divergences": 0,
+  "max_abs_inventory_oz": 0.02,
+  "fills_before_latency": 0,
+  "spread_capture_usd": -1.3465,
+  "markout_1s_usd": -1.332,
+  "markout_10s_usd": -1.2855,
+  "markout_60s_usd": -1.3275,
+  "sharpe_per_minute": -0.1343,
+  "sharpe_annualised": -97.37
+ },
+ "quotes_refused": {}
+}

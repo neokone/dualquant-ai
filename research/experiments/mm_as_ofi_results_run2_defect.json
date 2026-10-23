@@ -1,0 +1,2504 @@
+{
+ "hypothesis": "H-MM_AS_OFI",
+ "BTC_USDT": {
+  "instrument": {
+   "name": "BTC_USDT",
+   "tick": 0.1,
+   "lot": 1.0,
+   "contract": 0.0001,
+   "order_lots": 1.0,
+   "max_inventory_lots": 10,
+   "kill_inventory_lots": 12,
+   "kill_drawdown": 30.0,
+   "taker_fee": 0.0004
+  },
+  "calibration": {
+   "A": 0.3707712542013387,
+   "k": 0.009228381776735814,
+   "sigma": 34.101191218236266,
+   "ofi_slope": 2.750292842350883,
+   "seconds": 172799.30815499998
+  },
+  "grid": [
+   {
+    "gamma": 0.01,
+    "ofi_weight": 0.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -1.86487,
+      "fees": 0.0,
+      "fills": 2260,
+      "maker_value": 13435.62,
+      "kills": 0,
+      "guard_rejects": 69,
+      "reject_reasons": {
+       "4": 69
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 79.0142,
+      "markout_1s_ticks": -65.7677,
+      "markout_10s_ticks": -79.4511,
+      "markout_60s_ticks": -79.6699,
+      "spread_pnl": 1.78572,
+      "sharpe_per_minute": -0.123,
+      "sharpe_annualised": -89.19
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -0.2775,
+      "fees": 0.0,
+      "fills": 458,
+      "maker_value": 2874.54,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 73.1845,
+      "markout_1s_ticks": -50.8122,
+      "markout_10s_ticks": -65.6616,
+      "markout_60s_ticks": -63.4454,
+      "spread_pnl": 0.335185,
+      "sharpe_per_minute": -0.135,
+      "sharpe_annualised": -97.87
+     }
+    },
+    "dev_net": -2.14237
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 0.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -1.85422,
+      "fees": 0.0,
+      "fills": 2254,
+      "maker_value": 13399.11,
+      "kills": 0,
+      "guard_rejects": 69,
+      "reject_reasons": {
+       "4": 69
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 79.2677,
+      "markout_1s_ticks": -65.6426,
+      "markout_10s_ticks": -79.138,
+      "markout_60s_ticks": -79.864,
+      "spread_pnl": 1.786695,
+      "sharpe_per_minute": -0.1235,
+      "sharpe_annualised": -89.51
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -0.26002,
+      "fees": 0.0,
+      "fills": 466,
+      "maker_value": 2925.08,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 72.9614,
+      "markout_1s_ticks": -49.1695,
+      "markout_10s_ticks": -64.8305,
+      "markout_60s_ticks": -60.1824,
+      "spread_pnl": 0.34,
+      "sharpe_per_minute": -0.128,
+      "sharpe_annualised": -92.79
+     }
+    },
+    "dev_net": -2.11424
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 1.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -1.77545,
+      "fees": 0.0,
+      "fills": 2158,
+      "maker_value": 12830.36,
+      "kills": 0,
+      "guard_rejects": 69,
+      "reject_reasons": {
+       "4": 69
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 79.8675,
+      "markout_1s_ticks": -65.8503,
+      "markout_10s_ticks": -79.8385,
+      "markout_60s_ticks": -80.6288,
+      "spread_pnl": 1.72354,
+      "sharpe_per_minute": -0.1168,
+      "sharpe_annualised": -84.7
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -0.23674,
+      "fees": 0.0,
+      "fills": 438,
+      "maker_value": 2748.63,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 73.7454,
+      "markout_1s_ticks": -51.5411,
+      "markout_10s_ticks": -66.4087,
+      "markout_60s_ticks": -63.2078,
+      "spread_pnl": 0.323005,
+      "sharpe_per_minute": -0.1229,
+      "sharpe_annualised": -89.13
+     }
+    },
+    "dev_net": -2.01219
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 1.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -1.76925,
+      "fees": 0.0,
+      "fills": 2156,
+      "maker_value": 12817.78,
+      "kills": 0,
+      "guard_rejects": 69,
+      "reject_reasons": {
+       "4": 69
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 79.7709,
+      "markout_1s_ticks": -65.6802,
+      "markout_10s_ticks": -80.2546,
+      "markout_60s_ticks": -81.183,
+      "spread_pnl": 1.71986,
+      "sharpe_per_minute": -0.1167,
+      "sharpe_annualised": -84.57
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -0.23209,
+      "fees": 0.0,
+      "fills": 436,
+      "maker_value": 2736.23,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 73.9748,
+      "markout_1s_ticks": -50.1284,
+      "markout_10s_ticks": -64.5768,
+      "markout_60s_ticks": -62.6972,
+      "spread_pnl": 0.32253,
+      "sharpe_per_minute": -0.1213,
+      "sharpe_annualised": -87.97
+     }
+    },
+    "dev_net": -2.00134
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 3.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -1.75382,
+      "fees": 0.0,
+      "fills": 2170,
+      "maker_value": 12908.11,
+      "kills": 0,
+      "guard_rejects": 69,
+      "reject_reasons": {
+       "4": 69
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 75.1346,
+      "markout_1s_ticks": -64.0175,
+      "markout_10s_ticks": -79.0074,
+      "markout_60s_ticks": -77.6647,
+      "spread_pnl": 1.63042,
+      "sharpe_per_minute": -0.1171,
+      "sharpe_annualised": -84.88
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -0.22614,
+      "fees": 0.0,
+      "fills": 408,
+      "maker_value": 2560.34,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 72.8346,
+      "markout_1s_ticks": -49.5343,
+      "markout_10s_ticks": -67.5368,
+      "markout_60s_ticks": -64.973,
+      "spread_pnl": 0.297165,
+      "sharpe_per_minute": -0.1187,
+      "sharpe_annualised": -86.03
+     }
+    },
+    "dev_net": -1.97996
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 3.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -1.77185,
+      "fees": 0.0,
+      "fills": 2190,
+      "maker_value": 13027.24,
+      "kills": 0,
+      "guard_rejects": 69,
+      "reject_reasons": {
+       "4": 69
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 74.5938,
+      "markout_1s_ticks": -64.1171,
+      "markout_10s_ticks": -78.7568,
+      "markout_60s_ticks": -77.595,
+      "spread_pnl": 1.633605,
+      "sharpe_per_minute": -0.1194,
+      "sharpe_annualised": -86.57
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -0.22512,
+      "fees": 0.0,
+      "fills": 412,
+      "maker_value": 2585.52,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 72.7367,
+      "markout_1s_ticks": -49.9818,
+      "markout_10s_ticks": -67.9211,
+      "markout_60s_ticks": -64.5097,
+      "spread_pnl": 0.299675,
+      "sharpe_per_minute": -0.117,
+      "sharpe_annualised": -84.8
+     }
+    },
+    "dev_net": -1.99697
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 0.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -0.48718,
+      "fees": 0.0,
+      "fills": 556,
+      "maker_value": 3307.06,
+      "kills": 0,
+      "guard_rejects": 10,
+      "reject_reasons": {
+       "6": 10
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 94.4964,
+      "markout_1s_ticks": -66.3444,
+      "markout_10s_ticks": -81.6844,
+      "markout_60s_ticks": -86.848,
+      "spread_pnl": 0.5254,
+      "sharpe_per_minute": -0.0745,
+      "sharpe_annualised": -54.04
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -0.23918,
+      "fees": 0.0,
+      "fills": 432,
+      "maker_value": 2716.46,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 49.2593,
+      "markout_1s_ticks": -39.7685,
+      "markout_10s_ticks": -57.5312,
+      "markout_60s_ticks": -54.0266,
+      "spread_pnl": 0.2128,
+      "sharpe_per_minute": -0.2165,
+      "sharpe_annualised": -156.96
+     }
+    },
+    "dev_net": -0.72636
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 0.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -0.48991,
+      "fees": 0.0,
+      "fills": 550,
+      "maker_value": 3271.4,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 95.5945,
+      "markout_1s_ticks": -68.8773,
+      "markout_10s_ticks": -82.57,
+      "markout_60s_ticks": -86.3755,
+      "spread_pnl": 0.52577,
+      "sharpe_per_minute": -0.0751,
+      "sharpe_annualised": -54.41
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -0.23989,
+      "fees": 0.0,
+      "fills": 428,
+      "maker_value": 2691.65,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 48.8014,
+      "markout_1s_ticks": -39.6028,
+      "markout_10s_ticks": -56.5245,
+      "markout_60s_ticks": -55.7266,
+      "spread_pnl": 0.20887,
+      "sharpe_per_minute": -0.2161,
+      "sharpe_annualised": -156.64
+     }
+    },
+    "dev_net": -0.7298
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 1.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -0.48118,
+      "fees": 0.0,
+      "fills": 536,
+      "maker_value": 3187.22,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 94.6856,
+      "markout_1s_ticks": -68.8918,
+      "markout_10s_ticks": -83.6586,
+      "markout_60s_ticks": -89.3825,
+      "spread_pnl": 0.507515,
+      "sharpe_per_minute": -0.0765,
+      "sharpe_annualised": -55.46
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -0.22221,
+      "fees": 0.0,
+      "fills": 410,
+      "maker_value": 2578.64,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 49.8902,
+      "markout_1s_ticks": -40.2512,
+      "markout_10s_ticks": -56.3902,
+      "markout_60s_ticks": -53.1195,
+      "spread_pnl": 0.20455,
+      "sharpe_per_minute": -0.2059,
+      "sharpe_annualised": -149.25
+     }
+    },
+    "dev_net": -0.70339
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 1.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -0.47592,
+      "fees": 0.0,
+      "fills": 540,
+      "maker_value": 3211.27,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 95.0324,
+      "markout_1s_ticks": -67.0,
+      "markout_10s_ticks": -82.5565,
+      "markout_60s_ticks": -87.4713,
+      "spread_pnl": 0.513175,
+      "sharpe_per_minute": -0.0794,
+      "sharpe_annualised": -57.59
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -0.22465,
+      "fees": 0.0,
+      "fills": 408,
+      "maker_value": 2566.13,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 49.799,
+      "markout_1s_ticks": -40.538,
+      "markout_10s_ticks": -57.5784,
+      "markout_60s_ticks": -53.8015,
+      "spread_pnl": 0.20318,
+      "sharpe_per_minute": -0.2056,
+      "sharpe_annualised": -149.04
+     }
+    },
+    "dev_net": -0.70057
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 3.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -0.45952,
+      "fees": 0.0,
+      "fills": 526,
+      "maker_value": 3126.53,
+      "kills": 0,
+      "guard_rejects": 4,
+      "reject_reasons": {
+       "6": 4
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 92.7386,
+      "markout_1s_ticks": -64.9278,
+      "markout_10s_ticks": -81.7205,
+      "markout_60s_ticks": -85.8954,
+      "spread_pnl": 0.487805,
+      "sharpe_per_minute": -0.0769,
+      "sharpe_annualised": -55.76
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -0.19749,
+      "fees": 0.0,
+      "fills": 372,
+      "maker_value": 2339.65,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 52.129,
+      "markout_1s_ticks": -38.9288,
+      "markout_10s_ticks": -56.1129,
+      "markout_60s_ticks": -53.1694,
+      "spread_pnl": 0.19392,
+      "sharpe_per_minute": -0.1926,
+      "sharpe_annualised": -139.6
+     }
+    },
+    "dev_net": -0.65701
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 3.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -0.48798,
+      "fees": 0.0,
+      "fills": 534,
+      "maker_value": 3174.18,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 90.5037,
+      "markout_1s_ticks": -66.8015,
+      "markout_10s_ticks": -83.706,
+      "markout_60s_ticks": -90.3109,
+      "spread_pnl": 0.48329,
+      "sharpe_per_minute": -0.0731,
+      "sharpe_annualised": -53.0
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -0.20107,
+      "fees": 0.0,
+      "fills": 366,
+      "maker_value": 2301.8,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 51.8456,
+      "markout_1s_ticks": -39.638,
+      "markout_10s_ticks": -57.9016,
+      "markout_60s_ticks": -55.5984,
+      "spread_pnl": 0.189755,
+      "sharpe_per_minute": -0.1956,
+      "sharpe_annualised": -141.8
+     }
+    },
+    "dev_net": -0.68905
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 0.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -0.0517,
+      "fees": 0.0,
+      "fills": 24,
+      "maker_value": 143.26,
+      "kills": 0,
+      "guard_rejects": 49,
+      "reject_reasons": {
+       "6": 49
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 179.3333,
+      "markout_1s_ticks": -36.8333,
+      "markout_10s_ticks": -244.9792,
+      "markout_60s_ticks": -200.7708,
+      "spread_pnl": 0.04304,
+      "sharpe_per_minute": -0.0317,
+      "sharpe_annualised": -23.01
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -0.03693,
+      "fees": 0.0,
+      "fills": 72,
+      "maker_value": 453.59,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 58.6111,
+      "markout_1s_ticks": -42.7222,
+      "markout_10s_ticks": -55.7431,
+      "markout_60s_ticks": -54.9722,
+      "spread_pnl": 0.0422,
+      "sharpe_per_minute": -0.1123,
+      "sharpe_annualised": -81.39
+     }
+    },
+    "dev_net": -0.08863
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 0.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -0.05719,
+      "fees": 0.0,
+      "fills": 26,
+      "maker_value": 155.48,
+      "kills": 0,
+      "guard_rejects": 49,
+      "reject_reasons": {
+       "6": 49
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 168.75,
+      "markout_1s_ticks": -27.9615,
+      "markout_10s_ticks": -253.4231,
+      "markout_60s_ticks": -204.6346,
+      "spread_pnl": 0.043875,
+      "sharpe_per_minute": -0.0316,
+      "sharpe_annualised": -22.92
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -0.03776,
+      "fees": 0.0,
+      "fills": 72,
+      "maker_value": 453.57,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 57.5972,
+      "markout_1s_ticks": -44.4167,
+      "markout_10s_ticks": -56.8958,
+      "markout_60s_ticks": -56.125,
+      "spread_pnl": 0.04147,
+      "sharpe_per_minute": -0.1141,
+      "sharpe_annualised": -82.74
+     }
+    },
+    "dev_net": -0.09495
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 1.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -0.05673,
+      "fees": 0.0,
+      "fills": 26,
+      "maker_value": 155.47,
+      "kills": 0,
+      "guard_rejects": 48,
+      "reject_reasons": {
+       "6": 48
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 162.3077,
+      "markout_1s_ticks": -31.3462,
+      "markout_10s_ticks": -251.9615,
+      "markout_60s_ticks": -202.6154,
+      "spread_pnl": 0.0422,
+      "sharpe_per_minute": -0.0313,
+      "sharpe_annualised": -22.66
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -0.03717,
+      "fees": 0.0,
+      "fills": 72,
+      "maker_value": 453.6,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 59.0069,
+      "markout_1s_ticks": -43.6944,
+      "markout_10s_ticks": -58.0417,
+      "markout_60s_ticks": -59.1944,
+      "spread_pnl": 0.042485,
+      "sharpe_per_minute": -0.111,
+      "sharpe_annualised": -80.47
+     }
+    },
+    "dev_net": -0.0939
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 1.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -0.05237,
+      "fees": 0.0,
+      "fills": 24,
+      "maker_value": 143.27,
+      "kills": 0,
+      "guard_rejects": 48,
+      "reject_reasons": {
+       "6": 48
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 174.0833,
+      "markout_1s_ticks": -42.9167,
+      "markout_10s_ticks": -247.3125,
+      "markout_60s_ticks": -202.6667,
+      "spread_pnl": 0.04178,
+      "sharpe_per_minute": -0.0322,
+      "sharpe_annualised": -23.38
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -0.03757,
+      "fees": 0.0,
+      "fills": 70,
+      "maker_value": 440.98,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 59.7143,
+      "markout_1s_ticks": -45.5143,
+      "markout_10s_ticks": -60.2714,
+      "markout_60s_ticks": -61.4571,
+      "spread_pnl": 0.0418,
+      "sharpe_per_minute": -0.112,
+      "sharpe_annualised": -81.19
+     }
+    },
+    "dev_net": -0.08994
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 3.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -0.04767,
+      "fees": 0.0,
+      "fills": 24,
+      "maker_value": 142.93,
+      "kills": 0,
+      "guard_rejects": 31,
+      "reject_reasons": {
+       "6": 31
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 154.7292,
+      "markout_1s_ticks": -96.875,
+      "markout_10s_ticks": -193.5833,
+      "markout_60s_ticks": -173.6667,
+      "spread_pnl": 0.037135,
+      "sharpe_per_minute": -0.036,
+      "sharpe_annualised": -26.08
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -0.0369,
+      "fees": 0.0,
+      "fills": 72,
+      "maker_value": 453.6,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 58.2639,
+      "markout_1s_ticks": -44.9167,
+      "markout_10s_ticks": -57.7014,
+      "markout_60s_ticks": -56.7778,
+      "spread_pnl": 0.04195,
+      "sharpe_per_minute": -0.1122,
+      "sharpe_annualised": -81.31
+     }
+    },
+    "dev_net": -0.08457
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 3.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -0.04422,
+      "fees": 0.0,
+      "fills": 22,
+      "maker_value": 131.11,
+      "kills": 0,
+      "guard_rejects": 28,
+      "reject_reasons": {
+       "6": 28
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 182.1364,
+      "markout_1s_ticks": -82.4545,
+      "markout_10s_ticks": -195.25,
+      "markout_60s_ticks": -178.9318,
+      "spread_pnl": 0.04007,
+      "sharpe_per_minute": -0.0361,
+      "sharpe_annualised": -26.14
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -0.03671,
+      "fees": 0.0,
+      "fills": 70,
+      "maker_value": 441.01,
+      "kills": 0,
+      "guard_rejects": 0,
+      "reject_reasons": {},
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 59.8571,
+      "markout_1s_ticks": -45.3714,
+      "markout_10s_ticks": -59.0786,
+      "markout_60s_ticks": -58.1286,
+      "spread_pnl": 0.0419,
+      "sharpe_per_minute": -0.1117,
+      "sharpe_annualised": -80.95
+     }
+    },
+    "dev_net": -0.08093
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 0.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -0.00417,
+      "fees": 0.0,
+      "fills": 6,
+      "maker_value": 35.59,
+      "kills": 0,
+      "guard_rejects": 414711,
+      "reject_reasons": {
+       "6": 414711
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 49.0,
+      "markout_1s_ticks": -89.5,
+      "markout_10s_ticks": -69.3333,
+      "markout_60s_ticks": -120.5,
+      "spread_pnl": 0.00294,
+      "sharpe_per_minute": -0.037,
+      "sharpe_annualised": -26.81
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 20420,
+      "reject_reasons": {
+       "6": 20420
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": -0.00417
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 0.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -0.00418,
+      "fees": 0.0,
+      "fills": 6,
+      "maker_value": 35.59,
+      "kills": 0,
+      "guard_rejects": 414711,
+      "reject_reasons": {
+       "6": 414711
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 48.8333,
+      "markout_1s_ticks": -89.6667,
+      "markout_10s_ticks": -69.5,
+      "markout_60s_ticks": -120.6667,
+      "spread_pnl": 0.00293,
+      "sharpe_per_minute": -0.0373,
+      "sharpe_annualised": -27.04
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 20420,
+      "reject_reasons": {
+       "6": 20420
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": -0.00418
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 1.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 414810,
+      "reject_reasons": {
+       "6": 414810
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 20422,
+      "reject_reasons": {
+       "6": 20422
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": 0.0
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 1.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 414810,
+      "reject_reasons": {
+       "6": 414810
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 20422,
+      "reject_reasons": {
+       "6": 20422
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": 0.0
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 3.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 415015,
+      "reject_reasons": {
+       "6": 415015
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 20395,
+      "reject_reasons": {
+       "6": 20395
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": 0.0
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 3.0,
+    "pull": 1,
+    "latency_ms": 5,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 415016,
+      "reject_reasons": {
+       "6": 415016
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": 0.0,
+      "fees": 0.0,
+      "fills": 0,
+      "maker_value": 0.0,
+      "kills": 0,
+      "guard_rejects": 20395,
+      "reject_reasons": {
+       "6": 20395
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "sharpe_per_minute": 0.0,
+      "sharpe_annualised": 0.0
+     }
+    },
+    "dev_net": 0.0
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 0.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -29.49093,
+      "fees": 0.0,
+      "fills": 55212,
+      "maker_value": 327722.1,
+      "kills": 0,
+      "guard_rejects": 411588,
+      "reject_reasons": {
+       "4": 411588
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 2.0,
+      "spread_capture_ticks": 16.7291,
+      "markout_1s_ticks": -45.4864,
+      "markout_10s_ticks": -53.9254,
+      "markout_60s_ticks": -52.6727,
+      "spread_pnl": 9.23649,
+      "sharpe_per_minute": -0.783,
+      "sharpe_annualised": -567.66
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -0.542702,
+      "fees": 0.032757,
+      "fills": 709,
+      "maker_value": 4455.66,
+      "kills": 1,
+      "guard_rejects": 9648,
+      "reject_reasons": {
+       "4": 9648
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 13.0,
+      "spread_capture_ticks": 19.3044,
+      "markout_1s_ticks": -40.3051,
+      "markout_10s_ticks": -50.4273,
+      "markout_60s_ticks": -48.9329,
+      "spread_pnl": 0.136675,
+      "sharpe_per_minute": -0.0225,
+      "sharpe_annualised": -16.31
+     }
+    },
+    "dev_net": -30.033632
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 0.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -0.566065,
+      "fees": 0.0,
+      "fills": 2597,
+      "maker_value": 15175.38,
+      "kills": 1,
+      "guard_rejects": 18871,
+      "reject_reasons": {
+       "4": 18871
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 3.0,
+      "spread_capture_ticks": 17.0483,
+      "markout_1s_ticks": -47.5408,
+      "markout_10s_ticks": -58.8244,
+      "markout_60s_ticks": -61.5277,
+      "spread_pnl": 0.442745,
+      "sharpe_per_minute": -0.0201,
+      "sharpe_annualised": -14.58
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -0.611962,
+      "fees": 0.032757,
+      "fills": 795,
+      "maker_value": 4996.89,
+      "kills": 1,
+      "guard_rejects": 9815,
+      "reject_reasons": {
+       "4": 9815
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 13.0,
+      "spread_capture_ticks": 17.8955,
+      "markout_1s_ticks": -37.9616,
+      "markout_10s_ticks": -50.9811,
+      "markout_60s_ticks": -48.8929,
+      "spread_pnl": 0.14209,
+      "sharpe_per_minute": -0.0255,
+      "sharpe_annualised": -18.5
+     }
+    },
+    "dev_net": -1.178027
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 1.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -7.714528,
+      "fees": 0.030813,
+      "fills": 11749,
+      "maker_value": 69033.9,
+      "kills": 1,
+      "guard_rejects": 127824,
+      "reject_reasons": {
+       "4": 127824
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": -9.0,
+      "spread_capture_ticks": 16.9454,
+      "markout_1s_ticks": -49.0483,
+      "markout_10s_ticks": -57.6021,
+      "markout_60s_ticks": -55.9841,
+      "spread_pnl": 1.990745,
+      "sharpe_per_minute": -0.1578,
+      "sharpe_annualised": -114.43
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -0.545562,
+      "fees": 0.032757,
+      "fills": 681,
+      "maker_value": 4279.51,
+      "kills": 1,
+      "guard_rejects": 32495,
+      "reject_reasons": {
+       "4": 32495
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 13.0,
+      "spread_capture_ticks": 20.5184,
+      "markout_1s_ticks": -36.9434,
+      "markout_10s_ticks": -46.0103,
+      "markout_60s_ticks": -52.6,
+      "spread_pnl": 0.139525,
+      "sharpe_per_minute": -0.0229,
+      "sharpe_annualised": -16.58
+     }
+    },
+    "dev_net": -8.26009
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 1.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -11.842747,
+      "fees": 0.030587,
+      "fills": 26582,
+      "maker_value": 156107.91,
+      "kills": 1,
+      "guard_rejects": 329013,
+      "reject_reasons": {
+       "4": 329013
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 14.0,
+      "spread_capture_ticks": 16.1908,
+      "markout_1s_ticks": -43.425,
+      "markout_10s_ticks": -49.9556,
+      "markout_60s_ticks": -50.2062,
+      "spread_pnl": 4.303675,
+      "sharpe_per_minute": -0.175,
+      "sharpe_annualised": -126.84
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -4.09151,
+      "fees": 0.0,
+      "fills": 7296,
+      "maker_value": 45763.07,
+      "kills": 0,
+      "guard_rejects": 355218,
+      "reject_reasons": {
+       "4": 355218
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": -2.0,
+      "spread_capture_ticks": 19.1533,
+      "markout_1s_ticks": -39.3874,
+      "markout_10s_ticks": -53.6548,
+      "markout_60s_ticks": -57.0819,
+      "spread_pnl": 1.397425,
+      "sharpe_per_minute": -0.3473,
+      "sharpe_annualised": -251.79
+     }
+    },
+    "dev_net": -15.934257
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 3.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -27.194622,
+      "fees": 0.034097,
+      "fills": 49630,
+      "maker_value": 294093.75,
+      "kills": 1,
+      "guard_rejects": 607358,
+      "reject_reasons": {
+       "4": 607358
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 13.0,
+      "spread_capture_ticks": 16.7116,
+      "markout_1s_ticks": -44.8354,
+      "markout_10s_ticks": -54.8645,
+      "markout_60s_ticks": -52.0789,
+      "spread_pnl": 8.2938,
+      "sharpe_per_minute": -0.7488,
+      "sharpe_annualised": -542.9
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -4.021025,
+      "fees": 0.0,
+      "fills": 7189,
+      "maker_value": 45094.57,
+      "kills": 0,
+      "guard_rejects": 504332,
+      "reject_reasons": {
+       "4": 504332
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": -1.0,
+      "spread_capture_ticks": 18.2134,
+      "markout_1s_ticks": -39.3284,
+      "markout_10s_ticks": -54.8932,
+      "markout_60s_ticks": -56.423,
+      "spread_pnl": 1.30936,
+      "sharpe_per_minute": -0.3616,
+      "sharpe_annualised": -262.15
+     }
+    },
+    "dev_net": -31.215647
+   },
+   {
+    "gamma": 0.01,
+    "ofi_weight": 3.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -29.402815,
+      "fees": 0.0,
+      "fills": 54373,
+      "maker_value": 322706.04,
+      "kills": 0,
+      "guard_rejects": 654722,
+      "reject_reasons": {
+       "4": 654722
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": -1.0,
+      "spread_capture_ticks": 16.3832,
+      "markout_1s_ticks": -45.694,
+      "markout_10s_ticks": -54.1402,
+      "markout_60s_ticks": -52.7978,
+      "spread_pnl": 8.908015,
+      "sharpe_per_minute": -0.7657,
+      "sharpe_annualised": -555.14
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -0.842547,
+      "fees": 0.032792,
+      "fills": 1141,
+      "maker_value": 7177.89,
+      "kills": 1,
+      "guard_rejects": 94790,
+      "reject_reasons": {
+       "4": 94790
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 13.0,
+      "spread_capture_ticks": 21.2478,
+      "markout_1s_ticks": -42.1474,
+      "markout_10s_ticks": -58.8776,
+      "markout_60s_ticks": -53.1408,
+      "spread_pnl": 0.242225,
+      "sharpe_per_minute": -0.0352,
+      "sharpe_annualised": -25.51
+     }
+    },
+    "dev_net": -30.245362
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 0.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -22.155822,
+      "fees": 0.036532,
+      "fills": 41358,
+      "maker_value": 245080.74,
+      "kills": 1,
+      "guard_rejects": 449547,
+      "reject_reasons": {
+       "4": 443977,
+       "6": 5570
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 18.0,
+      "spread_capture_ticks": 11.1137,
+      "markout_1s_ticks": -42.2742,
+      "markout_10s_ticks": -51.2147,
+      "markout_60s_ticks": -49.0451,
+      "spread_pnl": 4.596275,
+      "sharpe_per_minute": -0.624,
+      "sharpe_annualised": -452.42
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -4.364955,
+      "fees": 0.0,
+      "fills": 8655,
+      "maker_value": 54332.51,
+      "kills": 0,
+      "guard_rejects": 163686,
+      "reject_reasons": {
+       "4": 163604,
+       "6": 82
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": -1.0,
+      "spread_capture_ticks": 9.269,
+      "markout_1s_ticks": -34.827,
+      "markout_10s_ticks": -46.8853,
+      "markout_60s_ticks": -50.0369,
+      "spread_pnl": 0.80223,
+      "sharpe_per_minute": -0.4393,
+      "sharpe_annualised": -318.5
+     }
+    },
+    "dev_net": -26.520777
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 0.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -23.572935,
+      "fees": 0.0,
+      "fills": 46225,
+      "maker_value": 274378.66,
+      "kills": 0,
+      "guard_rejects": 486750,
+      "reject_reasons": {
+       "4": 479659,
+       "6": 7091
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 1.0,
+      "spread_capture_ticks": 11.0026,
+      "markout_1s_ticks": -42.8981,
+      "markout_10s_ticks": -51.1657,
+      "markout_60s_ticks": -50.0166,
+      "spread_pnl": 5.08594,
+      "sharpe_per_minute": -0.7741,
+      "sharpe_annualised": -561.21
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -4.330075,
+      "fees": 0.0,
+      "fills": 8413,
+      "maker_value": 52803.89,
+      "kills": 0,
+      "guard_rejects": 162205,
+      "reject_reasons": {
+       "4": 162135,
+       "6": 70
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": -1.0,
+      "spread_capture_ticks": 9.6117,
+      "markout_1s_ticks": -35.3613,
+      "markout_10s_ticks": -47.4669,
+      "markout_60s_ticks": -50.4532,
+      "spread_pnl": 0.80863,
+      "sharpe_per_minute": -0.475,
+      "sharpe_annualised": -344.35
+     }
+    },
+    "dev_net": -27.90301
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 1.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -23.228423,
+      "fees": 0.031188,
+      "fills": 45119,
+      "maker_value": 267663.81,
+      "kills": 1,
+      "guard_rejects": 594438,
+      "reject_reasons": {
+       "4": 586776,
+       "6": 7662
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": -11.0,
+      "spread_capture_ticks": 11.4017,
+      "markout_1s_ticks": -43.2266,
+      "markout_10s_ticks": -52.0239,
+      "markout_60s_ticks": -49.2443,
+      "spread_pnl": 5.144225,
+      "sharpe_per_minute": -0.7098,
+      "sharpe_annualised": -514.56
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -4.22038,
+      "fees": 0.0,
+      "fills": 8180,
+      "maker_value": 51350.79,
+      "kills": 0,
+      "guard_rejects": 302509,
+      "reject_reasons": {
+       "4": 302411,
+       "6": 98
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 10.1006,
+      "markout_1s_ticks": -34.7336,
+      "markout_10s_ticks": -48.3857,
+      "markout_60s_ticks": -51.7638,
+      "spread_pnl": 0.82623,
+      "sharpe_per_minute": -0.455,
+      "sharpe_annualised": -329.89
+     }
+    },
+    "dev_net": -27.448803
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 1.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -12.815025,
+      "fees": 0.0,
+      "fills": 24459,
+      "maker_value": 143685.1,
+      "kills": 1,
+      "guard_rejects": 334882,
+      "reject_reasons": {
+       "4": 332121,
+       "6": 2761
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": -9.0,
+      "spread_capture_ticks": 10.7515,
+      "markout_1s_ticks": -41.6786,
+      "markout_10s_ticks": -47.9037,
+      "markout_60s_ticks": -48.1977,
+      "spread_pnl": 2.62971,
+      "sharpe_per_minute": -0.2959,
+      "sharpe_annualised": -214.53
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -4.20604,
+      "fees": 0.0,
+      "fills": 8402,
+      "maker_value": 52739.99,
+      "kills": 0,
+      "guard_rejects": 296908,
+      "reject_reasons": {
+       "4": 296841,
+       "6": 67
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 9.2646,
+      "markout_1s_ticks": -34.1135,
+      "markout_10s_ticks": -47.9207,
+      "markout_60s_ticks": -49.5153,
+      "spread_pnl": 0.778415,
+      "sharpe_per_minute": -0.4571,
+      "sharpe_annualised": -331.38
+     }
+    },
+    "dev_net": -17.021065
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 3.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -22.836916,
+      "fees": 0.036556,
+      "fills": 42888,
+      "maker_value": 254186.96,
+      "kills": 1,
+      "guard_rejects": 588608,
+      "reject_reasons": {
+       "4": 582383,
+       "6": 6224,
+       "7": 1
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 24.0,
+      "spread_capture_ticks": 11.201,
+      "markout_1s_ticks": -41.7247,
+      "markout_10s_ticks": -49.5057,
+      "markout_60s_ticks": -47.5181,
+      "spread_pnl": 4.803765,
+      "sharpe_per_minute": -0.5226,
+      "sharpe_annualised": -378.86
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -4.14961,
+      "fees": 0.0,
+      "fills": 8208,
+      "maker_value": 51525.06,
+      "kills": 0,
+      "guard_rejects": 408916,
+      "reject_reasons": {
+       "4": 408880,
+       "6": 36
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": -2.0,
+      "spread_capture_ticks": 10.1344,
+      "markout_1s_ticks": -35.2055,
+      "markout_10s_ticks": -47.1782,
+      "markout_60s_ticks": -48.0181,
+      "spread_pnl": 0.831835,
+      "sharpe_per_minute": -0.4535,
+      "sharpe_annualised": -328.75
+     }
+    },
+    "dev_net": -26.986526
+   },
+   {
+    "gamma": 0.05,
+    "ofi_weight": 3.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": 0.04785,
+      "fees": 0.0,
+      "fills": 1994,
+      "maker_value": 11655.09,
+      "kills": 1,
+      "guard_rejects": 30043,
+      "reject_reasons": {
+       "4": 30035,
+       "6": 8
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 4.0,
+      "spread_capture_ticks": 12.0291,
+      "markout_1s_ticks": -46.3734,
+      "markout_10s_ticks": -59.9609,
+      "markout_60s_ticks": -65.3267,
+      "spread_pnl": 0.23986,
+      "sharpe_per_minute": 0.0015,
+      "sharpe_annualised": 1.09
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -4.17695,
+      "fees": 0.0,
+      "fills": 8180,
+      "maker_value": 51346.18,
+      "kills": 0,
+      "guard_rejects": 406886,
+      "reject_reasons": {
+       "4": 406724,
+       "6": 162
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 10.0193,
+      "markout_1s_ticks": -34.8864,
+      "markout_10s_ticks": -47.779,
+      "markout_60s_ticks": -50.9213,
+      "spread_pnl": 0.819575,
+      "sharpe_per_minute": -0.4249,
+      "sharpe_annualised": -308.04
+     }
+    },
+    "dev_net": -4.1291
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 0.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -2.235846,
+      "fees": 0.030706,
+      "fills": 4142,
+      "maker_value": 24275.02,
+      "kills": 1,
+      "guard_rejects": 82509,
+      "reject_reasons": {
+       "4": 67034,
+       "6": 15475
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 14.203,
+      "markout_1s_ticks": -47.0595,
+      "markout_10s_ticks": -49.5977,
+      "markout_60s_ticks": -52.4416,
+      "spread_pnl": 0.588145,
+      "sharpe_per_minute": -0.1792,
+      "sharpe_annualised": -129.92
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -2.8551,
+      "fees": 0.0,
+      "fills": 6064,
+      "maker_value": 38080.2,
+      "kills": 0,
+      "guard_rejects": 253801,
+      "reject_reasons": {
+       "4": 246851,
+       "6": 6950
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 7.6892,
+      "markout_1s_ticks": -30.9023,
+      "markout_10s_ticks": -43.505,
+      "markout_60s_ticks": -46.3118,
+      "spread_pnl": 0.466275,
+      "sharpe_per_minute": -0.4165,
+      "sharpe_annualised": -301.94
+     }
+    },
+    "dev_net": -5.090946
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 0.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -5.469315,
+      "fees": 0.0,
+      "fills": 1505,
+      "maker_value": 8801.66,
+      "kills": 1,
+      "guard_rejects": 31562,
+      "reject_reasons": {
+       "4": 24123,
+       "6": 7439
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": -23.0,
+      "spread_capture_ticks": 15.6199,
+      "markout_1s_ticks": -35.5013,
+      "markout_10s_ticks": -53.1346,
+      "markout_60s_ticks": -77.8003,
+      "spread_pnl": 0.23508,
+      "sharpe_per_minute": -0.0414,
+      "sharpe_annualised": -30.02
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -2.96162,
+      "fees": 0.0,
+      "fills": 6112,
+      "maker_value": 38379.53,
+      "kills": 0,
+      "guard_rejects": 255235,
+      "reject_reasons": {
+       "4": 247168,
+       "6": 8067
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 6.8943,
+      "markout_1s_ticks": -31.2802,
+      "markout_10s_ticks": -44.4007,
+      "markout_60s_ticks": -47.1213,
+      "spread_pnl": 0.42138,
+      "sharpe_per_minute": -0.4048,
+      "sharpe_annualised": -293.5
+     }
+    },
+    "dev_net": -8.430935
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 1.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -5.56032,
+      "fees": 0.0,
+      "fills": 1488,
+      "maker_value": 8702.89,
+      "kills": 1,
+      "guard_rejects": 34136,
+      "reject_reasons": {
+       "4": 26805,
+       "6": 7331
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": -24.0,
+      "spread_capture_ticks": 11.9509,
+      "markout_1s_ticks": -33.3716,
+      "markout_10s_ticks": -49.7493,
+      "markout_60s_ticks": -72.1374,
+      "spread_pnl": 0.17783,
+      "sharpe_per_minute": -0.0403,
+      "sharpe_annualised": -29.25
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -2.69451,
+      "fees": 0.0,
+      "fills": 5708,
+      "maker_value": 35856.07,
+      "kills": 0,
+      "guard_rejects": 337749,
+      "reject_reasons": {
+       "4": 330858,
+       "6": 6891
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 7.5816,
+      "markout_1s_ticks": -31.3491,
+      "markout_10s_ticks": -44.1037,
+      "markout_60s_ticks": -46.1412,
+      "spread_pnl": 0.432755,
+      "sharpe_per_minute": -0.4085,
+      "sharpe_annualised": -296.15
+     }
+    },
+    "dev_net": -8.25483
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 1.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -13.19402,
+      "fees": 0.0,
+      "fills": 26402,
+      "maker_value": 156579.26,
+      "kills": 0,
+      "guard_rejects": 709961,
+      "reject_reasons": {
+       "4": 618691,
+       "6": 91270
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 11.4111,
+      "markout_1s_ticks": -41.5233,
+      "markout_10s_ticks": -50.428,
+      "markout_60s_ticks": -48.064,
+      "spread_pnl": 3.012765,
+      "sharpe_per_minute": -0.5148,
+      "sharpe_annualised": -373.23
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -2.7396,
+      "fees": 0.0,
+      "fills": 5534,
+      "maker_value": 34756.08,
+      "kills": 0,
+      "guard_rejects": 334857,
+      "reject_reasons": {
+       "4": 329821,
+       "6": 5036
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 8.4286,
+      "markout_1s_ticks": -31.9082,
+      "markout_10s_ticks": -44.3858,
+      "markout_60s_ticks": -48.4442,
+      "spread_pnl": 0.46644,
+      "sharpe_per_minute": -0.3423,
+      "sharpe_annualised": -248.16
+     }
+    },
+    "dev_net": -15.93362
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 3.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -0.27253,
+      "fees": 0.0,
+      "fills": 2816,
+      "maker_value": 16461.66,
+      "kills": 0,
+      "guard_rejects": 1326965,
+      "reject_reasons": {
+       "4": 1315435,
+       "6": 11530
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 12.0,
+      "spread_capture_ticks": 13.005,
+      "markout_1s_ticks": -54.9256,
+      "markout_10s_ticks": -64.7576,
+      "markout_60s_ticks": -63.6296,
+      "spread_pnl": 0.36622,
+      "sharpe_per_minute": -0.0041,
+      "sharpe_annualised": -2.95
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -2.70481,
+      "fees": 0.0,
+      "fills": 5840,
+      "maker_value": 36671.77,
+      "kills": 0,
+      "guard_rejects": 416408,
+      "reject_reasons": {
+       "4": 409214,
+       "6": 7194
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 7.5302,
+      "markout_1s_ticks": -30.3879,
+      "markout_10s_ticks": -40.6253,
+      "markout_60s_ticks": -45.5193,
+      "spread_pnl": 0.439765,
+      "sharpe_per_minute": -0.3623,
+      "sharpe_annualised": -262.69
+     }
+    },
+    "dev_net": -2.97734
+   },
+   {
+    "gamma": 0.2,
+    "ofi_weight": 3.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -14.39219,
+      "fees": 0.0,
+      "fills": 27422,
+      "maker_value": 162642.75,
+      "kills": 0,
+      "guard_rejects": 746914,
+      "reject_reasons": {
+       "4": 653777,
+       "6": 93137
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 11.1278,
+      "markout_1s_ticks": -43.0532,
+      "markout_10s_ticks": -52.0353,
+      "markout_60s_ticks": -50.4511,
+      "spread_pnl": 3.051455,
+      "sharpe_per_minute": -0.4421,
+      "sharpe_annualised": -320.51
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -2.779585,
+      "fees": 0.0,
+      "fills": 5367,
+      "maker_value": 33698.53,
+      "kills": 0,
+      "guard_rejects": 432228,
+      "reject_reasons": {
+       "4": 425165,
+       "6": 7063
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": -1.0,
+      "spread_capture_ticks": 8.2174,
+      "markout_1s_ticks": -33.3825,
+      "markout_10s_ticks": -46.5526,
+      "markout_60s_ticks": -51.5012,
+      "spread_pnl": 0.44103,
+      "sharpe_per_minute": -0.3613,
+      "sharpe_annualised": -261.9
+     }
+    },
+    "dev_net": -17.171775
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 0.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -0.78353,
+      "fees": 0.0,
+      "fills": 1234,
+      "maker_value": 7308.08,
+      "kills": 0,
+      "guard_rejects": 944441,
+      "reject_reasons": {
+       "4": 523125,
+       "6": 421316
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 17.3177,
+      "markout_1s_ticks": -53.0425,
+      "markout_10s_ticks": -61.3189,
+      "markout_60s_ticks": -62.9514,
+      "spread_pnl": 0.2137,
+      "sharpe_per_minute": -0.0813,
+      "sharpe_annualised": -58.96
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -0.86899,
+      "fees": 0.0,
+      "fills": 1882,
+      "maker_value": 11825.5,
+      "kills": 0,
+      "guard_rejects": 481953,
+      "reject_reasons": {
+       "4": 420200,
+       "6": 61753
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 7.0433,
+      "markout_1s_ticks": -27.3757,
+      "markout_10s_ticks": -35.7667,
+      "markout_60s_ticks": -49.0266,
+      "spread_pnl": 0.132555,
+      "sharpe_per_minute": -0.1776,
+      "sharpe_annualised": -128.73
+     }
+    },
+    "dev_net": -1.65252
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 0.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -0.5529,
+      "fees": 0.0,
+      "fills": 1306,
+      "maker_value": 7685.73,
+      "kills": 0,
+      "guard_rejects": 1075535,
+      "reject_reasons": {
+       "4": 742741,
+       "6": 332794
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": -12.0,
+      "spread_capture_ticks": 7.9736,
+      "markout_1s_ticks": -38.2822,
+      "markout_10s_ticks": -44.4996,
+      "markout_60s_ticks": -35.2936,
+      "spread_pnl": 0.104135,
+      "sharpe_per_minute": -0.0157,
+      "sharpe_annualised": -11.39
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -0.56403,
+      "fees": 0.0,
+      "fills": 1214,
+      "maker_value": 7632.03,
+      "kills": 0,
+      "guard_rejects": 482607,
+      "reject_reasons": {
+       "4": 438149,
+       "6": 44458
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 9.425,
+      "markout_1s_ticks": -29.0898,
+      "markout_10s_ticks": -46.7529,
+      "markout_60s_ticks": -47.014,
+      "spread_pnl": 0.11442,
+      "sharpe_per_minute": -0.1407,
+      "sharpe_annualised": -101.98
+     }
+    },
+    "dev_net": -1.11693
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 1.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": 1.11272,
+      "fees": 0.0,
+      "fills": 544,
+      "maker_value": 3215.81,
+      "kills": 0,
+      "guard_rejects": 1270865,
+      "reject_reasons": {
+       "4": 1158340,
+       "6": 112525
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 12.0,
+      "spread_capture_ticks": 13.8768,
+      "markout_1s_ticks": -52.9733,
+      "markout_10s_ticks": -62.989,
+      "markout_60s_ticks": -69.5101,
+      "spread_pnl": 0.07549,
+      "sharpe_per_minute": 0.0181,
+      "sharpe_annualised": 13.12
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -1.20005,
+      "fees": 0.0,
+      "fills": 2550,
+      "maker_value": 16018.72,
+      "kills": 0,
+      "guard_rejects": 502134,
+      "reject_reasons": {
+       "4": 422268,
+       "6": 79866
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 7.6488,
+      "markout_1s_ticks": -34.1908,
+      "markout_10s_ticks": -46.9147,
+      "markout_60s_ticks": -50.3253,
+      "spread_pnl": 0.195045,
+      "sharpe_per_minute": -0.1881,
+      "sharpe_annualised": -136.39
+     }
+    },
+    "dev_net": -0.08733
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 1.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": 0.97062,
+      "fees": 0.0,
+      "fills": 246,
+      "maker_value": 1450.79,
+      "kills": 0,
+      "guard_rejects": 1287205,
+      "reject_reasons": {
+       "4": 1176356,
+       "6": 110849
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 12.0,
+      "spread_capture_ticks": 14.2663,
+      "markout_1s_ticks": -36.5752,
+      "markout_10s_ticks": -34.0102,
+      "markout_60s_ticks": -12.6179,
+      "spread_pnl": 0.035095,
+      "sharpe_per_minute": 0.0157,
+      "sharpe_annualised": 11.4
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -0.84756,
+      "fees": 0.0,
+      "fills": 1842,
+      "maker_value": 11586.93,
+      "kills": 0,
+      "guard_rejects": 502683,
+      "reject_reasons": {
+       "4": 433833,
+       "6": 68850
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 7.836,
+      "markout_1s_ticks": -26.0774,
+      "markout_10s_ticks": -41.4378,
+      "markout_60s_ticks": -47.8393,
+      "spread_pnl": 0.14434,
+      "sharpe_per_minute": -0.1614,
+      "sharpe_annualised": -117.03
+     }
+    },
+    "dev_net": 0.12306
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 3.0,
+    "pull": 0,
+    "latency_ms": 400,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -0.46974,
+      "fees": 0.0,
+      "fills": 588,
+      "maker_value": 3469.71,
+      "kills": 0,
+      "guard_rejects": 982669,
+      "reject_reasons": {
+       "4": 565261,
+       "6": 417408
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 16.2185,
+      "markout_1s_ticks": -55.2594,
+      "markout_10s_ticks": -90.1726,
+      "markout_60s_ticks": -66.9966,
+      "spread_pnl": 0.095365,
+      "sharpe_per_minute": -0.0444,
+      "sharpe_annualised": -32.19
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -0.62759,
+      "fees": 0.0,
+      "fills": 1238,
+      "maker_value": 7784.27,
+      "kills": 0,
+      "guard_rejects": 566605,
+      "reject_reasons": {
+       "4": 515411,
+       "6": 51194
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 10.7843,
+      "markout_1s_ticks": -29.1882,
+      "markout_10s_ticks": -48.4838,
+      "markout_60s_ticks": -50.5044,
+      "spread_pnl": 0.13351,
+      "sharpe_per_minute": -0.1477,
+      "sharpe_annualised": -107.08
+     }
+    },
+    "dev_net": -1.09733
+   },
+   {
+    "gamma": 1.0,
+    "ofi_weight": 3.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev": {
+     "mexc_btc_usdt_2026-07-01": {
+      "net": -0.84862,
+      "fees": 0.0,
+      "fills": 1238,
+      "maker_value": 7336.88,
+      "kills": 0,
+      "guard_rejects": 981392,
+      "reject_reasons": {
+       "4": 560562,
+       "6": 420830
+      },
+      "feed_latency_ms": 4.3,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 11.8328,
+      "markout_1s_ticks": -42.5788,
+      "markout_10s_ticks": -79.0569,
+      "markout_60s_ticks": -59.5755,
+      "spread_pnl": 0.14649,
+      "sharpe_per_minute": -0.0654,
+      "sharpe_annualised": -47.44
+     },
+     "mexc_btc_usdt_2026-08-01": {
+      "net": -0.7676,
+      "fees": 0.0,
+      "fills": 1640,
+      "maker_value": 10311.25,
+      "kills": 0,
+      "guard_rejects": 560537,
+      "reject_reasons": {
+       "4": 509429,
+       "6": 51108
+      },
+      "feed_latency_ms": 4.8,
+      "end_position_lots": 0.0,
+      "spread_capture_ticks": 7.5537,
+      "markout_1s_ticks": -27.921,
+      "markout_10s_ticks": -40.7436,
+      "markout_60s_ticks": -47.0713,
+      "spread_pnl": 0.12388,
+      "sharpe_per_minute": -0.1555,
+      "sharpe_annualised": -112.75
+     }
+    },
+    "dev_net": -1.61622
+   }
+  ],
+  "chosen": {
+   "5": {
+    "gamma": 1.0,
+    "ofi_weight": 1.0,
+    "pull": 0,
+    "latency_ms": 5,
+    "dev_net": 0.0,
+    "test": {
+     "maker_0.0": {
+      "days": {
+       "mexc_btc_usdt_2026-09-01": {
+        "net": 0.0,
+        "fees": 0.0,
+        "fills": 0,
+        "maker_value": 0.0,
+        "kills": 0,
+        "guard_rejects": 119870,
+        "reject_reasons": {
+         "6": 119870
+        },
+        "feed_latency_ms": 4.1,
+        "end_position_lots": 0.0,
+        "sharpe_per_minute": 0.0,
+        "sharpe_annualised": 0.0
+       },
+       "mexc_btc_usdt_2026-10-01": {
+        "net": 0.0,
+        "fees": 0.0,
+        "fills": 0,
+        "maker_value": 0.0,
+        "kills": 0,
+        "guard_rejects": 132552,
+        "reject_reasons": {
+         "6": 132552
+        },
+        "feed_latency_ms": 3.8,
+        "end_position_lots": 0.0,
+        "sharpe_per_minute": 0.0,
+        "sharpe_annualised": 0.0
+       }
+      },
+      "net": 0.0
+     },
+     "maker_0.0001": {
+      "days": {
+       "mexc_btc_usdt_2026-09-01": {
+        "net": 0.0,
+        "fees": 0.0,
+        "fills": 0,
+        "maker_value": 0.0,
+        "kills": 0,
+        "guard_rejects": 119870,
+        "reject_reasons": {
+         "6": 119870
+        },
+        "feed_latency_ms": 4.1,
+        "end_position_lots": 0.0,
+        "sharpe_per_minute": 0.0,
+        "sharpe_annualised": 0.0
+       },
+       "mexc_btc_usdt_2026-10-01": {
+        "net": 0.0,
+        "fees": 0.0,
+        "fills": 0,
+        "maker_value": 0.0,
+        "kills": 0,
+        "guard_rejects": 132552,
+        "reject_reasons": {
+         "6": 132552
+        },
+        "feed_latency_ms": 3.8,
+        "end_position_lots": 0.0,
+        "sharpe_per_minute": 0.0,
+        "sharpe_annualised": 0.0
+       }
+      },
+      "net": 0.0
+     }
+    }
+   },
+   "400": {
+    "gamma": 1.0,
+    "ofi_weight": 1.0,
+    "pull": 1,
+    "latency_ms": 400,
+    "dev_net": 0.12306,
+    "test": {
+     "maker_0.0": {
+      "days": {
+       "mexc_btc_usdt_2026-09-01": {
+        "net": -1.61738,
+        "fees": 0.0,
+        "fills": 2320,
+        "maker_value": 18163.16,
+        "kills": 0,
+        "guard_rejects": 806815,
+        "reject_reasons": {
+         "4": 664673,
+         "6": 142142
+        },
+        "feed_latency_ms": 4.1,
+        "end_position_lots": 0.0,
+        "spread_capture_ticks": 9.8575,
+        "markout_1s_ticks": -50.5978,
+        "markout_10s_ticks": -62.3112,
+        "markout_60s_ticks": -67.4677,
+        "spread_pnl": 0.228695,
+        "sharpe_per_minute": -0.177,
+        "sharpe_annualised": -128.32
+       },
+       "mexc_btc_usdt_2026-10-01": {
+        "net": -0.90514,
+        "fees": 0.0,
+        "fills": 1574,
+        "maker_value": 13198.47,
+        "kills": 0,
+        "guard_rejects": 753239,
+        "reject_reasons": {
+         "4": 606884,
+         "6": 146355
+        },
+        "feed_latency_ms": 3.8,
+        "end_position_lots": 0.0,
+        "spread_capture_ticks": 9.0982,
+        "markout_1s_ticks": -38.2367,
+        "markout_10s_ticks": -49.3088,
+        "markout_60s_ticks": -59.9851,
+        "spread_pnl": 0.143205,
+        "sharpe_per_minute": -0.1395,
+        "sharpe_annualised": -101.11
+       }
+      },
+      "net": -2.52252
+     },
+     "maker_0.0001": {
+      "days": {
+       "mexc_btc_usdt_2026-09-01": {
+        "net": -3.433696,
+        "fees": 1.816316,
+        "fills": 2320,
+        "maker_value": 18163.16,
+        "kills": 0,
+        "guard_rejects": 806815,
+        "reject_reasons": {
+         "4": 664673,
+         "6": 142142
+        },
+        "feed_latency_ms": 4.1,
+        "end_position_lots": 0.0,
+        "spread_capture_ticks": 9.8575,
+        "markout_1s_ticks": -50.5978,
+        "markout_10s_ticks": -62.3112,
+        "markout_60s_ticks": -67.4677,
+        "spread_pnl": 0.228695,
+        "sharpe_per_minute": -0.1923,
+        "sharpe_annualised": -139.39
+       },
+       "mexc_btc_usdt_2026-10-01": {
+        "net": -1.783162,
+        "fees": 1.052722,
+        "fills": 1256,
+        "maker_value": 10527.22,
+        "kills": 0,
+        "guard_rejects": 755466,
+        "reject_reasons": {
+         "4": 612933,
+         "6": 142533
+        },
+        "feed_latency_ms": 3.8,
+        "end_position_lots": 0.0,
+        "spread_capture_ticks": 12.1405,
+        "markout_1s_ticks": -41.8559,
+        "markout_10s_ticks": -56.8292,
+        "markout_60s_ticks": -55.6254,
+        "spread_pnl": 0.152485,
+        "sharpe_per_minute": -0.1355,
+        "sharpe_annualised": -98.23
+       }
+      },
+      "net": -5.216858
+     }
+    }
+   }
+  }
+ }
+}
