@@ -1,0 +1,28 @@
+{
+  "attrs": {
+    "market": "spot",
+    "missing_hours": 0,
+    "provider": "MEXC",
+    "symbol": "XRPUSDT",
+    "synthetic": false
+  },
+  "columns": [
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume",
+    "amount_quote"
+  ],
+  "content_hash": "11d12879ac7bb4141008742f965e228b4939e9cf70d9aaeeab2e374e60f53b21",
+  "file": "XRP_USDT_SPOT_Min60_20250429T0000_20261022T2200.csv.gz",
+  "file_sha256": "fda9fe2b1974e3592d5ac5adbc67df810a0f81a5264e9c925692b3f8e825df5b",
+  "first": "2025-04-29T00:00:00+00:00",
+  "index_name": "bar_open_time",
+  "last": "2026-10-22T22:00:00+00:00",
+  "name": "XRP_USDT_SPOT_Min60_20250429T0000_20261022T2200",
+  "provider": "MEXC",
+  "retrieved_at": "2026-10-23T18:11:28+00:00",
+  "rows": 13007,
+  "tool": "scripts/acquire_mexc_spot_klines.py"
+}

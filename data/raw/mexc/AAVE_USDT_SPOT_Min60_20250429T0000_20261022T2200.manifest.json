@@ -1,0 +1,28 @@
+{
+  "attrs": {
+    "market": "spot",
+    "missing_hours": 0,
+    "provider": "MEXC",
+    "symbol": "AAVEUSDT",
+    "synthetic": false
+  },
+  "columns": [
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume",
+    "amount_quote"
+  ],
+  "content_hash": "29e10ef37eca4c4f9d99acdb97ab2e3ddd4927955eca94746d6390b5a5ccb8eb",
+  "file": "AAVE_USDT_SPOT_Min60_20250429T0000_20261022T2200.csv.gz",
+  "file_sha256": "d494717044d4bd81a142bedfd3b3d206d6477deef41fa58758b43c2338fe5b27",
+  "first": "2025-04-29T00:00:00+00:00",
+  "index_name": "bar_open_time",
+  "last": "2026-10-22T22:00:00+00:00",
+  "name": "AAVE_USDT_SPOT_Min60_20250429T0000_20261022T2200",
+  "provider": "MEXC",
+  "retrieved_at": "2026-10-23T18:12:33+00:00",
+  "rows": 13007,
+  "tool": "scripts/acquire_mexc_spot_klines.py"
+}

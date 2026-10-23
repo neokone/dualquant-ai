@@ -1,0 +1,1118 @@
+{
+ "hypothesis": "H-FUNDING_CARRY",
+ "plan": "1f68e7736bcdb2d9e6c8fe60ff21eda54c6b47c3602f2722993011176687c0aa",
+ "maker": {
+  "portfolio": {
+   "net_usd": 0.392234,
+   "capital_usd": 13.5,
+   "annual_return_on_capital": 0.0199,
+   "daily_sharpe_annualised": 5.7,
+   "assets_with_2x_short_liquidated": [
+    "AAVE",
+    "AVAX",
+    "ETH",
+    "NEAR",
+    "XRP",
+    "ZEC"
+   ],
+   "max_drawdown_usd": 0.018985,
+   "first_half_net_usd": 0.222169,
+   "second_half_net_usd": 0.170065,
+   "days": 534,
+   "from": "2025-05-07T00:00:00+00:00",
+   "to": "2026-10-22T00:00:00+00:00"
+  },
+  "assets": {
+   "BTC": {
+    "net_usd_per_asset": 0.062535,
+    "funding_usd": 0.064375,
+    "price_pnl_usd": 0.000542,
+    "fees_usd": 0.002382,
+    "annual_return_on_capital": 0.0286,
+    "daily_sharpe_annualised": 10.53,
+    "holds": 4,
+    "days_in_position": 407.3,
+    "max_perp_rise": 0.4533,
+    "missing_bars": {
+     "perp": 0,
+     "spot": 0
+    },
+    "hold_list": [
+     {
+      "entry": "2025-05-10T01:00:00+00:00",
+      "exit": "2025-10-16T09:00:00+00:00",
+      "days": 159.33,
+      "funding": 0.028721,
+      "price_pnl": 0.000138,
+      "fees": 0.000623,
+      "max_perp_rise": 0.2274
+     },
+     {
+      "entry": "2025-10-27T17:00:00+00:00",
+      "exit": "2026-02-06T17:00:00+00:00",
+      "days": 102.0,
+      "funding": 0.010216,
+      "price_pnl": 9.8e-05,
+      "fees": 0.000482,
+      "max_perp_rise": 0.0054
+     },
+     {
+      "entry": "2026-05-16T17:00:00+00:00",
+      "exit": "2026-06-15T17:00:00+00:00",
+      "days": 30.0,
+      "funding": 0.002936,
+      "price_pnl": 0.000102,
+      "fees": 0.000558,
+      "max_perp_rise": 0.0051
+     },
+     {
+      "entry": "2026-06-28T01:00:00+00:00",
+      "exit": "open",
+      "funding": 0.022502,
+      "days": 115.96,
+      "max_perp_rise": 0.4533
+     }
+    ]
+   },
+   "ETH": {
+    "net_usd_per_asset": 0.057744,
+    "funding_usd": 0.061562,
+    "price_pnl_usd": -6.3e-05,
+    "fees_usd": 0.003755,
+    "annual_return_on_capital": 0.0264,
+    "daily_sharpe_annualised": 7.99,
+    "holds": 6,
+    "days_in_position": 372.3,
+    "max_perp_rise": 1.0548,
+    "missing_bars": {
+     "perp": 0,
+     "spot": 0
+    },
+    "hold_list": [
+     {
+      "entry": "2025-05-09T09:00:00+00:00",
+      "exit": "2025-09-25T09:00:00+00:00",
+      "days": 139.0,
+      "funding": 0.032058,
+      "price_pnl": -0.000227,
+      "fees": 0.000799,
+      "max_perp_rise": 1.0548
+     },
+     {
+      "entry": "2025-10-02T09:00:00+00:00",
+      "exit": "2025-10-30T09:00:00+00:00",
+      "days": 28.0,
+      "funding": 0.00186,
+      "price_pnl": 6.4e-05,
+      "fees": 0.000568,
+      "max_perp_rise": 0.084
+     },
+     {
+      "entry": "2025-11-19T01:00:00+00:00",
+      "exit": "2026-02-02T09:00:00+00:00",
+      "days": 75.33,
+      "funding": 0.008348,
+      "price_pnl": 6.7e-05,
+      "fees": 0.000518,
+      "max_perp_rise": 0.1117
+     },
+     {
+      "entry": "2026-05-14T09:00:00+00:00",
+      "exit": "2026-06-09T01:00:00+00:00",
+      "days": 25.67,
+      "funding": 0.002575,
+      "price_pnl": 0.000384,
+      "fees": 0.00052,
+      "max_perp_rise": 0.0236
+     },
+     {
+      "entry": "2026-07-03T17:00:00+00:00",
+      "exit": "2026-10-12T09:00:00+00:00",
+      "days": 100.67,
+      "funding": 0.016143,
+      "price_pnl": -0.000222,
+      "fees": 0.000742,
+      "max_perp_rise": 0.6197
+     },
+     {
+      "entry": "2026-10-18T09:00:00+00:00",
+      "exit": "open",
+      "funding": 0.000578,
+      "days": 3.62,
+      "max_perp_rise": 0.048
+     }
+    ]
+   },
+   "SOL": {
+    "net_usd_per_asset": 0.023923,
+    "funding_usd": 0.028108,
+    "price_pnl_usd": 0.004166,
+    "fees_usd": 0.008351,
+    "annual_return_on_capital": 0.0109,
+    "daily_sharpe_annualised": 3.19,
+    "holds": 14,
+    "days_in_position": 273.3,
+    "max_perp_rise": 0.3762,
+    "missing_bars": {
+     "perp": 0,
+     "spot": 0
+    },
+    "hold_list": [
+     {
+      "entry": "2025-05-10T17:00:00+00:00",
+      "exit": "2025-05-31T01:00:00+00:00",
+      "days": 20.33,
+      "funding": 0.00198,
+      "price_pnl": 0.000202,
+      "fees": 0.000572,
+      "max_perp_rise": 0.0923
+     },
+     {
+      "entry": "2025-06-12T01:00:00+00:00",
+      "exit": "2025-07-06T09:00:00+00:00",
+      "days": 24.33,
+      "funding": 0.001184,
+      "price_pnl": -0.000125,
+      "fees": 0.000575,
+      "max_perp_rise": 0.0012
+     },
+     {
+      "entry": "2025-07-12T09:00:00+00:00",
+      "exit": "2025-08-04T09:00:00+00:00",
+      "days": 23.0,
+      "funding": 0.004968,
+      "price_pnl": 0.000366,
+      "fees": 0.000602,
+      "max_perp_rise": 0.2694
+     },
+     {
+      "entry": "2025-08-11T09:00:00+00:00",
+      "exit": "2025-09-26T01:00:00+00:00",
+      "days": 45.67,
+      "funding": 0.007701,
+      "price_pnl": 0.000258,
+      "fees": 0.000619,
+      "max_perp_rise": 0.3762
+     },
+     {
+      "entry": "2025-10-27T01:00:00+00:00",
+      "exit": "2025-11-01T01:00:00+00:00",
+      "days": 5.0,
+      "funding": -0.000413,
+      "price_pnl": 0.000232,
+      "fees": 0.000576,
+      "max_perp_rise": 0.0101
+     },
+     {
+      "entry": "2025-11-19T09:00:00+00:00",
+      "exit": "2025-11-25T17:00:00+00:00",
+      "days": 6.33,
+      "funding": -0.000259,
+      "price_pnl": -5.5e-05,
+      "fees": 0.000591,
+      "max_perp_rise": 0.0332
+     },
+     {
+      "entry": "2025-12-05T01:00:00+00:00",
+      "exit": "2025-12-15T01:00:00+00:00",
+      "days": 10.0,
+      "funding": 5.6e-05,
+      "price_pnl": 0.000248,
+      "fees": 0.00058,
+      "max_perp_rise": 0.041
+     },
+     {
+      "entry": "2025-12-23T09:00:00+00:00",
+      "exit": "2026-01-24T01:00:00+00:00",
+      "days": 31.67,
+      "funding": 0.004054,
+      "price_pnl": 0.000231,
+      "fees": 0.000608,
+      "max_perp_rise": 0.1984
+     },
+     {
+      "entry": "2026-04-14T09:00:00+00:00",
+      "exit": "2026-04-21T17:00:00+00:00",
+      "days": 7.33,
+      "funding": 7.9e-05,
+      "price_pnl": 0.000234,
+      "fees": 0.000598,
+      "max_perp_rise": 0.0538
+     },
+     {
+      "entry": "2026-05-05T17:00:00+00:00",
+      "exit": "2026-05-16T17:00:00+00:00",
+      "days": 11.0,
+      "funding": 0.000728,
+      "price_pnl": 0.000348,
+      "fees": 0.000605,
+      "max_perp_rise": 0.1531
+     },
+     {
+      "entry": "2026-07-01T09:00:00+00:00",
+      "exit": "2026-07-28T09:00:00+00:00",
+      "days": 27.0,
+      "funding": 0.00147,
+      "price_pnl": 0.000663,
+      "fees": 0.000592,
+      "max_perp_rise": 0.1132
+     },
+     {
+      "entry": "2026-08-01T09:00:00+00:00",
+      "exit": "2026-08-17T17:00:00+00:00",
+      "days": 16.33,
+      "funding": 0.001529,
+      "price_pnl": 0.000246,
+      "fees": 0.000612,
+      "max_perp_rise": 0.0663
+     },
+     {
+      "entry": "2026-08-21T17:00:00+00:00",
+      "exit": "2026-09-02T01:00:00+00:00",
+      "days": 11.33,
+      "funding": 0.001273,
+      "price_pnl": 0.000754,
+      "fees": 0.000626,
+      "max_perp_rise": 0.207
+     },
+     {
+      "entry": "2026-09-18T09:00:00+00:00",
+      "exit": "open",
+      "funding": 0.003756,
+      "days": 33.96,
+      "max_perp_rise": 0.1753
+     }
+    ]
+   },
+   "XRP": {
+    "net_usd_per_asset": 0.025295,
+    "funding_usd": 0.027638,
+    "price_pnl_usd": 0.001734,
+    "fees_usd": 0.004077,
+    "annual_return_on_capital": 0.0116,
+    "daily_sharpe_annualised": 3.32,
+    "holds": 7,
+    "days_in_position": 231.0,
+    "max_perp_rise": 0.5736,
+    "missing_bars": {
+     "perp": 0,
+     "spot": 0
+    },
+    "hold_list": [
+     {
+      "entry": "2025-05-07T09:00:00+00:00",
+      "exit": "2025-06-22T17:00:00+00:00",
+      "days": 46.33,
+      "funding": 0.006757,
+      "price_pnl": 4.5e-05,
+      "fees": 0.000574,
+      "max_perp_rise": 0.2368
+     },
+     {
+      "entry": "2025-07-25T17:00:00+00:00",
+      "exit": "2025-10-18T01:00:00+00:00",
+      "days": 84.33,
+      "funding": 0.010306,
+      "price_pnl": 0.000145,
+      "fees": 0.000527,
+      "max_perp_rise": 0.1061
+     },
+     {
+      "entry": "2025-10-26T17:00:00+00:00",
+      "exit": "2025-11-05T17:00:00+00:00",
+      "days": 10.0,
+      "funding": 0.000529,
+      "price_pnl": 0.00024,
+      "fees": 0.000561,
+      "max_perp_rise": 0.0273
+     },
+     {
+      "entry": "2026-01-06T09:00:00+00:00",
+      "exit": "2026-01-16T17:00:00+00:00",
+      "days": 10.33,
+      "funding": 0.000405,
+      "price_pnl": 0.000107,
+      "fees": 0.000563,
+      "max_perp_rise": 0.0288
+     },
+     {
+      "entry": "2026-04-19T17:00:00+00:00",
+      "exit": "2026-04-24T01:00:00+00:00",
+      "days": 4.33,
+      "funding": -0.000466,
+      "price_pnl": 0.000348,
+      "fees": 0.000604,
+      "max_perp_rise": 0.0285
+     },
+     {
+      "entry": "2026-05-14T17:00:00+00:00",
+      "exit": "2026-05-19T01:00:00+00:00",
+      "days": 4.33,
+      "funding": -0.000188,
+      "price_pnl": -0.000107,
+      "fees": 0.000582,
+      "max_perp_rise": 0.0469
+     },
+     {
+      "entry": "2026-08-02T17:00:00+00:00",
+      "exit": "2026-10-13T01:00:00+00:00",
+      "days": 71.33,
+      "funding": 0.010296,
+      "price_pnl": 0.000956,
+      "fees": 0.000667,
+      "max_perp_rise": 0.5736
+     }
+    ]
+   },
+   "DOGE": {
+    "net_usd_per_asset": 0.040894,
+    "funding_usd": 0.045206,
+    "price_pnl_usd": 0.000768,
+    "fees_usd": 0.00508,
+    "annual_return_on_capital": 0.0187,
+    "daily_sharpe_annualised": 3.94,
+    "holds": 9,
+    "days_in_position": 399.9,
+    "max_perp_rise": 0.3694,
+    "missing_bars": {
+     "perp": 0,
+     "spot": 0
+    },
+    "hold_list": [
+     {
+      "entry": "2025-05-09T09:00:00+00:00",
+      "exit": "2025-06-25T17:00:00+00:00",
+      "days": 47.33,
+      "funding": 0.005739,
+      "price_pnl": -3.7e-05,
+      "fees": 0.000539,
+      "max_perp_rise": 0.264
+     },
+     {
+      "entry": "2025-07-28T01:00:00+00:00",
+      "exit": "2025-10-17T01:00:00+00:00",
+      "days": 81.0,
+      "funding": 0.009188,
+      "price_pnl": 0.000844,
+      "fees": 0.000536,
+      "max_perp_rise": 0.2749
+     },
+     {
+      "entry": "2025-10-27T09:00:00+00:00",
+      "exit": "2025-11-03T17:00:00+00:00",
+      "days": 7.33,
+      "funding": -1.8e-05,
+      "price_pnl": 0.000196,
+      "fees": 0.000548,
+      "max_perp_rise": 0.0075
+     },
+     {
+      "entry": "2025-11-08T09:00:00+00:00",
+      "exit": "2025-12-02T01:00:00+00:00",
+      "days": 23.67,
+      "funding": 0.001018,
+      "price_pnl": -2.6e-05,
+      "fees": 0.000524,
+      "max_perp_rise": 0.0281
+     },
+     {
+      "entry": "2025-12-09T01:00:00+00:00",
+      "exit": "2026-01-30T09:00:00+00:00",
+      "days": 52.33,
+      "funding": 0.003862,
+      "price_pnl": 8.3e-05,
+      "fees": 0.000541,
+      "max_perp_rise": 0.1049
+     },
+     {
+      "entry": "2026-03-19T09:00:00+00:00",
+      "exit": "2026-03-21T17:00:00+00:00",
+      "days": 2.33,
+      "funding": -0.00027,
+      "price_pnl": -0.000213,
+      "fees": 0.0006,
+      "max_perp_rise": 0.0131
+     },
+     {
+      "entry": "2026-04-04T09:00:00+00:00",
+      "exit": "2026-05-21T09:00:00+00:00",
+      "days": 47.0,
+      "funding": 0.004094,
+      "price_pnl": -0.000216,
+      "fees": 0.000649,
+      "max_perp_rise": 0.3024
+     },
+     {
+      "entry": "2026-05-26T01:00:00+00:00",
+      "exit": "2026-06-23T17:00:00+00:00",
+      "days": 28.67,
+      "funding": 0.001749,
+      "price_pnl": -0.000242,
+      "fees": 0.000534,
+      "max_perp_rise": 0.0255
+     },
+     {
+      "entry": "2026-07-04T01:00:00+00:00",
+      "exit": "open",
+      "funding": 0.019844,
+      "days": 110.29,
+      "max_perp_rise": 0.3694
+     }
+    ]
+   },
+   "AVAX": {
+    "net_usd_per_asset": 0.037327,
+    "funding_usd": 0.043286,
+    "price_pnl_usd": 0.001825,
+    "fees_usd": 0.007784,
+    "annual_return_on_capital": 0.0171,
+    "daily_sharpe_annualised": 2.04,
+    "holds": 13,
+    "days_in_position": 291.3,
+    "max_perp_rise": 0.9384,
+    "missing_bars": {
+     "perp": 0,
+     "spot": 0
+    },
+    "hold_list": [
+     {
+      "entry": "2025-05-11T17:00:00+00:00",
+      "exit": "2025-05-30T09:00:00+00:00",
+      "days": 18.67,
+      "funding": 0.001794,
+      "price_pnl": 0.000577,
+      "fees": 0.000564,
+      "max_perp_rise": 0.0992
+     },
+     {
+      "entry": "2025-06-13T01:00:00+00:00",
+      "exit": "2025-06-18T17:00:00+00:00",
+      "days": 5.67,
+      "funding": -0.000264,
+      "price_pnl": 0.000287,
+      "fees": 0.000585,
+      "max_perp_rise": 0.0422
+     },
+     {
+      "entry": "2025-06-30T01:00:00+00:00",
+      "exit": "2025-10-12T09:00:00+00:00",
+      "days": 104.33,
+      "funding": 0.024513,
+      "price_pnl": 0.001226,
+      "fees": 0.00064,
+      "max_perp_rise": 0.9384
+     },
+     {
+      "entry": "2025-12-30T17:00:00+00:00",
+      "exit": "2026-01-04T09:00:00+00:00",
+      "days": 4.67,
+      "funding": 0.000142,
+      "price_pnl": -5.5e-05,
+      "fees": 0.000635,
+      "max_perp_rise": 0.1453
+     },
+     {
+      "entry": "2026-01-14T17:00:00+00:00",
+      "exit": "2026-01-18T17:00:00+00:00",
+      "days": 4.0,
+      "funding": -0.000307,
+      "price_pnl": 0.000562,
+      "fees": 0.000575,
+      "max_perp_rise": 0.0015
+     },
+     {
+      "entry": "2026-03-15T17:00:00+00:00",
+      "exit": "2026-03-21T09:00:00+00:00",
+      "days": 5.67,
+      "funding": 0.000137,
+      "price_pnl": -0.000303,
+      "fees": 0.000596,
+      "max_perp_rise": 0.0866
+     },
+     {
+      "entry": "2026-03-26T01:00:00+00:00",
+      "exit": "2026-03-28T09:00:00+00:00",
+      "days": 2.33,
+      "funding": -0.000563,
+      "price_pnl": -0.000161,
+      "fees": 0.000573,
+      "max_perp_rise": 0.0016
+     },
+     {
+      "entry": "2026-04-10T01:00:00+00:00",
+      "exit": "2026-04-24T01:00:00+00:00",
+      "days": 14.0,
+      "funding": 0.000619,
+      "price_pnl": 0.000102,
+      "fees": 0.000602,
+      "max_perp_rise": 0.0727
+     },
+     {
+      "entry": "2026-04-27T01:00:00+00:00",
+      "exit": "2026-04-28T17:00:00+00:00",
+      "days": 1.67,
+      "funding": -0.000288,
+      "price_pnl": -0.000395,
+      "fees": 0.000589,
+      "max_perp_rise": 0.0064
+     },
+     {
+      "entry": "2026-05-07T09:00:00+00:00",
+      "exit": "2026-05-16T09:00:00+00:00",
+      "days": 9.0,
+      "funding": 0.000392,
+      "price_pnl": 0.000314,
+      "fees": 0.00059,
+      "max_perp_rise": 0.0882
+     },
+     {
+      "entry": "2026-05-22T17:00:00+00:00",
+      "exit": "2026-06-07T09:00:00+00:00",
+      "days": 15.67,
+      "funding": 0.000709,
+      "price_pnl": 0.000192,
+      "fees": 0.000518,
+      "max_perp_rise": 0.0163
+     },
+     {
+      "entry": "2026-07-01T09:00:00+00:00",
+      "exit": "2026-07-24T09:00:00+00:00",
+      "days": 23.0,
+      "funding": 0.001255,
+      "price_pnl": 5.5e-05,
+      "fees": 0.000582,
+      "max_perp_rise": 0.0672
+     },
+     {
+      "entry": "2026-07-31T17:00:00+00:00",
+      "exit": "open",
+      "funding": 0.01515,
+      "days": 82.62,
+      "max_perp_rise": 0.8714
+     }
+    ]
+   },
+   "NEAR": {
+    "net_usd_per_asset": 0.055175,
+    "funding_usd": 0.058139,
+    "price_pnl_usd": 0.004583,
+    "fees_usd": 0.007548,
+    "annual_return_on_capital": 0.0252,
+    "daily_sharpe_annualised": 1.74,
+    "holds": 12,
+    "days_in_position": 417.3,
+    "max_perp_rise": 2.3489,
+    "missing_bars": {
+     "perp": 0,
+     "spot": 0
+    },
+    "hold_list": [
+     {
+      "entry": "2025-05-11T09:00:00+00:00",
+      "exit": "2025-05-21T17:00:00+00:00",
+      "days": 10.33,
+      "funding": 0.000589,
+      "price_pnl": 0.000315,
+      "fees": 0.000576,
+      "max_perp_rise": 0.0517
+     },
+     {
+      "entry": "2025-06-08T01:00:00+00:00",
+      "exit": "2025-06-23T17:00:00+00:00",
+      "days": 15.67,
+      "funding": 0.001041,
+      "price_pnl": 0.000829,
+      "fees": 0.000535,
+      "max_perp_rise": 0.1318
+     },
+     {
+      "entry": "2025-06-30T01:00:00+00:00",
+      "exit": "2025-07-05T17:00:00+00:00",
+      "days": 5.67,
+      "funding": -0.000393,
+      "price_pnl": 0.000468,
+      "fees": 0.000584,
+      "max_perp_rise": 0.0489
+     },
+     {
+      "entry": "2025-07-12T01:00:00+00:00",
+      "exit": "2025-08-03T09:00:00+00:00",
+      "days": 22.33,
+      "funding": 0.004079,
+      "price_pnl": 0.001194,
+      "fees": 0.000591,
+      "max_perp_rise": 0.2465
+     },
+     {
+      "entry": "2025-08-09T09:00:00+00:00",
+      "exit": "2025-08-19T01:00:00+00:00",
+      "days": 9.67,
+      "funding": 0.000633,
+      "price_pnl": 2.7e-05,
+      "fees": 0.000577,
+      "max_perp_rise": 0.0913
+     },
+     {
+      "entry": "2025-08-25T09:00:00+00:00",
+      "exit": "2025-10-15T17:00:00+00:00",
+      "days": 51.33,
+      "funding": 0.00807,
+      "price_pnl": 0.000872,
+      "fees": 0.00058,
+      "max_perp_rise": 0.3237
+     },
+     {
+      "entry": "2025-10-30T17:00:00+00:00",
+      "exit": "2025-11-03T17:00:00+00:00",
+      "days": 4.0,
+      "funding": 1.6e-05,
+      "price_pnl": 0.000586,
+      "fees": 0.000577,
+      "max_perp_rise": 0.0491
+     },
+     {
+      "entry": "2025-11-17T17:00:00+00:00",
+      "exit": "2026-02-23T01:00:00+00:00",
+      "days": 97.33,
+      "funding": 0.006402,
+      "price_pnl": 0.000853,
+      "fees": 0.000431,
+      "max_perp_rise": 0.0411
+     },
+     {
+      "entry": "2026-03-17T01:00:00+00:00",
+      "exit": "2026-04-24T01:00:00+00:00",
+      "days": 38.0,
+      "funding": 0.002948,
+      "price_pnl": -0.000635,
+      "fees": 0.000583,
+      "max_perp_rise": 0.0
+     },
+     {
+      "entry": "2026-05-01T01:00:00+00:00",
+      "exit": "2026-05-15T01:00:00+00:00",
+      "days": 14.0,
+      "funding": 0.000436,
+      "price_pnl": 0.000984,
+      "fees": 0.000664,
+      "max_perp_rise": 0.301
+     },
+     {
+      "entry": "2026-05-20T01:00:00+00:00",
+      "exit": "2026-06-21T01:00:00+00:00",
+      "days": 32.0,
+      "funding": 0.003624,
+      "price_pnl": 0.000122,
+      "fees": 0.000714,
+      "max_perp_rise": 0.9287
+     },
+     {
+      "entry": "2026-06-27T09:00:00+00:00",
+      "exit": "open",
+      "funding": 0.030694,
+      "days": 116.96,
+      "max_perp_rise": 2.3489
+     }
+    ]
+   },
+   "AAVE": {
+    "net_usd_per_asset": 0.059836,
+    "funding_usd": 0.067263,
+    "price_pnl_usd": -0.000701,
+    "fees_usd": 0.006726,
+    "annual_return_on_capital": 0.0273,
+    "daily_sharpe_annualised": 2.81,
+    "holds": 11,
+    "days_in_position": 398.6,
+    "max_perp_rise": 1.2153,
+    "missing_bars": {
+     "perp": 0,
+     "spot": 0
+    },
+    "hold_list": [
+     {
+      "entry": "2025-05-07T09:00:00+00:00",
+      "exit": "2025-10-22T01:00:00+00:00",
+      "days": 167.67,
+      "funding": 0.044478,
+      "price_pnl": 0.000217,
+      "fees": 0.000674,
+      "max_perp_rise": 1.2153
+     },
+     {
+      "entry": "2025-11-12T09:00:00+00:00",
+      "exit": "2025-11-16T01:00:00+00:00",
+      "days": 3.67,
+      "funding": 0.000143,
+      "price_pnl": 0.000305,
+      "fees": 0.00055,
+      "max_perp_rise": 0.03
+     },
+     {
+      "entry": "2025-11-18T09:00:00+00:00",
+      "exit": "2025-11-27T01:00:00+00:00",
+      "days": 8.67,
+      "funding": 0.000244,
+      "price_pnl": -5.2e-05,
+      "fees": 0.000625,
+      "max_perp_rise": 0.0997
+     },
+     {
+      "entry": "2025-12-05T01:00:00+00:00",
+      "exit": "2025-12-11T09:00:00+00:00",
+      "days": 6.33,
+      "funding": -0.000149,
+      "price_pnl": 0.000423,
+      "fees": 0.000597,
+      "max_perp_rise": 0.0861
+     },
+     {
+      "entry": "2025-12-18T09:00:00+00:00",
+      "exit": "2026-01-31T09:00:00+00:00",
+      "days": 44.0,
+      "funding": 0.002684,
+      "price_pnl": -5.7e-05,
+      "fees": 0.000526,
+      "max_perp_rise": 0.0501
+     },
+     {
+      "entry": "2026-02-12T17:00:00+00:00",
+      "exit": "2026-02-22T09:00:00+00:00",
+      "days": 9.67,
+      "funding": 0.000361,
+      "price_pnl": -0.000288,
+      "fees": 0.000635,
+      "max_perp_rise": 0.2428
+     },
+     {
+      "entry": "2026-03-15T17:00:00+00:00",
+      "exit": "2026-04-24T01:00:00+00:00",
+      "days": 39.33,
+      "funding": 0.001865,
+      "price_pnl": 4.3e-05,
+      "fees": 0.00055,
+      "max_perp_rise": 0.1023
+     },
+     {
+      "entry": "2026-05-05T17:00:00+00:00",
+      "exit": "2026-05-15T17:00:00+00:00",
+      "days": 10.0,
+      "funding": 0.000247,
+      "price_pnl": -0.001506,
+      "fees": 0.000602,
+      "max_perp_rise": 0.1106
+     },
+     {
+      "entry": "2026-06-22T17:00:00+00:00",
+      "exit": "2026-08-04T09:00:00+00:00",
+      "days": 42.67,
+      "funding": 0.005548,
+      "price_pnl": -0.00121,
+      "fees": 0.000667,
+      "max_perp_rise": 0.3596
+     },
+     {
+      "entry": "2026-08-11T01:00:00+00:00",
+      "exit": "2026-08-15T17:00:00+00:00",
+      "days": 4.67,
+      "funding": -0.000464,
+      "price_pnl": -0.000317,
+      "fees": 0.000593,
+      "max_perp_rise": 0.0133
+     },
+     {
+      "entry": "2026-08-21T09:00:00+00:00",
+      "exit": "open",
+      "funding": 0.012305,
+      "days": 61.96,
+      "max_perp_rise": 0.7067
+     }
+    ]
+   },
+   "ZEC": {
+    "net_usd_per_asset": 0.029503,
+    "funding_usd": 0.037666,
+    "price_pnl_usd": 0.000538,
+    "fees_usd": 0.0087,
+    "annual_return_on_capital": 0.0135,
+    "daily_sharpe_annualised": 0.82,
+    "holds": 12,
+    "days_in_position": 279.9,
+    "max_perp_rise": 2.5554,
+    "missing_bars": {
+     "perp": 0,
+     "spot": 0
+    },
+    "hold_list": [
+     {
+      "entry": "2025-05-07T09:00:00+00:00",
+      "exit": "2025-05-28T17:00:00+00:00",
+      "days": 21.33,
+      "funding": 0.002583,
+      "price_pnl": 0.006523,
+      "fees": 0.000717,
+      "max_perp_rise": 0.5064
+     },
+     {
+      "entry": "2025-06-22T09:00:00+00:00",
+      "exit": "2025-10-01T09:00:00+00:00",
+      "days": 101.0,
+      "funding": 0.021705,
+      "price_pnl": -0.011218,
+      "fees": 0.001006,
+      "max_perp_rise": 1.4084
+     },
+     {
+      "entry": "2025-10-08T01:00:00+00:00",
+      "exit": "2025-10-10T09:00:00+00:00",
+      "days": 2.33,
+      "funding": -0.008033,
+      "price_pnl": -0.003681,
+      "fees": 0.000843,
+      "max_perp_rise": 1.1553
+     },
+     {
+      "entry": "2025-10-18T01:00:00+00:00",
+      "exit": "2025-10-19T09:00:00+00:00",
+      "days": 1.33,
+      "funding": -0.001176,
+      "price_pnl": -0.001311,
+      "fees": 0.000593,
+      "max_perp_rise": 0.0496
+     },
+     {
+      "entry": "2026-01-12T17:00:00+00:00",
+      "exit": "2026-01-15T17:00:00+00:00",
+      "days": 3.0,
+      "funding": -0.001068,
+      "price_pnl": 0.001002,
+      "fees": 0.000613,
+      "max_perp_rise": 0.1193
+     },
+     {
+      "entry": "2026-01-31T17:00:00+00:00",
+      "exit": "2026-02-16T17:00:00+00:00",
+      "days": 16.0,
+      "funding": 0.001549,
+      "price_pnl": 0.00028,
+      "fees": 0.000581,
+      "max_perp_rise": 0.0848
+     },
+     {
+      "entry": "2026-03-18T17:00:00+00:00",
+      "exit": "2026-03-26T17:00:00+00:00",
+      "days": 8.0,
+      "funding": 5.5e-05,
+      "price_pnl": 0.000503,
+      "fees": 0.000565,
+      "max_perp_rise": 0.022
+     },
+     {
+      "entry": "2026-04-17T17:00:00+00:00",
+      "exit": "2026-04-24T01:00:00+00:00",
+      "days": 6.33,
+      "funding": -0.001909,
+      "price_pnl": 0.003599,
+      "fees": 0.000601,
+      "max_perp_rise": 0.0138
+     },
+     {
+      "entry": "2026-05-01T01:00:00+00:00",
+      "exit": "2026-05-05T09:00:00+00:00",
+      "days": 4.33,
+      "funding": -0.000467,
+      "price_pnl": -0.001246,
+      "fees": 0.000661,
+      "max_perp_rise": 0.2606
+     },
+     {
+      "entry": "2026-05-11T09:00:00+00:00",
+      "exit": "2026-05-20T17:00:00+00:00",
+      "days": 9.33,
+      "funding": 0.000189,
+      "price_pnl": 0.005097,
+      "fees": 0.000632,
+      "max_perp_rise": 0.119
+     },
+     {
+      "entry": "2026-06-29T17:00:00+00:00",
+      "exit": "2026-09-17T01:00:00+00:00",
+      "days": 79.33,
+      "funding": 0.019089,
+      "price_pnl": 0.00085,
+      "fees": 0.001339,
+      "max_perp_rise": 2.5554
+     },
+     {
+      "entry": "2026-09-24T17:00:00+00:00",
+      "exit": "open",
+      "funding": 0.00515,
+      "days": 27.62,
+      "max_perp_rise": 0.1014
+     }
+    ]
+   }
+  }
+ },
+ "taker": {
+  "portfolio": {
+   "net_usd": 0.0,
+   "capital_usd": 13.5,
+   "annual_return_on_capital": 0.0,
+   "daily_sharpe_annualised": 0.0,
+   "assets_with_2x_short_liquidated": [],
+   "max_drawdown_usd": 0.0,
+   "first_half_net_usd": 0.0,
+   "second_half_net_usd": 0.0,
+   "days": 534,
+   "from": "2025-05-07T00:00:00+00:00",
+   "to": "2026-10-22T00:00:00+00:00"
+  },
+  "assets": {
+   "BTC": {
+    "net_usd_per_asset": 0.0,
+    "funding_usd": 0.0,
+    "price_pnl_usd": 0.0,
+    "fees_usd": 0.0,
+    "annual_return_on_capital": 0.0,
+    "daily_sharpe_annualised": 0.0,
+    "holds": 0,
+    "days_in_position": 0,
+    "max_perp_rise": 0.0,
+    "missing_bars": {
+     "perp": 0,
+     "spot": 0
+    },
+    "hold_list": []
+   },
+   "ETH": {
+    "net_usd_per_asset": 0.0,
+    "funding_usd": 0.0,
+    "price_pnl_usd": 0.0,
+    "fees_usd": 0.0,
+    "annual_return_on_capital": 0.0,
+    "daily_sharpe_annualised": 0.0,
+    "holds": 0,
+    "days_in_position": 0,
+    "max_perp_rise": 0.0,
+    "missing_bars": {
+     "perp": 0,
+     "spot": 0
+    },
+    "hold_list": []
+   },
+   "SOL": {
+    "net_usd_per_asset": 0.0,
+    "funding_usd": 0.0,
+    "price_pnl_usd": 0.0,
+    "fees_usd": 0.0,
+    "annual_return_on_capital": 0.0,
+    "daily_sharpe_annualised": 0.0,
+    "holds": 0,
+    "days_in_position": 0,
+    "max_perp_rise": 0.0,
+    "missing_bars": {
+     "perp": 0,
+     "spot": 0
+    },
+    "hold_list": []
+   },
+   "XRP": {
+    "net_usd_per_asset": 0.0,
+    "funding_usd": 0.0,
+    "price_pnl_usd": 0.0,
+    "fees_usd": 0.0,
+    "annual_return_on_capital": 0.0,
+    "daily_sharpe_annualised": 0.0,
+    "holds": 0,
+    "days_in_position": 0,
+    "max_perp_rise": 0.0,
+    "missing_bars": {
+     "perp": 0,
+     "spot": 0
+    },
+    "hold_list": []
+   },
+   "DOGE": {
+    "net_usd_per_asset": 0.0,
+    "funding_usd": 0.0,
+    "price_pnl_usd": 0.0,
+    "fees_usd": 0.0,
+    "annual_return_on_capital": 0.0,
+    "daily_sharpe_annualised": 0.0,
+    "holds": 0,
+    "days_in_position": 0,
+    "max_perp_rise": 0.0,
+    "missing_bars": {
+     "perp": 0,
+     "spot": 0
+    },
+    "hold_list": []
+   },
+   "AVAX": {
+    "net_usd_per_asset": 0.0,
+    "funding_usd": 0.0,
+    "price_pnl_usd": 0.0,
+    "fees_usd": 0.0,
+    "annual_return_on_capital": 0.0,
+    "daily_sharpe_annualised": 0.0,
+    "holds": 0,
+    "days_in_position": 0,
+    "max_perp_rise": 0.0,
+    "missing_bars": {
+     "perp": 0,
+     "spot": 0
+    },
+    "hold_list": []
+   },
+   "NEAR": {
+    "net_usd_per_asset": 0.0,
+    "funding_usd": 0.0,
+    "price_pnl_usd": 0.0,
+    "fees_usd": 0.0,
+    "annual_return_on_capital": 0.0,
+    "daily_sharpe_annualised": 0.0,
+    "holds": 0,
+    "days_in_position": 0,
+    "max_perp_rise": 0.0,
+    "missing_bars": {
+     "perp": 0,
+     "spot": 0
+    },
+    "hold_list": []
+   },
+   "AAVE": {
+    "net_usd_per_asset": 0.0,
+    "funding_usd": 0.0,
+    "price_pnl_usd": 0.0,
+    "fees_usd": 0.0,
+    "annual_return_on_capital": 0.0,
+    "daily_sharpe_annualised": 0.0,
+    "holds": 0,
+    "days_in_position": 0,
+    "max_perp_rise": 0.0,
+    "missing_bars": {
+     "perp": 0,
+     "spot": 0
+    },
+    "hold_list": []
+   },
+   "ZEC": {
+    "net_usd_per_asset": 0.0,
+    "funding_usd": 0.0,
+    "price_pnl_usd": 0.0,
+    "fees_usd": 0.0,
+    "annual_return_on_capital": 0.0,
+    "daily_sharpe_annualised": 0.0,
+    "holds": 0,
+    "days_in_position": 0,
+    "max_perp_rise": 0.0,
+    "missing_bars": {
+     "perp": 0,
+     "spot": 0
+    },
+    "hold_list": []
+   }
+  }
+ }
+}

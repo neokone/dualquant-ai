@@ -1,0 +1,28 @@
+{
+  "attrs": {
+    "market": "spot",
+    "missing_hours": 0,
+    "provider": "MEXC",
+    "symbol": "SOLUSDT",
+    "synthetic": false
+  },
+  "columns": [
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume",
+    "amount_quote"
+  ],
+  "content_hash": "17ddb2891fdf4bf2283056e5f8531361cbe98991ecaeeeb5aa7e7c92c3a2bdb5",
+  "file": "SOL_USDT_SPOT_Min60_20250429T0000_20261022T2200.csv.gz",
+  "file_sha256": "1ea488e6103620afc9ab82a6be26d33648366566a7f1419303ad6671e90acfe3",
+  "first": "2025-04-29T00:00:00+00:00",
+  "index_name": "bar_open_time",
+  "last": "2026-10-22T22:00:00+00:00",
+  "name": "SOL_USDT_SPOT_Min60_20250429T0000_20261022T2200",
+  "provider": "MEXC",
+  "retrieved_at": "2026-10-23T18:11:13+00:00",
+  "rows": 13007,
+  "tool": "scripts/acquire_mexc_spot_klines.py"
+}

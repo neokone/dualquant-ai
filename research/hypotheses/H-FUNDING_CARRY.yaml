@@ -13,4 +13,5 @@ primary_metric: "rendement net annualisé du portefeuille équipondéré sur le 
 rejection_criteria: ["rendement net annualisé <= 0 dans le scénario maker", "Sharpe des PnL quotidiens < 1 dans le scénario maker"]
 max_trials: 9
 assumed_costs: "spot maker 0 % (API exchangeInfo 2026-10-23, les 9 paires), perpétuel maker 0,01 % et taker 0,04 % (barème MEXC du 2026-10-22) ; prix d'exécution = clôture horaire suivant le règlement qui déclenche ; pas de rémunération de la marge"
-status: OPEN
+status: NOT_VALIDATED
+result: "Plan 1f68e773…c0aa réservé avant calcul, 2025-05-07 → 2026-10-22. Scénario maker : portefeuille des 9 actifs +2,0 % par an sur le capital, Sharpe quotidien 5,7, perte maximale 0,019 USD sur 13,5, les deux moitiés positives ; critères de rejet non atteints. Non validée : rendement inférieur à la référence dépôt USDT 4 %, et le perpétuel a monté de plus de 50 % pendant une position sur 6 actifs sur 9 (ETH +105 %, NEAR +235 %, ZEC +256 %) : un short à 2x sans rééquilibrage aurait été liquidé. Scénario preneur : le funding ne dépasse jamais le seuil de coût, aucune position. Détail : docs/research/FUNDING_CARRY_MEXC.md."
