@@ -56,20 +56,19 @@ def main() -> int:
         stats = mexc_spot.convert(frames, snaps, symbols, windows, out_dir=csv / feed, feed_delay_us=delay)
     for sym, st in stats.items():
         print(sym, mexc_spot.stats_dict(st), flush=True)
-        if st.gaps or st.mismatched or st.crossed:
-            # a resync inside a window would add a second snapshot block to its file, which the
-            # Tardis converter cannot take; a mismatch or a crossed book means a wrong rebuild
+        if st.mismatched or st.crossed:
             raise SystemExit(f"{sym}: rebuild not clean, see the statistics above")
     for feed in FEEDS:
-        for sym in symbols:
-            for w in windows:
-                d = csv / feed
-                inputs = [d / f"{sym}_{w.name}_trades.csv", d / f"{sym}_{w.name}_incremental_book_L2.csv"]
-                tardis.convert(
-                    [str(f) for f in inputs],
-                    output_filename=str(out / f"{sym}_{w.name}_{feed}.npz"),
-                    buffer_size=60_000_000,
-                )
+        d = csv / feed
+        # one file per segment (a reconnection inside a window starts a new one): the Tardis
+        # converter takes a single snapshot block per file
+        for trades in sorted(d.glob("*_trades.csv")):
+            seg = trades.name.removesuffix("_trades.csv")
+            tardis.convert(
+                [str(trades), str(d / f"{seg}_incremental_book_L2.csv")],
+                output_filename=str(out / f"{seg}_{feed}.npz"),
+                buffer_size=60_000_000,
+            )
         for f in (csv / feed).iterdir():
             f.unlink()
         (csv / feed).rmdir()

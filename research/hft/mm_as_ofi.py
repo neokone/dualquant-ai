@@ -18,7 +18,10 @@ Every new quote goes through the Rust level-1 inventory guard (``native/dq_core/
 called from numba through its C ABI): worst-case inventory with every open order, size,
 notional, 50 bp collar, order rate. The same guard is the autonomous kill switch: beyond 12
 contracts or a 30 USDT drawdown from the peak it latches, the loop cancels every quote, flattens
-with one IOC order and stops quoting for the day.
+with IOC orders until the position is zero (fills of quotes still in flight included) and stops
+quoting for the day. A new order counts as working from its submission (hftbacktest shows it
+with status NONE and request NEW until the ack), and a side is requoted only once its previous
+quote is gone, so latency can never stack two quotes on one side.
 
 Outputs per run: net PnL, fees, fills, maker volume, kill events, the fill list (for spread
 capture and markouts) and equity every second (for the per-minute Sharpe ratio).
@@ -40,6 +43,7 @@ from hftbacktest import (
     GTX,
     LIMIT,
     NEW,
+    NONE,
     BacktestAsset,
     HashMapMarketDepthBacktest,
 )
@@ -232,6 +236,7 @@ def _quote(  # type: ignore[no-untyped-def]  # noqa: PLR0912, PLR0915
         orders = hbt.orders(0)
         open_buy, open_sell = 0.0, 0.0
         has_bid, has_ask, bid_px, ask_px, bid_id, ask_id = False, False, 0, 0, 0, 0
+        bid_busy, ask_busy, flatten_busy = False, False, False
         values = orders.values()
         while values.has_next():
             o = values.get()
@@ -246,13 +251,17 @@ def _quote(  # type: ignore[no-untyped-def]  # noqa: PLR0912, PLR0915
                     n_fills += 1
                 if o.time_in_force == GTX:
                     maker_value += o.exec_price_tick * tick * o.exec_qty * contract
-            elif o.status == NEW:
-                if o.side == BUY:
+            elif o.status == NEW or o.req == NEW:  # noqa: PLR1714 (numba scalars)
+                # working: acknowledged, or a new order still travelling to the venue (status
+                # NONE until its ack arrives one latency later), which can fill all the same
+                if o.time_in_force == IOC:
+                    flatten_busy = True
+                elif o.side == BUY:
                     open_buy += o.leaves_qty
-                    has_bid, bid_px, bid_id = True, o.price_tick, o.order_id
+                    has_bid, bid_px, bid_id, bid_busy = True, o.price_tick, o.order_id, o.req != NONE
                 else:
                     open_sell += o.leaves_qty
-                    has_ask, ask_px, ask_id = True, o.price_tick, o.order_id
+                    has_ask, ask_px, ask_id, ask_busy = True, o.price_tick, o.order_id, o.req != NONE
         hbt.clear_inactive_orders(0)
         sv = hbt.state_values(0)
         pos = hbt.position(0)
@@ -268,19 +277,21 @@ def _quote(  # type: ignore[no-untyped-def]  # noqa: PLR0912, PLR0915
         st[2] = int(round(open_sell * SCALE))
         st[3] = int(round(mid * tick * SCALE))
         st[4] = int(round(equity * SCALE))
-        if halted:
-            continue
-        if dq_mm_guard(lim_p, st_p) != 0:  # kill switch: cancel, flatten, stop for the day
+        if not halted and dq_mm_guard(lim_p, st_p) != 0:  # kill switch latched
             halted, kills = True, kills + 1
-            if has_bid:
+        if halted:
+            # cancel every quote and flatten until flat: quotes still travelling can fill after
+            # the kill, so the residual is re-flattened whenever no IOC is in flight
+            if has_bid and not bid_busy:
                 hbt.cancel(0, bid_id, False)
-            if has_ask:
+            if has_ask and not ask_busy:
                 hbt.cancel(0, ask_id, False)
-            if pos > 0:
-                hbt.submit_sell_order(0, next_id, (bb - 50) * tick, abs(pos), IOC, LIMIT, False)
-            elif pos < 0:
-                hbt.submit_buy_order(0, next_id, (ba + 50) * tick, abs(pos), IOC, LIMIT, False)
-            next_id += 1
+            if not flatten_busy and abs(pos) > 1e-6 * order_qty:
+                if pos > 0:
+                    hbt.submit_sell_order(0, next_id, (bb - 50) * tick, abs(pos), IOC, LIMIT, False)
+                else:
+                    hbt.submit_buy_order(0, next_id, (ba + 50) * tick, abs(pos), IOC, LIMIT, False)
+                next_id += 1
             continue
         if now - last_quote < min_requote and has_bid and has_ask:
             continue
@@ -295,12 +306,12 @@ def _quote(  # type: ignore[no-untyped-def]  # noqa: PLR0912, PLR0915
         ask = max(int(math.ceil(reservation + half)), ba)
         want_bid = not (pull > 0 and pred < -0.5 * half)
         want_ask = not (pull > 0 and pred > 0.5 * half)
-        if has_bid and (not want_bid or abs(bid_px - bid) > tol * half):
+        # a side is requoted only once its previous quote is gone (cancel acknowledged or
+        # filled): never two quotes on one side, whatever the latency
+        if has_bid and not bid_busy and (not want_bid or abs(bid_px - bid) > tol * half):
             hbt.cancel(0, bid_id, False)
-            has_bid = False
-        if has_ask and (not want_ask or abs(ask_px - ask) > tol * half):
+        if has_ask and not ask_busy and (not want_ask or abs(ask_px - ask) > tol * half):
             hbt.cancel(0, ask_id, False)
-            has_ask = False
         if want_bid and not has_bid:
             qty_fx = int(round(order_qty * SCALE))
             r = dq_mm_check(lim_p, st_p, 1, int(round(bid * tick * SCALE)), qty_fx, now)

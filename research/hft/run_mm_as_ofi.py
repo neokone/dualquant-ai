@@ -87,7 +87,14 @@ def main() -> int:
         base = ROOT / "data/external/hbt/mexc_spot" / a.spot
         result = {"hypothesis": "H-MM_SPOT_MEXC", "session": a.spot}
         for sym in ("BTCUSDT", "ETHUSDT"):
-            dev, test = [base / f"{sym}_dev_{{feed}}.npz"], [base / f"{sym}_test_{{feed}}.npz"]
+            # segments of each half (a reconnection starts a new one), each replayed flat
+            dev, test = (
+                [
+                    Path(str(f).replace("_colo.npz", "_{feed}.npz"))
+                    for f in sorted(base.glob(f"{sym}_{w}_*_colo.npz"))
+                ]
+                for w in ("dev", "test")
+            )
             result[sym] = evaluate(spot_instrument(sym), dev, test, a.workers)
         out = ROOT / "research/experiments/mm_spot_mexc_results.json"
     out.write_text(json.dumps(result, indent=1) + "\n")

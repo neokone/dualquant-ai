@@ -120,7 +120,7 @@ def test_rebuild_by_version_with_windows_gaps_and_checks(tmp_path: Path) -> None
     stats = m.convert(frames, snap_file, ["BTCUSDT"], windows, out_dir=tmp_path / "out")["BTCUSDT"]
     assert (stats.stale, stats.unsynced_diffs, stats.resyncs, stats.gaps) == (0, 3, 1, 1)
     assert stats.verified == 1 and stats.mismatched == 0 and stats.crossed == 0
-    dev = _rows(tmp_path / "out/BTCUSDT_dev_incremental_book_L2.csv")
+    dev = _rows(tmp_path / "out/BTCUSDT_dev_0_incremental_book_L2.csv")
     assert [r[4] for r in dev] == ["true"] * 4  # the first applied diff opens with the whole book
     assert [(r[5], r[6], r[7]) for r in dev] == [
         ("bid", "100.00", "2"),
@@ -128,13 +128,13 @@ def test_rebuild_by_version_with_windows_gaps_and_checks(tmp_path: Path) -> None
         ("ask", "100.02", "1"),
         ("ask", "100.03", "4"),
     ]
-    trades = _rows(tmp_path / "out/BTCUSDT_dev_trades.csv")
+    trades = _rows(tmp_path / "out/BTCUSDT_dev_0_trades.csv")
     assert [(r[5], r[2], r[3]) for r in trades] == [("buy", "3000", str((T0 + 3_000_000) // 1000))]
-    test = _rows(tmp_path / "out/BTCUSDT_test_incremental_book_L2.csv")
+    test = _rows(tmp_path / "out/BTCUSDT_test_0_incremental_book_L2.csv")
     assert {r[4] for r in test} == {"true"} and ("ask", "100.02", "1") not in {
         (r[5], r[6], r[7]) for r in test
     }
-    assert [r[5] for r in _rows(tmp_path / "out/BTCUSDT_test_trades.csv")] == ["sell"]
+    assert [r[5] for r in _rows(tmp_path / "out/BTCUSDT_test_0_trades.csv")] == ["sell"]
     assert stats.trade_type_agrees == 0  # both tradeType values disagreed with the book
 
 
@@ -151,9 +151,9 @@ def test_colocated_feed_uses_send_time(tmp_path: Path) -> None:
     frames, snap_file = _write(tmp_path, _book_frames()[:3], snaps)
     w = [m.Window("dev", T0, T0 + 10**9)]
     m.convert(frames, snap_file, ["BTCUSDT"], w, out_dir=tmp_path / "out", feed_delay_us=2_500)
-    depth = _rows(tmp_path / "out/BTCUSDT_dev_incremental_book_L2.csv")
+    depth = _rows(tmp_path / "out/BTCUSDT_dev_0_incremental_book_L2.csv")
     assert {(r[2], r[3]) for r in depth} == {("2000", "4500")}
-    assert [(r[2], r[3]) for r in _rows(tmp_path / "out/BTCUSDT_dev_trades.csv")] == [("3000", "5500")]
+    assert [(r[2], r[3]) for r in _rows(tmp_path / "out/BTCUSDT_dev_0_trades.csv")] == [("3000", "5500")]
 
 
 def test_split_windows() -> None:
@@ -161,3 +161,18 @@ def test_split_windows() -> None:
     assert (w[0].start_ns, w[0].end_ns, w[1].start_ns) == (10 * 10**9, 15 * 10**9, 15 * 10**9)
     with pytest.raises(ValueError, match="too short"):
         m.split_windows(0, 10**9)
+
+
+def test_resync_inside_a_window_starts_a_new_segment(tmp_path: Path) -> None:
+    snaps = [(10, [["100.00", "1"]], [["100.03", "4"]]), (14, [["100.00", "5"]], [["100.04", "2"]])]
+    frames, snap_file = _write(tmp_path, _book_frames(), snaps)
+    w = [m.Window("dev", T0, T0 + 10**9)]
+    stats = m.convert(frames, snap_file, ["BTCUSDT"], w, out_dir=tmp_path / "out")["BTCUSDT"]
+    assert (stats.gaps, stats.resyncs) == (1, 2)
+    seg1 = _rows(tmp_path / "out/BTCUSDT_dev_1_incremental_book_L2.csv")
+    # rebuilt from the snapshot at version 14 with diff 15 inside, then diff 16
+    assert [r[4] for r in seg1] == ["true"] * 3 + ["false"]
+    assert ("bid", "100.01", "1") in {(r[5], r[6], r[7]) for r in seg1[:3]}
+    assert (seg1[-1][5], seg1[-1][6]) == ("bid", "99.00")
+    seg1_diffs = _rows(tmp_path / "out/BTCUSDT_dev_0_incremental_book_L2.csv")
+    assert all(int(r[3]) < (T0 + 70_000_000) // 1000 for r in seg1_diffs)

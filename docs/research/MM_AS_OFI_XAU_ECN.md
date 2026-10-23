@@ -13,11 +13,14 @@ switch d'inventaire, puis relancer la validation sur les deux moteurs.
   crypto et en rejeu FIX complet pour l'Or ; une garde d'inventaire Tier 1 en Rust (11 ns par
   contrôle, kill switch inventaire et drawdown) appelée avant chaque cotation dans les deux
   moteurs ; un enregistreur du carnet MEXC Spot (maker 0 %) et son convertisseur.
-- **Crypto, MEXC Futures (H-MM_AS_OFI)** : rejetée. Le spread capté est réel (+49 à +182
-  ticks par transaction), mais le prix part contre la position juste après (−28 à −97 ticks
-  une seconde plus tard) : la sélection adverse coûte plus que le spread, même à maker 0 %.
-- **Crypto, MEXC Spot maker 0 % (H-MM_SPOT_MEXC)** : enregistrement de 6 h en cours (pas
-  d'historique accessible, voir §4) ; le test pré-enregistré tourne dès la fin. Résultat en §5.
+- **Crypto, MEXC Futures (H-MM_AS_OFI)** : rejetée. Le spread capté est réel (+51 à +254
+  ticks par transaction à 5 ms), mais le prix part contre la position juste après (−29 à −72
+  ticks une seconde plus tard) : la sélection adverse coûte plus que le spread, même à maker 0 %.
+- **Crypto, MEXC Spot maker 0 % (H-MM_SPOT_MEXC)** : rejetée sur 6 h de carnet enregistré en
+  direct. Aucun des 96 essais ne gagne sur la moitié de développement (les 68 qui traitent
+  perdent), à 5 comme à 400 ms, sur BTC comme sur ETH ; le maker gratuit ne compense pas la sélection adverse (§5).
+- **Un défaut du backtest a été trouvé et corrigé en cours de route** (§3, transparence) : il
+  rendait un réglage ETH faussement positif. Les résultats ci-dessous sont ceux du code corrigé.
 - **Or** : le moteur fonctionne de bout en bout (FIX 4.4, latence LD4 simulée, garde Tier 1,
   kill switch), mais **sur des ticks synthétiques** : verdict SOFTWARE_TEST_ONLY. Il n'existe
   pas ici de source légale de ticks XAU/USD (§6).
@@ -75,19 +78,35 @@ Calibration : A = 0,371 transaction/s, k = 0,00923 par tick, σ = 34,1 ticks/√
 
 | | 5 ms | 400 ms |
 |---|---|---|
-| Réglages qui traitent, PnL dev (maker 0 %) | tous négatifs, −2,14 à −0,08 USDT | un seul positif (+0,12) |
-| Réglage choisi | γ = 1 : aucune transaction (garde : collier de prix) | γ = 1, OFI ×1, retrait |
-| PnL test maker 0 % / 0,01 % | 0 / 0 | −2,52 / −5,22 USDT |
-| Sharpe par minute (test) | 0 | −0,18 / −0,14 |
+| Réglages qui traitent, PnL dev (maker 0 %) | 18 sur 24, tous négatifs (−1,83 à −0,07 USDT) | 20 sur 24, tous négatifs (−1,77 à −0,03 USDT) |
+| Réglage choisi (meilleur PnL dev = 0 : ne traite pas) | γ = 1, sans OFI ni retrait | γ = 1, OFI ×1, sans retrait |
+| PnL test maker 0 % / 0,01 % | 0 / 0 (aucune transaction) | 0 / 0 (aucune transaction) |
 
-Diagnostic : capture de spread +49 à +182 ticks par transaction, markout à 1 s −28 à
-−97 ticks, à 60 s jusqu'à −205 ticks. Les cotations remplies sont celles que des acteurs plus
-rapides choisissent de prendre ; le flux MEXC Futures est agrégé (environ 100 ms entre deux
-états du carnet), ce qui borne la réactivité de l'OFI. Le critère « PnL test > 0 à 5 ms »
-échoue : **rejetée**.
+Le réglage à γ = 1 ne traite pas parce que son décalage d'inventaire pousse ses cotations hors
+du collier de prix de la garde (refus de type 6). Diagnostic des réglages qui traitent : capture
+de spread +51 à +254 ticks par transaction à 5 ms (+36 à +161 à 400 ms), markout à 1 s −29 à
+−72 ticks (−37 à −292 à 400 ms), à 60 s −57 à −291 ticks. Les cotations remplies sont celles que
+des acteurs plus rapides choisissent de prendre ; le flux MEXC Futures est agrégé (environ
+100 ms entre deux états du carnet), ce qui borne la réactivité de l'OFI. Aucun réglage n'a de
+PnL de développement positif, et le critère « PnL test > 0 à 5 ms » échoue : **rejetée**.
 
 Transparence :
-- Une première exécution (run 1) a été refaite après un retour à la ligne de formatage qui a
+- **Défaut corrigé (trouvé sur le premier passage spot).** Pendant la latence, hftbacktest montre
+  un ordre neuf avec le statut NONE et la requête NEW jusqu'à son accusé ; la boucle ne comptait
+  que les ordres au statut NEW. Elle ne voyait donc pas ses cotations en vol : à 400 ms elle en
+  empilait plusieurs du même côté (des milliers de refus d'inventaire, des kills) et la garde
+  sous-estimait l'inventaire au pire cas. Après un kill, un seul IOC soldait la position
+  du moment, et les cotations encore en vol remplies ensuite restaient en portefeuille (jusqu'à
+  48 lots, quatre fois la limite), valorisées en fin de segment : un pari directionnel caché.
+  Correction (`research/hft/mm_as_ofi.py`) : un ordre compte dès son envoi ; un côté n'est
+  recoté qu'une fois l'ordre précédent disparu ; après un kill, la boucle annule et solde par IOC
+  jusqu'à position nulle (vérifié : kill forcé, position finale 0). Les deux hypothèses ont été
+  relancées avec le même plan réservé ; les résultats d'avant sont gardés
+  (`mm_as_ofi_results_run2_defect.json`, `mm_spot_mexc_results_run1_defect.json`). Le passage
+  défectueux donnait ETH spot à 400 ms positif en test (+0,20 USDT à maker 0 %, −0,53 USDT à
+  0,01 %), avec un kill et 16 lots restants à la fin de chaque segment : ce gain venait de
+  l'inventaire non soldé, pas du market making. Le verdict futures ne change pas.
+- Une première exécution des futures (run 1) a été refaite après un retour à la ligne de formatage qui a
   changé l'ordre d'une somme flottante dans le calcul de l'OFI : 44 des 48 PnL de
   développement ont bougé légèrement et le réglage choisi à 400 ms est passé de (γ 1, OFI ×1,
   sans retrait ; dev +0,27 ; test −1,65 / −5,23) à celui du tableau. Le verdict est le même.
@@ -104,22 +123,25 @@ Pas d'historique accessible : Tardis (MEXC Spot depuis 2026-06-25) renvoie déso
 blocage Cloudflare depuis ce serveur, non contourné. Le carnet est donc **enregistré en direct**
 depuis le WebSocket public (`scripts/record_mexc_spot.py`) : diffs L2 agrégés et transactions
 toutes les 10 ms (protobuf, schémas officiels Apache 2.0), instantané REST à la connexion et
-toutes les 10 min. 6 h à partir de 04:31 UTC ; 3 premières heures = développement, 3 suivantes
-= test.
+toutes les 10 min. 6 h, de 04:31 à 10:31 UTC ; développement 04:31-07:31, test 07:31-10:31
+(806 Mo de trames, manifeste `research/data_manifests/mexc_spot_20261023.json`). MEXC ferme
+la connexion toutes les 2 h : deux reconnexions (06:31, 08:31), chacune suivie d'une
+reconstruction depuis l'instantané pris à la reconnexion ; chaque moitié est donc faite de deux
+segments rejoués séparément, à inventaire nul au départ.
 
 Reconstruction (`src/dualquant/data/mexc_spot.py`, tests `tests/unit/test_mexc_spot.py`) :
 - par numéro de version : le premier diff doit couvrir la version de l'instantané + 1, chaque
   suivant doit commencer à la version précédente + 1 ; sinon c'est un trou, le carnet est
   abandonné et reconstruit depuis l'instantané suivant ;
 - chaque instantané enregistré est comparé niveau par niveau au carnet reconstruit (hors
-  niveaux touchés par le diff en cours) : sur la première heure, 0 trou, 0 écart à moins de 1 %
-  du mid, 0 carnet croisé. Au-delà (≥ 3,5 % du mid sur BTC), des niveaux profonds restent
+  niveaux touchés par le diff en cours) : sur les 6 h, 33 instantanés vérifiés par actif,
+  0 écart à moins de 1 % du mid, 0 carnet croisé ; les 2 trous sont les reconnexions. Au-delà (≥ 3,5 % du mid sur BTC), des niveaux profonds restent
   périmés car le flux ne les met pas à jour : sans effet sur des cotations à quelques ticks ;
 - l'instantané REST est servi avec 2000 niveaux par côté (5000 demandés).
 
 Sens des transactions : le champ `tradeType` du flux agrégé ne concorde avec le côté du carnet
 où la transaction s'imprime qu'une fois sur deux (52 %, quel que soit le décalage d'horloge
-testé de −0,5 s à +1 s). Il ne peut donc pas être le côté preneur documenté. Le convertisseur
+testé de −0,5 s à +1 s ; 54 % sur les 6 h). Il ne peut donc pas être le côté preneur documenté. Le convertisseur
 utilise la règle des cotations sur le carnet reconstruit (Lee et Ready 1991) : au prix
 vendeur ou au-dessus = achat, au prix acheteur ou en dessous = vente, règle du tick entre les
 deux. La concordance est comptée dans le manifeste.
@@ -135,10 +157,29 @@ tick d'écart faisait refuser des milliers de cotations par la limite de débit 
 demi-spread de sa cible (`requote_tolerance` = 0,25 ; 0 sur les futures, donc les résultats du
 §3 sont inchangés).
 
-## 5. MEXC Spot : résultats de H-MM_SPOT_MEXC
+## 5. MEXC Spot : résultats de H-MM_SPOT_MEXC (96 essais réservés avant la conversion)
 
-En attente de la fin de l'enregistrement (10:31 UTC). Le plan (96 essais : 48 réglages × 2
-actifs) est réservé avant la conversion du test.
+Calibration sur le développement : BTCUSDT A = 0,141/s, k = 0,0074 par tick, σ = 54 ticks/√s ;
+ETHUSDT A = 0,120/s, k = 0,119, σ = 2,9 ticks/√s. Sur BTC, le tick de 0,01 USDT est minuscule
+devant les mouvements (σ ≈ 0,54 USDT/√s) : le modèle cote large et traite peu.
+
+| | BTCUSDT 5 ms | BTCUSDT 400 ms | ETHUSDT 5 ms | ETHUSDT 400 ms |
+|---|---|---|---|---|
+| Réglages qui traitent (dev) | 12 sur 24 | 12 sur 24 | 20 sur 24 | 24 sur 24 |
+| PnL dev des réglages qui traitent | tous négatifs | tous négatifs | tous négatifs | tous négatifs |
+| Capture de spread par transaction | +249 à +601 ticks | +192 à +421 | +7,8 à +51,5 | +5,7 à +32,4 |
+| Markout à 1 s | −310 à −1595 ticks | −268 à −386 | −11 à −40 | −2,9 à −24 |
+| Sharpe par minute (dev) | −0,08 à −0,03 | −0,20 à −0,04 | −0,10 à −0,01 | −0,23 à +0,01 |
+| Test, maker 0 % / 0,01 % (USDT) | 0 / 0 (ne traite pas) | −0,0003 / −0,0019 | 0 / 0 (ne traite pas) | −0,0083 / −0,0184 |
+
+Aucun kill, inventaire final au plus 2 lots, aucun refus de la garde dans le code corrigé.
+À 5 ms, le meilleur réglage de développement est un réglage qui ne traite pas (PnL 0) ; le
+critère « PnL test > 0 à 5 ms sur BTCUSDT et ETHUSDT » échoue, le Sharpe test est ≤ 0 :
+**rejetée**. Le maker à 0 % ne suffit pas : le spread capté est positif, mais le prix part contre la
+transaction juste après et la perte qui suit coûte davantage.
+
+Limite : 6 h d'un seul vendredi (2026-10-23). Un résultat positif aurait demandé des semaines
+de données ; un rejet aussi net (aucun des 96 essais positif en développement) ne dépend pas de la durée.
 
 ## 6. Moteur Or (XAU/USD)
 

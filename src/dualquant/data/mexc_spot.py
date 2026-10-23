@@ -25,7 +25,9 @@ buy; at or below the best bid: sell), the tick rule inside the spread (Lee and R
 counts how often ``tradeType`` agrees (``trade_type_agrees``).
 
 Each window starts with the whole rebuilt book as an ``is_snapshot`` block, so a window can be
-replayed on its own. Pure standard library: the hftbacktest environment imports it too.
+replayed on its own. A rebuild after a gap inside a window (a reconnection) starts a new segment
+file, also opening with the whole book: files are named ``<symbol>_<window>_<segment>_...``.
+Pure standard library: the hftbacktest environment imports it too.
 
 Wire format (github.com/mexcdevelop/websocket-proto, Apache 2.0): PushDataV3ApiWrapper
 {channel=1, symbol=3, sendTime=6, publicAggreDepths=313, publicAggreDeals=314};
@@ -432,11 +434,13 @@ def convert(  # noqa: PLR0912, PLR0915 (one pass over the recording)
     last_ts: dict[str, tuple[int, int]] = {}  # symbol -> (exch_us, local_us) of the last applied diff
     current: dict[str, Window | None] = dict.fromkeys(symbols)
     last_trade: dict[str, tuple[float, int]] = {}
+    segment = dict.fromkeys(symbols, 0)  # a resync inside a window starts a new file
 
     def writers(symbol: str, w: Window) -> tuple[IO[str], IO[str]]:
-        key = (symbol, w.name)
+        name = f"{w.name}_{segment[symbol]}"
+        key = (symbol, name)
         if key not in files:
-            d, t = opener(symbol, w.name, "depth"), opener(symbol, w.name, "trades")
+            d, t = opener(symbol, name, "depth"), opener(symbol, name, "trades")
             d.write(DEPTH_HEADER)
             t.write(TRADE_HEADER)
             files[key] = (d, t)
@@ -479,7 +483,7 @@ def convert(  # noqa: PLR0912, PLR0915 (one pass over the recording)
             local_us = recv // 1000 if feed_delay_us is None else send_ms * 1000 + feed_delay_us
             w = window_of(recv)
             if isinstance(msg, DepthDiff):
-                was_synced = book.version is not None
+                resyncs = st.resyncs
                 synced = book.apply(msg)
                 if not synced:
                     continue
@@ -488,8 +492,9 @@ def convert(  # noqa: PLR0912, PLR0915 (one pass over the recording)
                     last_ts[symbol] = (exch_us, local_us)
                     current[symbol] = None
                     continue
-                if current[symbol] is not w or not was_synced:
-                    # new window, or rebuilt after a gap: the full book first
+                if current[symbol] is not w or st.resyncs != resyncs:
+                    # new window, or rebuilt after a gap (a new segment): the full book first
+                    segment[symbol] = segment[symbol] + 1 if current[symbol] is w else 0
                     last_ts[symbol] = (exch_us, local_us)
                     current[symbol] = w
                     dump_snapshot(symbol, w)

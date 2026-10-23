@@ -13,4 +13,5 @@ primary_metric: "PnL net sur les heures de test, maker 0 %, taker 0,05 %, régla
 rejection_criteria: ["PnL net <= 0 sur les heures de test à 5 ms, sur BTCUSDT ou ETHUSDT", "Sharpe des PnL par minute <= 0 sur les heures de test"]
 max_trials: 96
 assumed_costs: "maker 0 %, taker 0,05 % (API MEXC 2026-10-23) ; latences 5 et 400 ms aller-retour ; à 5 ms le flux est celui d'un client hébergé près de MEXC (sendTime + 2,5 ms), à 400 ms le flux tel que reçu par ce serveur (environ 120 ms de retard) ; file d'attente probabiliste ; sens des transactions par la règle des cotations (le tradeType MEXC ne concorde avec le carnet qu'une fois sur deux)"
-status: OPEN
+status: REJECTED
+result: "Enregistrement du 2026-10-23 (04:31-10:31 UTC), plan réservé avant conversion. Code corrigé : les 68 essais sur 96 qui traitent perdent tous sur le développement (BTCUSDT et ETHUSDT, 5 et 400 ms, maker 0 %) ; à 5 ms les réglages choisis ne traitent pas (PnL test 0) ; à 400 ms test −0,0003 USDT (BTC) et −0,0083 USDT (ETH), Sharpe par minute < 0. Capture de spread positive, mais le mouvement adverse après la transaction coûte davantage. Le passage défectueux (ETH +0,20 USDT, venu d'un inventaire non soldé après kill) est gardé et expliqué. Rejetée. docs/research/MM_AS_OFI_XAU_ECN.md §5"
