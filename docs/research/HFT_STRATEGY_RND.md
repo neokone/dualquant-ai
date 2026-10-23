@@ -198,6 +198,9 @@ décalage {0 ; 0,5 ; 1 ; 2} tick par contrat) × latences 5 et 400 ms.
 
 ## 8. Limites et prochaines étapes
 
+- Suite (2026-10-23) : market making GLFT + OFI à maker 0 %, garde Tier 1 et moteur Or sous
+  FIX, dans `docs/research/MM_AS_OFI_XAU_ECN.md`.
+
 - Quatre jours gratuits par venue, tous un 1er du mois : peu de jours, et un biais possible
   (début de mois, fin de mois des contrats trimestriels). Les verdicts de rejet sont nets (des
   pertes partout), mais une validation positive demandera des semaines de données continues.

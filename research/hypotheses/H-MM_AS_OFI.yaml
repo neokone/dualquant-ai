@@ -1,0 +1,17 @@
+hypothesis_id: H-MM_AS_OFI
+mechanism: "Teneur de marché Avellaneda-Stoikov sous la forme fermée de Guéant, Lehalle et Fernandez-Tapia (2013, DOI 10.1007/s11579-012-0087-0) : demi-spread et décalage d'inventaire calculés à chaque événement du carnet à partir de la volatilité (en ligne) et de l'intensité des ordres au marché λ(δ) = A·e^(−kδ) (calibrée sur les jours de développement). Le prix juste est décalé par l'OFI de Cont, Kukanov et Stoikov (2014) calculé à chaque mise à jour du meilleur prix, et le côté menacé est retiré quand le mouvement prévu dépasse la moitié du demi-spread : c'est l'usage professionnel de l'OFI (protéger les cotations), pas un signal preneur. Chaque cotation passe la garde d'inventaire Tier 1 en Rust (native/dq_core/src/mm.rs) ; le kill switch arrête la journée si la position dépasse 12 contrats ou si la perte depuis le plus haut dépasse 30 USDT."
+engines: [ENGINE_A_CRYPTO]
+instruments: [BTC_USDT.MEXC]
+expected_regime: "flux équilibré, spread capté supérieur à la sélection adverse après retrait du côté menacé"
+failure_regime: "sélection adverse par des acteurs plus rapides ; flux de mises à jour MEXC agrégé (environ 100 ms entre deux états) qui limite la réactivité de l'OFI"
+required_features: ["carnet L2 complet et transactions Tardis MEXC Futures (hftbacktest)"]
+historical_availability: "Tardis.dev MEXC Futures BTC_USDT 2026-07-01, 08-01 (développement), 09-01, 10-01 (test)"
+baselines: [flat, H-MM_GLFT]
+null_model: "flat"
+parameter_ranges: {gamma: [0.01, 1.0], ofi_weight: [0, 3], pull: [0, 1], latency_ms: [5, 400]}
+primary_metric: "PnL net sur les jours de test avec maker 0 % (scénario demandé par Roi le 2026-10-23), réglage choisi sur les jours de développement à chaque latence ; rapportés aussi : maker 0,01 % (barème MEXC Futures en vigueur), Sharpe des PnL par minute, capture de spread et markouts à 1, 10 et 60 s"
+rejection_criteria: ["PnL net <= 0 sur les jours de test avec maker 0 % à 5 ms", "Sharpe des PnL par minute <= 0 sur les jours de test"]
+max_trials: 48
+assumed_costs: "maker 0 % (scénario) et 0,01 % (barème MEXC Futures du 2026-10-22), taker 0,04 % ; latence d'ordre 5 ms (serveur à Tokyo) et 400 ms (mesurée d'ici) ; file d'attente probabiliste (puissance 3), sans remplissage partiel"
+status: REJECTED
+result: "À 5 ms, tous les réglages qui ont traité perdent sur les jours de développement (−2,14 à −0,08 USDT, maker 0 %) ; le meilleur (γ = 1) ne traite pas : la garde refuse ses cotations (collier de prix). Jours de test : 0 transaction, PnL 0, donc pas > 0. À 400 ms, réglage choisi (γ = 1, OFI ×1, retrait) : test −2,52 USDT (maker 0 %), −5,22 USDT (maker 0,01 %), Sharpe par minute −0,18 et −0,14. Capture de spread +49 à +182 ticks, markout à 1 s −28 à −97 ticks : la sélection adverse l'emporte. Rejetée. docs/research/MM_AS_OFI_XAU_ECN.md"

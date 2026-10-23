@@ -9,6 +9,12 @@ Nothing reaches the session without passing, in this order:
 4. a transport that is simulated: no configuration of this project can enable a real order
    path (spec §16, §23), so a non-simulated transport is refused at construction.
 
+Market-making quotes (``submit_quote``) have no stop, so step 3 is the level-1 inventory guard
+instead (``DualMmGuard``: Python reference and Rust, worst-case inventory with every open
+quote, size, collar, rate). Its state is rebuilt from execution reports after every report;
+``mark`` feeds it the mid and the equity. When the guard's kill switch trips (inventory or
+drawdown), the gateway trips the strategy scope, which cancels every working quote.
+
 The gateway tracks every order from its execution reports, cancels working entries when the
 kill switch trips (reduce-only stays allowed), trips the venue scope when the session is lost,
 and trips it when the venue rejects ``max_order_rejects`` orders within ``reject_window_ns``.
@@ -18,7 +24,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from decimal import Decimal
+from decimal import ROUND_FLOOR, ROUND_HALF_EVEN, Decimal
 from typing import Any
 
 from dualquant.common.errors import ConfigurationError
@@ -27,6 +33,8 @@ from dualquant.common.results import Outcome, Result
 from dualquant.fix.codec import FixMessage, MsgType, Tag
 from dualquant.fix.session import FixSession, SessionEvent, SessionState, _fix_time
 from dualquant.risk.kill_switch import KillSwitch, RejectWindow, Scope
+from dualquant.risk.mm_guard import BUY, SELL, DualMmGuard, MmReason
+from dualquant.risk.native import Unrepresentable, to_fixed
 from dualquant.risk.risk_engine import AccountState, OrderIntent, RiskApproval, RiskEngine
 
 REFUSED = Outcome.ORDER_REFUSED
@@ -48,6 +56,8 @@ class GatewayOrder:
     quantity: Decimal
     reduces_exposure: bool
     status: str = "PENDING_NEW"
+    price: Decimal | None = None
+    is_quote: bool = False
     cum_qty: Decimal = Decimal(0)
     avg_px: Decimal = Decimal(0)
     venue_order_id: str | None = None
@@ -72,6 +82,7 @@ class FixOrderGateway:
         strategy: str,
         clock_ns: Callable[[], int],
         on_event: Callable[[str, dict[str, Any]], None] | None = None,
+        mm_guard: DualMmGuard | None = None,
     ) -> None:
         if not getattr(session.transport, "simulated", False):
             raise ConfigurationError(
@@ -81,7 +92,10 @@ class FixOrderGateway:
         self.symbol, self.venue, self.strategy, self.clock_ns = symbol, venue, strategy, clock_ns
         self.context = ((Scope.ENGINE, str(engine_id)), (Scope.EXCHANGE, venue), (Scope.STRATEGY, strategy))
         self.on_event = on_event
+        self.mm_guard = mm_guard
         self.orders: dict[str, GatewayOrder] = {}
+        self.live: dict[str, GatewayOrder] = {}  # orders not in a final state
+        self._net = Decimal(0)
         self._rejects = RejectWindow(risk.limits.max_order_rejects, risk.limits.reject_window_ns)
         self._next_id = 0
         session.on_app = self._on_app
@@ -121,12 +135,83 @@ class FixOrderGateway:
         ]
         if limit_price is not None:
             fields.insert(5, (Tag.PRICE, format(limit_price.normalize(), "f")))
-        self.orders[cl_ord_id] = GatewayOrder(
-            cl_ord_id, intent.side, intent.quantity, intent.reduces_exposure
-        )
+        order = GatewayOrder(cl_ord_id, intent.side, intent.quantity, intent.reduces_exposure)
+        self.orders[cl_ord_id] = self.live[cl_ord_id] = order
         self.session.send_app(MsgType.NEW_ORDER_SINGLE, fields)
         self._emit("ORDER_SENT", cl_ord_id=cl_ord_id, side=str(intent.side), qty=str(intent.quantity))
         return verdict
+
+    def submit_quote(self, side: Side, quantity: Decimal, price: Decimal) -> Result[MmReason]:
+        """Post-only DAY limit quote behind the kill switch, the session and the inventory guard."""
+        now = self.clock_ns()
+        trip = self.switch.blocking(self.context)
+        if trip is not None:
+            return Result.failure(REFUSED, "GATEWAY_KILL_SWITCH", f"{trip.scope}:{trip.key} {trip.reason}")
+        if self.session.state is not SessionState.ACTIVE:
+            return Result.failure(REFUSED, "GATEWAY_SESSION_NOT_ACTIVE", f"session {self.session.state}")
+        if self.mm_guard is None:
+            return Result.failure(REFUSED, "GATEWAY_NO_MM_GUARD", "quotes need the inventory guard")
+        try:
+            qty, px = to_fixed(quantity), to_fixed(price)
+        except Unrepresentable as exc:
+            return Result.failure(REFUSED, "GATEWAY_MM_UNREPRESENTABLE", str(exc))
+        reason = self.mm_guard.check(BUY if side is Side.BUY else SELL, px, qty, now)
+        if reason is not MmReason.ACCEPTED:
+            self._guard_tripped(reason)
+            return Result.failure(REFUSED, "GATEWAY_MM_GUARD", reason.name)
+        cl_ord_id = self._id("Q")
+        fields = [
+            (Tag.CL_ORD_ID, cl_ord_id),
+            (Tag.SYMBOL, self.symbol),
+            (Tag.SIDE, "1" if side is Side.BUY else "2"),
+            (Tag.ORDER_QTY, format(quantity.normalize(), "f")),
+            (Tag.ORD_TYPE, "2"),
+            (Tag.PRICE, format(price.normalize(), "f")),
+            (Tag.TIME_IN_FORCE, "0"),
+            (Tag.EXEC_INST, "6"),  # participate don't initiate: post-only
+            (Tag.TRANSACT_TIME, _fix_time(now)),
+        ]
+        order = GatewayOrder(cl_ord_id, side, quantity, False, price=price, is_quote=True)
+        self.orders[cl_ord_id] = self.live[cl_ord_id] = order
+        self.session.send_app(MsgType.NEW_ORDER_SINGLE, fields)
+        self._emit("QUOTE_SENT", cl_ord_id=cl_ord_id, side=str(side), qty=str(quantity), price=str(price))
+        return Result.success(Outcome.ORDER_ACCEPTED, reason)
+
+    def mark(self, mid: Decimal, equity: Decimal) -> MmReason:
+        """Feed the guard the mid and the equity; trips the strategy scope on a kill."""
+        if self.mm_guard is None:
+            return MmReason.CHECK_ERROR
+        try:
+            self.mm_guard.set(mid=to_fixed(mid, ROUND_HALF_EVEN), equity=to_fixed(equity, ROUND_FLOOR))
+        except Unrepresentable:
+            self.mm_guard.set(halted=MmReason.CHECK_ERROR)
+        self._sync_guard()
+        reason = self.mm_guard.guard()
+        self._guard_tripped(reason)
+        return reason
+
+    def _sync_guard(self) -> None:
+        """Position and open quantities from execution reports: the venue's view is the truth."""
+        if self.mm_guard is None:
+            return
+        open_buy = open_sell = Decimal(0)
+        for o in self.live.values():
+            if o.is_open:
+                left = o.quantity - o.cum_qty
+                if o.side is Side.BUY:
+                    open_buy += left
+                else:
+                    open_sell += left
+        try:
+            position = to_fixed(self.net_position())
+            self.mm_guard.set(position=position, open_buy=to_fixed(open_buy), open_sell=to_fixed(open_sell))
+        except Unrepresentable:
+            self.mm_guard.set(halted=MmReason.CHECK_ERROR)
+
+    def _guard_tripped(self, reason: MmReason) -> None:
+        if reason in (MmReason.KILL_INVENTORY, MmReason.KILL_DRAWDOWN, MmReason.CHECK_ERROR):
+            if self.switch.blocking(self.context) is None:
+                self.switch.trip(Scope.STRATEGY, self.strategy, f"MM_GUARD_{reason.name}", self.clock_ns())
 
     def cancel(self, cl_ord_id: str) -> bool:
         order = self.orders.get(cl_ord_id)
@@ -146,17 +231,14 @@ class FixOrderGateway:
 
     def cancel_open_entries(self, reason: str) -> int:
         sent = sum(
-            self.cancel(o.cl_ord_id)
-            for o in list(self.orders.values())
-            if o.is_open and not o.reduces_exposure
+            self.cancel(o.cl_ord_id) for o in list(self.live.values()) if o.is_open and not o.reduces_exposure
         )
         if sent:
             self._emit("CANCEL_REQUESTED", reason=reason, orders=sent)
         return sent
 
     def net_position(self) -> Decimal:
-        signed = (o.cum_qty if o.side is Side.BUY else -o.cum_qty for o in self.orders.values())
-        return sum(signed, Decimal(0))
+        return self._net  # signed sum of every fill, kept as reports arrive
 
     # -- events --------------------------------------------------------------------------------
     def _emit(self, kind: str, **body: Any) -> None:
@@ -180,6 +262,8 @@ class FixOrderGateway:
             order = self.orders.get(msg.require(Tag.ORIG_CL_ORD_ID))
             if order is not None and order.status == "PENDING_CANCEL":
                 order.status = _STATUS.get(msg.get(Tag.ORD_STATUS) or "", "NEW")
+                if not order.is_open:
+                    self.live.pop(order.cl_ord_id, None)
             self._emit("CANCEL_REJECTED", cl_ord_id=msg.get(Tag.ORIG_CL_ORD_ID), text=msg.get(Tag.TEXT, ""))
         elif msg.msg_type == MsgType.REJECT:
             self._record_reject(f"session reject of seq {msg.get(Tag.REF_SEQ_NUM)}: {msg.get(Tag.TEXT, '')}")
@@ -197,12 +281,16 @@ class FixOrderGateway:
             qty, px = Decimal(msg.require(Tag.LAST_QTY)), Decimal(msg.require(Tag.LAST_PX))
             order.fills.append((qty, px))
             order.cum_qty += qty
+            self._net += qty if order.side is Side.BUY else -qty
             order.avg_px = sum((q * p for q, p in order.fills), Decimal(0)) / order.cum_qty
             if order.cum_qty > order.quantity:
                 self.switch.trip(Scope.EXCHANGE, self.venue, f"OVERFILL {cl_ord_id}", self.clock_ns())
         order.status = _STATUS.get(msg.require(Tag.ORD_STATUS), order.status)
+        if not order.is_open:
+            self.live.pop(cl_ord_id, None)
         order.text = msg.get(Tag.TEXT, "") or ""
         self._emit("EXECUTION", cl_ord_id=cl_ord_id, exec_type=exec_type, status=order.status)
+        self._sync_guard()
         if order.status == "REJECTED":
             self._record_reject(f"order {cl_ord_id} rejected: {order.text}")
 

@@ -1,0 +1,201 @@
+# Market making Avellaneda-Stoikov + OFI (crypto) et moteur Or sous FIX (2026-10-23)
+
+Réponse à la consigne de Roi du 2026-10-23 : abandonner le scalping preneur, faire du market
+making Avellaneda-Stoikov avec risque d'inventaire, exploiter le maker à 0 %, protéger les
+cotations par l'OFI, configurer le moteur Or (XAU/USD, spread ECN 0,1 à 0,3, exécution FIX,
+LD4), valider sur le Sharpe et la capture d'alpha, garde Tier 1 sous la microseconde et kill
+switch d'inventaire, puis relancer la validation sur les deux moteurs.
+
+## Réponse courte
+
+- **Ce qui est construit et testé** : un teneur de marché GLFT (forme fermée
+  d'Avellaneda-Stoikov) avec retrait OFI, en backtest à file d'attente (hftbacktest) pour la
+  crypto et en rejeu FIX complet pour l'Or ; une garde d'inventaire Tier 1 en Rust (11 ns par
+  contrôle, kill switch inventaire et drawdown) appelée avant chaque cotation dans les deux
+  moteurs ; un enregistreur du carnet MEXC Spot (maker 0 %) et son convertisseur.
+- **Crypto, MEXC Futures (H-MM_AS_OFI)** : rejetée. Le spread capté est réel (+49 à +182
+  ticks par transaction), mais le prix part contre la position juste après (−28 à −97 ticks
+  une seconde plus tard) : la sélection adverse coûte plus que le spread, même à maker 0 %.
+- **Crypto, MEXC Spot maker 0 % (H-MM_SPOT_MEXC)** : enregistrement de 6 h en cours (pas
+  d'historique accessible, voir §4) ; le test pré-enregistré tourne dès la fin. Résultat en §5.
+- **Or** : le moteur fonctionne de bout en bout (FIX 4.4, latence LD4 simulée, garde Tier 1,
+  kill switch), mais **sur des ticks synthétiques** : verdict SOFTWARE_TEST_ONLY. Il n'existe
+  pas ici de source légale de ticks XAU/USD (§6).
+- **Sur la métrique** : le Sharpe instantané et la capture d'alpha sont mesurés et rapportés,
+  mais changer de métrique ne change pas le signe : un PnL net négatif donne un Sharpe négatif.
+  Le test était déjà non directionnel (teneur de marché, position plafonnée).
+
+## 1. Le modèle
+
+Guéant, Lehalle et Fernandez-Tapia (2013) donnent la forme fermée du modèle
+d'Avellaneda-Stoikov (2008) avec inventaire borné. Avec une intensité d'exécution
+λ(δ) = A·e^(−kδ) à la distance δ du mid :
+
+    c1 = ln(1 + γ/k) / γ,   c2 = sqrt(γ / (2Ak) · (1 + γ/k)^(k/γ + 1))
+    demi-spread = c1 + c2·σ/2,   décalage = c2·σ par lot d'inventaire
+
+A et k sont calibrés sur les jours de développement (distance des transactions au mid),
+σ est la volatilité à 1 s mise à jour en ligne (demi-vie 5 min). Le prix de réservation est
+décalé de `ofi_weight × prévision OFI` (Cont, Kukanov et Stoikov 2014, OFI amorti sur 1 s et
+normalisé par la profondeur) ; avec `pull`, le côté menacé est retiré quand le mouvement prévu
+dépasse la moitié du demi-spread. C'est l'usage professionnel de l'OFI : protéger les
+cotations, pas déclencher des ordres preneurs.
+
+Code : `research/hft/mm_as_ofi.py` (crypto, numba), `src/dualquant/strategies/glft_quoter.py`
+(moteurs à passerelle : Or).
+
+## 2. Garde Tier 1 et kill switch
+
+`native/dq_core/src/mm.rs` (Rust, entiers en point fixe, aucune allocation) contrôle chaque
+cotation avant envoi, dans cet ordre : session arrêtée ; validité ; taille ; **inventaire au
+pire cas** (position + ordres ouverts du même côté + nouvel ordre) ; notionnel ; collier de
+prix autour du mid ; débit d'ordres par fenêtre. Le kill switch se verrouille si |position|
+dépasse la limite de kill ou si la perte depuis le plus haut d'équité dépasse la limite de
+drawdown : toutes les cotations sont annulées, la position est soldée par un ordre IOC réduisant
+l'exposition, puis plus rien n'est envoyé.
+
+- Latence mesurée (`cargo run --release --example bench`) : 10,6 ns en moyenne pour la garde,
+  p99 53 ns, p99,9 71 ns (minuterie comprise) ; 12 ns appelée depuis numba. Largement sous la
+  microseconde demandée.
+- Le miroir Python (`src/dualquant/risk/mm_guard.py`) rejoue chaque décision ;
+  `DualMmGuard` verrouille CHECK_ERROR à la première divergence. Test différentiel : 24 000
+  appels identiques (`tests/integration/test_mm_guard.py`).
+- Dans le moteur Or, la garde est branchée dans `FixOrderGateway.submit_quote` (ordres limit
+  post-only, ExecInst 6) et `mark()` déclenche le kill switch de la stratégie.
+
+## 3. MEXC Futures : H-MM_AS_OFI (48 réglages pré-enregistrés)
+
+Données : Tardis MEXC Futures BTC_USDT, développement 2026-07-01 et 08-01, test 09-01 et
+10-01 (carnet L2 complet et transactions). Grille : γ ∈ {0,01 ; 0,05 ; 0,2 ; 1} × poids OFI
+{0, 1, 3} × retrait {non, oui} × latence d'ordre {5 ms (serveur à Tokyo), 400 ms (mesurée
+d'ici)}. Maker 0 % pour la sélection (scénario demandé), 0,01 % (barème réel) rapporté, taker
+0,04 %. File d'attente probabiliste (puissance 3), sans remplissage partiel.
+
+Calibration : A = 0,371 transaction/s, k = 0,00923 par tick, σ = 34,1 ticks/√s, pente OFI 2,75.
+
+| | 5 ms | 400 ms |
+|---|---|---|
+| Réglages qui traitent, PnL dev (maker 0 %) | tous négatifs, −2,14 à −0,08 USDT | un seul positif (+0,12) |
+| Réglage choisi | γ = 1 : aucune transaction (garde : collier de prix) | γ = 1, OFI ×1, retrait |
+| PnL test maker 0 % / 0,01 % | 0 / 0 | −2,52 / −5,22 USDT |
+| Sharpe par minute (test) | 0 | −0,18 / −0,14 |
+
+Diagnostic : capture de spread +49 à +182 ticks par transaction, markout à 1 s −28 à
+−97 ticks, à 60 s jusqu'à −205 ticks. Les cotations remplies sont celles que des acteurs plus
+rapides choisissent de prendre ; le flux MEXC Futures est agrégé (environ 100 ms entre deux
+états du carnet), ce qui borne la réactivité de l'OFI. Le critère « PnL test > 0 à 5 ms »
+échoue : **rejetée**.
+
+Transparence :
+- Une première exécution (run 1) a été refaite après un retour à la ligne de formatage qui a
+  changé l'ordre d'une somme flottante dans le calcul de l'OFI : 44 des 48 PnL de
+  développement ont bougé légèrement et le réglage choisi à 400 ms est passé de (γ 1, OFI ×1,
+  sans retrait ; dev +0,27 ; test −1,65 / −5,23) à celui du tableau. Le verdict est le même.
+- Un essai sur un jour de développement a servi à vérifier la chaîne avant la réservation ;
+  aucun jour de test n'a été lu avant.
+
+## 4. MEXC Spot : données et préparation de H-MM_SPOT_MEXC
+
+Frais vérifiés sur l'API officielle (`/api/v3/exchangeInfo`, 2026-10-23) : BTCUSDT et ETHUSDT
+makerCommission 0, takerCommission 0,0005, tick 0,01. OKX spot ne propose pas de maker à 0 %
+au barème standard ; MEXC spot est donc la venue du scénario.
+
+Pas d'historique accessible : Tardis (MEXC Spot depuis 2026-06-25) renvoie désormais un
+blocage Cloudflare depuis ce serveur, non contourné. Le carnet est donc **enregistré en direct**
+depuis le WebSocket public (`scripts/record_mexc_spot.py`) : diffs L2 agrégés et transactions
+toutes les 10 ms (protobuf, schémas officiels Apache 2.0), instantané REST à la connexion et
+toutes les 10 min. 6 h à partir de 04:31 UTC ; 3 premières heures = développement, 3 suivantes
+= test.
+
+Reconstruction (`src/dualquant/data/mexc_spot.py`, tests `tests/unit/test_mexc_spot.py`) :
+- par numéro de version : le premier diff doit couvrir la version de l'instantané + 1, chaque
+  suivant doit commencer à la version précédente + 1 ; sinon c'est un trou, le carnet est
+  abandonné et reconstruit depuis l'instantané suivant ;
+- chaque instantané enregistré est comparé niveau par niveau au carnet reconstruit (hors
+  niveaux touchés par le diff en cours) : sur la première heure, 0 trou, 0 écart à moins de 1 %
+  du mid, 0 carnet croisé. Au-delà (≥ 3,5 % du mid sur BTC), des niveaux profonds restent
+  périmés car le flux ne les met pas à jour : sans effet sur des cotations à quelques ticks ;
+- l'instantané REST est servi avec 2000 niveaux par côté (5000 demandés).
+
+Sens des transactions : le champ `tradeType` du flux agrégé ne concorde avec le côté du carnet
+où la transaction s'imprime qu'une fois sur deux (52 %, quel que soit le décalage d'horloge
+testé de −0,5 s à +1 s). Il ne peut donc pas être le côté preneur documenté. Le convertisseur
+utilise la règle des cotations sur le carnet reconstruit (Lee et Ready 1991) : au prix
+vendeur ou au-dessus = achat, au prix acheteur ou en dessous = vente, règle du tick entre les
+deux. La concordance est comptée dans le manifeste.
+
+Latence : ce serveur reçoit le flux environ 120 ms après son `sendTime` (médiane). Deux flux
+sont construits par fenêtre : `colo` (sendTime + 2,5 ms, un client hébergé près de MEXC) pour
+les réglages à 5 ms, `recorded` (le flux tel que reçu ici) pour les réglages à 400 ms.
+
+Ajustement décidé avant réservation, sur la première demi-heure de développement seulement :
+sur le spot, le mid bouge de plusieurs ticks à chaque mise à jour de 10 ms ; recoter à chaque
+tick d'écart faisait refuser des milliers de cotations par la limite de débit de la garde
+(50 par seconde). Une cotation est donc gardée tant qu'elle reste à moins d'un quart du
+demi-spread de sa cible (`requote_tolerance` = 0,25 ; 0 sur les futures, donc les résultats du
+§3 sont inchangés).
+
+## 5. MEXC Spot : résultats de H-MM_SPOT_MEXC
+
+En attente de la fin de l'enregistrement (10:31 UTC). Le plan (96 essais : 48 réglages × 2
+actifs) est réservé avant la conversion du test.
+
+## 6. Moteur Or (XAU/USD)
+
+Données. Les conditions d'utilisation de Dukascopy (consultées le 2026-10-23, sections 2 à 4)
+interdisent les robots et l'aspiration, la constitution d'une base de données sans accord écrit,
+et limitent l'usage à un usage personnel non commercial. Rien n'est téléchargé. Le lecteur
+`read_bi5` lit des fichiers `.bi5` qu'une personne aurait exportés avec l'accord de Dukascopy
+(ou un flux converti au même format). Les 3 fichiers d'essai consultés plus tôt ont été
+supprimés ; ils montraient un spread médian de 0,60 USD et des volumes constants, donc inutiles
+pour calibrer une file d'attente.
+
+Spread ECN dynamique (`EcnSpreadModel`) : plancher + terme de volatilité à 1 s (60 s causales),
++0,06 USD hors séances Londres/New York, borné à [0,10 ; 0,30] **USD par once**, posé sur la
+grille de 0,01. Interprétation : « 0,1 à 0,3 pips » avec un pip de 0,01 USD donnerait un spread
+inférieur au tick, ce qui n'existe pas ; avec un pip de 0,10 USD (convention de certains
+courtiers) ce serait 0,01 à 0,03 USD, plus étroit que les ECN publiés. 0,10 à 0,30 USD est la
+fourchette réaliste d'un ECN or.
+
+Exécution FIX : cotations GLFT → `FixOrderGateway.submit_quote` (kill switch, session ACTIVE,
+garde Tier 1 double Python + Rust) → octets FIX 4.4 sur `DelayedTransport` (latence aller
+simulée sur l'horloge du rejeu) → `FixAcceptorSim`, qui remplit une cotation au repos à son
+propre prix quand le marché rejoué la traverse. Un ordre ne peut pas être rempli avant d'avoir
+atteint la venue (compté : `fills_before_latency` = 0). La passerelle refuse tout transport non
+simulé.
+
+LD4 : 100 µs aller ± 20 µs est une **hypothèse** (même salle Equinix, cross-connect, carte
+réseau à contournement du noyau), pas une mesure. OnixS est commercial ; llfix (édition open
+source MIT, C++, en-têtes seuls) n'est pas intégré : la passerelle FIX du projet est en Python
+et un moteur C++ ne se justifie qu'une fois un hébergement LD4 et un fournisseur de liquidité
+réels disponibles.
+
+Rejeu de 6 h synthétiques (`scripts/run_xau_ecn.py --hours 6`,
+`research/experiments/xau_ecn_software_test.json`) : 86 400 ticks, spread médian 0,15 USD,
+70 137 cotations, 10 transactions, 0 divergence de garde, 0 transaction avant la latence,
+inventaire maximal 0,02 once (limite 0,04), 0 kill. Le test de kill (`tests/integration/
+test_xau_ecn.py`) vérifie qu'après déclenchement plus aucune cotation ne part et que la
+position est soldée. Sans transactions réelles, seules les traversées remplissent : le PnL
+(−0,15 USD) ne dit rien de la stratégie. **Verdict : SOFTWARE_TEST_ONLY.**
+
+## 7. Ce que Roi doit fournir pour aller plus loin
+
+1. Or : une source de ticks XAU/USD légale (accord écrit Dukascopy, ou flux d'un courtier ou
+   fournisseur de liquidité ECN), idéalement avec les transactions ; un compte chez ce
+   fournisseur pour la session FIX ; un hébergement à LD4 pour mesurer la latence.
+2. Crypto : un serveur AWS ap-northeast-1 (Tokyo) pour enregistrer en continu les carnets MEXC
+   Spot et Futures pendant des semaines (6 h ne suffisent pas pour une validation positive) et
+   pour mesurer la vraie latence d'ordre.
+
+## Commandes
+
+```bash
+poetry run python -I scripts/record_mexc_spot.py --hours 6 --session 20261023
+<venv hftbacktest>/bin/python -I research/hft/convert_mexc_spot.py --session 20261023
+poetry run python -I scripts/reserve_mm_as_ofi.py --hypothesis H-MM_SPOT_MEXC --assets 2 \
+  --inputs data/external/mexc_spot/20261023/frames.bin data/external/mexc_spot/20261023/snapshots.jsonl
+<venv hftbacktest>/bin/python -I research/hft/run_mm_as_ofi.py --spot 20261023
+<venv hftbacktest>/bin/python -I research/hft/run_mm_as_ofi.py          # futures
+poetry run python -I scripts/run_xau_ecn.py --hours 6                   # Or, synthétique
+(cd native/dq_core && cargo run --release --example bench)
+```

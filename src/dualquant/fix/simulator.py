@@ -2,8 +2,9 @@
 
 It speaks the same wire format as a real counterparty over a ``MemoryTransport`` and can be
 told to misbehave: drop outgoing messages (sequence gap), go silent (heartbeat loss), reject
-orders, or send garbage. Market orders fill at ``price``; limit orders rest until ``cross`` is
-called with a price that reaches them. Nothing here can reach a network.
+orders, or send garbage. Market orders fill at ``price``; limit orders rest until ``cross`` (a
+trade price) or ``cross_quotes`` (the market's best bid and ask) reaches them, and then fill at
+their own limit price, as a resting order does. Nothing here can reach a network.
 """
 
 from __future__ import annotations
@@ -13,7 +14,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 
 from dualquant.fix.codec import FixMessage, FixParser, MsgType, Tag, encode
-from dualquant.fix.session import MemoryTransport, _fix_time
+from dualquant.fix.session import Transport, _fix_time
 
 
 @dataclass(slots=True)
@@ -31,7 +32,7 @@ class SimOrder:
 class FixAcceptorSim:
     def __init__(
         self,
-        transport: MemoryTransport,
+        transport: Transport,
         *,
         comp_id: str = "LP",
         client_id: str = "DUALQUANT",
@@ -119,8 +120,14 @@ class FixAcceptorSim:
             self._cancel(msg)
 
     def _report(
-        self, order: SimOrder, exec_type: str, last_qty: Decimal = Decimal(0), text: str = ""
+        self,
+        order: SimOrder,
+        exec_type: str,
+        last_qty: Decimal = Decimal(0),
+        text: str = "",
+        last_px: Decimal | None = None,
     ) -> None:
+        px = self.price if last_px is None else last_px
         self._exec_seq += 1
         fields = [
             (Tag.ORDER_ID, order.order_id),
@@ -133,10 +140,10 @@ class FixAcceptorSim:
             (Tag.ORDER_QTY, str(order.qty)),
             (Tag.LEAVES_QTY, str(order.qty - order.cum_qty if order.status in "0" else Decimal(0))),
             (Tag.CUM_QTY, str(order.cum_qty)),
-            (Tag.AVG_PX, str(self.price if order.cum_qty else Decimal(0))),
+            (Tag.AVG_PX, str(px if order.cum_qty else Decimal(0))),
         ]
         if last_qty:
-            fields += [(Tag.LAST_QTY, str(last_qty)), (Tag.LAST_PX, str(self.price))]
+            fields += [(Tag.LAST_QTY, str(last_qty)), (Tag.LAST_PX, str(px))]
         if text:
             fields.append((Tag.TEXT, text))
         self._send(MsgType.EXECUTION_REPORT, fields)
@@ -164,16 +171,25 @@ class FixAcceptorSim:
     def _fill(self, order: SimOrder) -> None:
         qty = order.qty - order.cum_qty
         order.cum_qty, order.status = order.qty, "2"
-        self._report(order, "F", qty)
+        # a market order takes the current price; a resting limit order trades at its own limit
+        self._report(order, "F", qty, last_px=order.price if order.ord_type == "2" else None)
 
     def cross(self, price: Decimal) -> None:
         """The market trades at ``price``: resting limit orders it reaches fill."""
-        self.price = price
+        self.cross_quotes(price, price)
+
+    def cross_quotes(self, bid: Decimal, ask: Decimal) -> int:
+        """The market quotes ``bid``/``ask``: a resting buy fills once someone offers at or below
+        it, a resting sell once someone bids at or above it (trade-through, no queue credit)."""
+        self.price = (bid + ask) / 2
+        filled = 0
         for order in list(self.orders.values()):
             if order.status != "0" or order.price is None:
                 continue
-            if (order.side == "1" and price <= order.price) or (order.side == "2" and price >= order.price):
+            if (order.side == "1" and ask <= order.price) or (order.side == "2" and bid >= order.price):
                 self._fill(order)
+                filled += 1
+        return filled
 
     def _cancel(self, msg: FixMessage) -> None:
         orig = msg.require(Tag.ORIG_CL_ORD_ID)

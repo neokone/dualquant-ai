@@ -6,10 +6,11 @@ use std::ffi::{c_char, CStr};
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::path::Path;
 
+use crate::mm::{mm_check, mm_guard, MmLimits, MmReason, MmState};
 use crate::risk::{Account, Limits, Order, Reason, RiskCore};
 use crate::spsc::{Pop, Ring, Role};
 
-pub const ABI_VERSION: u32 = 1;
+pub const ABI_VERSION: u32 = 2;
 
 thread_local! {
     static LAST_ERROR: RefCell<String> = const { RefCell::new(String::new()) };
@@ -127,6 +128,41 @@ pub unsafe extern "C" fn dq_risk_check(
         };
     }
     v.reason as u32
+}
+
+/// Kill-switch evaluation of a market-making state (latches `state.halted`).
+///
+/// # Safety
+/// Pointers must be valid or null; null refuses with CheckError.
+#[no_mangle]
+pub unsafe extern "C" fn dq_mm_guard(limits: *const MmLimits, state: *mut MmState) -> u32 {
+    let (Some(l), Some(s)) = (limits.as_ref(), state.as_mut()) else {
+        return MmReason::CheckError as u32;
+    };
+    catch_unwind(AssertUnwindSafe(|| mm_guard(l, s)))
+        .map_or(MmReason::CheckError as u32, |r| r as u32)
+}
+
+/// Pre-trade check of one quote; charges the open quantity and the rate window on acceptance.
+///
+/// # Safety
+/// Pointers must be valid or null; null refuses with CheckError.
+#[no_mangle]
+pub unsafe extern "C" fn dq_mm_check(
+    limits: *const MmLimits,
+    state: *mut MmState,
+    side: i64,
+    price: i64,
+    qty: i64,
+    now_ns: i64,
+) -> u32 {
+    let (Some(l), Some(s)) = (limits.as_ref(), state.as_mut()) else {
+        return MmReason::CheckError as u32;
+    };
+    catch_unwind(AssertUnwindSafe(|| {
+        mm_check(l, s, side, price, qty, now_ns)
+    }))
+    .map_or(MmReason::CheckError as u32, |r| r as u32)
 }
 
 unsafe fn path_arg<'a>(path: *const c_char) -> Option<&'a Path> {
