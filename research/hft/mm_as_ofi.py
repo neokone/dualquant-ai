@@ -196,10 +196,13 @@ def glft_coefficients(gamma: float, A: float, k: float) -> tuple[float, float]:
 
 @njit
 def _quote(  # type: ignore[no-untyped-def]  # noqa: PLR0912, PLR0915
-    hbt, params, lim, st, fills, mids_100ms, equity_1s, out, rej_hist
+    hbt, params, lim, st, fills, mids_100ms, equity_1s, out, rej_hist, lead_t, lead_m
 ):
     c1, c2, sigma0, ofi_slope, ofi_w, pull = params[0], params[1], params[2], params[3], params[4], params[5]
     order_qty, contract, min_requote, tol = params[6], params[7], params[8], params[9]
+    lead_w, lead_pull, lead_hl = params[10], params[11], params[12]
+    has_lead = len(lead_t) > 0
+    lead_j, lead_ewma, lead_last, lead_s = -1, 0.0, 0, 0.0
     lim_p, st_p = lim.ctypes.data, st.ctypes.data
     t0 = -1
     prev_bb, prev_ba, prev_bq, prev_aq = 0, 0, 0.0, 0.0
@@ -268,6 +271,19 @@ def _quote(  # type: ignore[no-untyped-def]  # noqa: PLR0912, PLR0915
         equity = sv.balance + pos * mid * tick * contract - sv.fee
         if s < len(equity_1s):
             equity_1s[s] = equity
+        if has_lead:
+            # latest lead-venue mid received by now (causal), as a gap to the MEXC mid in ticks,
+            # minus its exponential average: the move MEXC has not followed yet
+            while lead_j + 1 < len(lead_t) and lead_t[lead_j + 1] <= now:
+                lead_j += 1
+            if lead_j >= 0:
+                gap = lead_m[lead_j] / tick - mid
+                if lead_last == 0:
+                    lead_ewma = gap
+                else:
+                    lead_ewma += (1 - 0.5 ** ((now - lead_last) / lead_hl)) * (gap - lead_ewma)
+                lead_last = now
+                lead_s = gap - lead_ewma
         k100 = (now - t0) // 100_000_000
         if k100 < len(mids_100ms):
             mids_100ms[k100] = mid
@@ -306,6 +322,12 @@ def _quote(  # type: ignore[no-untyped-def]  # noqa: PLR0912, PLR0915
         ask = max(int(math.ceil(reservation + half)), ba)
         want_bid = not (pull > 0 and pred < -0.5 * half)
         want_ask = not (pull > 0 and pred > 0.5 * half)
+        if has_lead:
+            reservation_lead = reservation + lead_w * lead_s
+            bid = min(int(math.floor(reservation_lead - half)), bb)
+            ask = max(int(math.ceil(reservation_lead + half)), ba)
+            want_bid = want_bid and not (lead_pull > 0 and lead_s < -lead_pull * half)
+            want_ask = want_ask and not (lead_pull > 0 and lead_s > lead_pull * half)
         # a side is requoted only once its previous quote is gone (cancel acknowledged or
         # filled): never two quotes on one side, whatever the latency
         if has_bid and not bid_busy and (not want_bid or abs(bid_px - bid) > tol * half):
@@ -354,10 +376,29 @@ def run(
     pull: int,
     latency_ms: float,
     maker: float,
+    lead: tuple[np.ndarray, np.ndarray] | None = None,
+    lead_weight: float = 0.0,
+    pull_threshold: float = 0.0,
+    lead_half_life_s: float = 60.0,
 ) -> dict[str, object]:
+    """``lead``: (local receipt times in ns, mids) of a venue that leads, sorted by time; the
+    reservation price moves by ``lead_weight`` times its unfollowed move and a side is pulled
+    beyond ``pull_threshold`` times the half spread (H-MM_LEADLAG_OKX). None: no lead term."""
     c1, c2 = glft_coefficients(gamma, cal.A, cal.k)
     strategy = [c1, c2, cal.sigma, cal.ofi_slope, ofi_weight, float(pull)]
-    params = np.array([*strategy, inst.order_lots, inst.contract, 10_000_000.0, inst.requote_tolerance])
+    params = np.array(
+        [
+            *strategy,
+            inst.order_lots,
+            inst.contract,
+            10_000_000.0,
+            inst.requote_tolerance,
+            lead_weight,
+            pull_threshold,
+            lead_half_life_s * SEC,
+        ]
+    )
+    lead_t, lead_m = lead if lead is not None else (np.zeros(0, np.int64), np.zeros(0))
     s = SCALE
     lim = np.array(
         [
@@ -379,7 +420,19 @@ def run(
     eq = np.full(MAX_SECONDS, np.nan)
     out = np.zeros(8)
     hbt = HashMapMarketDepthBacktest([asset(path, inst, latency_ms, maker)])
-    n = _quote(hbt, params, lim, st, fills, mids, eq, out, rej_hist)
+    n = _quote(
+        hbt,
+        params,
+        lim,
+        st,
+        fills,
+        mids,
+        eq,
+        out,
+        rej_hist,
+        lead_t.astype(np.int64),
+        lead_m.astype(np.float64),
+    )
     hbt.close()
     ev = np.load(path)["data"]
     feed_latency = float(np.median(ev["local_ts"] - ev["exch_ts"]))  # to read the mid at exchange time

@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "research/hft"))
 
-from mm_plan import FUTURES_DEV, FUTURES_TEST, GRID, MAKER_SCENARIOS  # noqa: E402
+from mm_plan import FUTURES_DEV, FUTURES_TEST, GRID, LEAD_GRID, LEAD_HALF_LIFE_S, MAKER_SCENARIOS  # noqa: E402
 
 from dualquant.data.tardis import verify_manifest  # noqa: E402
 from dualquant.research.registry import TrialRegistry, load_hypotheses  # noqa: E402
@@ -23,7 +23,9 @@ from dualquant.research.registry import TrialRegistry, load_hypotheses  # noqa: 
 
 def main() -> int:
     p = argparse.ArgumentParser()
-    p.add_argument("--hypothesis", choices=("H-MM_AS_OFI", "H-MM_SPOT_MEXC"), default="H-MM_AS_OFI")
+    p.add_argument(
+        "--hypothesis", choices=("H-MM_AS_OFI", "H-MM_SPOT_MEXC", "H-MM_LEADLAG_OKX"), default="H-MM_AS_OFI"
+    )
     p.add_argument("--inputs", nargs="*", default=[], help="spot: recorded files to pin")
     p.add_argument("--assets", type=int, default=1)
     a = p.parse_args()
@@ -40,13 +42,17 @@ def main() -> int:
             "second half",
             {"5": "colo feed: sendTime + 2.5 ms", "400": "feed as recorded on this host"},
         ]
-    body = [a.hypothesis, GRID, list(MAKER_SCENARIOS), split, a.assets, digests]
+    grid: list[dict[str, float]] = GRID
+    if a.hypothesis == "H-MM_LEADLAG_OKX":
+        grid = LEAD_GRID
+        split.append({"lead": "OKX bbo-tbt mid, same feed clock", "half_life_s": LEAD_HALF_LIFE_S})
+    body = [a.hypothesis, grid, list(MAKER_SCENARIOS), split, a.assets, digests]
     plan = hashlib.sha256(json.dumps(body).encode()).hexdigest()
     registry = TrialRegistry(
         ROOT / "research/experiments/microstructure.jsonl", load_hypotheses(ROOT / "research/hypotheses")
     )
     if plan not in {r.plan_digest for r in registry.reservations()}:
-        registry.reserve(a.hypothesis, plan, len(GRID) * a.assets, f"GLFT+OFI grid x {a.assets} asset(s)")
+        registry.reserve(a.hypothesis, plan, len(grid) * a.assets, f"GLFT grid x {a.assets} asset(s)")
     print("reserved", plan)
     return 0
 
