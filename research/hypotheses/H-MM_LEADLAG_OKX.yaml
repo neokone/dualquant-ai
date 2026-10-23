@@ -13,4 +13,5 @@ primary_metric: "PnL net sur la moitié test, maker 0 %, taker 0,05 %, réglage 
 rejection_criteria: ["PnL net <= 0 sur la moitié test à 5 ms, sur BTCUSDT ou ETHUSDT", "Sharpe des PnL par minute <= 0 sur la moitié test"]
 max_trials: 72
 assumed_costs: "maker 0 %, taker 0,05 % (API MEXC 2026-10-23) ; latences 5 et 400 ms aller-retour ; à 5 ms les deux flux sont ceux d'un client hébergé à Tokyo (horodatage de la venue + 2,5 ms), à 400 ms les flux tels que reçus par ce serveur ; aucun ordre sur OKX (signal seulement)"
-status: OPEN
+status: REJECTED
+result: "Enregistrement simultané MEXC Spot et OKX Spot du 2026-10-23, 17:43-21:51 UTC : coupé à 4h08 au lieu de 6 h par un redémarrage de l'hôte ; la règle de moitiés (2h04 développement, 2h04 test) est restée celle du plan réservé avant conversion (empreinte 54d18f6f). À 5 ms, le signal OKX rend le développement positif pour 6 réglages sur 18 (BTC) et 13 sur 18 (ETH), contre 0 sur 96 sans signal (H-MM_SPOT_MEXC) ; à 400 ms aucun réglage n'est positif. Sur le test, maker 0 % : BTC −0,000544 USDT (12 transactions), ETH −0,01035 USDT (119) à 5 ms ; BTC 0 (ne traite pas), ETH −0,0457 USDT à 400 ms ; maker 0,01 % : tous négatifs. Le critère « PnL test > 0 à 5 ms sur BTCUSDT et ETHUSDT » échoue : rejetée. docs/research/MM_AS_OFI_XAU_ECN.md §5 bis"

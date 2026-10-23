@@ -181,6 +181,39 @@ transaction juste après et la perte qui suit coûte davantage.
 Limite : 6 h d'un seul vendredi (2026-10-23). Un résultat positif aurait demandé des semaines
 de données ; un rejet aussi net (aucun des 96 essais positif en développement) ne dépend pas de la durée.
 
+## 5 bis. MEXC Spot protégé par OKX : résultats de H-MM_LEADLAG_OKX (72 essais réservés avant la conversion)
+
+Même teneur de marché qu'au §5, mais le prix de réservation suit l'écart de mid OKX moins MEXC
+(moins sa moyenne sur 60 s), et le côté menacé est retiré quand cet écart dépasse θ fois le
+demi-spread. MEXC et OKX ont été enregistrés en même temps sur la même horloge, le
+2026-10-23 de 17:43 à 21:51 UTC. Le plan prévoyait 6 h ; un redémarrage de l'hôte a coupé
+l'enregistrement à 4h08. La règle réservée (première moitié développement, seconde moitié
+test) s'applique telle quelle : 2h04 de chaque côté.
+
+Calibration sur le développement : BTCUSDT A = 0,211/s, k = 0,0076 par tick, σ = 24,7 ticks/√s ;
+ETHUSDT A = 0,278/s, k = 0,222, σ = 1,40 ticks/√s.
+
+| | BTCUSDT 5 ms | BTCUSDT 400 ms | ETHUSDT 5 ms | ETHUSDT 400 ms |
+|---|---|---|---|---|
+| Réglages positifs en développement | 6 sur 18 | 0 sur 18 | 13 sur 18 | 0 sur 18 |
+| Réglage choisi (γ, w, θ) | 0,05 / 1,0 / 0,25 | 1,0 / 0,5 / 0,25 | 0,2 / 1,0 / 0,25 | 1,0 / 1,0 / 0,25 |
+| PnL développement du réglage choisi | +0,0137 | 0 (ne traite pas) | +0,0140 | −0,0535 |
+| Transactions sur le test | 12 | 0 | 119 | 133 |
+| Test, maker 0 % (USDT) | −0,0005 | 0 | −0,0104 | −0,0457 |
+| Test, maker 0,01 % (USDT) | −0,0103 | 0 | −0,0960 | −0,1415 |
+
+Aucun kill, aucun refus de la garde. Le signal OKX contient de l'information à 5 ms : sans lui
+(§5), aucun des 96 essais n'était positif en développement ; avec lui, 19 réglages sur 36 le
+sont. Mais le gain ne tient pas sur la seconde moitié : sur ETH, le dernier tiers du test
+(52 transactions, markout à 1 s de −4,3 ticks) efface les deux premiers. À 400 ms, la latence
+mange l'avance d'OKX et tout est négatif, ce qui confirme que l'avance mesurée (100 à 300 ms)
+n'est exploitable qu'avec un client hébergé près de MEXC. Le critère « PnL test > 0 à 5 ms sur
+BTCUSDT et ETHUSDT » échoue : **rejetée**.
+
+Limite : 4h08 d'un seul vendredi soir, 12 transactions test sur BTC. Une nouvelle hypothèse
+(plusieurs jours enregistrés, plan réservé à nouveau) serait nécessaire pour savoir si l'effet de
+développement est réel ; ce rejet ne l'autorise pas à être re-testé sur les mêmes données.
+
 ## 6. Moteur Or (XAU/USD)
 
 Données. Les conditions d'utilisation de Dukascopy (consultées le 2026-10-23, sections 2 à 4)

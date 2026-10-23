@@ -1,0 +1,22 @@
+{
+  "session": "20261023b",
+  "frames_sha256": "9cd9223d59c9c806824fee3771620f3e737d1a50810475272dd9b0d59c01ec15",
+  "feeds": {
+    "recorded": null,
+    "colo": 2500000
+  },
+  "stats": {
+    "BTCUSDT": {
+      "pushes": 93151,
+      "dropped": 0,
+      "seq_backwards": 0,
+      "receipt_minus_venue_ms_p50": 108.1
+    },
+    "ETHUSDT": {
+      "pushes": 130991,
+      "dropped": 0,
+      "seq_backwards": 0,
+      "receipt_minus_venue_ms_p50": 108.3
+    }
+  }
+}
