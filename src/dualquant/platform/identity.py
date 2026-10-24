@@ -12,8 +12,10 @@ from __future__ import annotations
 import base64
 import hashlib
 import hmac
+import os
 import secrets
 import struct
+import threading
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -93,11 +95,21 @@ class Principal:
         return frozenset(out)
 
 
+# each scrypt call takes 128 x r x N bytes (16 MiB here): bound the concurrent ones so a login storm
+# queues instead of pushing the server's memory to hundreds of MiB
+HASH_SLOTS = threading.BoundedSemaphore(max(2, os.cpu_count() or 2))
+
+
+def _scrypt(password: bytes, salt: bytes, n: int, r: int, p: int) -> bytes:
+    with HASH_SLOTS:
+        return hashlib.scrypt(password, salt=salt, n=n, r=r, p=p, dklen=32)
+
+
 def hash_password(password: str) -> str:
     if len(password) < 12:
         raise SecurityError("PASSWORD_WEAK", "a password needs at least 12 characters")
     salt = secrets.token_bytes(16)
-    digest = hashlib.scrypt(password.encode(), salt=salt, n=SCRYPT_N, r=SCRYPT_R, p=SCRYPT_P, dklen=32)
+    digest = _scrypt(password.encode(), salt, SCRYPT_N, SCRYPT_R, SCRYPT_P)
     b64 = base64.b64encode
     return f"scrypt${SCRYPT_N}${SCRYPT_R}${SCRYPT_P}${b64(salt).decode()}${b64(digest).decode()}"
 
@@ -109,9 +121,7 @@ def check_password(password: str, stored: str) -> bool:
         return False
     if scheme != "scrypt":
         return False
-    got = hashlib.scrypt(
-        password.encode(), salt=base64.b64decode(salt), n=int(n), r=int(r), p=int(p), dklen=32
-    )
+    got = _scrypt(password.encode(), base64.b64decode(salt), int(n), int(r), int(p))
     return hmac.compare_digest(got, base64.b64decode(digest))
 
 

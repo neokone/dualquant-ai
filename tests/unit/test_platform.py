@@ -699,3 +699,12 @@ def test_account_checker_survives_a_venue_outage_without_hammering_it(p: P) -> N
     assert rep.by_status == {"DEGRADED": 4} and calls["n"] == 2  # two real calls, then the circuit opened
     rows = p.db.query("SELECT last_error FROM connections ORDER BY account_id")
     assert {r["last_error"] for r in rows} == {"TRANSIENT:HTTP503", "TRANSIENT:CIRCUIT_OPEN"}
+
+
+def test_catalog_cache_still_detects_a_stored_body_edit(p: P) -> None:
+    first = p.catalogs.get(1)
+    assert p.catalogs.get(1) is first  # parsed once
+    with p.db.tx() as c:
+        c.execute("UPDATE plan_catalogs SET body = replace(body, '4900', '4800') WHERE version = 1")
+    with pytest.raises(BillingError, match="PLAN_CATALOG_TAMPERED"):
+        p.catalogs.get(1)

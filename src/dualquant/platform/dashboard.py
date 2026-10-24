@@ -15,6 +15,8 @@ from __future__ import annotations
 
 import json
 import secrets
+import socket
+import sys
 import threading
 from collections import deque
 from dataclasses import dataclass, field
@@ -270,7 +272,7 @@ class DashboardApp:
         now = self.p.clock_ns()
         for acc, engine, mode in self.p.performance.streams(tid):
             cap = self.p.access.capital(tid, acc)
-            recent = self.p.performance.recent(tid, acc, engine, mode, now)
+            recent = self.p.performance.points(tid, acc, engine, mode, now)
             hist = self.p.performance.history(tid, acc, engine, mode)
             s = summary(recent, cap.allocated_usd, now, hist)
             perf.append({"account_id": acc, "engine": engine, **s})
@@ -332,6 +334,13 @@ class DashboardApp:
 class DashboardServer(ThreadingHTTPServer):
     admission: Admission
     request_queue_size = 1024  # listen backlog: bursts wait in the kernel, not in Python threads
+    dropped_connections = 0
+
+    def handle_error(self, request: Any, client_address: Any) -> None:
+        if isinstance(sys.exc_info()[1], ConnectionError):  # the client went away: nothing to fix
+            self.dropped_connections += 1
+            return
+        super().handle_error(request, client_address)
 
 
 def serve(
@@ -352,6 +361,12 @@ def serve(
         protocol_version = "HTTP/1.1"
         server_version = "dualquant"
         sys_version = ""
+
+        def setup(self) -> None:
+            super().setup()
+            # headers and body leave in two writes: without this, Nagle's algorithm holds the body
+            # until the client's delayed ACK (up to 40 ms per response on keep-alive connections)
+            self.connection.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
 
         def _do(self) -> None:
             size = int(self.headers.get("Content-Length") or 0)

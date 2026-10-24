@@ -144,3 +144,17 @@ def test_breaker_probe_pauses_a_failing_venue() -> None:
         with pytest.raises(VenueError):
             guarded("OKX", Environment.TESTNET, {})
     assert n["calls"] == 2  # three validations were answered without calling the venue
+
+
+def test_allocator_tuning_is_applied_on_glibc() -> None:
+    import os
+
+    from dualquant.platform.service import tune_allocator
+
+    try:
+        glibc = bool(os.confstr("CS_GNU_LIBC_VERSION"))
+    except (ValueError, OSError):
+        glibc = False
+    if not glibc:
+        pytest.skip("not glibc: the allocator is left as it is")
+    assert tune_allocator() is True

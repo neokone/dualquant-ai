@@ -136,6 +136,7 @@ class CatalogStore:
 
     def __init__(self, db: PlatformDB) -> None:
         self.db = db
+        self._parsed: dict[tuple[int, str, str], Catalog] = {}
 
     def publish(self, catalog: Catalog, *, actor: str, at_ns: int) -> None:
         with self.db.tx() as c:
@@ -166,12 +167,19 @@ class CatalogStore:
             )
 
     def get(self, version: int) -> Catalog:
+        """The stored catalog, re-checked against its hash. Parsed versions are kept (catalogs are
+        frozen); a stored body that changes no longer matches the cache key and is checked again."""
         row = self.db.one("SELECT sha256, body FROM plan_catalogs WHERE version = ?", (version,))
         if row is None:
             raise BillingError("PLAN_CATALOG_MISSING", f"catalog v{version} was never published")
+        key = (version, str(row["sha256"]), hashlib.sha256(str(row["body"]).encode()).hexdigest())
+        cached = self._parsed.get(key)
+        if cached is not None:
+            return cached
         catalog = Catalog.model_validate_json(row["body"])
         if catalog.sha256() != row["sha256"]:
             raise BillingError("PLAN_CATALOG_TAMPERED", f"catalog v{version} does not match its hash")
+        self._parsed[key] = catalog
         return catalog
 
     def latest(self) -> Catalog:
