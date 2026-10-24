@@ -1,10 +1,11 @@
-name: MT5 demo limit-order probe (XAUUSD, demo account only)
+name: MT5 demo limit-order probe (demo account only)
 
 # Measures how the broker's DEMO server fills passive limit orders (scripts/mt5_demo_limit_probe.py).
 # Manual trigger only. The script refuses any account that is not a demo account before sending
 # anything, trades the minimum volume, and closes or removes everything it opened. Credentials come
 # from this repository's Actions secrets and are never written; the report is an artifact, never
-# committed. Run while the gold market is open (closed from Friday ~21:00 to Sunday ~22:00 UTC).
+# committed. Run while the market of the symbol is open (gold: closed Friday ~21:00 to Sunday
+# ~22:00 UTC). GitHub offers the manual trigger only once this file is on the default branch.
 
 on:
   workflow_dispatch:
@@ -12,6 +13,9 @@ on:
       rounds:
         description: "limit orders to place (1-40)"
         default: "20"
+      symbol:
+        description: "MT5 symbol, as the broker names it"
+        default: "XAUUSD"
 
 permissions:
   contents: read
@@ -56,8 +60,10 @@ jobs:
           MT5_DEMO_LOGIN: ${{ secrets.MT5_DEMO_LOGIN }}
           MT5_DEMO_PASSWORD: ${{ secrets.MT5_DEMO_PASSWORD }}
           MT5_DEMO_SERVER: ${{ secrets.MT5_DEMO_SERVER }}
-          ROUNDS: ${{ inputs.rounds }}  # passed as data, parsed as an integer by the script
-        run: python scripts/mt5_demo_limit_probe.py --terminal "$env:MT5_TERMINAL" --out probe --rounds "$env:ROUNDS"
+          # passed as data: the script parses rounds as an integer and looks the symbol up on the server
+          ROUNDS: ${{ inputs.rounds || '20' }}
+          SYMBOL: ${{ inputs.symbol || 'XAUUSD' }}
+        run: python scripts/mt5_demo_limit_probe.py --terminal "$env:MT5_TERMINAL" --out probe --rounds "$env:ROUNDS" --symbol "$env:SYMBOL"
 
       - name: Report
         if: always()

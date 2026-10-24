@@ -133,3 +133,22 @@ def test_a_real_account_gets_no_order(monkeypatch: pytest.MonkeyPatch, tmp_path:
     assert probe.main() == 4
     assert mt5.sent == []
     assert "rounds" in json.loads((tmp_path / "mt5_limit_probe.json").read_text())
+
+
+def test_a_missing_symbol_reports_similar_names(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    mt5 = FakeMT5([(4000.00, 4000.10)] * 10)
+    mt5.account_info = lambda: SimpleNamespace(trade_mode=0, company="X")  # type: ignore[attr-defined]
+    mt5.shutdown = lambda: None  # type: ignore[attr-defined]
+    mt5.symbol_select = lambda name, enable: False  # type: ignore[attr-defined]
+    mt5.last_error = lambda: (-1, "unknown symbol")  # type: ignore[attr-defined]
+    names = ("EURUSD", "XAUUSD", "BTCUSD", "ETHUSD")
+    mt5.symbols_get = lambda: tuple(SimpleNamespace(name=n) for n in names)  # type: ignore[attr-defined]
+    monkeypatch.setitem(sys.modules, "MetaTrader5", mt5)
+    monkeypatch.setattr(probe, "start_terminal", lambda *a: True)
+    for k, v in (("MT5_DEMO_LOGIN", "123"), ("MT5_DEMO_PASSWORD", "p"), ("MT5_DEMO_SERVER", "s")):
+        monkeypatch.setenv(k, v)
+    monkeypatch.setattr(sys, "argv", ["probe", "--terminal", "t", "--out", str(tmp_path), "--symbol", "BTC"])
+    assert probe.main() == 5
+    assert mt5.sent == []
+    report = json.loads((tmp_path / "mt5_limit_probe.json").read_text())
+    assert report["similar_symbols"] == ["XAUUSD", "BTCUSD", "ETHUSD"]

@@ -258,6 +258,9 @@ def main() -> int:  # noqa: PLR0911
         report["company"] = acc.company
         if not mt5.symbol_select(a.symbol, True):
             print("symbol not available:", mt5.last_error())
+            names = [str(x.name) for x in mt5.symbols_get() or ()]
+            report["similar_symbols"] = [n for n in names if any(k in n.upper() for k in ("XAU", "BTC", "ETH"))]  # fmt: skip
+            print("similar symbols on this server:", report["similar_symbols"])
             return 5
         info = mt5.symbol_info(a.symbol)
         report |= {
