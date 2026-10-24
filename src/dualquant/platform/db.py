@@ -85,6 +85,14 @@ CREATE TABLE IF NOT EXISTS alerts (
     severity TEXT NOT NULL, kind TEXT NOT NULL, order_state TEXT, title TEXT NOT NULL,
     body TEXT NOT NULL, at_ns INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS performance (
+    tenant_id TEXT NOT NULL, account_id TEXT NOT NULL, engine TEXT NOT NULL, mode TEXT NOT NULL,
+    at_ns INTEGER NOT NULL, realized_usd TEXT NOT NULL, unrealized_usd TEXT NOT NULL, fees_usd TEXT NOT NULL,
+    funding_usd TEXT NOT NULL, equity_usd TEXT NOT NULL, exposure_usd TEXT NOT NULL,
+    margin_used_usd TEXT NOT NULL,
+    orders INTEGER NOT NULL, fills INTEGER NOT NULL, rejects INTEGER NOT NULL,
+    PRIMARY KEY (tenant_id, account_id, engine, mode, at_ns)
+);
 CREATE TABLE IF NOT EXISTS audit (
     seq INTEGER PRIMARY KEY, at_ns INTEGER NOT NULL, actor TEXT NOT NULL, tenant_id TEXT,
     action TEXT NOT NULL, target TEXT NOT NULL, detail TEXT NOT NULL, prev TEXT NOT NULL,
