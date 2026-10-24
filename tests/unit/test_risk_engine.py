@@ -61,7 +61,7 @@ def test_reasonable_order_accepted(engine: RiskEngine) -> None:
         ({}, {"equity": Decimal("19.3")}, RiskReason.DAILY_LOSS),
         ({}, {"peak_equity": Decimal("30"), "start_of_day_equity": Decimal("20")}, RiskReason.DRAWDOWN),
         ({}, {"consecutive_losses": 5}, RiskReason.CONSECUTIVE_LOSSES),
-        ({}, {"open_positions": 2}, RiskReason.MAX_POSITIONS),
+        ({}, {"open_positions": 3}, RiskReason.MAX_POSITIONS),
         ({"stop_price": None}, {}, RiskReason.NO_EXIT_SCENARIO),
         ({"stop_price": Decimal("60100")}, {}, RiskReason.NO_EXIT_SCENARIO),
         ({"quantity": Decimal("0.01")}, {}, RiskReason.NOTIONAL),

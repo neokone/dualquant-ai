@@ -1,5 +1,5 @@
 # SHA-256 of files research code may not alter (spec §12.3). Regenerate: scripts/guard_manifest.sh
-4794792ac1324f1d61cea824d2fbe35ba7818869f874ad5c926c77db630eddb2  config/risk_limits.yaml
+587a48b83b4d91ec9ced4cf172769c9cf15c67aea5ca4dcae4fb4f183d6ca8f9  config/risk_limits.yaml
 635acd0616a9ee9a678ec423a040c03697b50dd1a623100d709e22b99363a7c8  src/dualquant/config/models.py
 d2a45e591650203e55345cbee15977be97e873631ba05b9cc65d1c8c7876fc50  src/dualquant/risk/risk_engine.py
 27c477e345a0116b6c55d8241c4cf85ad6f3d8ef4c863c366392481ee04f7cbf  src/dualquant/risk/native.py

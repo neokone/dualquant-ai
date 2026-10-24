@@ -5,7 +5,9 @@ engine_a:
   max_daily_loss: "0.03"
   max_drawdown: "0.10"
   max_leverage: "5"
-  max_open_positions: 2
+  # 3 depuis le 2026-10-24, accord de Roi : la règle pré-enregistrée H-XSMOM_WEEKLY_OKX_DEMO tient
+  # 3 positions ; notionnel par ordre (100 USD) et brut de plateforme (200 USD) inchangés
+  max_open_positions: 3
   max_notional_usd: "100"
   max_data_staleness_ns: 120000000000
   max_consecutive_losses: 5
