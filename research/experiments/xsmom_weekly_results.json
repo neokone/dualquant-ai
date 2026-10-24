@@ -1,0 +1,239 @@
+{
+ "datasets": {
+  "AAVE": "mexc_aave_usdt_min60",
+  "AVAX": "mexc_avax_usdt_min60",
+  "BTC": "mexc_btc_usdt_min60",
+  "DOGE": "mexc_doge_usdt_min60",
+  "ETH": "mexc_eth_usdt_min60",
+  "NEAR": "mexc_near_usdt_min60",
+  "SOL": "mexc_sol_usdt_min60",
+  "XRP": "mexc_xrp_usdt_min60",
+  "ZEC": "mexc_zec_usdt_min60"
+ },
+ "development": {
+  "end": "2025-05-01 00:00:00+00:00",
+  "plan": "fb01e9f2515d130f91e61668",
+  "rules": {
+   "buy_and_hold_ew": {
+    "BASE": {
+     "costs_usd": 23.81,
+     "days": 1760,
+     "deferred": 12,
+     "funding_usd": -539.37,
+     "max_drawdown_usd": 1338.52,
+     "mean_gross_exposure": 1.012,
+     "net_by_year": {
+      "2020": 671.05,
+      "2021": 3703.57,
+      "2022": -1192.07,
+      "2023": 1038.29,
+      "2024": 1048.89,
+      "2025": -322.14
+     },
+     "net_usd": 4947.59,
+     "rebalances": 252,
+     "sharpe_annualised": 1.209,
+     "trades": 2151,
+     "turnover_usd": 32915.0
+    },
+    "DEGRADED": {
+     "costs_usd": 44.32,
+     "days": 1760,
+     "deferred": 12,
+     "funding_usd": -809.06,
+     "max_drawdown_usd": 1403.94,
+     "mean_gross_exposure": 1.012,
+     "net_by_year": {
+      "2020": 635.05,
+      "2021": 3641.43,
+      "2022": -1249.34,
+      "2023": 980.7,
+      "2024": 990.47,
+      "2025": -340.93
+     },
+     "net_usd": 4657.38,
+     "rebalances": 252,
+     "sharpe_annualised": 1.138,
+     "trades": 2151,
+     "turnover_usd": 32915.0
+    },
+    "STRESS": {
+     "costs_usd": 92.71,
+     "days": 1760,
+     "deferred": 12,
+     "funding_usd": -1618.12,
+     "max_drawdown_usd": 1597.77,
+     "mean_gross_exposure": 1.012,
+     "net_by_year": {
+      "2020": 530.18,
+      "2021": 3458.67,
+      "2022": -1419.05,
+      "2023": 809.51,
+      "2024": 817.28,
+      "2025": -396.65
+     },
+     "net_usd": 3799.94,
+     "rebalances": 252,
+     "sharpe_annualised": 0.929,
+     "trades": 2151,
+     "turnover_usd": 32915.0
+    }
+   },
+   "xs_mom_4w_long_abs": {
+    "BASE": {
+     "costs_usd": 88.47,
+     "days": 1760,
+     "deferred": 12,
+     "funding_usd": -379.78,
+     "max_drawdown_usd": 850.77,
+     "mean_gross_exposure": 0.709,
+     "net_by_year": {
+      "2020": 705.13,
+      "2021": 3112.12,
+      "2022": -220.74,
+      "2023": 1485.61,
+      "2024": 870.44,
+      "2025": -353.18
+     },
+     "net_usd": 5599.39,
+     "rebalances": 252,
+     "sharpe_annualised": 1.397,
+     "trades": 698,
+     "turnover_usd": 130735.0
+    },
+    "DEGRADED": {
+     "costs_usd": 163.86,
+     "days": 1760,
+     "deferred": 12,
+     "funding_usd": -569.68,
+     "max_drawdown_usd": 855.54,
+     "mean_gross_exposure": 0.709,
+     "net_by_year": {
+      "2020": 678.71,
+      "2021": 3046.88,
+      "2022": -262.39,
+      "2023": 1427.56,
+      "2024": 807.99,
+      "2025": -364.66
+     },
+     "net_usd": 5334.1,
+     "rebalances": 252,
+     "sharpe_annualised": 1.331,
+     "trades": 698,
+     "turnover_usd": 130735.0
+    },
+    "STRESS": {
+     "costs_usd": 337.76,
+     "days": 1760,
+     "deferred": 12,
+     "funding_usd": -1139.35,
+     "max_drawdown_usd": 868.72,
+     "mean_gross_exposure": 0.709,
+     "net_by_year": {
+      "2020": 603.42,
+      "2021": 2864.3,
+      "2022": -378.69,
+      "2023": 1264.02,
+      "2024": 633.32,
+      "2025": -395.84
+     },
+     "net_usd": 4590.53,
+     "rebalances": 252,
+     "sharpe_annualised": 1.146,
+     "trades": 698,
+     "turnover_usd": 130735.0
+    },
+    "dsr": {
+     "dsr": 0.4175,
+     "sr0_per_day": 0.0745113802345479,
+     "var": 0.0007761398761978784
+    },
+    "reasons": [
+     "DSR 0.418 < 0.95"
+    ],
+    "verdict": "REJECTED"
+   },
+   "xs_mom_4w_ls": {
+    "BASE": {
+     "costs_usd": 110.04,
+     "days": 1760,
+     "deferred": 0,
+     "funding_usd": -492.02,
+     "max_drawdown_usd": 453.5,
+     "mean_gross_exposure": 0.925,
+     "net_by_year": {
+      "2020": 170.37,
+      "2021": 417.38,
+      "2022": 157.12,
+      "2023": 129.19,
+      "2024": -249.49,
+      "2025": 45.53
+     },
+     "net_usd": 670.1,
+     "rebalances": 252,
+     "sharpe_annualised": 0.372,
+     "trades": 1732,
+     "turnover_usd": 161159.0
+    },
+    "DEGRADED": {
+     "costs_usd": 203.96,
+     "days": 1760,
+     "deferred": 0,
+     "funding_usd": -738.03,
+     "max_drawdown_usd": 500.31,
+     "mean_gross_exposure": 0.925,
+     "net_by_year": {
+      "2020": 160.02,
+      "2021": 339.29,
+      "2022": 83.27,
+      "2023": 52.61,
+      "2024": -326.97,
+      "2025": 21.95
+     },
+     "net_usd": 330.17,
+     "rebalances": 252,
+     "sharpe_annualised": 0.183,
+     "trades": 1732,
+     "turnover_usd": 161159.0
+    },
+    "STRESS": {
+     "costs_usd": 421.26,
+     "days": 1760,
+     "deferred": 0,
+     "funding_usd": -1476.05,
+     "max_drawdown_usd": 1052.33,
+     "mean_gross_exposure": 0.925,
+     "net_by_year": {
+      "2020": 130.61,
+      "2021": 120.01,
+      "2022": -124.24,
+      "2023": -163.26,
+      "2024": -543.62,
+      "2025": -44.66
+     },
+     "net_usd": -625.15,
+     "rebalances": 252,
+     "sharpe_annualised": -0.347,
+     "trades": 1732,
+     "turnover_usd": 161159.0
+    },
+    "dsr": {
+     "dsr": 0.003,
+     "sr0_per_day": 0.0745113802345479,
+     "var": 0.0007761398761978784
+    },
+    "reasons": [
+     "net STRESS -625.15 <= 0",
+     "Sharpe DEGRADED 0.18 <= buy_and_hold_ew 1.14",
+     "DSR 0.003 < 0.95"
+    ],
+    "verdict": "REJECTED"
+   }
+  },
+  "start": "2020-07-06 00:00:00+00:00"
+ },
+ "hypothesis": "H-XSMOM_WEEKLY",
+ "n_trials": 152,
+ "passed_development": [],
+ "results_version": 2
+}
