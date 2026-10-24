@@ -58,6 +58,12 @@ jobs:
           echo "SESSION=$S" >> "$GITHUB_ENV"
           python scripts/record_okx_spot.py --hours "$HOURS" --session "$S" & okx=$!
           python scripts/record_mexc_spot.py --hours "$HOURS" --session "$S" & mexc=$!
+          sleep 120
+          for v in okx_spot mexc_spot; do
+            n=$(stat -c %s "data/external/$v/$S/frames.bin" 2>/dev/null || echo 0)
+            echo "$v after 2 min: $n bytes"; cat "data/external/$v/$S/events.jsonl" || true
+            [ "$n" -gt 0 ] || { echo "$v sends nothing from this runner"; kill $okx $mexc; exit 1; }
+          done
           wait $okx; a=$?
           wait $mexc; b=$?
           echo "okx exit $a, mexc exit $b"; [ $a -eq 0 ] && [ $b -eq 0 ]
