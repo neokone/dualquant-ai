@@ -1,0 +1,16 @@
+hypothesis_id: H-XSMOM_WEEKLY
+mechanism: "Momentum cross-sectionnel hebdomadaire des cryptos : les actifs qui ont le plus monté sur les 4 dernières semaines surperforment les autres la semaine suivante (Liu, Tsyvinski et Wu 2022, Journal of Finance 77 « Common Risk Factors in Cryptocurrency » : facteur momentum hebdomadaire ; Jegadeesh et Titman 1993 pour les actions). Rotation une fois par semaine : peu de transactions, donc des coûts de détail faibles devant l'effet, à l'inverse des stratégies HFT rejetées. Deux règles fixées avant tout calcul, sans recherche de paramètre : chaque lundi 00:00 UTC, classement des 9 actifs par rendement sur 28 jours (clôture de dimanche 23:00 contre clôture 28 jours plus tôt), exécution au prix d'ouverture de la barre de lundi 00:00. xs_mom_4w_ls : achat des 3 premiers et vente des 3 derniers, 1/6 du capital chacun (exposition brute 1, nette 0). xs_mom_4w_long_abs : achat des 3 premiers seulement si leur rendement 28 jours est positif, 1/3 du capital chacun, sinon la part reste en USDT."
+engines: [ENGINE_A_CRYPTO]
+instruments: [BTC_USDT.MEXC, ETH_USDT.MEXC, SOL_USDT.MEXC, XRP_USDT.MEXC, DOGE_USDT.MEXC, AVAX_USDT.MEXC, NEAR_USDT.MEXC, AAVE_USDT.MEXC, ZEC_USDT.MEXC]
+expected_regime: "dispersion entre cryptos persistante sur plusieurs semaines"
+failure_regime: "retournements hebdomadaires (reversal court terme), marché dominé par un facteur commun unique, univers trop étroit (9 actifs)"
+required_features: ["clôtures horaires MEXC Futures des 9 perpétuels (déjà acquises), funding observé depuis 2025-04-30"]
+historical_availability: "MEXC Futures 1 h depuis 2020-06 (BTC, ETH) et 2020-09/10 (autres) ; développement jusqu'au 2025-04-30 inclus ; holdout verrouillé 2025-05-01 → 2026-09-30, ouvert seulement si une règle passe tous les critères de développement. Biais connu : univers choisi le 2026-10-22 (actifs liquides aujourd'hui, donc survivants), favorable surtout à la règle acheteuse."
+baselines: [flat, "buy_and_hold_ew : les actifs disponibles à poids égaux, rééquilibrés chaque lundi aux mêmes coûts"]
+null_model: "flat"
+parameter_ranges: {lookback_days: [28, 28], rebalance_days: [7, 7], top_k: [3, 3], allow_short: [0, 1]}
+primary_metric: "rendements journaliers nets du portefeuille sur 1 000 USD de capital fixe (sans réinvestissement) sous DEGRADED : Sharpe annualisé (racine de 365) et DSR"
+rejection_criteria: ["net <= 0 sous DEGRADED ou sous STRESS en développement", "Sharpe DEGRADED <= Sharpe DEGRADED de buy_and_hold_ew en développement", "DSR < 0,95 sur les rendements journaliers DEGRADED (essais comptés : 2 ici + 150 essais de tendance et momentum antérieurs)", "moins de 2 années civiles de développement sur 4 (2021-2024) avec un net DEGRADED positif"]
+max_trials: 12
+assumed_costs: "par côté et par USD échangé : frais preneur 0,04 % (barème public MEXC 2026-10-22) multiplié par le scénario (x1 / x1,5 / x3) ; demi-écart d'un tick relatif au prix x (1 / 2 / 5) ; glissement supplémentaire SUPPOSÉ 2 / 5 / 10 points de base (BASE / DEGRADED / STRESS), au-delà du modèle par tick des runs par actif ; funding : avant 2025-04-30 supposé adverse 0,01 % par 8 h payé par toute position, longue ou courte, x (1 / 1,5 / 3) ; après, série observée MEXC, paiements multipliés par le scénario et encaissements non multipliés"
+status: OPEN
