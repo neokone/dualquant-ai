@@ -8,7 +8,7 @@ required_features: ["ticks bid/ask XAUUSD du compte démo Dukascopy-demo-mt5-1 (
 historical_availability: "2026-08-25 → 2026-10-23 (44 jours de cotation, environ 12,5 M de ticks), rejeu continu"
 baselines: [flat]
 null_model: "flat"
-parameter_ranges: {variant: [stop_10_usd, no_stop_broker_stop_out_50pct]}
+parameter_ranges: {stop_usd: [10, 0]}  # 0 = aucun stop de panier, seul le stop-out du courtier (50 %)
 primary_metric: "capital final après 44 jours, en partant de 100 USD ; rapportés : paniers, taux de réussite, perte maximale, date de ruine éventuelle, PnL net par seconde de marché, avec commission 0 (compte spread seul) et 7 USD par lot aller-retour"
 rejection_criteria: ["capital final <= 100 USD dans la variante avec stop", "capital final <= 100 USD ou ruine (stop-out) dans la variante sans stop"]
 max_trials: 2
