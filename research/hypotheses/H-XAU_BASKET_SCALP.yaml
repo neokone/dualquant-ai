@@ -1,0 +1,16 @@
+hypothesis_id: H-XAU_BASKET_SCALP
+mechanism: "Scalping or en panier, tel que montré dans un live TikTok transmis par Roi le 2026-10-24 (plusieurs petites positions XAUUSD dans le même sens, toutes fermées dès qu'un gain en dollars est atteint). Règle figée avant tout rejeu : sens = signe de la variation du mid sur les 60 s précédentes ; une position de 0,01 lot (1 oz) ouverte toutes les 10 s jusqu'à 5 ; tout le panier fermé quand son PnL latent atteint +2 USD ; réouverture au tick suivant. Compte de départ 100 USD, levier 1:500 (cas favorable, courtiers hors UE)."
+engines: [ENGINE_B_GOLD]
+instruments: [XAUUSD.DUKASCOPY_DEMO]
+expected_regime: "petites oscillations qui rendent souvent +2 USD sur 5 oz (0,40 USD de mouvement) avant un mouvement contraire"
+failure_regime: "tendance contraire au panier : perte non bornée sans stop, ou stop qui coûte plus que les gains cumulés"
+required_features: ["ticks bid/ask XAUUSD du compte démo Dukascopy-demo-mt5-1 (artefact dukascopy-mt5-ticks-1, run 40110171050), décalage horaire mesuré par scripts/measure_mt5_offset.py"]
+historical_availability: "2026-08-25 → 2026-10-23 (44 jours de cotation, environ 12,5 M de ticks), rejeu continu"
+baselines: [flat]
+null_model: "flat"
+parameter_ranges: {variant: [stop_10_usd, no_stop_broker_stop_out_50pct]}
+primary_metric: "capital final après 44 jours, en partant de 100 USD ; rapportés : paniers, taux de réussite, perte maximale, date de ruine éventuelle, PnL net par seconde de marché, avec commission 0 (compte spread seul) et 7 USD par lot aller-retour"
+rejection_criteria: ["capital final <= 100 USD dans la variante avec stop", "capital final <= 100 USD ou ruine (stop-out) dans la variante sans stop"]
+max_trials: 2
+assumed_costs: "spread Dukascopy tel qu'enregistré ; commission 0 et 7 USD par lot aller-retour (stress) ; swaps de nuit ignorés (défavorables au résultat, petits) ; exécution au tick sans glissement ni latence (cas favorable)"
+status: OPEN
