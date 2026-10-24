@@ -1,0 +1,82 @@
+name: Gold HFT replay on Dukascopy ticks (H-MM_XAU_DUKASCOPY)
+
+# Pre-registered test research/hypotheses/H-MM_XAU_DUKASCOPY.yaml: the gold engine of
+# H-MM_XAU_TICKMILL, setting unchanged, replayed on the XAUUSD ticks exported from the Dukascopy
+# MT5 demo account (run 40110171050, artifact dukascopy-mt5-ticks-1). Nine weeks cut on Saturday
+# 00:00 UTC (market shut) times the two pre-registered latencies run as separate jobs, because one
+# replay of 12.5 M ticks exceeds a job's memory and six hours; a last job pools them and applies
+# the rejection criteria. Research only: no order, no key.
+
+on:
+  push:
+    branches: [claude/xau-dukascopy-mm]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: xau-dukascopy-mm
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        week: [2026-08-22, 2026-08-29, 2026-09-05, 2026-09-12, 2026-09-19, 2026-09-26, 2026-10-03, 2026-10-10, 2026-10-17]
+        latency: ["0.1", "50"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dukascopy-mt5-ticks-1
+          path: ticks
+          run-id: 40110171050
+          github-token: ${{ github.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: pipx install "poetry>=2.2,<3" && poetry install --no-interaction
+      - name: Native core (Rust guard)
+        working-directory: native/dq_core
+        run: cargo build --release
+      - name: Replay one week at one latency
+        env:
+          DQ_REQUIRE_NATIVE: "1"
+        run: |
+          dir=$(dirname "$(find ticks -name manifest.json | head -1)")
+          echo "export: $dir"; head -c 400 "$dir/manifest.json"; echo
+          poetry run python scripts/run_xau_ecn.py --mt5 "$dir" --latency-ms "${{ matrix.latency }}" --week-from "${{ matrix.week }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xau-week-${{ matrix.latency }}-${{ matrix.week }}
+          path: research/experiments/xau_mt5_*ms_*.json
+          retention-days: 90
+
+  pool:
+    needs: replay
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: xau-week-*
+          path: research/experiments
+          merge-multiple: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Pool the weeks and apply the criteria
+        run: |
+          python -m pip install numpy
+          python scripts/aggregate_xau_weeks.py --weeks 9 | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xau-dukascopy-summary
+          path: research/experiments/xau_dukascopy_summary.json
+          retention-days: 90

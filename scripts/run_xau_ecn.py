@@ -51,22 +51,44 @@ def load_bi5(directory: Path) -> Ticks:
     return Ticks(*cols)
 
 
-MT5_HYPOTHESIS = "H-MM_XAU_TICKMILL"
+MT5_HYPOTHESES = {"Tickmill": "H-MM_XAU_TICKMILL", "Dukascopy": "H-MM_XAU_DUKASCOPY"}
 MT5_LATENCIES_MS = (0.1, 50.0)  # pre-registered: LD4 hosting, then a private VPS to the MT5 server
+
+
+def mt5_hypothesis(company: str) -> str:
+    """The hypothesis pre-registered for this broker's export; an unknown broker has none."""
+    for name, hyp in MT5_HYPOTHESES.items():
+        if name.lower() in company.lower():
+            return hyp
+    raise ValueError(f"no pre-registered hypothesis for MT5 export of {company!r}")
 
 
 def reserve_mt5(manifest: dict[str, object], cfg: XauEcnConfig) -> str:
     """Charge the whole pre-registered plan (both latencies) once, before any replay."""
-    body = [MT5_HYPOTHESIS, manifest["source_sha256"], MT5_LATENCIES_MS, repr(cfg)]
+    hyp = mt5_hypothesis(str(manifest["company"]))
+    body = [hyp, manifest["source_sha256"], MT5_LATENCIES_MS, repr(cfg)]
     plan = hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
     registry = TrialRegistry(
         ROOT / "research/experiments/microstructure.jsonl", load_hypotheses(ROOT / "research/hypotheses")
     )
     if plan not in {r.plan_digest for r in registry.reservations()}:
         registry.reserve(
-            MT5_HYPOTHESIS, plan, len(MT5_LATENCIES_MS), "GLFT gold engine on Tickmill demo ticks"
+            hyp, plan, len(MT5_LATENCIES_MS), f"GLFT gold engine on {manifest['company']} demo ticks"
         )
     return plan
+
+
+def one_week(raw: Ticks, week_from: str) -> Ticks:
+    """The ticks of the 7 days starting at a Saturday 00:00 UTC (gold is shut then)."""
+    day = datetime.strptime(week_from, "%Y-%m-%d").replace(tzinfo=UTC)
+    if day.weekday() != 5:
+        raise SystemExit(f"--week-from {week_from} is not a Saturday")
+    lo = int(day.timestamp() * 1e9)
+    keep = (raw.t_ns >= lo) & (raw.t_ns < lo + 7 * 86_400 * 10**9)
+    week = Ticks(*(getattr(raw, c)[keep] for c in ("t_ns", "bid", "ask", "bid_qty", "ask_qty")))
+    if not len(week):
+        raise SystemExit(f"no tick in the week from {week_from}")
+    return week
 
 
 def main() -> int:
@@ -80,6 +102,10 @@ def main() -> int:
     p.add_argument("--latency-ms", type=float, choices=MT5_LATENCIES_MS, default=MT5_LATENCIES_MS[0])
     p.add_argument("--hours", type=float, default=6.0)
     p.add_argument("--seed", type=int, default=20261023)
+    p.add_argument(
+        "--week-from",
+        help="--mt5: replay only the 7 days from this UTC date (YYYY-MM-DD, a Saturday: gold is shut)",
+    )
     a = p.parse_args()
     extra: dict[str, object] = {}
     apply_ecn = True
@@ -95,6 +121,10 @@ def main() -> int:
             "daily_break_hour_utc": daily_break_hour_utc(raw),
         }
         out = ROOT / f"research/experiments/xau_mt5_{a.latency_ms:g}ms.json"
+        if a.week_from is not None:
+            raw = one_week(raw, a.week_from)
+            extra["week_from"] = a.week_from
+            out = out.with_name(f"xau_mt5_{a.latency_ms:g}ms_{a.week_from}.json")
     elif a.bi5 is None:
         start = int(datetime(2026, 10, 21, 7, tzinfo=UTC).timestamp() * 1e9)
         raw, verdict, source = (
@@ -138,6 +168,8 @@ def main() -> int:
         "metrics": metrics(res, ticks),
         "quotes_refused": res.quotes_refused,
     }
+    if a.week_from is not None:  # pooled over the weeks by the aggregation step
+        body["pnl_per_minute"] = np.diff(np.array(res.equity_1s)[::60]).round(6).tolist()
     out.write_text(json.dumps(body, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(body["metrics"]), "\nwritten", out)
     return 0
