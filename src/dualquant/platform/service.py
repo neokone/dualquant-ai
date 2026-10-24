@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import ctypes
+import ctypes.util
+import sys
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -16,6 +19,27 @@ from dualquant.platform.identity import IdentityService
 from dualquant.platform.performance import PerformanceStore
 from dualquant.platform.plans import BillingPolicy, Catalog, CatalogStore, load_catalog, load_policy
 from dualquant.platform.vault import Keyring, LocalKeyring, SecretVault
+
+M_MMAP_THRESHOLD = -3  # glibc mallopt parameter
+
+
+def tune_allocator(threshold: int = 1 << 20) -> bool:
+    """Pin glibc's mmap threshold so large temporary buffers go back to the system when freed.
+
+    Each password check allocates 16 MiB for scrypt. With glibc's default, the threshold rises after
+    the first such free and later buffers stay in per-thread arenas: a login burst measured 1 GB of
+    resident memory (docs/research/CAPACITY.md), 84 MB with the threshold pinned. Returns False where
+    the C library is not glibc (nothing changed).
+    """
+    if not sys.platform.startswith("linux"):
+        return False
+    name = ctypes.util.find_library("c")
+    if name is None:
+        return False
+    libc = ctypes.CDLL(name)
+    if not hasattr(libc, "mallopt"):
+        return False
+    return bool(libc.mallopt(M_MMAP_THRESHOLD, threshold))
 
 
 @dataclass
@@ -54,6 +78,7 @@ class Platform:
         billing = BillingService(db, catalogs, pol, identity, clock_ns=clock_ns)
         connections = ConnectionService(db, vault, identity, billing, catalogs, clock_ns=clock_ns)
         access = LiveAccess(db, identity, billing, catalogs, pol, clock_ns=clock_ns)
+        connections.on_equity(access.record_verified_equity)
         return cls(
             db,
             vault,

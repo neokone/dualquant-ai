@@ -18,10 +18,12 @@ import sys
 import threading
 from pathlib import Path
 
+from dualquant.platform.connections import okx_probe
 from dualquant.platform.dashboard import DashboardApp, serve
 from dualquant.platform.identity import Role
-from dualquant.platform.service import Platform
+from dualquant.platform.service import Platform, tune_allocator
 from dualquant.platform.vault import LocalKeyring
+from dualquant.platform.workers import AccountChecker
 
 
 def main() -> int:
@@ -38,6 +40,7 @@ def main() -> int:
     if a.host not in ("127.0.0.1", "::1", "localhost"):
         print("bind to localhost and expose the dashboard through the TLS reverse proxy")
         return 2
+    tune_allocator()
     secrets_ = [s for s in os.environ.get("DQ_STRIPE_WEBHOOK_SECRETS", "").split(",") if s]
     platform = Platform.open(a.data, keyring=LocalKeyring(a.keyring))
     try:
@@ -55,8 +58,12 @@ def main() -> int:
         stop = threading.Event()
         signal.signal(signal.SIGTERM, lambda *_: stop.set())
         signal.signal(signal.SIGINT, lambda *_: stop.set())
+        checker = AccountChecker(platform.db, platform.connections, okx_probe())
+        worker = threading.Thread(target=checker.run_forever, args=(stop,), name="account-checker")
+        worker.start()
         stop.wait()
         server.shutdown()
+        worker.join()
         return 0
     finally:
         platform.close()

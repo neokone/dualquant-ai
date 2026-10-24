@@ -13,4 +13,5 @@ primary_metric: "net_pnl OOS sous coûts DEGRADED et STRESS"
 rejection_criteria: ["net OOS <= meilleure baseline sous DEGRADED ou STRESS"]
 max_trials: 20
 assumed_costs: "specs d'instruments ASSUMPTION, scénarios BASE / DEGRADED / STRESS"
-status: OPEN
+status: REJECTED
+result: "BTC_USDT 5 min MEXC (un an), hors échantillon : DEGRADED 15 transactions < 30 et net −0,24 USD sous le meilleur baseline (0). Détail : docs/research/PHASE5_BASELINES_MEXC_BTC_USDT_MIN5.md."

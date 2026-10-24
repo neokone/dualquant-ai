@@ -93,6 +93,11 @@ CREATE TABLE IF NOT EXISTS performance (
     orders INTEGER NOT NULL, fills INTEGER NOT NULL, rejects INTEGER NOT NULL,
     PRIMARY KEY (tenant_id, account_id, engine, mode, at_ns)
 );
+CREATE TABLE IF NOT EXISTS performance_stats (
+    tenant_id TEXT NOT NULL, account_id TEXT NOT NULL, engine TEXT NOT NULL, mode TEXT NOT NULL,
+    first_at_ns INTEGER NOT NULL, last_at_ns INTEGER NOT NULL, peak_equity_usd TEXT NOT NULL,
+    max_drawdown_usd TEXT NOT NULL, PRIMARY KEY (tenant_id, account_id, engine, mode)
+);
 CREATE TABLE IF NOT EXISTS audit (
     seq INTEGER PRIMARY KEY, at_ns INTEGER NOT NULL, actor TEXT NOT NULL, tenant_id TEXT,
     action TEXT NOT NULL, target TEXT NOT NULL, detail TEXT NOT NULL, prev TEXT NOT NULL,

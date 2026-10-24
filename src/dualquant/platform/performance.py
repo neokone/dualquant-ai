@@ -1,14 +1,20 @@
 """Per-account performance for the dashboard (spec §17.7, deliverables 30 and 25).
 
-Workers record cumulative snapshots (realized PnL, unrealized PnL, fees, funding, equity, exposure,
-counts). The summary never turns the last tick into a "profit per second": each rate is the change
-in net PnL over an exact calendar window (1 min, 15 min, 1 h, 24 h, all), with its start, end,
-method and nature (observed on a venue, or simulated). A window without enough history says so.
-The USD/s targets are shown as not demonstrated unless a window of at least 24 h reached them.
+Workers record cumulative snapshots in time order (realized PnL, unrealized PnL, fees, funding,
+equity, exposure, counts). The summary never turns the last tick into a "profit per second": each
+rate is the change in net PnL over an exact calendar window (1 min, 15 min, 1 h, 24 h, all), with
+its start, end, method and nature (observed on a venue, or simulated). A window without enough
+history says so. The USD/s targets are shown as not demonstrated unless a window of at least 24 h
+reached them.
+
+A dashboard read costs the same after a day or after a year: running statistics (first snapshot,
+equity peak, maximum drawdown) are kept per stream when a snapshot is recorded, and only the
+snapshots at the window starts are read back (one indexed lookup each).
 """
 
 from __future__ import annotations
 
+import sqlite3
 from dataclasses import dataclass
 from decimal import Decimal
 from typing import Any
@@ -19,6 +25,13 @@ from dualquant.platform.db import PlatformDB
 WINDOWS_S = (60, 900, 3600, 86_400)
 TARGETS_USD_S = (Decimal("0.20"), Decimal("0.50"), Decimal("1"), Decimal("5"), Decimal("10"))
 METHOD = "Δ(PnL réalisé + latent - frais + funding) / durée calendaire de la fenêtre"
+
+
+@dataclass(frozen=True, slots=True)
+class History:
+    first: Snapshot
+    peak_equity_usd: Decimal
+    max_drawdown_usd: Decimal
 
 
 @dataclass(frozen=True, slots=True)
@@ -70,59 +83,127 @@ class PerformanceStore:
         self.db = db
 
     def record(self, s: Snapshot) -> None:
-        if s.fees_usd < 0:
+        self.record_many([s])
+
+    def record_many(self, snaps: list[Snapshot]) -> None:
+        """Record snapshots (one per stream per worker tick, for instance) in one transaction."""
+        if any(s.fees_usd < 0 for s in snaps):
             raise ValueError("fees are cumulative costs and cannot be negative")
         with self.db.tx() as c:
-            c.execute(
-                "INSERT INTO performance VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                (
-                    s.tenant_id,
-                    s.account_id,
-                    s.engine,
-                    s.mode,
-                    s.at_ns,
-                    str(s.realized_usd),
-                    str(s.unrealized_usd),
-                    str(s.fees_usd),
-                    str(s.funding_usd),
-                    str(s.equity_usd),
-                    str(s.exposure_usd),
-                    str(s.margin_used_usd),
-                    s.orders,
-                    s.fills,
-                    s.rejects,
-                ),
-            )
+            for s in snaps:
+                self._record(c, s)
 
-    def series(self, tenant_id: str, account_id: str, engine: str, mode: ExecutionMode) -> list[Snapshot]:
-        rows = self.db.query(
-            "SELECT * FROM performance WHERE tenant_id = ? AND account_id = ? AND engine = ? AND mode = ?"
-            " ORDER BY at_ns",
-            (tenant_id, account_id, engine, mode),
+    @staticmethod
+    def _record(c: sqlite3.Connection, s: Snapshot) -> None:
+        key = (s.tenant_id, s.account_id, s.engine, s.mode)
+        st = c.execute(
+            "SELECT * FROM performance_stats WHERE tenant_id = ? AND account_id = ? AND engine = ?"
+            " AND mode = ?",
+            key,
+        ).fetchone()
+        if st is not None and s.at_ns <= int(st["last_at_ns"]):
+            raise ValueError("snapshots of a stream must be recorded in time order")
+        c.execute(
+            "INSERT INTO performance VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (
+                *key,
+                s.at_ns,
+                str(s.realized_usd),
+                str(s.unrealized_usd),
+                str(s.fees_usd),
+                str(s.funding_usd),
+                str(s.equity_usd),
+                str(s.exposure_usd),
+                str(s.margin_used_usd),
+                s.orders,
+                s.fills,
+                s.rejects,
+            ),
         )
-        return [_snap(r) for r in rows]
+        if st is None:
+            c.execute(
+                "INSERT INTO performance_stats VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                (*key, s.at_ns, s.at_ns, str(s.equity_usd), "0"),
+            )
+            return
+        peak = max(Decimal(st["peak_equity_usd"]), s.equity_usd)
+        dd = max(Decimal(st["max_drawdown_usd"]), peak - s.equity_usd)
+        c.execute(
+            "UPDATE performance_stats SET last_at_ns = ?, peak_equity_usd = ?, max_drawdown_usd = ?"
+            " WHERE tenant_id = ? AND account_id = ? AND engine = ? AND mode = ?",
+            (s.at_ns, str(peak), str(dd), *key),
+        )
+
+    def history(self, tenant_id: str, account_id: str, engine: str, mode: ExecutionMode) -> History | None:
+        key = (tenant_id, account_id, engine, mode)
+        st = self.db.one(
+            "SELECT * FROM performance_stats WHERE tenant_id = ? AND account_id = ? AND engine = ?"
+            " AND mode = ?",
+            key,
+        )
+        if st is None:
+            return None
+        first = self.db.one(
+            "SELECT * FROM performance WHERE tenant_id = ? AND account_id = ? AND engine = ? AND mode = ?"
+            " AND at_ns = ?",
+            (*key, st["first_at_ns"]),
+        )
+        if first is None:
+            raise ValueError("performance_stats points at a missing first snapshot")
+        return History(_snap(first), Decimal(st["peak_equity_usd"]), Decimal(st["max_drawdown_usd"]))
+
+    def points(
+        self, tenant_id: str, account_id: str, engine: str, mode: ExecutionMode, now_ns: int
+    ) -> list[Snapshot]:
+        """The few snapshots :func:`summary` needs: the latest at or before each window start, and the
+        latest of all. Each is one indexed lookup, so the cost does not grow with the history."""
+        key = (tenant_id, account_id, engine, mode)
+        sql = (
+            "SELECT * FROM performance WHERE tenant_id = ? AND account_id = ? AND engine = ? AND mode = ?"
+            " AND at_ns <= ? ORDER BY at_ns DESC LIMIT 1"
+        )
+        found: dict[int, Snapshot] = {}
+        for bound in (now_ns, *(now_ns - w * 10**9 for w in WINDOWS_S)):
+            row = self.db.one(sql, (*key, bound))
+            if row is not None:
+                found[int(row["at_ns"])] = _snap(row)
+        if not found:  # every snapshot is after ``now`` (clock skew): show the latest one
+            row = self.db.one(sql, (*key, 2**62))
+            if row is not None:
+                found[int(row["at_ns"])] = _snap(row)
+        return [found[k] for k in sorted(found)]
 
     def streams(self, tenant_id: str) -> list[tuple[str, str, ExecutionMode]]:
         rows = self.db.query(
-            "SELECT DISTINCT account_id, engine, mode FROM performance WHERE tenant_id = ? ORDER BY 1, 2, 3",
+            "SELECT account_id, engine, mode FROM performance_stats WHERE tenant_id = ? ORDER BY 1, 2, 3",
             (tenant_id,),
         )
         return [(str(r["account_id"]), str(r["engine"]), ExecutionMode(r["mode"])) for r in rows]
 
 
-def summary(series: list[Snapshot], allocated_usd: Decimal | None, now_ns: int) -> dict[str, Any]:
-    """Dashboard block for one (account, engine, mode) stream."""
+def summary(
+    series: list[Snapshot], allocated_usd: Decimal | None, now_ns: int, history: History | None = None
+) -> dict[str, Any]:
+    """Dashboard block for one (account, engine, mode) stream.
+
+    ``series`` is the whole stream, or only the snapshots at the window starts when ``history``
+    carries the running statistics (as :meth:`PerformanceStore.points` and ``history`` return).
+    """
     if not series:
         return {"status": "no data"}
     last = series[-1]
     nature = "SIMULATED" if last.mode in SIMULATION_MODES else "OBSERVED"
-    peak, max_dd = series[0].equity_usd, Decimal(0)
-    for s in series:
-        peak = max(peak, s.equity_usd)
-        max_dd = max(max_dd, peak - s.equity_usd)
+    if history is None:
+        first = series[0]
+        peak, max_dd = series[0].equity_usd, Decimal(0)
+        for s in series:
+            peak = max(peak, s.equity_usd)
+            max_dd = max(max_dd, peak - s.equity_usd)
+    else:
+        first, max_dd = history.first, history.max_drawdown_usd
     windows: list[dict[str, Any]] = []
     for w in (*WINDOWS_S, None):
-        start_ns = series[0].at_ns if w is None else now_ns - w * 10**9
+        start_ns = first.at_ns if w is None else now_ns - w * 10**9
         base = None
         for s in series:
             if s.at_ns <= start_ns:
@@ -130,7 +211,7 @@ def summary(series: list[Snapshot], allocated_usd: Decimal | None, now_ns: int) 
             else:
                 break
         if w is None:
-            base = series[0]
+            base = first
         label = "all" if w is None else f"{w}s"
         # a window is reported only if a snapshot sits at its start (within 10 %), never stretched
         gap_ok = w is None or (base is not None and start_ns - base.at_ns <= w * 10**8)

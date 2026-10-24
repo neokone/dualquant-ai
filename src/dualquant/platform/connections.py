@@ -14,6 +14,7 @@ import secrets
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
+from decimal import Decimal
 from enum import StrEnum
 from typing import Any, Protocol
 
@@ -49,6 +50,7 @@ class ProbeResult:
     permissions: frozenset[str]  # normalized: READ, TRADE, WITHDRAW
     ip_restricted: bool
     account_mode: str
+    equity_usd: Decimal | None = None  # VERIFIED_ACCOUNT_EQUITY when the key can read the balance
 
 
 class Probe(Protocol):
@@ -66,14 +68,15 @@ def okx_probe(transport: Transport = urllib_transport) -> Probe:
             credentials["secret"].reveal(),
             credentials["passphrase"].reveal(),
         )
-        cfg = OkxExecution(environment, creds, transport=transport).account_config()
+        okx = OkxExecution(environment, creds, transport=transport)
+        cfg = okx.account_config()
         names = {"read_only": "READ", "trade": "TRADE", "withdraw": "WITHDRAW"}
         perms = frozenset(
             names.get(p.strip(), p.strip().upper()) for p in cfg["perm"].split(",") if p.strip()
         )
-        return ProbeResult(
-            cfg["uid"], perms, bool(cfg["ip"].strip()), f"acctLv={cfg['acctLv']},posMode={cfg['posMode']}"
-        )
+        mode = f"acctLv={cfg['acctLv']},posMode={cfg['posMode']}"
+        equity = None if "WITHDRAW" in perms else okx.total_equity_usd()  # never use a withdrawal key
+        return ProbeResult(cfg["uid"], perms, bool(cfg["ip"].strip()), mode, equity)
 
     return probe
 
@@ -101,10 +104,15 @@ class ConnectionService:
         )
         self._clock_ns = clock_ns
         self._revocation_listeners: list[Callable[[str, str, int], None]] = []
+        self._equity_listeners: list[Callable[[str, str, Decimal, int], None]] = []
 
     def on_revocation(self, listener: Callable[[str, str, int], None]) -> None:
         """``listener(tenant_id, account_id, at_ns)`` runs inside :meth:`revoke` before it returns."""
         self._revocation_listeners.append(listener)
+
+    def on_equity(self, listener: Callable[[str, str, Decimal, int], None]) -> None:
+        """``listener(tenant_id, account_id, equity_usd, at_ns)`` after a check that read the balance."""
+        self._equity_listeners.append(listener)
 
     def _row(self, tenant_id: str, account_id: str) -> Any:
         row = self.db.one(
@@ -236,6 +244,12 @@ class ConnectionService:
                 target=account_id,
                 detail={"status": status, "error": fields.get("last_error")},
             )
+        if (
+            status in (ConnStatus.CONNECTED_TRADING, ConnStatus.CONNECTED_READ_ONLY)
+            and res.equity_usd is not None
+        ):
+            for listener in self._equity_listeners:
+                listener(tenant_id, account_id, res.equity_usd, now)
         return status
 
     def consent_production(self, principal: Principal, account_id: str) -> None:

@@ -15,10 +15,11 @@ from __future__ import annotations
 
 import json
 import secrets
+import socket
+import sys
 import threading
 import time
 from collections import deque
-from collections.abc import Callable
 from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -27,8 +28,9 @@ from urllib.parse import parse_qs, urlsplit
 
 from dualquant.common.errors import BillingError, DualQuantError, SecurityError
 from dualquant.live.modes import Environment
-from dualquant.platform.identity import PLATFORM_TENANT, Permission, Principal
+from dualquant.platform.identity import PLATFORM_TENANT, Permission, Principal, session_hash
 from dualquant.platform.performance import summary
+from dualquant.platform.resilience import Admission, RateLimiter
 from dualquant.platform.service import Platform
 from dualquant.platform.vault import SecretValue
 
@@ -72,26 +74,6 @@ class Response:
     headers: dict[str, str] = field(default_factory=dict)
 
 
-class RateLimiter:
-    """Sliding window per key: at most ``limit`` events per ``window_s``."""
-
-    def __init__(self, limit: int, window_s: float, clock: Callable[[], float] = time.monotonic) -> None:
-        self.limit, self.window, self._clock = limit, window_s, clock
-        self._events: dict[str, deque[float]] = {}
-        self._lock = threading.Lock()
-
-    def allow(self, key: str) -> bool:
-        now = self._clock()
-        with self._lock:
-            q = self._events.setdefault(key, deque())
-            while q and now - q[0] >= self.window:
-                q.popleft()
-            if len(q) >= self.limit:
-                return False
-            q.append(now)
-            return True
-
-
 def _json(status: int, doc: Any, **headers: str) -> Response:
     return Response(
         status, json.dumps(doc, default=str, separators=(",", ":")).encode(), headers=dict(headers)
@@ -116,12 +98,14 @@ class DashboardApp:
         secure_cookies: bool = True,
         login_limit: RateLimiter | None = None,
         api_limit: RateLimiter | None = None,
+        tenant_limit: RateLimiter | None = None,
     ) -> None:
         self.p = platform
         self._webhook_secrets = webhook_secrets
         self._secure = secure_cookies
         self.login_limit = login_limit or RateLimiter(10, 60.0)
         self.api_limit = api_limit or RateLimiter(50, 1.0)
+        self.tenant_limit = tenant_limit or RateLimiter(100, 1.0)  # all sessions of one tenant together
         self.errors: deque[str] = deque(maxlen=1000)
 
     # plumbing ----------------------------------------------------------------------------------
@@ -156,8 +140,11 @@ class DashboardApp:
 
     def _principal(self, req: Request) -> tuple[Principal, str]:
         token = _cookies(req.headers.get("cookie", "")).get(COOKIE, "")
+        # the session limit is checked before any database lookup, so a flood costs one hash each
+        if not self.api_limit.allow(session_hash(token)):
+            raise SecurityError("RATE_LIMITED", "too many requests")
         principal = self.p.identity.principal(token)
-        if not self.api_limit.allow(principal.session_hash):
+        if not self.tenant_limit.allow(principal.tenant_id):
             raise SecurityError("RATE_LIMITED", "too many requests")
         if req.method != "GET" and req.headers.get(CSRF_HEADER) != "1":
             raise SecurityError("CSRF", "state-changing requests need the X-DualQuant-Request header")
@@ -287,7 +274,9 @@ class DashboardApp:
         now = self.p.clock_ns()
         for acc, engine, mode in self.p.performance.streams(tid):
             cap = self.p.access.capital(tid, acc)
-            s = summary(self.p.performance.series(tid, acc, engine, mode), cap.allocated_usd, now)
+            recent = self.p.performance.points(tid, acc, engine, mode, now)
+            hist = self.p.performance.history(tid, acc, engine, mode)
+            s = summary(recent, cap.allocated_usd, now, hist)
             perf.append({"account_id": acc, "engine": engine, **s})
         return {
             "tenant_id": tid,
@@ -344,13 +333,50 @@ class DashboardApp:
         return self._tenant_status(tenant_id)
 
 
-def serve(app: DashboardApp, host: str = "127.0.0.1", port: int = 8080) -> ThreadingHTTPServer:
-    """Start the HTTP server (TLS comes from the reverse proxy). Returns it; call ``shutdown`` to stop."""
+class DashboardServer(ThreadingHTTPServer):
+    admission: Admission
+    request_queue_size = 1024  # listen backlog: bursts wait in the kernel, not in Python threads
+    dropped_connections = 0
+
+    def handle_error(self, request: Any, client_address: Any) -> None:
+        if isinstance(sys.exc_info()[1], ConnectionError):  # the client went away: nothing to fix
+            self.dropped_connections += 1
+            return
+        super().handle_error(request, client_address)
+
+
+def serve(
+    app: DashboardApp,
+    host: str = "127.0.0.1",
+    port: int = 8080,
+    *,
+    admission: Admission | None = None,
+    tarpit_s: float = 1.0,
+    tarpit_slots: int = 256,
+) -> DashboardServer:
+    """Start the HTTP server (TLS comes from the reverse proxy). Returns it; call ``shutdown`` to stop.
+
+    ``admission`` bounds the requests handled at once (default 32, 2 s wait): beyond that the server
+    answers 503 with ``Retry-After`` instead of queueing without limit.
+
+    A 429 is held ``tarpit_s`` before it is sent, outside admission: refusing costs the server little
+    CPU, so a client that ignores ``Retry-After`` would otherwise keep the process busy refusing it
+    (measured: one tenant flooding on 20 connections lifted the others' p95 from 12 to 450 ms). At
+    most ``tarpit_slots`` connections are held at once; beyond that the 429 closes the connection.
+    """
+    gate = admission or Admission(32, 2.0)
+    held = threading.BoundedSemaphore(tarpit_slots)
 
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
         server_version = "dualquant"
         sys_version = ""
+
+        def setup(self) -> None:
+            super().setup()
+            # headers and body leave in two writes: without this, Nagle's algorithm holds the body
+            # until the client's delayed ACK (up to 40 ms per response on keep-alive connections)
+            self.connection.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
 
         def _do(self) -> None:
             size = int(self.headers.get("Content-Length") or 0)
@@ -359,8 +385,27 @@ def serve(app: DashboardApp, host: str = "127.0.0.1", port: int = 8080) -> Threa
                 return
             body = self.rfile.read(size) if size else b""
             headers = {k.lower(): v for k, v in self.headers.items()}
-            ip = headers.get("x-forwarded-for", self.client_address[0]).split(",")[0].strip()
-            resp = app.handle(Request(self.command, self.path, headers, body, ip))
+            # the last X-Forwarded-For entry is the one our own proxy wrote; earlier ones are the
+            # client's word and would let anyone dodge the per-IP login limit
+            ip = headers.get("x-forwarded-for", self.client_address[0]).split(",")[-1].strip()
+            if not gate.enter():
+                resp = _json(503, {"error": "OVERLOADED"}, **{"Retry-After": "1"})
+                resp.headers = {**SECURITY_HEADERS, **resp.headers}
+            else:
+                try:
+                    resp = app.handle(Request(self.command, self.path, headers, body, ip))
+                finally:
+                    gate.leave()
+            if resp.status == 429:
+                resp.headers = {**resp.headers, "Retry-After": "1"}
+                if held.acquire(blocking=False):
+                    try:
+                        time.sleep(tarpit_s)
+                    finally:
+                        held.release()
+                else:
+                    self.close_connection = True
+                    resp.headers = {**resp.headers, "Connection": "close"}
             self.send_response(resp.status)
             self.send_header("Content-Type", resp.content_type)
             self.send_header("Content-Length", str(len(resp.body)))
@@ -375,7 +420,8 @@ def serve(app: DashboardApp, host: str = "127.0.0.1", port: int = 8080) -> Threa
         def log_message(self, format: str, *args: Any) -> None:
             return  # access logs would carry cookies or paths with ids; the audit trail records actions
 
-    server = ThreadingHTTPServer((host, port), Handler)
+    server = DashboardServer((host, port), Handler)
+    server.admission = gate
     server.daemon_threads = True
     threading.Thread(target=server.serve_forever, name="dashboard", daemon=True).start()
     return server

@@ -13,4 +13,5 @@ primary_metric: "portefeuille équipondéré des 7 actifs : net des segments men
 rejection_criteria: ["portefeuille : net <= 0 ou <= portefeuille buy_and_hold_h sous DEGRADED ou STRESS", "portefeuille : DSR < 0,95 (essais comptés : ceux-ci + les 136 essais horaires et de tendance antérieurs)", "par actif : la règle bat sa référence sous STRESS sur moins de 4 actifs sur 7"]
 max_trials: 96
 assumed_costs: "spec et frais observés le 2026-10-22 pour chaque contrat, scénarios BASE / DEGRADED / STRESS, funding adverse supposé 0,01 %/8 h avant le début du funding observé"
-status: OPEN
+status: REJECTED
+result: "7 actifs MEXC : xa_tsmom_4w_long Sharpe 1,43 mais DSR 0,527 < 0,95 et 3 actifs sur 7 battus ; xa_tsmom_4w_ls sous le buy and hold. Holdout fermé. Détail : docs/research/TSMOM_XASSET_MEXC.md."
