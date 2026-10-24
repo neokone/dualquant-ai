@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import http.client
 import threading
+import time
 from collections.abc import Callable
 from typing import Any
 
@@ -92,6 +93,46 @@ def test_server_answers_503_with_retry_after_when_full() -> None:
     server.shutdown()
     server.server_close()
     assert results == [200] and server.admission.refused == 1
+
+
+class RefusingApp(DashboardApp):
+    def __init__(self) -> None:
+        pass
+
+    def handle(self, req: Request) -> Response:
+        return Response(429, b'{"error":"RATE_LIMITED"}')
+
+
+def test_429_is_held_outside_admission_and_closes_when_slots_are_full() -> None:
+    server = serve(RefusingApp(), port=0, admission=Admission(1, 0.1), tarpit_s=0.5, tarpit_slots=1)
+    port = server.server_address[1]
+    held: list[tuple[int, float]] = []
+
+    def get() -> None:
+        c = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
+        t0 = time.monotonic()
+        c.request("GET", "/api/me")
+        r = c.getresponse()
+        r.read()
+        held.append((r.status, time.monotonic() - t0))
+        c.close()
+
+    first = threading.Thread(target=get)
+    first.start()
+    threading.Event().wait(0.15)  # the first refusal now holds the only slot, not admission
+    assert server.admission.inflight == 0
+    c = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
+    t0 = time.monotonic()
+    c.request("GET", "/api/me")
+    r = c.getresponse()
+    r.read()
+    fast = time.monotonic() - t0
+    assert r.status == 429 and r.getheader("Connection") == "close" and r.getheader("Retry-After") == "1"
+    c.close()
+    first.join()
+    server.shutdown()
+    server.server_close()
+    assert fast < 0.4 and held[0][0] == 429 and held[0][1] >= 0.5
 
 
 def _venue(kind: VenueErrorKind) -> Callable[[], Any]:

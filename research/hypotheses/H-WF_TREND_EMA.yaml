@@ -16,4 +16,5 @@ rejection_criteria:
   - "moins de 30 transactions OOS"
 max_trials: 120
 assumed_costs: "specs d'instruments ASSUMPTION ; sélection sous DEGRADED, test sous DEGRADED et STRESS"
-status: OPEN
+status: REJECTED
+result: "Walk-forward purgé BTC_USDT 5 min MEXC : OOS DEGRADED −2,15 USD, sous le plat ; composant DISABLED. Détail : docs/research/PHASE6_WALKFORWARD_MEXC_BTC_USDT_MIN5.md."

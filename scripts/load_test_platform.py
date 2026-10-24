@@ -39,6 +39,7 @@ import multiprocessing as mp
 import os
 import random
 import secrets
+import shutil
 import signal
 import sqlite3
 import subprocess
@@ -760,6 +761,7 @@ def main() -> int:  # noqa: PLR0915 (one linear scenario, one report)
     expected_events = 2 * len(ok) + len(ok)  # link + first invoice + renewal, once each
     report["events_lost"] = expected_events - count_state(data)["payment_events"]
     pool.shutdown()
+    shutil.rmtree(work)  # synthetic accounts only, but hundreds of MB
     a.out.write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")
     print("written", a.out)
     return 0

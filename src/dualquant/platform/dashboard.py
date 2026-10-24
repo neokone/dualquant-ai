@@ -18,6 +18,7 @@ import secrets
 import socket
 import sys
 import threading
+import time
 from collections import deque
 from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
@@ -350,13 +351,21 @@ def serve(
     port: int = 8080,
     *,
     admission: Admission | None = None,
+    tarpit_s: float = 1.0,
+    tarpit_slots: int = 256,
 ) -> DashboardServer:
     """Start the HTTP server (TLS comes from the reverse proxy). Returns it; call ``shutdown`` to stop.
 
     ``admission`` bounds the requests handled at once (default 32, 2 s wait): beyond that the server
     answers 503 with ``Retry-After`` instead of queueing without limit.
+
+    A 429 is held ``tarpit_s`` before it is sent, outside admission: refusing costs the server little
+    CPU, so a client that ignores ``Retry-After`` would otherwise keep the process busy refusing it
+    (measured: one tenant flooding on 20 connections lifted the others' p95 from 12 to 450 ms). At
+    most ``tarpit_slots`` connections are held at once; beyond that the 429 closes the connection.
     """
     gate = admission or Admission(32, 2.0)
+    held = threading.BoundedSemaphore(tarpit_slots)
 
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
@@ -387,6 +396,16 @@ def serve(
                     resp = app.handle(Request(self.command, self.path, headers, body, ip))
                 finally:
                     gate.leave()
+            if resp.status == 429:
+                resp.headers = {**resp.headers, "Retry-After": "1"}
+                if held.acquire(blocking=False):
+                    try:
+                        time.sleep(tarpit_s)
+                    finally:
+                        held.release()
+                else:
+                    self.close_connection = True
+                    resp.headers = {**resp.headers, "Connection": "close"}
             self.send_response(resp.status)
             self.send_header("Content-Type", resp.content_type)
             self.send_header("Content-Length", str(len(resp.body)))

@@ -13,4 +13,5 @@ primary_metric: "net cumulé des segments mensuels de développement sous DEGRAD
 rejection_criteria: ["net <= 0 ou <= meilleure baseline sous DEGRADED ou STRESS", "moins de 30 transactions", "net positif sur moins de la moitié des années", "DSR < 0,95"]
 max_trials: 96
 assumed_costs: "spec observée le 2026-10-22 (taker 0,04 %), scénarios BASE / DEGRADED / STRESS, funding adverse supposé avant 2025-04-30"
-status: OPEN
+status: REJECTED
+result: "BTC et ETH 1 h MEXC 2020-2025 : les 8 règles rejetées ; les meilleures (tsmom_4w_long BTC Sharpe 1,07, tsmom_4w_ls BTC 0,95) échouent au DSR (0,0 < 0,95). Détail : docs/research/RND_HOURLY_MEXC.md."
