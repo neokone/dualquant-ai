@@ -13,4 +13,5 @@ primary_metric: "capital final après 44 jours, en partant de 100 USD ; rapport�
 rejection_criteria: ["capital final <= 100 USD dans la variante avec stop", "capital final <= 100 USD ou ruine (stop-out) dans la variante sans stop"]
 max_trials: 2
 assumed_costs: "spread Dukascopy tel qu'enregistré ; commission 0 et 7 USD par lot aller-retour (stress) ; swaps de nuit ignorés (défavorables au résultat, petits) ; exécution au tick sans glissement ni latence (cas favorable)"
-status: OPEN
+status: REJECTED
+result: "Rejeu unique (run 40120834342) sur 12 816 823 ticks XAUUSD Dukascopy, 2026-08-24 → 2026-10-23, décalage serveur +3 h mesuré sur 43 pauses. Départ 100 USD. Stop 10 USD, sans commission : 34 paniers, 20 gagnants (+2 USD), 13 stops (jusqu'à −12,47), 1 stop-out, compte ruiné le 2026-08-25 (4,60 USD restants). Sans stop, sans commission : 30 paniers gagnants, puis 2 stop-outs (pire panier −151,18 USD), ruiné le 2026-08-25 (9,16 USD). Avec 7 USD par lot : ruiné le 2026-08-24 et le 2026-08-25. Les deux critères échouent : rejetée. Cause : 5 oz × spread de 0,2-0,3 USD coûtent 1 à 1,5 USD par panier pour viser 2 USD, et un seul mouvement contraire efface des dizaines de gains."
