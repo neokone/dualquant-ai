@@ -2,6 +2,7 @@
  "verdict": "SOFTWARE_TEST_ONLY",
  "source": "synthetic seed 20261023",
  "ticks": 86400,
+ "spread": "ECN model 0.10-0.30 USD",
  "spread_usd": {
   "min": 0.11999999999989086,
   "median": 0.15000000000009095,

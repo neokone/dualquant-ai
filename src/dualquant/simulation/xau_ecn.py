@@ -131,7 +131,9 @@ def replay(ticks: Ticks, cfg: XauEcnConfig, risk_limits: RiskLimits, store: Path
         session.poll()
 
     session.logon()
-    advance(clock.ns + 10_000_000)
+    deadline = int(ticks.t_ns[0]) - 10_000_000  # the logon round trip must end before the first tick
+    while session.state is not SessionState.ACTIVE and clock.ns < deadline:
+        advance(min(clock.ns + 10_000_000, deadline))
     if session.state is not SessionState.ACTIVE:
         raise RuntimeError(f"FIX logon failed: {session.state} {events[-3:]}")
 

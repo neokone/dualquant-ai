@@ -1,0 +1,68 @@
+{
+ "verdict": "NOT_VALIDATED",
+ "source": "MT5 export Tickmill Ltd demo (name not recorded by the exporter) XAUUSD",
+ "ticks": 2482817,
+ "spread": "broker quotes as recorded",
+ "server_offset_hours": 3,
+ "daily_break_hour_utc": {
+  "2026-10-04": 22.98,
+  "2026-10-05": 20.95,
+  "2026-10-06": 20.95,
+  "2026-10-07": 20.95,
+  "2026-10-08": 20.95,
+  "2026-10-09": 20.95,
+  "2026-10-11": 23.04,
+  "2026-10-12": 20.95,
+  "2026-10-13": 20.95,
+  "2026-10-14": 20.95,
+  "2026-10-15": 20.95,
+  "2026-10-16": 20.31
+ },
+ "plan": "a01f7efbef7053b09d46424150c904163fed93524600f89ae8c772a1809f56a3",
+ "latency_ms": 50.0,
+ "spread_usd": {
+  "min": 0.07999999999992724,
+  "median": 0.07999999999992724,
+  "max": 9.920000000000073
+ },
+ "config": {
+  "order_oz": "0.01",
+  "max_inventory_oz": "0.04",
+  "kill_inventory_oz": "0.05",
+  "kill_drawdown_usd": "5",
+  "collar_bps": 20,
+  "max_quotes_per_s": 20,
+  "commission_per_million": 10.0,
+  "latency_mean_ns": 50000000,
+  "latency_jitter_ns": 10000000,
+  "seed": 7
+ },
+ "quoter": {
+  "gamma": 0.1,
+  "a": 0.5,
+  "k": 0.3,
+  "sigma0": 3.5,
+  "ofi_slope": 0.5,
+  "ofi_weight": 1.0,
+  "pull": true,
+  "tau_s": 1.0,
+  "vol_half_life_s": 300.0
+ },
+ "metrics": {
+  "net_usd": -4.939114,
+  "commission_usd": 1.160214,
+  "fills": 2798,
+  "quotes_sent": 79239,
+  "kills": 1,
+  "guard_divergences": 0,
+  "max_abs_inventory_oz": 0.03,
+  "fills_before_latency": 0,
+  "spread_capture_usd": -0.1232,
+  "markout_1s_usd": -0.1229,
+  "markout_10s_usd": -0.1294,
+  "markout_60s_usd": -0.1362,
+  "sharpe_per_minute": -0.1245,
+  "sharpe_annualised": -90.26
+ },
+ "quotes_refused": {}
+}

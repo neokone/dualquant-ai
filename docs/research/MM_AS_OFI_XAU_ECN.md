@@ -19,11 +19,18 @@ switch d'inventaire, puis relancer la validation sur les deux moteurs.
 - **Crypto, MEXC Spot maker 0 % (H-MM_SPOT_MEXC)** : rejetée sur 6 h de carnet enregistré en
   direct. Aucun des 96 essais ne gagne sur la moitié de développement (les 68 qui traitent
   perdent), à 5 comme à 400 ms, sur BTC comme sur ETH ; le maker gratuit ne compense pas la sélection adverse (§5).
+- **Crypto, MEXC Spot protégé par le mid OKX (H-MM_LEADLAG_OKX)** : rejetée sur 4h08 de
+  carnets MEXC et OKX enregistrés en même temps. Le signal OKX aide en développement à 5 ms
+  (19 réglages positifs sur 36, contre 0 sur 96 sans lui), mais le test est négatif sur BTC
+  (−0,0005 USDT) comme sur ETH (−0,0104 USDT) à maker 0 %, et tout est négatif à 400 ms (§5 bis).
 - **Un défaut du backtest a été trouvé et corrigé en cours de route** (§3, transparence) : il
   rendait un réglage ETH faussement positif. Les résultats ci-dessous sont ceux du code corrigé.
-- **Or** : le moteur fonctionne de bout en bout (FIX 4.4, latence LD4 simulée, garde Tier 1,
-  kill switch), mais **sur des ticks synthétiques** : verdict SOFTWARE_TEST_ONLY. Il n'existe
-  pas ici de source légale de ticks XAU/USD (§6).
+- **Or, vraies cotations Tickmill (H-MM_XAU_TICKMILL)** : rejetée. Le moteur fonctionne de bout
+  en bout (FIX 4.4, latence simulée, garde Tier 1, kill switch). Rejoué sur 10 jours de ticks
+  XAUUSD du compte démo Tickmill, il perd 4,99 USD à 0,1 ms et 4,94 USD à 50 ms, puis le kill
+  switch de drawdown (5 USD) l'arrête. Une cotation MT5 n'est remplie que quand le prix du
+  courtier la traverse, donc quand il part contre la position : les markouts sont négatifs à
+  1, 10 et 60 s (§6).
 - **Sur la métrique** : le Sharpe instantané et la capture d'alpha sont mesurés et rapportés,
   mais changer de métrique ne change pas le signe : un PnL net négatif donne un Sharpe négatif.
   Le test était déjà non directionnel (teneur de marché, position plafonnée).
@@ -252,6 +259,41 @@ test_xau_ecn.py`) vérifie qu'après déclenchement plus aucune cotation ne part
 position est soldée. Sans transactions réelles, seules les traversées remplissent : le PnL
 (−0,15 USD) ne dit rien de la stratégie. **Verdict : SOFTWARE_TEST_ONLY.**
 
+### Vraies cotations : H-MM_XAU_TICKMILL (pré-enregistrée avant le premier rejeu)
+
+Données : ticks bid/ask XAUUSD du compte démo Tickmill, exportés par le terminal MT5 (artefact
+`export-mt5-20` du 2026-10-17, 2026-10-05 → 2026-10-16), convertis par
+`scripts/import_mt5_export.py`. Décalage serveur mesuré : +3 h (heure d'été d'Europe de l'Est),
+confirmé par 9 réouvertures quotidiennes concordantes. 2 519 197 ticks lus, 2 482 817 rejoués
+(`read_mt5_csv` retire les horodatages répétés et les cotations croisées ou vides). Spread du
+courtier tel qu'enregistré : 0,08 USD minimum et médian, 9,92 USD maximum. Réglage unique, celui du
+test logiciel, fixé avant le rejeu ; deux essais réservés (latence 0,1 et 50 ms).
+
+| | 0,1 ms | 50 ms |
+|---|---:|---:|
+| PnL net (USD) | −4,99 | −4,94 |
+| Commission (USD) | 1,21 | 1,16 |
+| Transactions | 2 930 | 2 798 |
+| Cotations envoyées | 82 569 | 79 239 |
+| Écart au mid du tick de remplissage (USD/once) | −0,127 | −0,123 |
+| Markout 1 s / 10 s / 60 s (USD/once) | −0,126 / −0,130 / −0,140 | −0,123 / −0,129 / −0,136 |
+| Sharpe des PnL par minute | −0,136 | −0,125 |
+| Kill switch (drawdown 5 USD) | 1 | 1 |
+| Divergences de garde / transactions avant la latence | 0 / 0 | 0 / 0 |
+
+Fichiers : `research/experiments/xau_mt5_0.1ms.json` et `xau_mt5_50ms.json`.
+
+Lecture. Le mécanisme est celui d'un ordre limite MT5 sur CFD : il est rempli quand la cotation
+du courtier le traverse, pas parce qu'un acheteur vient le prendre. Sans file d'attente ni
+transactions, chaque remplissage arrive donc quand le prix vient de passer de l'autre côté de
+l'ordre, et il continue dans ce sens (markouts plus négatifs à 60 s qu'à 1 s). Réduire la
+latence de 50 ms à 0,1 ms ne change rien : la perte vient du mécanisme de remplissage, pas du
+délai. Le kill switch a fait son travail : il a coupé les cotations à 5 USD de perte et envoyé
+l'ordre de sortie. Les deux critères de rejet (PnL net ≤ 0 et Sharpe par minute ≤ 0 à 0,1 ms) sont
+atteints : **H-MM_XAU_TICKMILL est rejetée.** Ce résultat juge la tenue de marché sur un compte
+MT5 de détail ; il ne dit rien d'un ECN où l'ordre attend dans une file et se fait prendre par un
+flux, ce qu'aucune donnée disponible ici ne permet de rejouer.
+
 ## 7. Ce que Roi doit fournir pour aller plus loin
 
 1. Or : une source de ticks XAU/USD légale (accord écrit Dukascopy, ou flux d'un courtier ou
@@ -262,8 +304,10 @@ position est soldée. Sans transactions réelles, seules les traversées remplis
    demo version », FAQ Tickmill consultée le 2026-10-23). `scripts/export_mt5_ticks.py`
    exporte les ticks XAU/USD du terminal (Windows, compte démo exigé, lecture seule) et
    `scripts/run_xau_ecn.py --mt5 DIR` les rejoue avec le spread réel du courtier. Les ticks
-   MT5 n'ont pas de tailles : l'OFI ne voit que les mouvements de prix. Une hypothèse sera
-   pré-enregistrée avant le premier rejeu de vraies données.
+   MT5 n'ont pas de tailles : l'OFI ne voit que les mouvements de prix. Cette voie a été suivie
+   (H-MM_XAU_TICKMILL, §6) et rejette la tenue de marché sur MT5 de détail. Aller plus loin
+   demande un ECN avec file d'attente et transactions (FIX) : un compte d'au moins 500 000 chez
+   Tickmill, ou un courtier cTrader qui donne le FIX dès la démo.
 2. Crypto : un serveur AWS ap-northeast-1 (Tokyo) pour enregistrer en continu les carnets MEXC
    Spot et Futures pendant des semaines (6 h ne suffisent pas pour une validation positive) et
    pour mesurer la vraie latence d'ordre.
@@ -280,5 +324,11 @@ poetry run python -I scripts/reserve_mm_as_ofi.py --hypothesis H-MM_SPOT_MEXC --
 poetry run python -I scripts/run_xau_ecn.py --hours 6                   # Or, synthétique
 python export_mt5_ticks.py --days 30                  # Or, sur le PC Windows du terminal MT5 démo
 poetry run python -I scripts/run_xau_ecn.py --mt5 xau_mt5/<courtier>_<serveur>
+poetry run python -I scripts/record_mexc_spot.py --hours 6 --session 20261023b &    # MEXC et OKX
+poetry run python -I scripts/record_okx_spot.py --hours 6 --session 20261023b       # en même temps
+poetry run python -I scripts/convert_okx_lead.py --session 20261023b
+<venv hftbacktest>/bin/python -I research/hft/run_mm_as_ofi.py --spot 20261023b --lead
+poetry run python -I scripts/import_mt5_export.py data/external/tickmill_mt5/export-mt5-20
+poetry run python -I scripts/run_xau_ecn.py --mt5 data/external/xau_mt5/Tickmill-Ltd_export-mt5-20 --latency-ms 0.1  # puis 50
 (cd native/dq_core && cargo run --release --example bench)
 ```
