@@ -1,0 +1,62 @@
+name: OKX demo round trip (demo account only)
+
+# One post-only order placed, read and cancelled on OKX Demo Trading through the full LIVE path
+# (scripts/okx_demo_round_trip.py). Demo money only: the adapter sends `x-simulated-trading: 1`
+# and reads OKX_DEMO_* secrets only. First step prints which expected secrets are set (names
+# only, never values). The hash-chained journal is uploaded as an artifact, never committed.
+
+on:
+  push:
+    branches: [claude/okx-demo-run]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  round-trip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Which secrets are set (names only)
+        env:
+          ALL: ${{ toJSON(secrets) }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          d = json.loads(os.environ["ALL"])
+          names = sorted(k for k, v in d.items() if v and k != "github_token")
+          print("secrets set:", ", ".join(names) or "none")
+          PY
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: pipx install "poetry>=2.2,<3" && poetry install --no-interaction
+
+      - name: Software tests (evidence for the TESTNET gate)
+        run: |
+          mkdir -p reports
+          poetry run pytest -q -p no:cacheprovider > reports/pytest.txt 2>&1; s=$?
+          tail -3 reports/pytest.txt; exit $s
+
+      - name: Round trip on OKX Demo Trading
+        env:
+          OKX_DEMO_API_KEY: ${{ secrets.OKX_DEMO_API_KEY }}
+          OKX_DEMO_SECRET: ${{ secrets.OKX_DEMO_SECRET }}
+          OKX_DEMO_PASSPHRASE: ${{ secrets.OKX_DEMO_PASSPHRASE }}
+        run: |
+          if [ -z "$OKX_DEMO_API_KEY" ] || [ -z "$OKX_DEMO_SECRET" ] || [ -z "$OKX_DEMO_PASSPHRASE" ]; then
+            echo "OKX_DEMO_API_KEY / OKX_DEMO_SECRET / OKX_DEMO_PASSPHRASE missing"; exit 1
+          fi
+          poetry run python scripts/okx_demo_round_trip.py --evidence reports/pytest.txt --operator roi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: okx-demo-journal
+          path: data/live/
+          if-no-files-found: warn
