@@ -1,0 +1,178 @@
+{
+ "datasets": {
+  "AAVE": "mexc_aave_usdt_min60",
+  "AVAX": "mexc_avax_usdt_min60",
+  "BTC": "mexc_btc_usdt_min60",
+  "DOGE": "mexc_doge_usdt_min60",
+  "ETH": "mexc_eth_usdt_min60",
+  "NEAR": "mexc_near_usdt_min60",
+  "SOL": "mexc_sol_usdt_min60",
+  "XRP": "mexc_xrp_usdt_min60",
+  "ZEC": "mexc_zec_usdt_min60"
+ },
+ "development": {
+  "end": "2025-05-01 00:00:00+00:00",
+  "event_study": {
+   "+1h": {
+    "mean_directional_return": -0.0002159923337708177,
+    "n": 307,
+    "t_stat": -0.15152149366710702
+   },
+   "+24h": {
+    "mean_directional_return": 0.004705124070771917,
+    "n": 307,
+    "t_stat": 0.7534736210834648
+   },
+   "+4h": {
+    "mean_directional_return": -0.0023266661643270184,
+    "n": 307,
+    "t_stat": -0.9015421205272668
+   }
+  },
+  "events": 307,
+  "median_hours_to_normal_volume": 6.0,
+  "rules": {
+   "volume_shock_continuation": {
+    "BASE": {
+     "max_drawdown_usd": 123.78,
+     "mean_per_event_usd": 0.3087,
+     "net_by_year": {
+      "2020": 43.95,
+      "2021": 91.07,
+      "2022": 43.13,
+      "2023": -36.02,
+      "2024": -10.35,
+      "2025": -37.0
+     },
+     "net_usd": 94.78,
+     "sharpe_annualised": 0.226,
+     "win_rate": 0.479
+    },
+    "DEGRADED": {
+     "max_drawdown_usd": 147.36,
+     "mean_per_event_usd": 0.182,
+     "net_by_year": {
+      "2020": 37.33,
+      "2021": 82.49,
+      "2022": 31.93,
+      "2023": -44.01,
+      "2024": -13.17,
+      "2025": -38.71
+     },
+     "net_usd": 55.86,
+     "sharpe_annualised": 0.133,
+     "win_rate": 0.472
+    },
+    "STRESS": {
+     "max_drawdown_usd": 213.85,
+     "mean_per_event_usd": -0.1184,
+     "net_by_year": {
+      "2020": 21.92,
+      "2021": 62.44,
+      "2022": 5.36,
+      "2023": -63.4,
+      "2024": -19.86,
+      "2025": -42.8
+     },
+     "net_usd": -36.34,
+     "sharpe_annualised": -0.086,
+     "win_rate": 0.433
+    },
+    "dsr": {
+     "dsr": 0.0006,
+     "sr0_per_day": 0.08252548512194538,
+     "var": 0.0009489560307382577
+    },
+    "placebo_mean_per_event_DEGRADED": {
+     "q05": -0.7992,
+     "q50": -0.2951,
+     "q95": 0.2285
+    },
+    "placebo_share_at_or_above_event": 0.065,
+    "reasons": [
+     "net STRESS -36.34 <= 0",
+     "mean per event 0.1820 <= placebo q95 0.2285",
+     "DSR 0.001 < 0.95"
+    ],
+    "verdict": "REJECTED"
+   },
+   "volume_shock_reversal": {
+    "BASE": {
+     "max_drawdown_usd": 262.12,
+     "mean_per_event_usd": -0.6323,
+     "net_by_year": {
+      "2020": -61.13,
+      "2021": -113.2,
+      "2022": -71.7,
+      "2023": 16.07,
+      "2024": 3.18,
+      "2025": 32.67
+     },
+     "net_usd": -194.11,
+     "sharpe_annualised": -0.463,
+     "win_rate": 0.492
+    },
+    "DEGRADED": {
+     "max_drawdown_usd": 288.78,
+     "mean_per_event_usd": -0.7591,
+     "net_by_year": {
+      "2020": -67.76,
+      "2021": -121.77,
+      "2022": -82.91,
+      "2023": 8.08,
+      "2024": 0.36,
+      "2025": 30.96
+     },
+     "net_usd": -233.03,
+     "sharpe_annualised": -0.556,
+     "win_rate": 0.485
+    },
+    "STRESS": {
+     "max_drawdown_usd": 359.16,
+     "mean_per_event_usd": -1.0594,
+     "net_by_year": {
+      "2020": -83.16,
+      "2021": -141.82,
+      "2022": -109.48,
+      "2023": -11.31,
+      "2024": -6.33,
+      "2025": 26.88
+     },
+     "net_usd": -325.23,
+     "sharpe_annualised": -0.775,
+     "win_rate": 0.456
+    },
+    "dsr": {
+     "dsr": 0.0,
+     "sr0_per_day": 0.08252548512194538,
+     "var": 0.0009489560307382577
+    },
+    "placebo_mean_per_event_DEGRADED": {
+     "q05": -0.8118,
+     "q50": -0.2878,
+     "q95": 0.2135
+    },
+    "placebo_share_at_or_above_event": 0.93,
+    "reasons": [
+     "net DEGRADED -233.03 <= 0",
+     "net STRESS -325.23 <= 0",
+     "mean per event -0.7591 <= placebo q95 0.2135",
+     "DSR 0.000 < 0.95"
+    ],
+    "verdict": "REJECTED"
+   }
+  },
+  "skipped_missing_bars": 0,
+  "start": "2020-07-05 03:00:00+00:00"
+ },
+ "hypothesis": "H-UNUSUAL_VOLUME",
+ "incomplete": [
+  "large trades, aggressor imbalance, book imbalance: no multi-year history",
+  "open interest: no history; never rebuilt from candles"
+ ],
+ "interpretation": "volume inhabituel par rapport \u00e0 la r\u00e9f\u00e9rence causale de l'actif ; n'identifie aucun intervenant et ne dit rien de ses intentions",
+ "n_trials": 154,
+ "passed_development": [],
+ "plan": "50ae82ad1644e93a875f7b83",
+ "results_version": 2
+}
