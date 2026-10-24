@@ -1,0 +1,41 @@
+name: Gold basket scalping replay on Dukascopy ticks (H-XAU_BASKET_SCALP)
+
+# Pre-registered rule research/hypotheses/H-XAU_BASKET_SCALP.yaml (the gold basket scalping of a
+# TikTok live Roi follows), replayed once on the XAUUSD ticks of the Dukascopy MT5 demo export
+# (run 40110171050). The server offset is measured from the ticks first. Research only.
+
+on:
+  push:
+    branches: [claude/xau-basket-scalp]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dukascopy-mt5-ticks-1
+          path: ticks
+          run-id: 40110171050
+          github-token: ${{ github.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: pipx install "poetry>=2.2,<3" && poetry install --no-interaction
+      - name: Replay
+        run: |
+          dir=$(dirname "$(find ticks -name manifest.json | head -1)")
+          python scripts/measure_mt5_offset.py "$dir"
+          poetry run python scripts/run_xau_basket_scalp.py "$dir" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xau-basket-scalp
+          path: research/experiments/xau_basket_scalp.json
+          retention-days: 90
