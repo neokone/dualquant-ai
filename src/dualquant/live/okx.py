@@ -85,6 +85,9 @@ LIMITS: dict[str, tuple[int, float]] = {
     "/api/v5/public/time": (10, 2.0),
     "/api/v5/account/config": (5, 2.0),
     "/api/v5/account/set-position-mode": (5, 2.0),
+    "/api/v5/trade/order-algo": (20, 2.0),
+    "/api/v5/trade/orders-algo-pending": (20, 2.0),
+    "/api/v5/trade/cancel-algos": (20, 2.0),
 }
 
 
@@ -195,7 +198,7 @@ class OkxExecution:
         path: str,
         *,
         params: dict[str, str] | None = None,
-        body: dict[str, Any] | None = None,
+        body: dict[str, Any] | list[dict[str, Any]] | None = None,
         private: bool = True,
         mutating: bool = False,
         headers: dict[str, str] | None = None,
@@ -414,6 +417,61 @@ class OkxExecution:
             raise VenueError(VenueErrorKind.TRANSIENT, "PARSE", "empty account config")
         keys = ("uid", "mainUid", "perm", "ip", "acctLv", "posMode", "label")
         return {k: str(data[0].get(k, "")) for k in keys}
+
+    def place_position_stop(
+        self,
+        instrument_id: str,
+        close_side: Side,
+        trigger_price: Decimal,
+        client_algo_id: str,
+        trade_mode: str,
+    ) -> str:
+        """Protective stop for the WHOLE net position: a mark-price trigger closing it at market.
+
+        ``closeFraction=1`` with ``reduceOnly`` and ``cxlOnClosePos``: OKX keeps one such order per
+        position, sizes it to the position when it fires, and cancels it once the position is fully
+        closed by any other order. Returns the venue's algo id.
+        """
+        body = {
+            "instId": instrument_id,
+            "tdMode": trade_mode,
+            "side": "buy" if close_side is Side.BUY else "sell",
+            "ordType": "conditional",
+            "closeFraction": "1",
+            "reduceOnly": True,
+            "cxlOnClosePos": True,
+            "slTriggerPx": format(trigger_price, "f"),
+            "slOrdPx": "-1",
+            "slTriggerPxType": "mark",
+            "algoClOrdId": client_algo_id,
+        }
+        data = self._request("POST", "/api/v5/trade/order-algo", body=body, mutating=True)
+        if not data or not data[0].get("algoId") or data[0].get("sCode", "0") != "0":
+            raise VenueError(VenueErrorKind.UNKNOWN_OUTCOME, "ALGO_ACK", f"stop not acknowledged: {data}")
+        return str(data[0]["algoId"])
+
+    def pending_stops(self, instrument_id: str) -> list[dict[str, str]]:
+        """Pending conditional (stop) orders of one instrument: algo id, trigger, side."""
+        data = self._request(
+            "GET",
+            "/api/v5/trade/orders-algo-pending",
+            params={"ordType": "conditional", "instId": instrument_id},
+        )
+        return [
+            {
+                "algo_id": str(d.get("algoId", "")),
+                "client_algo_id": str(d.get("algoClOrdId", "")),
+                "side": str(d.get("side", "")),
+                "trigger": str(d.get("slTriggerPx", "")),
+            }
+            for d in data
+        ]
+
+    def cancel_stops(self, instrument_id: str, algo_ids: list[str]) -> None:
+        if not algo_ids:
+            return
+        body = [{"instId": instrument_id, "algoId": a} for a in algo_ids]
+        self._request("POST", "/api/v5/trade/cancel-algos", body=body, mutating=True)
 
     def set_net_mode(self) -> None:
         """Switch the account to net position mode, the only one this adapter trades.

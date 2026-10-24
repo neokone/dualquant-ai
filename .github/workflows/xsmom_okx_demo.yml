@@ -1,0 +1,57 @@
+name: Crypto weekly momentum on OKX demo (demo account only)
+
+# Forward test H-XSMOM_WEEKLY_OKX_DEMO (research/hypotheses): scripts/xsmom_okx_demo_week.py through
+# the full LIVE path in TESTNET, demo money only (header x-simulated-trading, OKX_DEMO_* secrets).
+# Runs on every push to this branch: on Monday 00:00-06:00 UTC it rebalances to the new ranking;
+# any other time it joins the current week's positions (--join) and is idempotent. The journal is
+# an artifact, never committed.
+
+on:
+  push:
+    branches: [claude/xsmom-okx-demo]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: xsmom-okx-demo
+  cancel-in-progress: false
+
+jobs:
+  rebalance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: pipx install "poetry>=2.2,<3" && poetry install --no-interaction
+
+      - name: Software tests (evidence for the TESTNET gate)
+        run: |
+          mkdir -p reports
+          poetry run pytest -q -p no:cacheprovider > reports/pytest.txt 2>&1; s=$?
+          tail -3 reports/pytest.txt; exit $s
+
+      - name: Weekly rebalance on OKX Demo Trading
+        env:
+          OKX_DEMO_API_KEY: ${{ secrets.OKX_DEMO_API_KEY }}
+          OKX_DEMO_SECRET: ${{ secrets.OKX_DEMO_SECRET }}
+          OKX_DEMO_PASSPHRASE: ${{ secrets.OKX_DEMO_PASSPHRASE }}
+        run: |
+          if [ -z "$OKX_DEMO_API_KEY" ] || [ -z "$OKX_DEMO_SECRET" ] || [ -z "$OKX_DEMO_PASSPHRASE" ]; then
+            echo "OKX_DEMO_API_KEY / OKX_DEMO_SECRET / OKX_DEMO_PASSPHRASE missing"; exit 1
+          fi
+          poetry run python scripts/xsmom_okx_demo_week.py --evidence reports/pytest.txt --operator roi --join
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xsmom-okx-demo-journal-${{ github.run_number }}
+          path: data/live/
+          if-no-files-found: warn
+          retention-days: 90

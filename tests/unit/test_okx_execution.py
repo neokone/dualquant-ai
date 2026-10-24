@@ -245,3 +245,39 @@ def test_set_net_mode_posts_the_switch_and_checks_the_answer() -> None:
     with pytest.raises(VenueError) as err:
         okx(wire).set_net_mode()
     assert err.value.kind is VenueErrorKind.UNKNOWN_OUTCOME
+
+
+def test_position_stop_closes_the_whole_net_position_at_market() -> None:
+    wire = Wire((200, {"code": "0", "msg": "", "data": [{"algoId": "77", "sCode": "0", "sMsg": ""}]}))
+    algo = okx(wire).place_position_stop("BTC-USDT-SWAP", Side.SELL, Decimal("50000.1"), "dqsBTC1", "cross")
+    assert algo == "77"
+    method, url, _, body = wire.sent[0]
+    assert (method, url) == ("POST", BASE_URL + "/api/v5/trade/order-algo")
+    sent = json.loads(body or b"{}")
+    assert sent["closeFraction"] == "1" and sent["reduceOnly"] is True
+    assert sent["cxlOnClosePos"] is True and sent["slOrdPx"] == "-1" and sent["side"] == "sell"
+    assert sent["slTriggerPx"] == "50000.1" and sent["slTriggerPxType"] == "mark"
+
+
+def test_position_stop_without_an_algo_id_is_an_unknown_outcome() -> None:
+    wire = Wire((200, {"code": "0", "msg": "", "data": [{"algoId": "", "sCode": "0"}]}))
+    with pytest.raises(VenueError) as err:
+        okx(wire).place_position_stop("BTC-USDT-SWAP", Side.SELL, Decimal("1"), "dqsBTC1", "cross")
+    assert err.value.kind is VenueErrorKind.UNKNOWN_OUTCOME
+
+
+def test_pending_stops_and_cancel_send_the_documented_shapes() -> None:
+    pending = {
+        "code": "0",
+        "msg": "",
+        "data": [{"algoId": "9", "algoClOrdId": "dqsBTC1", "side": "sell", "slTriggerPx": "5"}],
+    }
+    wire = Wire((200, pending), (200, {"code": "0", "msg": "", "data": [{"algoId": "9", "sCode": "0"}]}))
+    ex = okx(wire)
+    stops = ex.pending_stops("BTC-USDT-SWAP")
+    assert stops == [{"algo_id": "9", "client_algo_id": "dqsBTC1", "side": "sell", "trigger": "5"}]
+    assert "ordType=conditional" in wire.sent[0][1] and "instId=BTC-USDT-SWAP" in wire.sent[0][1]
+    ex.cancel_stops("BTC-USDT-SWAP", ["9"])
+    assert json.loads(wire.sent[1][3] or b"[]") == [{"instId": "BTC-USDT-SWAP", "algoId": "9"}]
+    ex.cancel_stops("BTC-USDT-SWAP", [])  # nothing to cancel: no request
+    assert len(wire.sent) == 2
