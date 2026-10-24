@@ -16,6 +16,7 @@ class ErrorCategory(StrEnum):
     RISK = "RISK"
     STORAGE = "STORAGE"
     SIMULATED_EXECUTION = "SIMULATED_EXECUTION"
+    EXECUTION = "EXECUTION"
     SYSTEM = "SYSTEM"
 
 
