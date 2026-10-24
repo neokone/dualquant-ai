@@ -233,3 +233,15 @@ def test_credentials_never_print_and_live_keys_are_refused_under_tests(
     monkeypatch.delenv("OKX_DEMO_API_KEY", raising=False)
     with pytest.raises(ConfigurationError, match="LIVE_KEYS_MISSING"):
         OkxCredentials.from_env(Environment.TESTNET)
+
+
+def test_set_net_mode_posts_the_switch_and_checks_the_answer() -> None:
+    wire = Wire((200, {"code": "0", "msg": "", "data": [{"posMode": "net_mode"}]}))
+    okx(wire).set_net_mode()
+    method, url, _, body = wire.sent[0]
+    assert (method, url) == ("POST", BASE_URL + "/api/v5/account/set-position-mode")
+    assert json.loads(body or b"{}") == {"posMode": "net_mode"}
+    wire = Wire((200, {"code": "0", "msg": "", "data": [{"posMode": "long_short_mode"}]}))
+    with pytest.raises(VenueError) as err:
+        okx(wire).set_net_mode()
+    assert err.value.kind is VenueErrorKind.UNKNOWN_OUTCOME

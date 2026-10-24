@@ -84,6 +84,7 @@ LIMITS: dict[str, tuple[int, float]] = {
     "/api/v5/public/instruments": (20, 2.0),
     "/api/v5/public/time": (10, 2.0),
     "/api/v5/account/config": (5, 2.0),
+    "/api/v5/account/set-position-mode": (5, 2.0),
 }
 
 
@@ -413,6 +414,18 @@ class OkxExecution:
             raise VenueError(VenueErrorKind.TRANSIENT, "PARSE", "empty account config")
         keys = ("uid", "mainUid", "perm", "ip", "acctLv", "posMode", "label")
         return {k: str(data[0].get(k, "")) for k in keys}
+
+    def set_net_mode(self) -> None:
+        """Switch the account to net position mode, the only one this adapter trades.
+
+        In long/short mode every derivative order needs ``posSide`` (OKX error 51000). OKX accepts
+        the switch only with no open position or pending order; the caller checks that first.
+        """
+        data = self._request(
+            "POST", "/api/v5/account/set-position-mode", body={"posMode": "net_mode"}, mutating=True
+        )
+        if not data or data[0].get("posMode") != "net_mode":
+            raise VenueError(VenueErrorKind.UNKNOWN_OUTCOME, "POS_MODE", "switch not acknowledged")
 
     def total_equity_usd(self) -> Decimal:
         """Account equity in USD as the venue reports it (``totalEq``)."""

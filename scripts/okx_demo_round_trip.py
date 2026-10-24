@@ -110,6 +110,14 @@ def main() -> int:  # noqa: PLR0915 (a linear script: one step after the other)
         }
         if not first.clean:
             return 1
+        # The adapter trades net mode only; a demo account opened in long/short mode refuses every
+        # order without posSide (51000). Clean reconcile above = no position and no pending order,
+        # the condition OKX sets for the switch.
+        mode = adapter.account_config()
+        summary["account"] = {"acctLv": mode["acctLv"], "posMode": mode["posMode"]}
+        if mode["posMode"] != "net_mode":
+            adapter.set_net_mode()
+            summary["account"]["posMode_after"] = adapter.account_config()["posMode"]
         rules = adapter.instrument_rules(args.instrument)
         bid = best_bid(args.instrument)
         price = rules.passive_price(bid * Decimal("0.995"), Side.BUY)
