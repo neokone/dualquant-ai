@@ -8,6 +8,13 @@ reads files a person exported under an agreement with Dukascopy (or any feed con
 same layout). Each record is 20 bytes, big-endian: milliseconds into the hour (uint32), ask and
 bid in points (uint32, 10^-3 USD for XAU/USD), ask and bid volume (float32, millions).
 
+MetaTrader 5. ``read_mt5_csv`` reads the day files ``scripts/export_mt5_ticks.py`` writes from a
+terminal logged in to a demo account (the account holder's own broker quotes). MT5 stamps ticks
+in the broker's server time written as UTC; the manifest's ``server_offset_hours`` converts them
+back. Retail CFD ticks carry no top-of-book sizes, so both sizes are set to 1: the OFI then only
+sees price moves. ``daily_break_hour_utc`` reports where each day's longest pause starts (the
+daily maintenance break), so a wrong offset or a daylight-saving shift shows up as a moved break.
+
 ECN spread. ``EcnSpreadModel`` rebuilds the quote an LD4 ECN would show around a mid: a floor
 plus a term in the short-term volatility, wider outside the London and New York sessions,
 clipped to [0.10, 0.30] USD (the 0.1 to 0.3 range requested by Roi on 2026-10-23, read as USD
@@ -19,6 +26,10 @@ SOFTWARE_TEST_ONLY verdict and say nothing about a strategy (project rule).
 
 from __future__ import annotations
 
+import csv
+import gzip
+import hashlib
+import json
 import lzma
 import math
 import struct
@@ -57,6 +68,55 @@ def read_bi5(path: Path, hour_start_ns: int, point: float = POINT) -> Ticks:
     ok = (ask > bid) & (bid > 0) & np.concatenate([[True], np.diff(t) > 0])
     oz = 1e6  # volumes are in millions of ounces for metals
     return Ticks(t[ok], bid[ok], ask[ok], a[ok, 4] * oz, a[ok, 3] * oz)
+
+
+def read_mt5_csv(path: Path, server_offset_hours: float) -> Ticks:
+    """One exported day: UTC times, duplicates in time and crossed or empty quotes dropped."""
+    with gzip.open(path, "rt", encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    if not rows:
+        return Ticks(*(np.empty(0) for _ in range(5)))
+    t_ms = np.array([int(r["time_msc"]) for r in rows], dtype=np.int64)
+    bid = np.array([float(r["bid"]) for r in rows])
+    ask = np.array([float(r["ask"]) for r in rows])
+    t = (t_ms - round(server_offset_hours * 3_600_000)) * 1_000_000
+    ok = (ask > bid) & (bid > 0) & np.concatenate([[True], np.diff(t) > 0])
+    ones = np.ones(int(ok.sum()))
+    return Ticks(t[ok], bid[ok], ask[ok], ones, ones.copy())
+
+
+def read_mt5_dir(directory: Path) -> tuple[Ticks, dict[str, object]]:
+    """Every day file of an export, checked against its manifest (SHA-256), joined in time."""
+    manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+    offset = float(manifest["server_offset_hours"])
+    parts = []
+    for name, meta in sorted(manifest["files"].items()):
+        path = directory / name
+        if hashlib.sha256(path.read_bytes()).hexdigest() != meta["sha256"]:
+            raise ValueError(f"{path}: SHA-256 differs from the manifest")
+        parts.append(read_mt5_csv(path, offset))
+    cols = [
+        np.concatenate([getattr(p, c) for p in parts]) for c in ("t_ns", "bid", "ask", "bid_qty", "ask_qty")
+    ]
+    ticks = Ticks(*cols)
+    if len(ticks) and np.any(np.diff(ticks.t_ns) <= 0):
+        raise ValueError(f"{directory}: day files overlap in time")
+    return ticks, manifest
+
+
+def daily_break_hour_utc(ticks: Ticks) -> dict[str, float]:
+    """UTC day -> hour (fractional) at which that day's longest gap between ticks starts."""
+    out: dict[str, float] = {}
+    if len(ticks) < 2:
+        return out
+    day = ticks.t_ns // 86_400_000_000_000
+    gaps = np.diff(ticks.t_ns)
+    for d in np.unique(day[:-1]):
+        idx = np.flatnonzero(day[:-1] == d)
+        i = idx[np.argmax(gaps[idx])]
+        key = np.datetime64(int(d), "D").astype(str)
+        out[key] = round(float(ticks.t_ns[i] % 86_400_000_000_000) / 3.6e12, 2)
+    return out
 
 
 @dataclass(frozen=True, slots=True)

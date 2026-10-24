@@ -1,0 +1,28 @@
+{
+  "attrs": {
+    "market": "spot",
+    "missing_hours": 0,
+    "provider": "MEXC",
+    "symbol": "ETHUSDT",
+    "synthetic": false
+  },
+  "columns": [
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume",
+    "amount_quote"
+  ],
+  "content_hash": "6cfa48b43e776bb93ecf699818f21ddaad71e30e91d404a5fcf5134df2a1c7ba",
+  "file": "ETH_USDT_SPOT_Min60_20250429T0000_20261022T2200.csv.gz",
+  "file_sha256": "5eb969055b7d46a2780828a544c839df81ff69fd952acf1b5823f119507f8f95",
+  "first": "2025-04-29T00:00:00+00:00",
+  "index_name": "bar_open_time",
+  "last": "2026-10-22T22:00:00+00:00",
+  "name": "ETH_USDT_SPOT_Min60_20250429T0000_20261022T2200",
+  "provider": "MEXC",
+  "retrieved_at": "2026-10-23T18:10:57+00:00",
+  "rows": 13007,
+  "tool": "scripts/acquire_mexc_spot_klines.py"
+}

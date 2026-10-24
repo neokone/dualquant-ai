@@ -1,0 +1,17 @@
+hypothesis_id: H-FUNDING_CARRY
+mechanism: "Portage du funding sans exposition au prix : acheter le spot et vendre le perpétuel MEXC du même actif, même nominal ; la position encaisse le funding quand il est positif (les acheteurs à levier paient les vendeurs). Rendement structurel décrit par He, Manela, Ross et von Wachter (arXiv 2212.06888) et Schmeling, Schrimpf et Todorov (BIS WP 1087), implémenté par Hummingbot (spot_perpetual_arbitrage). Il ne dépend pas de la vitesse d'exécution. Règle unique fixée avant tout calcul : à chaque règlement, moyenne des 21 derniers taux observés (7 jours à 8 h) ; entrée quand elle dépasse le coût aller-retour divisé par 21 ; sortie quand elle passe sous 0."
+engines: [ENGINE_A_CRYPTO]
+instruments: [BTC_USDT.MEXC, ETH_USDT.MEXC, SOL_USDT.MEXC, XRP_USDT.MEXC, DOGE_USDT.MEXC, AVAX_USDT.MEXC, NEAR_USDT.MEXC, AAVE_USDT.MEXC, ZEC_USDT.MEXC]
+expected_regime: "marché haussier ou à levier acheteur : funding positif persistant"
+failure_regime: "funding plafonné ou négatif, écart spot-perpétuel qui se creuse à la sortie, frais aller-retour supérieurs au funding encaissé"
+required_features: ["funding observé MEXC (data/raw/mexc, depuis 2025-04-30, déjà acquis pour la R&D horaire : univers choisi alors pour la liquidité, pas pour le funding)", "clôtures horaires spot MEXC (API publique /api/v3/klines) et perpétuel (Min60 déjà acquis)"]
+historical_availability: "2025-04-30 → 2026-10-22 (le funding publié ne remonte pas plus loin)"
+baselines: [flat, "dépôt USDT sans risque supposé 4 % par an"]
+null_model: "flat"
+parameter_ranges: {lookback_settlements: [21, 21], exit_threshold: [0, 0]}
+primary_metric: "rendement net annualisé du portefeuille équipondéré sur le capital (nominal spot + marge du perpétuel à 2x), scénario maker (spot 0 %, perpétuel 0,01 % par côté, 1 pb de glissement par jambe et par côté) ; rapportés : scénario preneur (spot 0,05 %, perpétuel 0,04 %, 2 pb de glissement), Sharpe des PnL quotidiens, perte maximale, PnL d'écart de base, hausse maximale du perpétuel pendant une position (risque d'appel de marge)"
+rejection_criteria: ["rendement net annualisé <= 0 dans le scénario maker", "Sharpe des PnL quotidiens < 1 dans le scénario maker"]
+max_trials: 9
+assumed_costs: "spot maker 0 % (API exchangeInfo 2026-10-23, les 9 paires), perpétuel maker 0,01 % et taker 0,04 % (barème MEXC du 2026-10-22) ; prix d'exécution = clôture horaire suivant le règlement qui déclenche ; pas de rémunération de la marge"
+status: NOT_VALIDATED
+result: "Plan 1f68e773…c0aa réservé avant calcul, 2025-05-07 → 2026-10-22. Scénario maker : portefeuille des 9 actifs +2,0 % par an sur le capital, Sharpe quotidien 5,7, perte maximale 0,019 USD sur 13,5, les deux moitiés positives ; critères de rejet non atteints. Non validée : rendement inférieur à la référence dépôt USDT 4 %, et le perpétuel a monté de plus de 50 % pendant une position sur 6 actifs sur 9 (ETH +105 %, NEAR +235 %, ZEC +256 %) : un short à 2x sans rééquilibrage aurait été liquidé. Scénario preneur : le funding ne dépasse jamais le seuil de coût, aucune position. Détail : docs/research/FUNDING_CARRY_MEXC.md."

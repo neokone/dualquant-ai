@@ -1,0 +1,28 @@
+{
+  "attrs": {
+    "market": "spot",
+    "missing_hours": 0,
+    "provider": "MEXC",
+    "symbol": "DOGEUSDT",
+    "synthetic": false
+  },
+  "columns": [
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume",
+    "amount_quote"
+  ],
+  "content_hash": "94e08e4c830eece7915f37c30b102c662098911bd53b721c3369b739f85f6fcd",
+  "file": "DOGE_USDT_SPOT_Min60_20250429T0000_20261022T2200.csv.gz",
+  "file_sha256": "d990779add78634305ce6bc5777b78938b0c05d9efdfe09af7daed86e3164d6c",
+  "first": "2025-04-29T00:00:00+00:00",
+  "index_name": "bar_open_time",
+  "last": "2026-10-22T22:00:00+00:00",
+  "name": "DOGE_USDT_SPOT_Min60_20250429T0000_20261022T2200",
+  "provider": "MEXC",
+  "retrieved_at": "2026-10-23T18:11:44+00:00",
+  "rows": 13007,
+  "tool": "scripts/acquire_mexc_spot_klines.py"
+}

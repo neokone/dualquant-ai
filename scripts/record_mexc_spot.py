@@ -64,14 +64,23 @@ class Recorder:
                 self.snaps.write(json.dumps(row) + "\n")
                 self.snaps.flush()
 
+    def early_snapshots(self) -> None:
+        for delay in (2, 3, 10, 15):  # 2, 5, 15 and 30 s after connecting
+            time.sleep(delay)
+            self.take_snapshots()
+
     def session(self, until_ns: int) -> None:
         params = [f"spot@public.aggre.depth.v3.api.pb@10ms@{s}" for s in self.symbols]
         params += [f"spot@public.aggre.deals.v3.api.pb@10ms@{s}" for s in self.symbols]
         with connect(WS_URL, open_timeout=15, close_timeout=5, max_size=2**22) as ws:
             ws.send(json.dumps({"method": "SUBSCRIPTION", "params": params}))
             self.event("connected", params=params)
-            # snapshot after subscribing: diffs buffered from here bridge the snapshot version
+            # snapshot after subscribing: diffs buffered from here bridge the snapshot version.
+            # The REST snapshot can lag the stream (on 2026-10-23 at 17:37 UTC it was 188
+            # versions older than the first push, so nothing bridged it until the next periodic
+            # one): a few more follow in the first 30 s so one of them bridges the stream.
             self.take_snapshots()
+            threading.Thread(target=self.early_snapshots, daemon=True).start()
             last_ping = last_snap = time.monotonic()
             while time.time_ns() < until_ns:
                 now = time.monotonic()

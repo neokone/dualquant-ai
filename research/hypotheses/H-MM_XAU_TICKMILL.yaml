@@ -1,0 +1,17 @@
+hypothesis_id: H-MM_XAU_TICKMILL
+mechanism: "Le moteur Or tel que construit pour la consigne du 2026-10-23 (teneur de marché GLFT, OFI, garde Tier 1 et kill switch, ordres via la passerelle FIX simulée) rejoué sur les vraies cotations XAU/USD d'un compte démo Tickmill (MT5) au lieu de ticks synthétiques. Un ordre limite se remplit quand la cotation du courtier le traverse, sans file d'attente, comme un ordre limite MT5 sur CFD. Réglage unique, celui du test logiciel, fixé avant tout rejeu de vraies données (gamma 0,1, A 0,5, k 0,3, sigma0 3,5, pente OFI 0,5, 0,01 oz par cotation, inventaire max 0,04 oz)."
+engines: [ENGINE_B_GOLD]
+instruments: [XAUUSD.TICKMILL_DEMO]
+expected_regime: "spread du courtier plus large que le bruit de quelques secondes, prix sans tendance à court terme"
+failure_regime: "spread minimal (0,08 USD médian) proche du bruit, sélection adverse : la cotation du courtier ne traverse l'ordre que quand le prix part contre lui"
+required_features: ["ticks bid/ask XAUUSD du compte démo Tickmill exportés par exporter_mt5.py (dépôt Alpha Matrix de Roi, GitHub Actions export_mt5.yml, artefact export-mt5-20 du 2026-10-17), convertis par scripts/import_mt5_export.py (décalage serveur mesuré : +3 h, 9 réouvertures concordantes)"]
+historical_availability: "2026-10-05 → 2026-10-16 (10 jours de cotation, 2 519 197 ticks lus, 2 482 817 rejoués après retrait par read_mt5_csv de 36 380 ticks à horodatage répété, croisés ou vides) ; l'exporteur ne garde que 14 jours"
+baselines: [flat]
+null_model: "flat"
+parameter_ranges: {latency_ms: [0.1, 50]}
+primary_metric: "PnL net sur les 10 jours, spread du courtier tel qu'enregistré, commission 10 USD par million échangé (au-dessus des 3 USD par lot de 100 oz et par côté du compte Raw Tickmill, soit environ 7,3 USD par million à 4 100 USD) ; rapportés : capture de spread, markouts 1/10/60 s, Sharpe par minute, kill switch"
+rejection_criteria: ["PnL net <= 0 à 0,1 ms de latence (cas le plus favorable)", "Sharpe des PnL par minute <= 0 à 0,1 ms"]
+max_trials: 2
+assumed_costs: "commission 10 USD par million ; latences 0,1 ms (hébergement LD4, cas favorable) et 50 ms (VPS particulier vers serveur MT5) ; aucune file d'attente ; tailles de cotation absentes des ticks MT5 (mises à 1) : l'OFI ne voit que les mouvements de prix"
+status: REJECTED
+result: "Rejeu des 2 482 817 ticks XAUUSD Tickmill (2026-10-05 → 2026-10-16), réglage du test logiciel inchangé. À 0,1 ms : PnL net −4,99 USD (commission 1,21), 2 930 transactions, 82 569 cotations, Sharpe par minute −0,136 ; à 50 ms : −4,94 USD (commission 1,16), 2 798 transactions, Sharpe par minute −0,125. Markouts à 1, 10 et 60 s tous négatifs (−0,13 à −0,14 USD par once à 0,1 ms). Dans les deux cas le kill switch de drawdown (5 USD) a coupé une fois, puis le moteur n'a plus coté ; 0 divergence de garde, 0 transaction avant la latence. Les deux critères échouent à 0,1 ms : rejetée. docs/research/MM_AS_OFI_XAU_ECN.md §6"

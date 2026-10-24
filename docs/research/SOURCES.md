@@ -27,8 +27,8 @@ Seules les sources réellement consultées sont listées comme « consultée ».
 | Corbet, Katsiampa (2018), https://shura.shu.ac.uk/23470/ | article | H-ST_REVERSAL (variante long seul) |
 | Quantpedia, https://quantpedia.com/are-there-seasonal-intraday-or-overnight-anomalies-in-bitcoin/ | praticien | H-TIME_OF_DAY |
 | Baur, Cahill, Godfrey, Liu, https://research-repository.uwa.edu.au/en/publications/bitcoin-time-of-day-day-of-week-and-month-of-year-effects-in-retu/ | document de travail | contre-preuve de H-TIME_OF_DAY |
-| Schmeling, Schrimpf, Todorov, BIS WP 1087, https://www.bis.org/publ/work1087.htm | banque centrale | portage, non testé (deux jambes) |
-| He, Manela, Ross, von Wachter, arXiv 2212.06888 | prépublication | arbitrage de funding, non testé |
+| Schmeling, Schrimpf, Todorov, BIS WP 1087, https://www.bis.org/publ/work1087.htm | banque centrale | portage spot / perpétuel testé sur MEXC (H-FUNDING_CARRY, non validé) |
+| He, Manela, Ross, von Wachter, arXiv 2212.06888 | prépublication | arbitrage de funding testé sur MEXC (H-FUNDING_CARRY, non validé) |
 | arXiv 2510.14435, « Cryptocurrency as an Investable Asset Class: Coming of Age » | prépublication, source secondaire | baisse du Sharpe du portage, à vérifier |
 | Hummingbot, https://docs.hummingbot.org/strategies/spot-perpetual-arbitrage | open source | architecture d'un futur moteur à deux jambes |
 | Moreira, Muir (2017), *JF* 72(4) ; NBER w22208 | article à comité | piste : pondération par la volatilité |
