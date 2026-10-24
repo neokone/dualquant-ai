@@ -133,8 +133,12 @@ def totp(seed: bytes, step: int, digits: int = 6) -> str:
     return f"{code:0{digits}d}"
 
 
-def _token_hash(token: str) -> str:
+def session_hash(token: str) -> str:
+    """What the database keeps of a session token (and the key of the per-session rate limit)."""
     return hashlib.sha256(token.encode()).hexdigest()
+
+
+_token_hash = session_hash
 
 
 class IdentityService:

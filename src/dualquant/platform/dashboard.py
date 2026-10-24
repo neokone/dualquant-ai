@@ -27,7 +27,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from dualquant.common.errors import BillingError, DualQuantError, SecurityError
 from dualquant.live.modes import Environment
-from dualquant.platform.identity import PLATFORM_TENANT, Permission, Principal
+from dualquant.platform.identity import PLATFORM_TENANT, Permission, Principal, session_hash
 from dualquant.platform.performance import summary
 from dualquant.platform.resilience import Admission, RateLimiter
 from dualquant.platform.service import Platform
@@ -139,10 +139,11 @@ class DashboardApp:
 
     def _principal(self, req: Request) -> tuple[Principal, str]:
         token = _cookies(req.headers.get("cookie", "")).get(COOKIE, "")
+        # the session limit is checked before any database lookup, so a flood costs one hash each
+        if not self.api_limit.allow(session_hash(token)):
+            raise SecurityError("RATE_LIMITED", "too many requests")
         principal = self.p.identity.principal(token)
-        if not self.api_limit.allow(principal.session_hash) or not self.tenant_limit.allow(
-            principal.tenant_id
-        ):
+        if not self.tenant_limit.allow(principal.tenant_id):
             raise SecurityError("RATE_LIMITED", "too many requests")
         if req.method != "GET" and req.headers.get(CSRF_HEADER) != "1":
             raise SecurityError("CSRF", "state-changing requests need the X-DualQuant-Request header")
