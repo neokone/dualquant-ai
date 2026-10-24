@@ -39,18 +39,49 @@ def slug(text: str) -> str:
     return re.sub(r"[^A-Za-z0-9]+", "-", text).strip("-") or "unknown"
 
 
-def server_offset_hours(mt5: object, symbol: str) -> float:
+def _offset_from(mt5: object, symbol: str) -> float | None:
     tick = mt5.symbol_info_tick(symbol)  # type: ignore[attr-defined]
-    if tick is None:
-        raise SystemExit(f"no tick for {symbol}")
+    if tick is None or not tick.time_msc:
+        return None
     lag = tick.time_msc / 1000 - time.time()  # server clock read as UTC, minus true UTC
     offset = round(lag / 1800) / 2
-    if abs(lag - offset * 3600) > MAX_FRESH_S:
-        raise SystemExit(
-            f"latest {symbol} tick is not recent (lag {lag:.0f} s): run while the market is open "
-            "or pass --server-offset-hours"
-        )
-    return float(offset)
+    return float(offset) if abs(lag - offset * 3600) <= MAX_FRESH_S else None
+
+
+def server_offset_hours(mt5: object, symbol: str) -> tuple[float, str]:
+    """The offset is one per server: when ``symbol`` is shut (gold at the weekend), any symbol of
+    the same server quoting right now (crypto CFDs trade on Saturdays) gives it."""
+    offset = _offset_from(mt5, symbol)
+    if offset is not None:
+        return offset, symbol
+    for info in mt5.symbols_get() or ():  # type: ignore[attr-defined]
+        mt5.symbol_select(info.name, True)  # type: ignore[attr-defined]
+        offset = _offset_from(mt5, info.name)
+        if offset is not None:
+            return offset, str(info.name)
+    raise SystemExit(
+        f"no symbol of this server has a tick from the last {MAX_FRESH_S // 60} min: "
+        "pass --server-offset-hours"
+    )
+
+
+def connect(mt5: object, terminal: str | None) -> None:
+    """Attach to the open terminal, or start ``terminal`` and log in from the environment."""
+    if not terminal:
+        if not mt5.initialize():  # type: ignore[attr-defined]
+            raise SystemExit(f"MetaTrader 5 terminal not reachable: {mt5.last_error()}")  # type: ignore[attr-defined]
+        return
+    import os
+
+    from mt5_demo_limit_probe import start_terminal  # same folder: scripts/
+
+    login = "".join(c for c in os.environ.get("MT5_DEMO_LOGIN", "") if c.isdigit())
+    password = os.environ.get("MT5_DEMO_PASSWORD", "")
+    server = os.environ.get("MT5_DEMO_SERVER", "")
+    if not (login and password and server):
+        raise SystemExit("missing MT5_DEMO_LOGIN, MT5_DEMO_PASSWORD or MT5_DEMO_SERVER")
+    if not start_terminal(mt5, terminal, int(login), password, server):
+        raise SystemExit(f"login refused: {mt5.last_error()}")  # type: ignore[attr-defined]
 
 
 def main() -> int:
@@ -59,21 +90,27 @@ def main() -> int:
     p.add_argument("--days", type=int, default=30, help="whole days before today, server time")
     p.add_argument("--out", type=Path, default=Path("xau_mt5"))
     p.add_argument("--server-offset-hours", type=float)
+    p.add_argument(
+        "--terminal",
+        help="start this terminal64.exe and log in from env MT5_DEMO_LOGIN/PASSWORD/SERVER "
+        "(unattended runs); without it the script attaches to the terminal already open",
+    )
     a = p.parse_args()
     import MetaTrader5 as mt5  # type: ignore[import-not-found]  # Windows-only package
 
-    if not mt5.initialize():
-        raise SystemExit(f"MetaTrader 5 terminal not reachable: {mt5.last_error()}")
+    connect(mt5, a.terminal)
     try:
         acc = mt5.account_info()
         if acc is None or acc.trade_mode != DEMO:
             raise SystemExit("refused: the terminal must be logged in to a DEMO account")
         if not mt5.symbol_select(a.symbol, True):
-            raise SystemExit(f"symbol {a.symbol} not available: {mt5.last_error()}")
+            names = [str(x.name) for x in mt5.symbols_get() or ()]
+            near = [n for n in names if "XAU" in n.upper() or "GOLD" in n.upper()]
+            raise SystemExit(f"symbol {a.symbol} not available ({mt5.last_error()}); on this server: {near}")
         info = mt5.symbol_info(a.symbol)
-        offset = a.server_offset_hours
+        offset, offset_symbol = a.server_offset_hours, None
         if offset is None:
-            offset = server_offset_hours(mt5, a.symbol)
+            offset, offset_symbol = server_offset_hours(mt5, a.symbol)
         out = a.out / f"{slug(acc.company)}_{slug(acc.server)}"
         out.mkdir(parents=True, exist_ok=True)
         today = datetime.now(UTC).replace(hour=0, minute=0, second=0, microsecond=0)
@@ -112,7 +149,9 @@ def main() -> int:
             "point": info.point,
             "contract_size": info.trade_contract_size,
             "server_offset_hours": offset,
-            "offset_source": "argument" if a.server_offset_hours is not None else "latest tick vs UTC clock",
+            "offset_source": "argument"
+            if offset_symbol is None
+            else f"latest {offset_symbol} tick vs UTC clock",
             "exported_at": datetime.now(UTC).isoformat(timespec="seconds"),
             "tool": "scripts/export_mt5_ticks.py",
             "files": files,

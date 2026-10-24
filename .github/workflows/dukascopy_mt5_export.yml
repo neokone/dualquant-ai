@@ -1,0 +1,76 @@
+name: Dukascopy MT5 demo tick export (demo account only)
+
+# Exports gold tick history from Dukascopy's MT5 DEMO server through the terminal itself
+# (scripts/export_mt5_ticks.py), the route Dukascopy allows: no scraping of the website. The script
+# only reads quotes, refuses any account that is not a demo account, and never writes credentials.
+# The export is an artifact (the data belongs to the broker and the account holder), never
+# committed. The server name is not a secret; login and password come from Actions secrets.
+
+on:
+  push:
+    branches: [claude/dukascopy-mt5]
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "whole days of history before today"
+        default: "60"
+      symbol:
+        description: "MT5 symbol, as the broker names it"
+        default: "XAUUSD"
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: MT5 terminal (Dukascopy installer, else MetaQuotes installer)
+        shell: pwsh
+        run: |
+          $sources = @(
+            "https://download.mql5.com/cdn/web/dukascopy.bank.sa/mt5/dukascopy5setup.exe",
+            "https://download.mql5.com/cdn/web/metaquotes.software.corp/mt5/mt5setup.exe")
+          $t = $null
+          foreach ($url in $sources) {
+            try { Invoke-WebRequest $url -OutFile mt5setup.exe -TimeoutSec 300 }
+            catch { Write-Host "download refused: $url"; continue }
+            $p = Start-Process .\mt5setup.exe -ArgumentList "/auto" -PassThru
+            if (-not $p.WaitForExit(900000)) { $p | Stop-Process -Force }
+            Get-Process terminal64 -ErrorAction SilentlyContinue | Stop-Process -Force
+            $t = Get-ChildItem "C:\Program Files", "C:\Program Files (x86)" -Recurse -Filter terminal64.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($t) { Write-Host "terminal from $url"; break }
+          }
+          if (-not $t) { Write-Error "terminal64.exe not found after install"; exit 1 }
+          "MT5_TERMINAL=$($t.FullName)" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+
+      - name: MetaTrader5 library
+        run: python -m pip install --disable-pip-version-check MetaTrader5 numpy
+
+      - name: Export (demo account only)
+        shell: pwsh
+        env:
+          PYTHONIOENCODING: utf-8
+          MT5_DEMO_LOGIN: ${{ secrets.LOGIN_DUKASCOPY_DEMO_MT5_FIX_CFD }}
+          MT5_DEMO_PASSWORD: ${{ secrets.MOT_DE_PASSE_MT5_DEMO_DUKASCOPY }}
+          MT5_DEMO_SERVER: Dukascopy-demo-mt5-1
+          # passed as data: the script parses days as an integer and looks the symbol up on the server
+          DAYS: ${{ inputs.days || '60' }}
+          SYMBOL: ${{ inputs.symbol || 'XAUUSD' }}
+        run: python scripts/export_mt5_ticks.py --terminal "$env:MT5_TERMINAL" --out export --days "$env:DAYS" --symbol "$env:SYMBOL"
+
+      - name: Export files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dukascopy-mt5-ticks-${{ github.run_number }}
+          path: export
+          if-no-files-found: warn
+          retention-days: 30
