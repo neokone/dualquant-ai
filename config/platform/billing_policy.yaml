@@ -1,0 +1,13 @@
+# Subscription policy (spec §17.2). Durations are configurable; nothing here grants trading rights
+# by itself: rights come from a payment confirmed by a verified provider webhook.
+version: 1
+trial_days: 14
+trial_allows_live: false          # a trial gives PAPER/SHADOW only
+past_due_days: 3                  # PAST_DUE before the grace period starts
+grace_days: 7                     # GRACE_PERIOD: warnings, re-evaluation, then EXPIRED
+grace_allows_new_live: false      # new LIVE positions stop when payment is late
+renewal_slack_hours: 24           # ACTIVE past its period end by this much becomes PAST_DUE
+lost_rights_policy: REDUCE_ONLY   # open positions keep their protective exits, no new exposure
+webhook_tolerance_s: 300          # signed timestamp must be within this of our clock
+capital_verification_max_age_hours: 24
+capital_tolerance: 0.05           # declared vs verified equity divergence that blocks LIVE

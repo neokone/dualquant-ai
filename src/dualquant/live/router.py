@@ -126,6 +126,28 @@ class LiveRouter:
             if order.state is OrderState.SUBMITTING:  # crashed between journal and answer
                 self._advance(order, _U, at_ns, "RESTART: outcome of the send is unknown")
 
+    def update_authorization(self, authorization: AccountAuthorization, at_ns: int) -> None:
+        """Apply the platform's current view of this account (payment, revocation, consent).
+
+        Takes effect for the next submission; the account, tenant and venue cannot change.
+        """
+        same = (authorization.tenant_id, authorization.account_id, authorization.venue)
+        if same != (self.auth.tenant_id, self.auth.account_id, self.auth.venue):
+            raise ValueError("an authorization update cannot move the router to another account")
+        with self._lock:
+            self.auth = authorization
+            self.journal.append(
+                "LIVE_AUTHORIZATION",
+                {
+                    "account_id": authorization.account_id,
+                    "subscription_active": authorization.subscription_active,
+                    "environments": sorted(e.value for e in authorization.environments),
+                    "instruments": sorted(authorization.instruments),
+                    "production_consent_ns": authorization.production_consent_ns,
+                    "at_ns": at_ns,
+                },
+            )
+
     # helpers -----------------------------------------------------------------------------------
 
     def _context(self, engine_id: EngineId) -> list[tuple[Scope, str]]:
@@ -169,7 +191,7 @@ class LiveRouter:
                 "LIVE_ENVIRONMENT_MISMATCH", f"mode {mode}/{env}, adapter {self.adapter.environment}"
             )
         auth = self.auth
-        if not auth.subscription_active:
+        if not auth.subscription_active and not intent.reduce_only:  # exits stay allowed (§17.2)
             return self._refuse("LIVE_SUBSCRIPTION_INACTIVE", auth.account_id)
         if env not in auth.environments:
             return self._refuse("LIVE_NO_RIGHTS", f"{auth.account_id} has no {env} rights")

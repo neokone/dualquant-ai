@@ -1,0 +1,76 @@
+# Plan catalog (spec §17.3). Versioned: any change bumps `version`; subscriptions keep the version
+# they were sold under. Prices and capital bands are NOT set: the product owner has not validated
+# them, so no plan is sellable until each `price` and `capital` block is filled and
+# `owner_validated` is set to the date of the owner's decision. Entitlements are functional rights,
+# never a promise of returns.
+version: 1
+currency: USD
+plans:
+  - plan_id: STARTER
+    owner_validated: null
+    price: {amount_minor: null, period: MONTH}
+    capital: {min_usd: null, max_usd: null, verification: EXCHANGE_EQUITY}
+    support: COMMUNITY
+    engines: [ENGINE_A_CRYPTO]
+    venues: [OKX]
+    instruments: [BTC-USDT-SWAP, ETH-USDT-SWAP]
+    max_api_connections: 1
+    max_accounts: 1
+    max_strategies: 1
+    max_orders_per_second: 1
+    alerts: [EMAIL]
+    analytics: BASIC
+    max_risk_level: LOW
+    max_notional_usd: null
+    live_allowed: true
+  - plan_id: PRO
+    owner_validated: null
+    price: {amount_minor: null, period: MONTH}
+    capital: {min_usd: null, max_usd: null, verification: EXCHANGE_EQUITY}
+    support: EMAIL
+    engines: [ENGINE_A_CRYPTO, ENGINE_B_GOLD]
+    venues: [OKX]
+    instruments: [BTC-USDT-SWAP, ETH-USDT-SWAP]
+    max_api_connections: 2
+    max_accounts: 2
+    max_strategies: 3
+    max_orders_per_second: 2
+    alerts: [EMAIL, TELEGRAM]
+    analytics: FULL
+    max_risk_level: MEDIUM
+    max_notional_usd: null
+    live_allowed: true
+  - plan_id: VIP
+    owner_validated: null
+    price: {amount_minor: null, period: MONTH}
+    capital: {min_usd: null, max_usd: null, verification: EXCHANGE_EQUITY}
+    support: PRIORITY
+    engines: [ENGINE_A_CRYPTO, ENGINE_B_GOLD]
+    venues: [OKX]
+    instruments: [BTC-USDT-SWAP, ETH-USDT-SWAP]
+    max_api_connections: 5
+    max_accounts: 5
+    max_strategies: 10
+    max_orders_per_second: 5
+    alerts: [EMAIL, TELEGRAM, WEBHOOK]
+    analytics: FULL
+    max_risk_level: MEDIUM
+    max_notional_usd: null
+    live_allowed: true
+  - plan_id: INSTITUTIONAL
+    owner_validated: null
+    price: {amount_minor: null, period: YEAR}
+    capital: {min_usd: null, max_usd: null, verification: EXCHANGE_EQUITY}
+    support: DEDICATED
+    engines: [ENGINE_A_CRYPTO, ENGINE_B_GOLD]
+    venues: [OKX]
+    instruments: [BTC-USDT-SWAP, ETH-USDT-SWAP]
+    max_api_connections: 20
+    max_accounts: 20
+    max_strategies: 50
+    max_orders_per_second: 20
+    alerts: [EMAIL, TELEGRAM, WEBHOOK]
+    analytics: FULL
+    max_risk_level: HIGH
+    max_notional_usd: null
+    live_allowed: true

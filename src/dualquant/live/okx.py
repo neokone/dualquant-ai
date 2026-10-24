@@ -83,6 +83,7 @@ LIMITS: dict[str, tuple[int, float]] = {
     "/api/v5/account/balance": (10, 2.0),
     "/api/v5/public/instruments": (20, 2.0),
     "/api/v5/public/time": (10, 2.0),
+    "/api/v5/account/config": (5, 2.0),
 }
 
 
@@ -404,6 +405,14 @@ class OkxExecution:
             avg = d.get("avgPx")
             out.append(Position(str(d["instId"]), size, _dec(avg, "avgPx") if avg else None))
         return out
+
+    def account_config(self) -> dict[str, str]:
+        """Key and account facts (``perm``, ``ip``, ``uid``, ``acctLv``, ``posMode``) from a read endpoint."""
+        data = self._request("GET", "/api/v5/account/config")
+        if not data:
+            raise VenueError(VenueErrorKind.TRANSIENT, "PARSE", "empty account config")
+        keys = ("uid", "mainUid", "perm", "ip", "acctLv", "posMode", "label")
+        return {k: str(data[0].get(k, "")) for k in keys}
 
     def total_equity_usd(self) -> Decimal:
         """Account equity in USD as the venue reports it (``totalEq``)."""

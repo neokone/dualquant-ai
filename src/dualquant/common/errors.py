@@ -17,6 +17,8 @@ class ErrorCategory(StrEnum):
     STORAGE = "STORAGE"
     SIMULATED_EXECUTION = "SIMULATED_EXECUTION"
     EXECUTION = "EXECUTION"
+    SECURITY = "SECURITY"
+    BILLING = "BILLING"
     SYSTEM = "SYSTEM"
 
 
@@ -58,6 +60,16 @@ class StorageError(DualQuantError):
 
 class SimulatedExecutionError(DualQuantError):
     category = ErrorCategory.SIMULATED_EXECUTION
+
+
+class SecurityError(DualQuantError):
+    """Access refused, authentication failed or a secret could not be used. Never recoverable."""
+
+    category = ErrorCategory.SECURITY
+
+
+class BillingError(DualQuantError):
+    category = ErrorCategory.BILLING
 
 
 class SystemFailure(DualQuantError):

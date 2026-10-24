@@ -570,3 +570,15 @@ def test_restart_recovers_orders_and_never_reuses_ids(rig: Rig) -> None:
     assert router.baseline == {}
     used = set(router.orders)
     assert router._ids.next() not in used
+
+
+def test_lost_subscription_refuses_new_exposure_but_not_exits(rig: Rig) -> None:
+    rig.to_testnet()
+    rig.reconcile(NOW)
+    lost = replace(rig.router.auth, subscription_active=False)
+    rig.router.update_authorization(lost, NOW)
+    assert rig.router.submit(intent(), account(), NOW + 1).reason_code == "LIVE_SUBSCRIPTION_INACTIVE"
+    assert rig.router.submit(intent(side=Side.SELL, reduce_only=True), account(), NOW + 2).ok
+    assert [r for r in rig.journal.records() if r["kind"] == "LIVE_AUTHORIZATION"]
+    with pytest.raises(ValueError, match="another account"):
+        rig.router.update_authorization(replace(lost, account_id="acct2"), NOW + 3)
