@@ -1,0 +1,16 @@
+hypothesis_id: H-MM_XAU_DUKASCOPY
+mechanism: "Le moteur Or de H-MM_XAU_TICKMILL (teneur de marché GLFT, OFI, garde Tier 1 et kill switch, ordres via la passerelle FIX simulée), réglage inchangé, rejoué sur les cotations XAU/USD du compte démo MT5 de Dukascopy Bank SA, dont les prix viennent de son ECN (SWFX) et non d'un courtier teneur de marché. Un ordre limite se remplit quand la cotation le traverse, sans file d'attente. Réglage unique fixé avant tout rejeu de ces données (gamma 0,1, A 0,5, k 0,3, sigma0 3,5, pente OFI 0,5, 0,01 oz par cotation, inventaire max 0,04 oz)."
+engines: [ENGINE_B_GOLD]
+instruments: [XAUUSD.DUKASCOPY_DEMO]
+expected_regime: "spread ECN plus large que le bruit de quelques secondes, prix sans tendance à court terme"
+failure_regime: "sélection adverse : la cotation ne traverse l'ordre que quand le prix part contre lui (cause du rejet Tickmill)"
+required_features: ["ticks bid/ask XAUUSD du compte démo Dukascopy-demo-mt5-1 exportés par scripts/export_mt5_ticks.py (workflow dukascopy_mt5_export.yml, run 40110171050, artefact dukascopy-mt5-ticks-1, manifeste SHA-256 vérifié à la lecture)"]
+historical_availability: "2026-08-25 → 2026-10-23 (44 jours de cotation, environ 12,5 M de ticks) ; rejoué en 9 semaines indépendantes coupées le samedi 00:00 UTC (marché fermé), moteur et kill switch remis à neuf chaque semaine, parce qu'un rejeu unique dépasse la mémoire et les 6 h d'un job"
+baselines: [flat]
+null_model: "flat"
+parameter_ranges: {latency_ms: [0.1, 50]}
+primary_metric: "PnL net cumulé des 9 semaines, spread enregistré, commission 10 USD par million échangé ; rapportés : capture de spread, markouts 1/10/60 s, Sharpe des PnL par minute toutes semaines confondues, kill switch, PnL par seconde de marché"
+rejection_criteria: ["PnL net cumulé <= 0 à 0,1 ms de latence (cas le plus favorable)", "Sharpe des PnL par minute toutes semaines confondues <= 0 à 0,1 ms"]
+max_trials: 2
+assumed_costs: "commission 10 USD par million ; latences 0,1 ms (hébergement proche du serveur, cas favorable) et 50 ms (VPS particulier) ; aucune file d'attente ; tailles absentes des ticks MT5 (mises à 1)"
+status: OPEN
