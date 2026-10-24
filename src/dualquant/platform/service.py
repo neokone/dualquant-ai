@@ -54,6 +54,7 @@ class Platform:
         billing = BillingService(db, catalogs, pol, identity, clock_ns=clock_ns)
         connections = ConnectionService(db, vault, identity, billing, catalogs, clock_ns=clock_ns)
         access = LiveAccess(db, identity, billing, catalogs, pol, clock_ns=clock_ns)
+        connections.on_equity(access.record_verified_equity)
         return cls(
             db,
             vault,

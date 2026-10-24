@@ -408,3 +408,30 @@ def test_targets_need_a_full_day_and_say_observed_or_simulated() -> None:
     assert s["nature"] == "OBSERVED"
     assert [t["status"] for t in s["targets"]][:1] == ["OBSERVED over 86400s"]
     assert s["targets"][-1]["status"] == "NOT DEMONSTRATED"  # 0.23 USD/s is not 10
+
+
+def test_dashboard_reads_only_recent_history_with_identical_results(tmp_path: Path) -> None:
+    from dualquant.platform.db import PlatformDB
+    from dualquant.platform.performance import PerformanceStore
+
+    db = PlatformDB(tmp_path / "p.db")
+    store = PerformanceStore(db)
+    full = []
+    for i in range(0, 3 * 86_400, 600):  # three days every 10 min, with a drawdown on day one
+        eq = 1000 + (i // 600) % 37 - (300 if 20_000 < i < 30_000 else 0)
+        s = snap(i, str(i // 6000), equity=str(eq))
+        store.record(s)
+        full.append(s)
+    now = T0 + 3 * 86_400 * 10**9
+    recent = store.recent("t1", "a1", "ENGINE_A_CRYPTO", ExecutionMode.PAPER, now)
+    hist = store.history("t1", "a1", "ENGINE_A_CRYPTO", ExecutionMode.PAPER)
+    assert hist is not None and len(recent) < len(full) / 2
+    assert summary(recent, Decimal(500), now, hist) == summary(full, Decimal(500), now)
+    assert store.streams("t1") == [("a1", "ENGINE_A_CRYPTO", ExecutionMode.PAPER)]
+    with pytest.raises(ValueError, match="time order"):
+        store.record(snap(60, "1"))
+    late = T0 + 10 * 86_400 * 10**9  # quiet stream: the last snapshot alone is returned
+    assert [s.at_ns for s in store.recent("t1", "a1", "ENGINE_A_CRYPTO", ExecutionMode.PAPER, late)] == [
+        full[-1].at_ns
+    ]
+    db.close()

@@ -38,7 +38,9 @@ from dualquant.platform.plans import (
     load_catalog,
     load_policy,
 )
+from dualquant.platform.resilience import CircuitBreaker
 from dualquant.platform.vault import LocalKeyring, SecretValue, SecretVault, ServiceGrant
+from dualquant.platform.workers import AccountChecker
 
 T0 = 1_790_000_000 * 10**9
 DAY = 86_400 * 10**9
@@ -127,6 +129,7 @@ def p(tmp_path: Path) -> Iterator[P]:
     billing = BillingService(db, catalogs, policy, identity, clock_ns=clock)
     connections = ConnectionService(db, vault, identity, billing, catalogs, clock_ns=clock)
     access = LiveAccess(db, identity, billing, catalogs, policy, clock_ns=clock)
+    connections.on_equity(access.record_verified_equity)  # as Platform.open wires it
     yield P(tmp_path, clock, db, vault, keyring, identity, catalogs, policy, billing, connections, access)
     vault.close()
     db.close()
@@ -533,7 +536,10 @@ def test_okx_probe_reads_permissions_from_the_account_config_endpoint() -> None:
     def transport(
         method: str, url: str, headers: dict[str, str], body: bytes | None, timeout: float
     ) -> tuple[int, bytes]:
-        seen.update(method=method, url=url, headers=headers)
+        seen.setdefault("urls", []).append(url)
+        seen.update(method=method, headers=headers)
+        if url.endswith("/api/v5/account/balance"):
+            return 200, json.dumps({"code": "0", "data": [{"totalEq": "1234.5"}]}).encode()
         doc = {
             "code": "0",
             "data": [
@@ -543,8 +549,10 @@ def test_okx_probe_reads_permissions_from_the_account_config_endpoint() -> None:
         return 200, json.dumps(doc).encode()
 
     res = okx_probe(transport)("OKX", Environment.TESTNET, creds())
-    assert res == ProbeResult("7", frozenset({"READ", "TRADE"}), True, "acctLv=2,posMode=net_mode")
-    assert seen["method"] == "GET" and seen["url"].endswith("/api/v5/account/config")
+    assert res == ProbeResult(
+        "7", frozenset({"READ", "TRADE"}), True, "acctLv=2,posMode=net_mode", Decimal("1234.5")
+    )
+    assert seen["method"] == "GET" and [u.rsplit("/", 1)[1] for u in seen["urls"]] == ["config", "balance"]
     assert seen["headers"]["x-simulated-trading"] == "1"
 
 
@@ -649,3 +657,45 @@ def test_production_needs_strong_consent_and_an_ip_restricted_key(p: P) -> None:
     assert (
         "production key is not restricted to the server IP" in p.access.decide(alice.tenant_id, acc).blockers
     )
+
+
+def test_account_checker_validates_new_keys_and_records_verified_equity(p: P) -> None:
+    alice, _ = paid_tenant(p)
+    acc = p.connections.connect(alice, "OKX", Environment.TESTNET, "main", creds(), consent=True)
+    calls: list[str] = []
+
+    def probe(exchange: str, env: Environment, c: dict[str, SecretValue]) -> ProbeResult:
+        calls.append(exchange)
+        return ProbeResult("uid-42", frozenset({"READ", "TRADE"}), True, "acctLv=2", Decimal("1500"))
+
+    checker = AccountChecker(p.db, p.connections, probe, clock_ns=p.clock)
+    rep = checker.run_once()
+    assert rep.by_status == {"CONNECTED_TRADING": 1} and calls == ["OKX"]
+    assert p.access.capital(alice.tenant_id, acc).verified_equity_usd == Decimal("1500")
+    assert checker.run_once().checked == 0  # not due again before the re-check interval
+    p.clock.now += 7 * 3600 * 10**9
+    assert checker.run_once().checked == 1
+
+
+def test_account_checker_survives_a_venue_outage_without_hammering_it(p: P) -> None:
+    accounts = []
+    for name in ("alice", "bob", "carol", "dave"):
+        t, _ = paid_tenant(p, name)
+        accounts.append(p.connections.connect(t, "OKX", Environment.TESTNET, "m", creds(), consent=True))
+    calls = {"n": 0}
+
+    def down(exchange: str, env: Environment, c: dict[str, SecretValue]) -> ProbeResult:
+        calls["n"] += 1
+        raise VenueError(VenueErrorKind.TRANSIENT, "HTTP503", "maintenance")
+
+    checker = AccountChecker(
+        p.db,
+        p.connections,
+        down,
+        breaker=CircuitBreaker(threshold=2, cooldown_s=60.0, clock=lambda: 0.0),
+        clock_ns=p.clock,
+    )
+    rep = checker.run_once()
+    assert rep.by_status == {"DEGRADED": 4} and calls["n"] == 2  # two real calls, then the circuit opened
+    rows = p.db.query("SELECT last_error FROM connections ORDER BY account_id")
+    assert {r["last_error"] for r in rows} == {"TRANSIENT:HTTP503", "TRANSIENT:CIRCUIT_OPEN"}
