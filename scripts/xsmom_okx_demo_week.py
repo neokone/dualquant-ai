@@ -48,6 +48,7 @@ from dualquant.live.modes import (
 )
 from dualquant.live.okx import BASE_URL, USER_AGENT, OkxCredentials, OkxExecution
 from dualquant.live.router import AccountAuthorization, LiveIntent, LiveRouter, RouterSettings
+from dualquant.live.venue import VenueError
 from dualquant.paper.journal import Journal
 from dualquant.research.xsmom import rank_targets
 from dualquant.risk.kill_switch import KillSwitch, PositionPolicy, RejectWindow
@@ -173,26 +174,32 @@ def account_state(adapter: OkxExecution, held: dict[str, Decimal], marks: dict[s
     return AccountState(ENGINE, equity, equity, equity, n_open, gross, 0, time.time_ns())
 
 
-def rebalance(
+def rebalance(  # noqa: PLR0915 (one pass over the instruments, sells before buys)
     adapter: OkxExecution, router: LiveRouter, targets: dict[str, float], summary: dict[str, Any]
 ) -> bool:
     held = {p.instrument_id: p.size for p in adapter.positions()}
     marks: dict[str, Decimal] = {}
     plan: dict[str, dict[str, str]] = {}
     for inst in INSTRUMENTS:
+        have = held.get(inst, Decimal(0))
+        usd = CAPITAL_USD * Decimal(str(targets.get(inst, 0.0)))
+        if usd == 0 and have == 0:
+            continue
+        row = {"held": str(have), "target_usd": str(usd.quantize(Decimal("0.01")))}
+        plan[inst] = row
+        try:
+            rules = adapter.instrument_rules(inst)
+        except VenueError as exc:  # listed in production, absent from the demo venue (ZEC, 2026-10-24)
+            row |= {
+                "target": str(have),
+                "skipped": f"not tradable on OKX demo ({exc.venue_code}): slot in USDT",
+            }
+            continue
         bid, ask = touch(inst)
         mid = (bid + ask) / 2
         marks[inst] = mid
-        rules = adapter.instrument_rules(inst)
-        usd = CAPITAL_USD * Decimal(str(targets.get(inst, 0.0)))
         want = rules.size(usd / (mid * rules.contract_value))
-        want = want if want >= rules.min_size else Decimal(0)
-        have = held.get(inst, Decimal(0))
-        plan[inst] = {
-            "held": str(have),
-            "target": str(want),
-            "target_usd": str(usd.quantize(Decimal("0.01"))),
-        }
+        row["target"] = str(want if want >= rules.min_size else Decimal(0))
     summary["plan"] = plan
     ok = True
     # reductions first: they free margin and never need the entry checks
@@ -259,7 +266,8 @@ def protect(
     held = {p.instrument_id: p for p in adapter.positions()}
     ok = True
     stops: dict[str, str] = {}
-    for inst in INSTRUMENTS:
+    tradable = [k for k, v in summary.get("plan", {}).items() if "skipped" not in v]
+    for inst in tradable:
         ours = [
             s["algo_id"] for s in adapter.pending_stops(inst) if s["client_algo_id"].startswith(ALGO_PREFIX)
         ]
