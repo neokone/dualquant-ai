@@ -228,37 +228,44 @@ def one_round(mt5: Any, symbol: str, info: Any, side: str, wait_s: float) -> dic
     return out
 
 
-def main() -> int:  # noqa: PLR0911
+def connect(terminal: str, *, attach: bool) -> tuple[Any, int]:
+    """(MetaTrader5 module, 0) once a terminal is logged in, else (None, exit code)."""
+    import MetaTrader5 as mt5  # type: ignore[import-not-found]  # Windows-only package
+
+    if attach:
+        if not mt5.initialize(path=terminal, timeout=60000) or mt5.account_info() is None:
+            print("no logged-in terminal to attach to:", mt5.last_error())
+            return None, 3
+        return mt5, 0
+    login_raw = "".join(c for c in os.environ.get("MT5_DEMO_LOGIN", "") if c.isdigit())
+    password, server = os.environ.get("MT5_DEMO_PASSWORD", ""), os.environ.get("MT5_DEMO_SERVER", "")
+    missing = [n for n, v in (("MT5_DEMO_LOGIN", login_raw), ("MT5_DEMO_PASSWORD", password), ("MT5_DEMO_SERVER", server)) if not v]  # fmt: skip
+    if missing:
+        print("missing secrets:", ", ".join(missing))
+        return None, 2
+    if not start_terminal(mt5, terminal, int(login_raw), password, server):
+        print("login refused:", mt5.last_error())
+        return None, 3
+    return mt5, 0
+
+
+def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--terminal", required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--symbol", default="XAUUSD")
     ap.add_argument("--rounds", type=int, default=20)
     ap.add_argument("--wait", type=float, default=60.0)
-    ap.add_argument("--attach", action="store_true",
-                    help="use the account already logged in to the running terminal")
+    ap.add_argument(
+        "--attach", action="store_true", help="use the account already logged in to the running terminal"
+    )
     a = ap.parse_args()
     if not 1 <= a.rounds <= MAX_ROUNDS:
         print(f"--rounds must be 1..{MAX_ROUNDS}")
         return 2
-    if a.attach:
-        import MetaTrader5 as mt5  # type: ignore[import-not-found]  # Windows-only package
-
-        if not mt5.initialize(path=a.terminal, timeout=60000) or mt5.account_info() is None:
-            print("no logged-in terminal to attach to:", mt5.last_error())
-            return 3
-    else:
-        login_raw = "".join(c for c in os.environ.get("MT5_DEMO_LOGIN", "") if c.isdigit())
-        password, server = os.environ.get("MT5_DEMO_PASSWORD", ""), os.environ.get("MT5_DEMO_SERVER", "")
-        missing = [n for n, v in (("MT5_DEMO_LOGIN", login_raw), ("MT5_DEMO_PASSWORD", password), ("MT5_DEMO_SERVER", server)) if not v]  # fmt: skip
-        if missing:
-            print("missing secrets:", ", ".join(missing))
-            return 2
-        import MetaTrader5 as mt5  # type: ignore[import-not-found]  # Windows-only package
-
-        if not start_terminal(mt5, a.terminal, int(login_raw), password, server):
-            print("login refused:", mt5.last_error())
-            return 3
+    mt5, code = connect(a.terminal, attach=a.attach)
+    if mt5 is None:
+        return code
     a.out.mkdir(parents=True, exist_ok=True)
     report: dict[str, Any] = {"tool": "scripts/mt5_demo_limit_probe.py", "symbol": a.symbol, "rounds": []}
     info = None
