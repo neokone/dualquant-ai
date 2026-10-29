@@ -36,7 +36,7 @@ export UV_PYTHON_INSTALL_DIR="$DIR/.python"
 "$UV" venv --python 3.13 "$DIR/venv"
 "$UV" pip install --python "$DIR/venv/bin/python" "poetry>=2.2,<3"
 (cd "$DIR/app" && POETRY_VIRTUALENVS_CREATE=false VIRTUAL_ENV="$DIR/venv" \
-    "$DIR/venv/bin/poetry" install --no-interaction --only main)
+    "$DIR/venv/bin/poetry" install --no-interaction)  # dev group too: the timer runs pytest
 chown -R "$USER_NAME:$USER_NAME" "$DIR"
 
 if [[ ! -f /etc/dualquant/okx_demo.env ]]; then
@@ -80,7 +80,7 @@ User=$USER_NAME
 WorkingDirectory=$DIR/app
 Environment=PYTHONPATH=$DIR/app/src
 EnvironmentFile=/etc/dualquant/okx_demo.env
-ExecStart=/bin/sh -c '[ -n "\$OKX_DEMO_API_KEY" ] && [ -n "\$OKX_DEMO_SECRET" ] && [ -n "\$OKX_DEMO_PASSPHRASE" ] || { echo "OKX demo keys missing in /etc/dualquant/okx_demo.env"; exit 1; }; $PY -m pytest -q -p no:cacheprovider > reports/pytest.txt 2>&1; exec $PY scripts/xsmom_okx_demo_week.py --evidence reports/pytest.txt --operator roi --join'
+ExecStart=/bin/sh -c '[ -n "\$OKX_DEMO_API_KEY" ] && [ -n "\$OKX_DEMO_SECRET" ] && [ -n "\$OKX_DEMO_PASSPHRASE" ] || { echo "OKX demo keys missing in /etc/dualquant/okx_demo.env"; exit 1; }; $PY -m pytest -q -p no:cacheprovider > reports/pytest.txt 2>&1 && exec $PY scripts/xsmom_okx_demo_week.py --evidence reports/pytest.txt --operator roi --join'
 EOF
 
 cat > /etc/systemd/system/dq-xsmom-okx-demo.timer <<EOF
