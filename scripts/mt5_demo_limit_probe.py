@@ -21,6 +21,9 @@ magic number is removed or closed. The report holds no account number, password 
 Standalone: standard library + ``MetaTrader5`` (Windows only).
     python mt5_demo_limit_probe.py --terminal <terminal64.exe> --out probe   (env: MT5_DEMO_LOGIN,
     MT5_DEMO_PASSWORD, MT5_DEMO_SERVER)
+    python mt5_demo_limit_probe.py --terminal <terminal64.exe> --out probe --attach
+        (no secret: attaches to the terminal already open and logged in by the operator; the
+        DEMO check below still refuses any other account before the first order)
 """
 
 from __future__ import annotations
@@ -232,21 +235,30 @@ def main() -> int:  # noqa: PLR0911
     ap.add_argument("--symbol", default="XAUUSD")
     ap.add_argument("--rounds", type=int, default=20)
     ap.add_argument("--wait", type=float, default=60.0)
+    ap.add_argument("--attach", action="store_true",
+                    help="use the account already logged in to the running terminal")
     a = ap.parse_args()
     if not 1 <= a.rounds <= MAX_ROUNDS:
         print(f"--rounds must be 1..{MAX_ROUNDS}")
         return 2
-    login_raw = "".join(c for c in os.environ.get("MT5_DEMO_LOGIN", "") if c.isdigit())
-    password, server = os.environ.get("MT5_DEMO_PASSWORD", ""), os.environ.get("MT5_DEMO_SERVER", "")
-    missing = [n for n, v in (("MT5_DEMO_LOGIN", login_raw), ("MT5_DEMO_PASSWORD", password), ("MT5_DEMO_SERVER", server)) if not v]  # fmt: skip
-    if missing:
-        print("missing secrets:", ", ".join(missing))
-        return 2
-    import MetaTrader5 as mt5  # type: ignore[import-not-found]  # Windows-only package
+    if a.attach:
+        import MetaTrader5 as mt5  # type: ignore[import-not-found]  # Windows-only package
 
-    if not start_terminal(mt5, a.terminal, int(login_raw), password, server):
-        print("login refused:", mt5.last_error())
-        return 3
+        if not mt5.initialize(path=a.terminal, timeout=60000) or mt5.account_info() is None:
+            print("no logged-in terminal to attach to:", mt5.last_error())
+            return 3
+    else:
+        login_raw = "".join(c for c in os.environ.get("MT5_DEMO_LOGIN", "") if c.isdigit())
+        password, server = os.environ.get("MT5_DEMO_PASSWORD", ""), os.environ.get("MT5_DEMO_SERVER", "")
+        missing = [n for n, v in (("MT5_DEMO_LOGIN", login_raw), ("MT5_DEMO_PASSWORD", password), ("MT5_DEMO_SERVER", server)) if not v]  # fmt: skip
+        if missing:
+            print("missing secrets:", ", ".join(missing))
+            return 2
+        import MetaTrader5 as mt5  # type: ignore[import-not-found]  # Windows-only package
+
+        if not start_terminal(mt5, a.terminal, int(login_raw), password, server):
+            print("login refused:", mt5.last_error())
+            return 3
     a.out.mkdir(parents=True, exist_ok=True)
     report: dict[str, Any] = {"tool": "scripts/mt5_demo_limit_probe.py", "symbol": a.symbol, "rounds": []}
     info = None
