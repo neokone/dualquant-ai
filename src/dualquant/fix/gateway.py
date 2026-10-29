@@ -22,6 +22,7 @@ and trips it when the venue rejects ``max_order_rejects`` orders within ``reject
 
 from __future__ import annotations
 
+from collections import deque
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from decimal import ROUND_FLOOR, ROUND_HALF_EVEN, Decimal
@@ -83,6 +84,7 @@ class FixOrderGateway:
         clock_ns: Callable[[], int],
         on_event: Callable[[str, dict[str, Any]], None] | None = None,
         mm_guard: DualMmGuard | None = None,
+        closed_keep: int = 100_000,
     ) -> None:
         if not getattr(session.transport, "simulated", False):
             raise ConfigurationError(
@@ -95,6 +97,10 @@ class FixOrderGateway:
         self.mm_guard = mm_guard
         self.orders: dict[str, GatewayOrder] = {}
         self.live: dict[str, GatewayOrder] = {}  # orders not in a final state
+        # final orders stay in ``orders`` for late or duplicate reports, the newest
+        # ``closed_keep`` only: a market maker closes millions of quotes per week
+        self.closed_keep = closed_keep
+        self._closed: deque[str] = deque()
         self._net = Decimal(0)
         self._rejects = RejectWindow(risk.limits.max_order_rejects, risk.limits.reject_window_ns)
         self._next_id = 0
@@ -263,7 +269,7 @@ class FixOrderGateway:
             if order is not None and order.status == "PENDING_CANCEL":
                 order.status = _STATUS.get(msg.get(Tag.ORD_STATUS) or "", "NEW")
                 if not order.is_open:
-                    self.live.pop(order.cl_ord_id, None)
+                    self._retire(order.cl_ord_id)
             self._emit("CANCEL_REJECTED", cl_ord_id=msg.get(Tag.ORIG_CL_ORD_ID), text=msg.get(Tag.TEXT, ""))
         elif msg.msg_type == MsgType.REJECT:
             self._record_reject(f"session reject of seq {msg.get(Tag.REF_SEQ_NUM)}: {msg.get(Tag.TEXT, '')}")
@@ -287,12 +293,19 @@ class FixOrderGateway:
                 self.switch.trip(Scope.EXCHANGE, self.venue, f"OVERFILL {cl_ord_id}", self.clock_ns())
         order.status = _STATUS.get(msg.require(Tag.ORD_STATUS), order.status)
         if not order.is_open:
-            self.live.pop(cl_ord_id, None)
+            self._retire(cl_ord_id)
         order.text = msg.get(Tag.TEXT, "") or ""
         self._emit("EXECUTION", cl_ord_id=cl_ord_id, exec_type=exec_type, status=order.status)
         self._sync_guard()
         if order.status == "REJECTED":
             self._record_reject(f"order {cl_ord_id} rejected: {order.text}")
+
+    def _retire(self, cl_ord_id: str) -> None:
+        if self.live.pop(cl_ord_id, None) is None:
+            return  # already final: a duplicate report
+        self._closed.append(cl_ord_id)
+        while len(self._closed) > self.closed_keep:
+            self.orders.pop(self._closed.popleft(), None)
 
     def _record_reject(self, detail: str) -> None:
         self._emit("REJECTED", detail=detail)

@@ -90,12 +90,16 @@ class SeqStore:
         if self._seq_path.exists():
             data = json.loads(self._seq_path.read_text(encoding="utf-8"))
             self.next_out, self.next_in = int(data["next_out"]), int(data["next_in"])
-        self._sent: dict[int, tuple[str, list[tuple[int, str]], str]] = {}
+        # byte offset of each stored message in outgoing.jsonl: a resend reads it back from the
+        # file, so memory holds one int per message instead of the whole message
+        self._offsets: dict[int, int] = {}
         if self._msg_path.exists():
-            for line in self._msg_path.read_text(encoding="utf-8").splitlines():
-                row = json.loads(line)
-                fields = [(int(t), str(v)) for t, v in row["fields"]]
-                self._sent[int(row["seq"])] = (str(row["type"]), fields, str(row["sent_at"]))
+            with self._msg_path.open("rb") as fh:
+                offset = 0
+                for line in fh:
+                    if line.strip():
+                        self._offsets[int(json.loads(line)["seq"])] = offset
+                    offset += len(line)
 
     def _write_seq(self) -> None:
         tmp = self._seq_path.with_suffix(".tmp")
@@ -117,17 +121,26 @@ class SeqStore:
 
     def store(self, seq: int, msg_type: str, fields: list[tuple[int, str]], sent_at: str) -> None:
         row = {"seq": seq, "type": msg_type, "fields": [list(f) for f in fields], "sent_at": sent_at}
-        with self._msg_path.open("a", encoding="utf-8") as fh:
-            fh.write(json.dumps(row) + "\n")
+        with self._msg_path.open("ab") as fh:
+            offset = fh.tell()
+            fh.write((json.dumps(row) + "\n").encode("utf-8"))
             fh.flush()
             os.fsync(fh.fileno())
-        self._sent[seq] = (msg_type, list(fields), sent_at)
+        self._offsets[seq] = offset
 
     def sent(self, seq: int) -> tuple[str, list[tuple[int, str]], str] | None:
-        return self._sent.get(seq)
+        offset = self._offsets.get(seq)
+        if offset is None:
+            return None
+        with self._msg_path.open("rb") as fh:
+            fh.seek(offset)
+            row = json.loads(fh.readline())
+        if int(row["seq"]) != seq:
+            raise RuntimeError(f"outgoing store corrupted: offset {offset} holds seq {row['seq']}, not {seq}")
+        return str(row["type"]), [(int(t), str(v)) for t, v in row["fields"]], str(row["sent_at"])
 
     def reset(self) -> None:
-        self.next_out, self.next_in, self._sent = 1, 1, {}
+        self.next_out, self.next_in, self._offsets = 1, 1, {}
         self._write_seq()
         self._msg_path.unlink(missing_ok=True)
 

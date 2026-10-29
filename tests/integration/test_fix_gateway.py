@@ -236,3 +236,26 @@ def test_counterparty_resend_request_gets_orders_as_possdup_and_admin_as_gap_fil
     order = next(m for m in replay if m.msg_type == MsgType.NEW_ORDER_SINGLE)
     assert order.get(Tag.POSS_DUP_FLAG) == "Y" and order.get(Tag.ORIG_SENDING_TIME) is not None
     assert len(rig.lp.orders) == 1  # the venue ignores the duplicate: one order only
+
+
+def test_store_reads_messages_back_from_disk_after_a_restart(tmp_path: Path) -> None:
+    store = SeqStore(tmp_path / "fix")
+    fields = [(Tag.CL_ORD_ID, "Q-1"), (Tag.PRICE, "2400.10")]
+    store.store(store.take_out(), MsgType.NEW_ORDER_SINGLE, fields, "20261029-12:00:00.000")
+    store.store(store.take_out(), MsgType.ORDER_CANCEL_REQUEST, [(Tag.ORIG_CL_ORD_ID, "Q-1")], "t2")
+    again = SeqStore(tmp_path / "fix")
+    assert again.sent(1) == (MsgType.NEW_ORDER_SINGLE, fields, "20261029-12:00:00.000")
+    assert again.sent(2) == (MsgType.ORDER_CANCEL_REQUEST, [(Tag.ORIG_CL_ORD_ID, "Q-1")], "t2")
+    assert again.sent(3) is None
+
+
+def test_gateway_keeps_only_the_newest_final_orders(tmp_path: Path, config: DualQuantConfig) -> None:
+    rig = Rig(tmp_path, config).up()
+    rig.gw.closed_keep = 1
+    rig.lp.reject_orders = True
+    for _ in range(2):
+        assert rig.gw.submit(intent(), account(rig.clock)).ok
+        rig.pump()
+        rig.clock.ns += S
+    assert not rig.gw.live
+    assert len(rig.gw.orders) == 1 and next(iter(rig.gw.orders)).endswith("-2")

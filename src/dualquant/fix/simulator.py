@@ -38,6 +38,7 @@ class FixAcceptorSim:
         client_id: str = "DUALQUANT",
         clock_ns: Callable[[], int],
         price: Decimal = Decimal("2400.00"),
+        keep_received: bool = True,
     ) -> None:
         self.transport, self.comp_id, self.client_id = transport, comp_id, client_id
         self.clock_ns, self.price = clock_ns, price
@@ -48,7 +49,8 @@ class FixAcceptorSim:
         # resting (status "0") orders only, in placement order: crossing every
         # order ever placed made a replay quadratic in the number of quotes
         self._resting: dict[str, SimOrder] = {}
-        self.received: list[FixMessage] = []
+        self.received: list[FixMessage] = []  # every inbound message, for tests (keep_received)
+        self.keep_received = keep_received
         self.logged_on = False
         self.drop_next = 0  # outgoing messages to swallow (their numbers are still used)
         self.silent = False  # stop answering anything (heartbeat loss)
@@ -81,7 +83,8 @@ class FixAcceptorSim:
         """Process everything the client sent so far."""
         data = self.transport.recv()
         for msg in self._parser.feed(data):
-            self.received.append(msg)
+            if self.keep_received:
+                self.received.append(msg)
             if self.silent:
                 continue
             self._handle(msg)

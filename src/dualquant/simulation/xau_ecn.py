@@ -17,6 +17,7 @@ On synthetic ticks the verdict is SOFTWARE_TEST_ONLY: the run proves the path, n
 from __future__ import annotations
 
 import math
+from collections import deque
 from dataclasses import dataclass, field
 from decimal import Decimal
 from pathlib import Path
@@ -84,7 +85,7 @@ def replay(ticks: Ticks, cfg: XauEcnConfig, risk_limits: RiskLimits, store: Path
     latency = ld4_latency(cfg.seed, cfg.latency_mean_ns, cfg.latency_jitter_ns)
     client, venue = DelayedTransport.pair(clock, latency)
     mid0 = Decimal(str(round((ticks.bid[0] + ticks.ask[0]) / 2, 2)))
-    lp = FixAcceptorSim(venue, comp_id="ECN", clock_ns=clock, price=mid0)
+    lp = FixAcceptorSim(venue, comp_id="ECN", clock_ns=clock, price=mid0, keep_received=False)
     session = FixSession("DUALQUANT", "ECN", client, SeqStore(store), clock_ns=clock, heartbeat_s=30)
     switch = KillSwitch(PositionPolicy.KEEP_PROTECTIVE_STOPS)
     oz = SCALE
@@ -99,7 +100,7 @@ def replay(ticks: Ticks, cfg: XauEcnConfig, risk_limits: RiskLimits, store: Path
         kill_drawdown=int(cfg.kill_drawdown_usd * SCALE),
     )
     guard = DualMmGuard(limits, new_state(int(mid0 * SCALE), 0))
-    events: list[dict[str, Any]] = []
+    events: deque[dict[str, Any]] = deque(maxlen=50)  # the last events go in the result
     gw = FixOrderGateway(
         session,
         RiskEngine(B, risk_limits),
@@ -135,7 +136,7 @@ def replay(ticks: Ticks, cfg: XauEcnConfig, risk_limits: RiskLimits, store: Path
     while session.state is not SessionState.ACTIVE and clock.ns < deadline:
         advance(min(clock.ns + 10_000_000, deadline))
     if session.state is not SessionState.ACTIVE:
-        raise RuntimeError(f"FIX logon failed: {session.state} {events[-3:]}")
+        raise RuntimeError(f"FIX logon failed: {session.state} {list(events)[-3:]}")
 
     quoter = GlftQuoter(cfg.quoter)
     fills: list[tuple[int, int, float, float]] = []
@@ -168,6 +169,9 @@ def replay(ticks: Ticks, cfg: XauEcnConfig, risk_limits: RiskLimits, store: Path
                 if int(t) < sent_at.get(o.cl_ord_id, 0) + cfg.latency_mean_ns - 4 * cfg.latency_jitter_ns:
                     early += 1
                 seen_fill[o.cl_ord_id] = o.cum_qty
+            if not o.is_open:  # booked for good: forget it
+                sent_at.pop(o.cl_ord_id, None)
+                seen_fill.pop(o.cl_ord_id, None)
         position = float(gw.net_position())
         max_inv = max(max_inv, abs(position))
         equity = cash + position * mid - commission
@@ -222,7 +226,7 @@ def replay(ticks: Ticks, cfg: XauEcnConfig, risk_limits: RiskLimits, store: Path
     net = cash + float(gw.net_position()) * final_mid - commission
     return ReplayResult(
         round(net, 6), round(commission, 6), fills, equity_1s, kills, sent, refused,
-        guard.divergences, max_inv, early, events[-50:],
+        guard.divergences, max_inv, early, list(events),
     )  # fmt: skip
 
 
