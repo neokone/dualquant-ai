@@ -45,6 +45,9 @@ class FixAcceptorSim:
         self._parser = FixParser()
         self._sent: dict[int, tuple[str, list[tuple[int, str]]]] = {}
         self.orders: dict[str, SimOrder] = {}
+        # resting (status "0") orders only, in placement order: crossing every
+        # order ever placed made a replay quadratic in the number of quotes
+        self._resting: dict[str, SimOrder] = {}
         self.received: list[FixMessage] = []
         self.logged_on = False
         self.drop_next = 0  # outgoing messages to swallow (their numbers are still used)
@@ -167,10 +170,13 @@ class FixAcceptorSim:
         self._report(order, "0")
         if order.ord_type == "1":
             self._fill(order)
+        else:
+            self._resting[order.cl_ord_id] = order
 
     def _fill(self, order: SimOrder) -> None:
         qty = order.qty - order.cum_qty
         order.cum_qty, order.status = order.qty, "2"
+        self._resting.pop(order.cl_ord_id, None)
         # a market order takes the current price; a resting limit order trades at its own limit
         self._report(order, "F", qty, last_px=order.price if order.ord_type == "2" else None)
 
@@ -183,7 +189,7 @@ class FixAcceptorSim:
         it, a resting sell once someone bids at or above it (trade-through, no queue credit)."""
         self.price = (bid + ask) / 2
         filled = 0
-        for order in list(self.orders.values()):
+        for order in list(self._resting.values()):
             if order.status != "0" or order.price is None:
                 continue
             if (order.side == "1" and ask <= order.price) or (order.side == "2" and bid >= order.price):
@@ -208,4 +214,5 @@ class FixAcceptorSim:
             )
             return
         order.status = "4"
+        self._resting.pop(order.cl_ord_id, None)
         self._report(order, "4")
