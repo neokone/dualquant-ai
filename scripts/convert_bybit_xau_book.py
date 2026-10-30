@@ -18,6 +18,7 @@ import hashlib
 import io
 import json
 import sys
+import time
 import urllib.request
 import zipfile
 from datetime import date, timedelta
@@ -31,9 +32,16 @@ TRADES_URL = "https://public.bybit.com/trading/XAUUSDT/XAUUSDT{d}.csv.gz"
 OUT = ROOT / "data/external/bybit_xau/top"
 
 
-def fetch(url: str) -> bytes:
-    with urllib.request.urlopen(url, timeout=600) as r:  # noqa: S310 (fixed https hosts)
-        return r.read()
+def fetch(url: str, attempts: int = 6) -> bytes:
+    for attempt in range(attempts):
+        try:
+            with urllib.request.urlopen(url, timeout=600) as r:  # noqa: S310 (fixed https hosts)
+                return r.read()
+        except OSError:
+            if attempt == attempts - 1:
+                raise
+            time.sleep(2**attempt)
+    raise AssertionError("unreachable")
 
 
 def best_quotes(lines: io.TextIOBase) -> np.ndarray:
