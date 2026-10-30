@@ -1,0 +1,16 @@
+hypothesis_id: H-XAU_BASKET_HALF_DOLLAR
+mechanism: "Règle donnée par Roi le 2026-10-30 02:20 UTC : ouvrir 5 trades et couper dès que le PnL du panier atteint +0,5 USD, pour viser 0,5 à 1 USD par seconde. Figée avant tout rejeu : 5 positions XAUUSD de 0,01 lot (1 oz) ouvertes ensemble (ajout sans attente), sens = signe de la variation du mid sur 60 s, fermeture de tout le panier à +0,5 USD de PnL latent, réouverture au tick suivant. Compte 200 USD (capital cité par Roi), levier 1:500."
+engines: [ENGINE_B_GOLD]
+instruments: [XAUUSD.DUKASCOPY_DEMO]
+expected_regime: "le prix avance de 0,40 USD/oz au-delà du spread avant de reculer"
+failure_regime: "chaque panier démarre à −5 × spread ; un recul non borné efface des centaines de gains"
+required_features: ["ticks bid/ask XAUUSD du compte démo Dukascopy-demo-mt5-1, décalage serveur +3 h"]
+historical_availability: "2026-08-24 → 2026-10-23, environ 12,8 M de ticks, rejeu continu"
+baselines: [flat]
+null_model: "flat"
+parameter_ranges: {stop_usd: [5, 0]}  # 0 = aucun stop de panier, seul le stop-out du courtier (50 %)
+primary_metric: "capital final et USD par seconde de marché, sans commission et avec 40 USD par lot aller-retour (Dukascopy mesuré)"
+rejection_criteria: ["capital final <= 200 USD ou ruine dans les deux variantes sans commission"]
+max_trials: 2
+assumed_costs: "spread Dukascopy tel qu'enregistré ; commission 0 et 40 USD/lot ; aucune latence (cas favorable)"
+status: OPEN
