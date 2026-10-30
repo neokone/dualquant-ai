@@ -1,0 +1,283 @@
+{
+ "hypothesis": "H-XAU_SIGNAL_VS_COST",
+ "dukascopy_spread_usd_oos": {
+  "median": 0.5700000000006185,
+  "p25": 0.5299999999997453
+ },
+ "results": {
+  "rule": {
+   "0.02": {
+    "1s": {
+     "signals": 1182001,
+     "mean_gross_usd_per_oz": 0.002203073009245086,
+     "t_stat": 12.524944966782558
+    },
+    "5s": {
+     "signals": 344479,
+     "mean_gross_usd_per_oz": 0.0030766810168402466,
+     "t_stat": 4.365129779444801
+    },
+    "10s": {
+     "signals": 186710,
+     "mean_gross_usd_per_oz": 0.005660818917037214,
+     "t_stat": 4.298487078595392
+    },
+    "30s": {
+     "signals": 66319,
+     "mean_gross_usd_per_oz": 0.005948717562086189,
+     "t_stat": 1.5900991008856693
+    },
+    "60s": {
+     "signals": 33761,
+     "mean_gross_usd_per_oz": -0.005991780456738857,
+     "t_stat": -0.8188419405499836
+    }
+   },
+   "0.05": {
+    "1s": {
+     "signals": 481025,
+     "mean_gross_usd_per_oz": 0.0032357309911133078,
+     "t_stat": 9.855668576474544
+    },
+    "5s": {
+     "signals": 206877,
+     "mean_gross_usd_per_oz": 0.0038457440894850746,
+     "t_stat": 3.7790541832365645
+    },
+    "10s": {
+     "signals": 132788,
+     "mean_gross_usd_per_oz": 0.003620609543031283,
+     "t_stat": 2.1219157057272344
+    },
+    "30s": {
+     "signals": 56885,
+     "mean_gross_usd_per_oz": 0.0003163487738451274,
+     "t_stat": 0.07552152163248035
+    },
+    "60s": {
+     "signals": 30939,
+     "mean_gross_usd_per_oz": 0.007016096189274111,
+     "t_stat": 0.8959906516701344
+    }
+   },
+   "0.10": {
+    "1s": {
+     "signals": 77080,
+     "mean_gross_usd_per_oz": 0.004276271406333324,
+     "t_stat": 3.4692445111628136
+    },
+    "5s": {
+     "signals": 50330,
+     "mean_gross_usd_per_oz": 0.002732922710114522,
+     "t_stat": 0.9755340413712517
+    },
+    "10s": {
+     "signals": 41127,
+     "mean_gross_usd_per_oz": 0.00469031293311182,
+     "t_stat": 1.2077566092097998
+    },
+    "30s": {
+     "signals": 26468,
+     "mean_gross_usd_per_oz": 0.006578377663593416,
+     "t_stat": 0.9144491143278112
+    },
+    "60s": {
+     "signals": 18077,
+     "mean_gross_usd_per_oz": 0.002833656026996343,
+     "t_stat": 0.2468991703846089
+    }
+   },
+   "0.20": {
+    "1s": {
+     "signals": 7138,
+     "mean_gross_usd_per_oz": 0.007867750070050097,
+     "t_stat": 1.047259850892731
+    },
+    "5s": {
+     "signals": 5469,
+     "mean_gross_usd_per_oz": 0.029452459316138716,
+     "t_stat": 1.9591783772673517
+    },
+    "10s": {
+     "signals": 5019,
+     "mean_gross_usd_per_oz": 0.024770771069940627,
+     "t_stat": 1.3388223983508907
+    },
+    "30s": {
+     "signals": 4286,
+     "mean_gross_usd_per_oz": 0.002571395240318841,
+     "t_stat": 0.10018908497658663
+    },
+    "60s": {
+     "signals": 3712,
+     "mean_gross_usd_per_oz": 0.03929135237067895,
+     "t_stat": 1.1700066019800668
+    }
+   },
+   "0.40": {
+    "1s": {
+     "signals": 1227,
+     "mean_gross_usd_per_oz": 0.0070114099429599746,
+     "t_stat": 0.1643337286243711
+    },
+    "5s": {
+     "signals": 997,
+     "mean_gross_usd_per_oz": 0.04461885656968508,
+     "t_stat": 0.6443115932416001
+    },
+    "10s": {
+     "signals": 927,
+     "mean_gross_usd_per_oz": 0.07552049622437401,
+     "t_stat": 0.9829342809492914
+    },
+    "30s": {
+     "signals": 849,
+     "mean_gross_usd_per_oz": -0.050155477031787514,
+     "t_stat": -0.6176452468733608
+    },
+    "60s": {
+     "signals": 790,
+     "mean_gross_usd_per_oz": -0.06240316455695036,
+     "t_stat": -0.6547006944306474
+    }
+   }
+  },
+  "placebo_bybit_1h_old": {
+   "0.02": {
+    "1s": {
+     "signals": 1188,
+     "mean_gross_usd_per_oz": 0.04111363636363891,
+     "t_stat": 1.3567318077691661
+    },
+    "5s": {
+     "signals": 757,
+     "mean_gross_usd_per_oz": -0.0025422721268200904,
+     "t_stat": -0.03815790946279987
+    },
+    "10s": {
+     "signals": 668,
+     "mean_gross_usd_per_oz": 0.03430613772455471,
+     "t_stat": 0.4189953198241932
+    },
+    "30s": {
+     "signals": 567,
+     "mean_gross_usd_per_oz": -0.09489065255728293,
+     "t_stat": -0.8244906123669193
+    },
+    "60s": {
+     "signals": 510,
+     "mean_gross_usd_per_oz": 0.14726960784316415,
+     "t_stat": 1.1090601373066786
+    }
+   },
+   "0.05": {
+    "1s": {
+     "signals": 64,
+     "mean_gross_usd_per_oz": -0.14459375000002694,
+     "t_stat": -0.4741347561934932
+    },
+    "5s": {
+     "signals": 36,
+     "mean_gross_usd_per_oz": -1.713999999999967,
+     "t_stat": -2.7130812451574737
+    },
+    "10s": {
+     "signals": 28,
+     "mean_gross_usd_per_oz": -0.41632142857148274,
+     "t_stat": -0.4543026002993329
+    },
+    "30s": {
+     "signals": 22,
+     "mean_gross_usd_per_oz": -0.7269999999999858,
+     "t_stat": -0.7304425520105652
+    },
+    "60s": {
+     "signals": 21,
+     "mean_gross_usd_per_oz": -2.0842380952381063,
+     "t_stat": -2.432490832878695
+    }
+   },
+   "0.10": {
+    "1s": {
+     "signals": 14,
+     "mean_gross_usd_per_oz": -1.5043214285717568,
+     "t_stat": -1.508753396485262
+    },
+    "5s": {
+     "signals": 6,
+     "mean_gross_usd_per_oz": -3.753666666666504,
+     "t_stat": -1.9962345724029398
+    },
+    "10s": {
+     "signals": 6,
+     "mean_gross_usd_per_oz": -1.005833333333688,
+     "t_stat": -0.361262970854646
+    },
+    "30s": {
+     "signals": 6,
+     "mean_gross_usd_per_oz": -0.6218333333334461,
+     "t_stat": -1.054189993049618
+    },
+    "60s": {
+     "signals": 6,
+     "mean_gross_usd_per_oz": -0.6627500000001115,
+     "t_stat": -0.7169014930549839
+    }
+   },
+   "0.20": {
+    "1s": {
+     "signals": 5,
+     "mean_gross_usd_per_oz": -3.1257000000002337,
+     "t_stat": -1.8114539173506508
+    },
+    "5s": {
+     "signals": 3,
+     "mean_gross_usd_per_oz": -3.8950000000001332,
+     "t_stat": -1.577397159342609
+    },
+    "10s": {
+     "signals": 3,
+     "mean_gross_usd_per_oz": 0.2861666666663041,
+     "t_stat": 0.052388245325245525
+    },
+    "30s": {
+     "signals": 3,
+     "mean_gross_usd_per_oz": 0.42399999999997817,
+     "t_stat": 0.27673585412797974
+    },
+    "60s": {
+     "signals": 3,
+     "mean_gross_usd_per_oz": -0.8705000000002959,
+     "t_stat": -0.5138086413671131
+    }
+   },
+   "0.40": {
+    "1s": {
+     "signals": 1,
+     "mean_gross_usd_per_oz": -0.41500000000041837,
+     "t_stat": 0.0
+    },
+    "5s": {
+     "signals": 1,
+     "mean_gross_usd_per_oz": 0.23499999999967258,
+     "t_stat": 0.0
+    },
+    "10s": {
+     "signals": 1,
+     "mean_gross_usd_per_oz": 1.0984999999996035,
+     "t_stat": 0.0
+    },
+    "30s": {
+     "signals": 1,
+     "mean_gross_usd_per_oz": -0.9350000000004002,
+     "t_stat": 0.0
+    },
+    "60s": {
+     "signals": 1,
+     "mean_gross_usd_per_oz": -4.105500000000575,
+     "t_stat": 0.0
+    }
+   }
+  }
+ }
+}

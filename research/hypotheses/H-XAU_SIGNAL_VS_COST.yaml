@@ -13,4 +13,5 @@ primary_metric: "gain brut moyen par signal en USD/oz (mid à mid), nombre de si
 rejection_criteria: ["Diagnostic : pas de verdict de stratégie. Conclusion « le coût est la cause » seulement si un seuil donne un gain brut supérieur à 0,22 USD/oz avec au moins 200 signaux et un t-stat >= 3, et que le placebo reste sous 0,05 ; sinon « pas de signal exploitable à cette échelle »."]
 max_trials: 1
 assumed_costs: "aucun (gain brut) ; les coûts servent seulement de repères"
-status: OPEN
+status: DIAGNOSED
+result: "Diagnostic unique (2026-10-30), hors échantillon 2026-09-21 → 2026-10-23. Spread Dukascopy médian 0,57 USD (p25 0,53) : coût aller-retour environ 0,97 USD/oz avec la commission. Le signal Bybit existe mais il est minuscule : gain brut moyen 0,002 à 0,006 USD/oz par signal aux seuils 0,02-0,10 (jusqu'à 1,18 M signaux, t = 12,5 à 1 s), 0,025-0,029 au seuil 0,20 (environ 5 000 signaux, t <= 2), 0,076 au mieux au seuil 0,40 (927 signaux, t = 1,0). Aucun seuil n'atteint 0,22 USD/oz (coût d'un compte ECN brut). Placebo : sous 0,05 sauf cases de moins de 600 signaux. Conclusion selon le critère : pas de signal exploitable à cette échelle ; le signal est réel mais 40 à 250 fois plus petit que le coût, même chez un courtier ECN bon marché."
