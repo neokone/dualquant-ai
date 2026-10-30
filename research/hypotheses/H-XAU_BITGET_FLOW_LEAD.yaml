@@ -1,0 +1,16 @@
+hypothesis_id: H-XAU_BITGET_FLOW_LEAD
+mechanism: "Volet « trades » de H-XAU_BITGET_BOOK_LEAD, testable tout de suite : Bitget sert 90 jours d'historique de trades XAUUSDT avec taille et sens de l'agresseur (fills-history), alors que l'historique du carnet n'existe pas. Hypothèse : le flux signé Bitget (volume acheteur - vendeur sur 1 s et 5 s) et le VPIN (Easley, López de Prado, O'Hara 2012, paniers de volume égal) prévoient le mouvement du mid Dukascopy XAUUSD à 1, 5 ou 10 s assez pour payer un aller-retour preneur chez Dukascopy."
+engines: [ENGINE_B_GOLD]
+instruments: [XAUUSD.DUKASCOPY_DEMO, XAUUSDT.BITGET_PERP]
+expected_regime: "séances Londres et New York, flux agressif déséquilibré"
+failure_regime: "Bitget suit Dukascopy ; prévision plus petite que le coût"
+required_features: ["trades Bitget XAUUSDT 2026-08-24 → 2026-10-23 (horloge Bitget, ms) via scripts/download_bitget_xau_trades.py", "ticks Dukascopy XAUUSD déjà exportés (12,8 M, heure serveur +3 h)"]
+historical_availability: "2026-08-24 → 2026-10-23, 9 semaines communes"
+baselines: [flat]
+null_model: "mêmes signaux Bitget décalés de 1 h (placebo) ; régression sur le seul passé Dukascopy (rendement 1 s et 5 s)"
+parameter_ranges: {horizon_s: [1, 10]}
+primary_metric: "P&L net hors échantillon en USD/oz par trade chez Dukascopy, après spread enregistré, commission 0,20 USD/oz par côté et latence 100 ms"
+rejection_criteria: ["Décalage d'horloge Bitget-Dukascopy estimé sur la première moitié seulement (corrélation croisée des rendements 1 s, le signal n'étant jamais daté avant son heure Bitget + 150 ms) ; régression linéaire (flux signé 1 s et 5 s normalisés, VPIN 50 paniers de 1/50 du volume quotidien médian, rendement Dukascopy 1 s et 5 s) ajustée sur 2026-08-24 → 2026-09-20 ; règle : prendre au marché chez Dukascopy quand |prévision| > coût aller-retour du moment, tenir H s (H = 1, 5, 10, trois essais), une position à la fois. REJECTED si le P&L net sur 2026-09-21 → 2026-10-23 <= 0 pour les trois horizons, ou si le placebo fait aussi bien. PROMISING seulement si t-stat >= 2 et au moins 3 semaines sur 5 positives hors échantillon."]
+max_trials: 3
+assumed_costs: "spread Dukascopy enregistré, commission 0,20 USD/oz par côté, latence 100 ms, signal retardé de 150 ms (Tokyo vers Europe)"
+status: OPEN
