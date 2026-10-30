@@ -1,0 +1,16 @@
+hypothesis_id: H-XAU_BASKET_SCALP_10K
+mechanism: "Même règle de panier que H-XAU_BASKET_SCALP (sens = signe de la variation du mid sur 60 s ; une position toutes les 10 s jusqu'à 5 ; tout le panier fermé à l'objectif ; réouverture au tick suivant), à la taille du live TikTok de Roi et de son démo Dukascopy (Roi, 2026-10-30 : le test à 100 USD ne correspondait pas au compte de départ). Figée avant tout rejeu : compte de 10 000 USD (solde du démo Dukascopy 582660299), 0,10 lot (10 oz) par position, objectif +20 USD par panier (50 oz × 0,40 USD, le « 20 $ » de la vidéo). La spécification limite le capital de simulation de l'or à 20 USD, où aucune position de 0,01 lot ne tient (200 USD de marge à x20) : ce test est une étude de faisabilité à la taille du compte de démonstration, pas le réglage du moteur."
+engines: [ENGINE_B_GOLD]
+instruments: [XAUUSD.DUKASCOPY_DEMO]
+expected_regime: "petites oscillations qui rendent souvent +20 USD sur 50 oz (0,40 USD de mouvement) avant un mouvement contraire"
+failure_regime: "tendance contraire au panier : perte non bornée sans stop, ou stop qui coûte plus que les gains cumulés"
+required_features: ["ticks bid/ask XAUUSD du compte démo Dukascopy-demo-mt5-1 (artefact dukascopy-mt5-ticks-1), décalage serveur +3 h mesuré par scripts/measure_mt5_offset.py"]
+historical_availability: "2026-08-25 → 2026-10-23 (44 jours de cotation, environ 12,8 M de ticks), rejeu continu"
+baselines: [flat]
+null_model: "flat"
+parameter_ranges: {leverage: [20, 100], stop_usd: [100, 0]}  # 20 = maximum de la spécification, 100 = courtier particulier ; stop 0 = seul le stop-out du courtier (50 %)
+primary_metric: "capital final après 44 jours, en partant de 10 000 USD ; rapportés : paniers, taux de réussite, perte maximale, date de ruine éventuelle, PnL net par seconde de marché, avec commission 0 (compte spread seul, cas favorable) et 40 USD par lot aller-retour (commission Dukascopy mesurée le 2026-10-29 : 0,20 USD/oz par côté)"
+rejection_criteria: ["aucune des quatre variantes sans commission ne finit au-dessus de 10 000 USD sans ruine ni stop-out", "toute variante gagnante sans commission qui perd avec la commission Dukascopy mesurée n'est pas exploitable chez Dukascopy"]
+max_trials: 4
+assumed_costs: "spread Dukascopy tel qu'enregistré ; commission 0 et 40 USD par lot aller-retour ; swaps de nuit ignorés ; exécution au tick sans glissement ni latence (cas favorable : le test MT5 du 2026-10-29 mesure ~75 ms et un prix suivant défavorable de 0,37 USD/oz à 1 s, non modélisé ici)"
+status: OPEN
