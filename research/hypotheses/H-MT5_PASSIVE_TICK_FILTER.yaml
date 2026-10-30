@@ -11,6 +11,9 @@ null_model: "sonde sans filtre"
 parameter_ranges: {}
 primary_metric: "markout moyen à 10 s par ordre exécuté, en USD par unité, moins la commission aller (0,20 USD/oz or, 3 USD/BTC)"
 rejection_criteria: ["markout moyen à 10 s moins commission <= 0 avec au moins 20 exécutions", "moins de 20 exécutions : INSUFFICIENT_EVIDENCE, pas REFUTED"]
-max_trials: 2
+max_trials: 4
 assumed_costs: "commission et spread réels de la démo Dukascopy ; latence réelle du PC de Roi (environ 75-82 ms)"
 status: OPEN
+trial_log:
+  - "2026-10-30 04:22Z, XAUUSD, 40 ordres avec retrait sur inversion des ticks : 0 exécution (tous retirés après environ 8 cotations). INSUFFICIENT_EVIDENCE. Cause : un achat passif n'est exécuté que si le prix descend jusqu'à lui, et c'est exactement la baisse que le filtre de prix traite comme dangereuse."
+  - "Variante A2 décidée après ce résultat (comptée comme essai) : le filtre ne fait que choisir le moment de pose, sans retrait. Même critère de rejet."
