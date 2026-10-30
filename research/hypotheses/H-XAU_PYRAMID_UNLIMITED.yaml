@@ -1,0 +1,16 @@
+hypothesis_id: H-XAU_PYRAMID_UNLIMITED
+mechanism: "Gestes de la vidéo 3 transmise par Roi le 2026-10-30 (XAUUSD M1, compte de 5 USD, achats manuels de 0,11 lot toutes les 10-20 s pendant que le prix monte depuis le bas d'une zone, 13 positions, sortie à 424 USD ; marge utilisée affichée nulle, compatible avec le levier illimité d'Exness). Figée avant tout rejeu : dépôt 5 USD, aucune exigence de marge (levier illimité), sens = signe de la variation du mid sur 60 s, première position 0,11 lot (11 oz), ajout de 0,11 lot toutes les 15 s seulement si le prix de sortie a dépassé l'entrée précédente dans le bon sens (pyramide sur gain), 13 positions au plus, sortie de tout à l'objectif d'équité, compte effacé à équité nulle. Une tentative par heure pleine de cotation."
+engines: [ENGINE_B_GOLD]
+instruments: [XAUUSD.DUKASCOPY_DEMO]
+expected_regime: "départ dans le sens d'un mouvement de plus de 3 USD/oz en quelques minutes"
+failure_regime: "un recul de 0,45 USD/oz sur la première position (5 USD / 11 oz) efface le compte ; spread Dukascopy 0,2-0,3 USD déjà payé à l'entrée"
+required_features: ["ticks bid/ask XAUUSD du compte démo Dukascopy-demo-mt5-1, décalage serveur +3 h"]
+historical_availability: "2026-08-24 → 2026-10-23, environ 12,8 M de ticks, une tentative par heure"
+baselines: [flat]
+null_model: "flat"
+parameter_ranges: {goal_usd: [100, 400]}
+primary_metric: "part des tentatives qui atteignent l'objectif, part effacée, équité finale moyenne par tentative (espérance pour 5 USD déposés), USD par seconde des succès"
+rejection_criteria: ["équité finale moyenne par tentative <= 5 USD pour chacun des deux objectifs"]
+max_trials: 2
+assumed_costs: "spread Dukascopy tel qu'enregistré (Exness affiche 0,13 USD dans la vidéo : écart du même ordre ou plus favorable) ; aucune commission ; aucune latence (cas favorable)"
+status: OPEN
