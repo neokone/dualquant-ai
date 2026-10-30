@@ -1,0 +1,75 @@
+name: MT5 demo limit-order probe (demo account only)
+
+# Measures how the broker's DEMO server fills passive limit orders (scripts/mt5_demo_limit_probe.py).
+# Manual trigger only. The script refuses any account that is not a demo account before sending
+# anything, trades the minimum volume, and closes or removes everything it opened. Credentials come
+# from this repository's Actions secrets and are never written; the report is an artifact, never
+# committed. Run while the market of the symbol is open (gold: closed Friday ~21:00 to Sunday
+# ~22:00 UTC). GitHub offers the manual trigger only once this file is on the default branch.
+
+on:
+  workflow_dispatch:
+    inputs:
+      rounds:
+        description: "limit orders to place (1-40)"
+        default: "20"
+      symbol:
+        description: "MT5 symbol, as the broker names it"
+        default: "XAUUSD"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: MT5 terminal (broker installer, else MetaQuotes installer)
+        shell: pwsh
+        run: |
+          $sources = @(
+            "https://download.mql5.com/cdn/web/tickmill.uk.ltd/mt5/tickmill5setup.exe",
+            "https://download.mql5.com/cdn/web/metaquotes.software.corp/mt5/mt5setup.exe")
+          $t = $null
+          foreach ($url in $sources) {
+            try { Invoke-WebRequest $url -OutFile mt5setup.exe -TimeoutSec 300 }
+            catch { Write-Host "download refused: $url"; continue }
+            $p = Start-Process .\mt5setup.exe -ArgumentList "/auto" -PassThru
+            if (-not $p.WaitForExit(900000)) { $p | Stop-Process -Force }
+            Get-Process terminal64 -ErrorAction SilentlyContinue | Stop-Process -Force
+            $t = Get-ChildItem "C:\Program Files", "C:\Program Files (x86)" -Recurse -Filter terminal64.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($t) { break }
+          }
+          if (-not $t) { Write-Error "terminal64.exe not found after install"; exit 1 }
+          "MT5_TERMINAL=$($t.FullName)" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+
+      - name: MetaTrader5 library
+        run: python -m pip install --disable-pip-version-check MetaTrader5
+
+      - name: Probe (demo account only)
+        shell: pwsh
+        env:
+          PYTHONIOENCODING: utf-8
+          MT5_DEMO_LOGIN: ${{ secrets.MT5_DEMO_LOGIN }}
+          MT5_DEMO_PASSWORD: ${{ secrets.MT5_DEMO_PASSWORD }}
+          MT5_DEMO_SERVER: ${{ secrets.MT5_DEMO_SERVER }}
+          # passed as data: the script parses rounds as an integer and looks the symbol up on the server
+          ROUNDS: ${{ inputs.rounds || '20' }}
+          SYMBOL: ${{ inputs.symbol || 'XAUUSD' }}
+        run: python scripts/mt5_demo_limit_probe.py --terminal "$env:MT5_TERMINAL" --out probe --rounds "$env:ROUNDS" --symbol "$env:SYMBOL"
+
+      - name: Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mt5-limit-probe-${{ github.run_number }}
+          path: probe
+          if-no-files-found: warn
+          retention-days: 90

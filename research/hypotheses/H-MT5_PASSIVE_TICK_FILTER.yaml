@@ -1,0 +1,17 @@
+hypothesis_id: H-MT5_PASSIVE_TICK_FILTER
+mechanism: "Sonde démo du 2026-10-29 : les ordres limites passifs sur l'or sont exécutés exactement quand le prix les traverse, puis le prix continue contre nous (markout -0,37 / -0,52 / -0,82 USD/oz à 1 / 10 / 60 s, n = 8). Hypothèse : ne poser l'ordre limite que si les derniers ticks vont dans notre sens, et le retirer dès qu'ils s'inversent, évite une partie des exécutions « shootées ». Option --filter-ticks de scripts/mt5_demo_limit_probe.py, taille minimale, compte démo Dukascopy uniquement."
+engines: [ENGINE_B_GOLD]
+instruments: [XAUUSD.DUKASCOPY_DEMO, BTCUSD.DUKASCOPY_DEMO]
+expected_regime: "séance active 13-16 h UTC"
+failure_regime: "le filtre réduit le nombre d'exécutions sans améliorer le markout"
+required_features: ["ticks bid/ask en direct du terminal MT5 démo, horodatage des exécutions"]
+historical_availability: "aucune : mesure en direct sur la démo"
+baselines: ["sonde sans filtre du 2026-10-29 (or) et du 2026-10-30 (BTC)"]
+null_model: "sonde sans filtre"
+parameter_ranges: {}
+primary_metric: "markout moyen à 10 s par ordre exécuté, en USD par unité, moins la commission aller (0,20 USD/oz or, 3 USD/BTC)"
+rejection_criteria: ["markout moyen à 10 s moins commission <= 0 avec au moins 20 exécutions", "moins de 20 exécutions : INSUFFICIENT_EVIDENCE, pas REFUTED"]
+max_trials: 4
+assumed_costs: "commission et spread réels de la démo Dukascopy ; latence réelle du PC de Roi (environ 75-82 ms)"
+status: OPEN
+result: "En cours. Essai 1 (2026-10-30 04:22Z, XAUUSD, 40 ordres avec retrait sur inversion des ticks) : 0 exécution, tous retirés après environ 8 cotations, INSUFFICIENT_EVIDENCE ; un achat passif n'est exécuté que si le prix descend jusqu'à lui, exactement la baisse que le filtre de prix traite comme dangereuse. Essai 2 (variante A2 décidée après ce résultat) : le filtre choisit seulement le moment de pose, sans retrait ; même critère de rejet : 40 ordres, 12 exécutions, toutes au croisement du prix ; markout -0,28 / -0,29 / -0,56 USD/oz à 1 / 10 / 60 s (sans filtre : -0,37 / -0,52 / -0,82), 10 exécutions sur 12 perdantes ; avec la commission de 0,20 USD/oz le markout net à 10 s vaut -0,49. Moins de 20 exécutions : INSUFFICIENT_EVIDENCE ; le filtre réduit la sélection adverse sans l'annuler."
