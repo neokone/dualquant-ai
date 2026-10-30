@@ -78,7 +78,9 @@ def run_sweeps(t_ns: np.ndarray, bid: np.ndarray, ask: np.ndarray, rule: SweepRu
         if rule.flip:  # placebo: same risk distance, opposite direction
             side = -side
         entry = float(ask[i] if side > 0 else bid[i])
-        trade = _manage(t_ns, bid, ask, i, side, entry, entry - side * r, r, lat, rule)
+        trade = _manage(
+            t_ns, bid, ask, i=i, side=side, entry=entry, stop=entry - side * r, r=r, lat=lat, rule=rule
+        )
         trades.append(trade)
         busy_until = trade.exit_ns
     return trades
@@ -88,6 +90,7 @@ def _manage(
     t_ns: np.ndarray,
     bid: np.ndarray,
     ask: np.ndarray,
+    *,
     i: int,
     side: int,
     entry: float,
