@@ -1,0 +1,208 @@
+{
+ "hypothesis": "H-XAU_BITGET_FLOW_LEAD",
+ "source": "MT5 export Dukascopy Bank SA XAUUSD + Bitget XAUUSDT fills-history",
+ "dukascopy_ticks": 12816823,
+ "bitget_trades": 4535268,
+ "grid_points": {
+  "in_sample": 6168887,
+  "out_of_sample": 8073820
+ },
+ "vpin_bucket_oz": 429.1329,
+ "corr_bitget_flow_1s_vs_next_1s_dukascopy_move_by_lag_ms": {
+  "-1000": -3.8246641315619926e-05,
+  "-500": -0.0017081222558902492,
+  "-250": -0.0006414449493820699,
+  "0": 0.0006960255234875607,
+  "250": 0.021767327219998852,
+  "500": 0.054392835399449606,
+  "1000": 0.12085228702811368
+ },
+ "verdict": "INSUFFICIENT_EVIDENCE",
+ "runs": [
+  {
+   "signals": "rule",
+   "horizon_s": 1,
+   "beta": [
+    0.000530716018488776,
+    0.00023479291746833226,
+    -6.767759780428331e-05,
+    -0.002805324482618234,
+    -0.014927528248171533,
+    0.0008796739908227119
+   ],
+   "oos_r2": -7.83142433631312e-05,
+   "oos": {
+    "trades": 0,
+    "total_net_usd_per_oz": 0.0,
+    "mean_net_usd_per_oz": 0.0,
+    "t_stat": 0.0,
+    "weeks": {},
+    "positive_weeks": 0
+   }
+  },
+  {
+   "signals": "rule",
+   "horizon_s": 5,
+   "beta": [
+    0.004363910059454721,
+    -0.0005541246357089886,
+    0.0012483103502924787,
+    -0.021556826800541735,
+    -0.019503328922455432,
+    0.007958030976181155
+   ],
+   "oos_r2": -0.0010059722129778237,
+   "oos": {
+    "trades": 1,
+    "total_net_usd_per_oz": 6.165999999999803,
+    "mean_net_usd_per_oz": 6.165999999999803,
+    "t_stat": 0.0,
+    "weeks": {
+     "2026-W42": 6.165999999999803
+    },
+    "positive_weeks": 1
+   }
+  },
+  {
+   "signals": "rule",
+   "horizon_s": 10,
+   "beta": [
+    0.008908486628777957,
+    0.00027364113093186163,
+    0.0021826981977644943,
+    -0.04485951583004353,
+    -0.012045802546516016,
+    -0.0001214998121836999
+   ],
+   "oos_r2": -0.0016999347648496421,
+   "oos": {
+    "trades": 18,
+    "total_net_usd_per_oz": -29.656000000003306,
+    "mean_net_usd_per_oz": -1.6475555555557393,
+    "t_stat": -1.8475159882485626,
+    "weeks": {
+     "2026-W39": -3.5600000000004,
+     "2026-W40": -18.340000000000323,
+     "2026-W41": -2.200000000001273,
+     "2026-W42": -4.345000000001255,
+     "2026-W43": -1.2110000000000583
+    },
+    "positive_weeks": 0
+   }
+  },
+  {
+   "signals": "placebo_bitget_1h_old",
+   "horizon_s": 1,
+   "beta": [
+    0.00111699278028172,
+    -4.007847853051343e-05,
+    -4.33621613579675e-05,
+    -0.005366663041071958,
+    -0.014528790001951472,
+    0.0007645932401230056
+   ],
+   "oos_r2": -0.00017855537488387085,
+   "oos": {
+    "trades": 0,
+    "total_net_usd_per_oz": 0.0,
+    "mean_net_usd_per_oz": 0.0,
+    "t_stat": 0.0,
+    "weeks": {},
+    "positive_weeks": 0
+   }
+  },
+  {
+   "signals": "placebo_bitget_1h_old",
+   "horizon_s": 5,
+   "beta": [
+    0.007535660498040894,
+    -0.0002465127387435717,
+    2.173237745671982e-05,
+    -0.03565071088512493,
+    -0.02117763760387991,
+    0.010726839426277493
+   ],
+   "oos_r2": -0.0003163573363169636,
+   "oos": {
+    "trades": 0,
+    "total_net_usd_per_oz": 0.0,
+    "mean_net_usd_per_oz": 0.0,
+    "t_stat": 0.0,
+    "weeks": {},
+    "positive_weeks": 0
+   }
+  },
+  {
+   "signals": "placebo_bitget_1h_old",
+   "horizon_s": 10,
+   "beta": [
+    0.015302480709704958,
+    -7.119903838779557e-05,
+    -6.680527442247148e-05,
+    -0.0732648744944501,
+    -0.013087873436706704,
+    0.004938062838681906
+   ],
+   "oos_r2": -0.00013117765594450326,
+   "oos": {
+    "trades": 0,
+    "total_net_usd_per_oz": 0.0,
+    "mean_net_usd_per_oz": 0.0,
+    "t_stat": 0.0,
+    "weeks": {},
+    "positive_weeks": 0
+   }
+  },
+  {
+   "signals": "dukascopy_past_only",
+   "horizon_s": 1,
+   "beta": [
+    -0.00011265887253416453,
+    -0.014526891681429115,
+    0.0007665953562691322
+   ],
+   "oos": {
+    "trades": 0,
+    "total_net_usd_per_oz": 0.0,
+    "mean_net_usd_per_oz": 0.0,
+    "t_stat": 0.0,
+    "weeks": {},
+    "positive_weeks": 0
+   }
+  },
+  {
+   "signals": "dukascopy_past_only",
+   "horizon_s": 5,
+   "beta": [
+    -0.0006497253213928239,
+    -0.02117385060323685,
+    0.010733408733245083
+   ],
+   "oos": {
+    "trades": 0,
+    "total_net_usd_per_oz": 0.0,
+    "mean_net_usd_per_oz": 0.0,
+    "t_stat": 0.0,
+    "weeks": {},
+    "positive_weeks": 0
+   }
+  },
+  {
+   "signals": "dukascopy_past_only",
+   "horizon_s": 10,
+   "beta": [
+    -0.0015177999156257627,
+    -0.013085015643808432,
+    0.004955569770148244
+   ],
+   "oos": {
+    "trades": 0,
+    "total_net_usd_per_oz": 0.0,
+    "mean_net_usd_per_oz": 0.0,
+    "t_stat": 0.0,
+    "weeks": {},
+    "positive_weeks": 0
+   }
+  }
+ ]
+}
