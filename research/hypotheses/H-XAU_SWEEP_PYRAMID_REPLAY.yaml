@@ -1,0 +1,16 @@
+hypothesis_id: H-XAU_SWEEP_PYRAMID_REPLAY
+mechanism: "Rejeu sur ticks réels de l'entrée « balayage » inspirée de la vidéo 3 (voir H-MT5_SWEEP_PYRAMID, sonde démo). Figé avant tout calcul : barres M1 du mid en UTC ; signal achat quand le plus bas de la barre casse le plus bas des 20 barres précédentes et que la clôture repasse au-dessus (vente : symétrique sur les plus hauts) ; entrée au marché (ask pour l'achat) au premier tick 100 ms après la fin de la barre ; stop = extrême de la barre de balayage moins (plus) le spread à l'entrée, déclenché sur le bid (ask) ; R = distance entrée-stop ; objectif = entrée + 2 R pour toutes les unités ; à +1 R le stop de toutes les unités passe au prix d'entrée et 1 unité est ajoutée au marché, 2e unité ajoutée à +1,5 R ; sortie forcée 15 min après l'entrée ; une seule position à la fois ; toute exécution au premier tick 100 ms après le déclenchement ; aucun signal pendant la pause quotidienne (barres sans tick ignorées)."
+engines: [ENGINE_B_GOLD]
+instruments: [XAUUSD.DUKASCOPY_DEMO]
+expected_regime: "balayages de liquidité suivis d'un retour, séances Londres et New York"
+failure_regime: "le balayage continue en vraie cassure ; R petit face au spread et à la commission"
+required_features: ["ticks bid/ask XAUUSD du compte démo Dukascopy-demo-mt5-1, décalage serveur +3 h"]
+historical_availability: "2026-08-24 → 2026-10-23, environ 12,8 M de ticks, 9 semaines"
+baselines: [flat]
+null_model: "flat ; même règle avec le sens du trade inversé (placebo) reportée à titre de contrôle"
+parameter_ranges: {}
+primary_metric: "P&L net total et moyen par trade en USD par once d'unité initiale, après spread enregistré et commission 0,20 USD/oz par côté et par unité ; R moyen ; semaines positives sur 9"
+rejection_criteria: ["P&L net total <= 0", "si > 0 : PROMISING seulement si au moins 6 semaines sur 9 positives et t-stat du P&L par trade >= 2 ; sinon INSUFFICIENT_EVIDENCE"]
+max_trials: 1
+assumed_costs: "spread Dukascopy enregistré, commission mesurée par la sonde du 2026-10-29 (0,20 USD/oz par côté), latence 100 ms (mesurée 75 ms)"
+status: OPEN
