@@ -1,0 +1,59 @@
+{
+ "hypothesis": "H-XAU_ALLIN_COMPOUND",
+ "source": "MT5 export Dukascopy Bank SA Dukascopy-demo-mt5-1 XAUUSD",
+ "server_offset_hours": 3,
+ "ticks": 12816823,
+ "from": "2026-08-24 22:00",
+ "to": "2026-10-23 20:59",
+ "verdict": "REJECTED",
+ "runs": [
+  {
+   "rule": {
+    "deposit_usd": 20.0,
+    "leverage": 2000.0,
+    "margin_use": 0.9,
+    "lookback_s": 60.0,
+    "target_usd_per_oz": 1.0,
+    "goal_usd": 1000.0
+   },
+   "attempts": 1010,
+   "reached_goal": 1,
+   "wiped_out": 1009,
+   "end_of_data": 0,
+   "goal_rate": 0.0009900990099009901,
+   "mean_final_equity_usd": 1.3368267326733003,
+   "median_minutes_to_goal": 3.2954,
+   "median_minutes_to_wipe": 2.11945,
+   "median_trades_before_wipe": 2,
+   "goal_starts": [
+    "2026-08-31 02:00"
+   ]
+  },
+  {
+   "rule": {
+    "deposit_usd": 20.0,
+    "leverage": 2000.0,
+    "margin_use": 0.9,
+    "lookback_s": 60.0,
+    "target_usd_per_oz": 3.0,
+    "goal_usd": 1000.0
+   },
+   "attempts": 1010,
+   "reached_goal": 5,
+   "wiped_out": 1005,
+   "end_of_data": 0,
+   "goal_rate": 0.0049504950495049506,
+   "mean_final_equity_usd": 6.279080198019893,
+   "median_minutes_to_goal": 31.106033333333333,
+   "median_minutes_to_wipe": 2.91295,
+   "median_trades_before_wipe": 1,
+   "goal_starts": [
+    "2026-08-24 22:00",
+    "2026-09-28 14:00",
+    "2026-10-02 00:00",
+    "2026-10-05 06:00",
+    "2026-10-15 22:00"
+   ]
+  }
+ ]
+}

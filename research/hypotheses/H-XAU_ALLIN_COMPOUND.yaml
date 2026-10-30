@@ -13,4 +13,5 @@ primary_metric: "part des tentatives qui atteignent 1 000 USD, part effacée, é
 rejection_criteria: ["équité finale moyenne par tentative <= 20 USD (espérance négative) pour chacun des deux seuils"]
 max_trials: 2
 assumed_costs: "spread Dukascopy tel qu'enregistré (Exness Standard : pas de commission, spread du même ordre) ; aucune latence ni glissement (cas favorable : le test MT5 du 2026-10-29 mesure ~75 ms) ; swaps ignorés"
-status: OPEN
+status: REJECTED
+result: "Rejeu unique (2026-10-30) sur 12 816 823 ticks XAUUSD Dukascopy, 2026-08-24 → 2026-10-23, 1 010 tentatives (une par heure de cotation) de 20 USD. Seuil 1 USD/oz : 1 tentative atteint 1 000 USD, 1009 effacées (médiane 2.1 min), équité finale moyenne 1.34 USD. Seuil 3 USD/oz : 5 atteignent 1 000 USD, 1005 effacées (médiane 2.9 min), moyenne 6.28 USD. Espérance négative pour les deux seuils : rejetée. Les succès existent (1 et 5 sur 1 010), ce sont eux qu'on voit en vidéo."
