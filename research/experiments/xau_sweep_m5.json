@@ -1,0 +1,92 @@
+{
+ "hypothesis": "H-XAU_SWEEP_M5_REPLAY",
+ "source": "MT5 export Dukascopy Bank SA XAUUSD",
+ "ticks": 12816823,
+ "verdict": "REJECTED",
+ "rule_result": {
+  "rule": {
+   "lookback_bars": 20,
+   "target_r": 2.0,
+   "add_at_r": [],
+   "max_hold_s": 4500,
+   "latency_ms": 100.0,
+   "commission_per_oz_side": 0.2,
+   "flip": false,
+   "bar_s": 300,
+   "min_stop_spreads": 3.0
+  },
+  "trades": 1237,
+  "outcomes": {
+   "stop": 844,
+   "target": 293,
+   "timeout": 100
+  },
+  "units": {
+   "1": 1237
+  },
+  "total_net_usd_per_oz": -1408.7129999999925,
+  "mean_net_usd_per_oz": -1.1388140662894037,
+  "mean_r_usd": 4.269097008892505,
+  "mean_net_in_r": -0.34335525754928276,
+  "t_stat": -5.873412959464636,
+  "weeks": {
+   "2026-W35": -172.27099999999393,
+   "2026-W36": -245.3079999999959,
+   "2026-W37": -142.6770000000005,
+   "2026-W38": 43.464999999993886,
+   "2026-W39": -111.48999999999536,
+   "2026-W40": -295.61000000000104,
+   "2026-W41": -244.419000000001,
+   "2026-W42": -172.9819999999977,
+   "2026-W43": -67.4210000000037
+  },
+  "positive_weeks": 1,
+  "buys": {
+   "trades": 680,
+   "total_net_usd_per_oz": -909.4530000000028
+  },
+  "sells": {
+   "trades": 557,
+   "total_net_usd_per_oz": -499.25999999998965
+  }
+ },
+ "placebo_flipped_side": {
+  "rule": {
+   "lookback_bars": 20,
+   "target_r": 2.0,
+   "add_at_r": [],
+   "max_hold_s": 4500,
+   "latency_ms": 100.0,
+   "commission_per_oz_side": 0.2,
+   "flip": true,
+   "bar_s": 300,
+   "min_stop_spreads": 3.0
+  },
+  "trades": 941,
+  "outcomes": {
+   "timeout": 82,
+   "stop": 625,
+   "target": 234
+  },
+  "units": {
+   "1": 941
+  },
+  "total_net_usd_per_oz": -968.7690000000234,
+  "mean_net_usd_per_oz": -1.029510095642958,
+  "mean_r_usd": 4.4797199787460515,
+  "mean_net_in_r": -0.27681406012618565,
+  "t_stat": -4.8016048026267635,
+  "weeks": {
+   "2026-W35": -183.5790000000022,
+   "2026-W36": -86.76000000000059,
+   "2026-W37": -58.14200000000269,
+   "2026-W38": -225.4710000000047,
+   "2026-W39": -116.1900000000027,
+   "2026-W40": 43.225000000002495,
+   "2026-W41": -33.16900000000353,
+   "2026-W42": -136.11800000000397,
+   "2026-W43": -172.5650000000068
+  },
+  "positive_weeks": 1
+ }
+}

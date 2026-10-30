@@ -13,4 +13,5 @@ primary_metric: "P&L net moyen par trade en USD/oz, semaines positives sur 9, t-
 rejection_criteria: ["REJECTED si le P&L net total <= 0", "si > 0 : PROMISING seulement si au moins 6 semaines sur 9 positives, t-stat >= 2, achats et ventes tous deux >= 0 ; sinon INSUFFICIENT_EVIDENCE"]
 max_trials: 1
 assumed_costs: "spread Dukascopy enregistré, commission 0,20 USD/oz par côté, latence 100 ms"
-status: OPEN
+status: REJECTED
+result: "Rejeu unique (2026-10-30) sur 12 816 823 ticks, 9 semaines : 1 237 trades (293 objectifs, 844 stops, 100 sorties à 75 min), -1,14 USD/oz par trade (R moyen 4,27 USD), t = -5,9, 1 semaine positive sur 9 ; achats -909 et ventes -499 USD/oz. Placebo en sens inverse : -1,03 USD/oz par trade. Rejetée. Écart à signaler : environ 27 trades par jour ici contre 5 par jour dans la recherche d'origine (45 en 9 jours) ; la règle d'origine a donc un détail non décrit (filtre, horaires ou trous de données) ; elle ne peut être comparée qu'avec son code exact."
