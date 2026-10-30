@@ -69,6 +69,49 @@ def ofi_events(q: Quotes) -> np.ndarray:
     return e
 
 
+def micro_price(q: Quotes) -> np.ndarray:
+    """Size-weighted mid (bid * ask size + ask * bid size) / total size at the best quotes."""
+    return np.asarray((q.bid * q.aq + q.ask * q.bq) / (q.bq + q.aq), dtype=float)
+
+
+def book_imbalance_top(q: Quotes) -> np.ndarray:
+    """(bid size - ask size) / (bid size + ask size) at the best quotes, in [-1, 1]."""
+    return np.asarray((q.bq - q.aq) / (q.bq + q.aq), dtype=float)
+
+
+def vpin(
+    trade_t: np.ndarray, size: np.ndarray, buy: np.ndarray, bucket_volume: float, window: int = 50
+) -> tuple[np.ndarray, np.ndarray]:
+    """VPIN of Easley, Lopez de Prado and O'Hara (2012) on trades with a known aggressor side.
+
+    Trades fill equal-volume buckets in time order (a trade that overflows a bucket is split);
+    VPIN at the close of bucket n is sum |V_sell - V_buy| / (window * bucket_volume) over the last
+    ``window`` buckets. Returns (bucket close times, VPIN), the first ``window - 1`` buckets omitted.
+    """
+    if bucket_volume <= 0 or window < 1:
+        raise ValueError("bucket_volume and window must be positive")
+    closes: list[int] = []
+    imb: list[float] = []
+    filled = signed = 0.0
+    for t, vol, b in zip(trade_t, size, buy, strict=True):
+        left = float(vol)
+        while left > 0:
+            take = min(left, bucket_volume - filled)
+            filled += take
+            signed += take if b else -take
+            left -= take
+            if filled >= bucket_volume - 1e-12:
+                closes.append(int(t))
+                imb.append(abs(signed))
+                filled = signed = 0.0
+    if len(imb) < window:
+        return np.empty(0, dtype="int64"), np.empty(0)
+    c = np.cumsum(np.r_[0.0, imb])
+    return np.asarray(closes[window - 1 :], dtype="int64"), (c[window:] - c[:-window]) / (
+        window * bucket_volume
+    )
+
+
 def state_at(q: Quotes, times: np.ndarray) -> np.ndarray:
     """Index of the quote in force at each time (last update <= time); -1 before the first."""
     return np.searchsorted(q.t, times, side="right") - 1

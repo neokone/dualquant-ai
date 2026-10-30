@@ -106,3 +106,28 @@ def test_lead_lag_sign_convention() -> None:
     a = np.roll(b, 2)  # a copies b two steps later: b leads
     ll = ms.lead_lag(a, b, 3)
     assert max(ll, key=lambda k: ll[k]) == 2
+
+
+def test_micro_price_leans_toward_the_thin_side() -> None:
+    q = ms.Quotes(
+        np.array([1, 2]),
+        np.array([100.0, 100.0]),
+        np.array([101.0, 101.0]),
+        np.array([150.0, 50.0]),
+        np.array([50.0, 50.0]),
+        0,
+    )
+    assert ms.micro_price(q)[0] == 100.75 and ms.micro_price(q)[1] == 100.5
+    assert ms.book_imbalance_top(q)[0] == 0.5 and ms.book_imbalance_top(q)[1] == 0.0
+
+
+def test_vpin_is_one_on_one_sided_flow_and_zero_on_balanced_flow() -> None:
+    t = np.arange(8)
+    _, one = ms.vpin(t, np.full(8, 5.0), np.ones(8, bool), bucket_volume=10.0, window=2)
+    _, zero = ms.vpin(t, np.full(8, 5.0), np.array([1, 0] * 4, bool), bucket_volume=10.0, window=2)
+    assert np.allclose(one, 1.0) and np.allclose(zero, 0.0) and len(one) == 3
+
+
+def test_vpin_splits_a_trade_across_buckets() -> None:
+    closes, v = ms.vpin(np.array([1, 2]), np.array([15.0, 5.0]), np.array([True, False]), 10.0, 1)
+    assert list(closes) == [1, 2] and np.allclose(v, [1.0, 0.0])
