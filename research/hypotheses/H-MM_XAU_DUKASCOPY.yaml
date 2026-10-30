@@ -13,4 +13,5 @@ primary_metric: "PnL net cumulé des 9 semaines, spread enregistré, commission 
 rejection_criteria: ["PnL net cumulé <= 0 à 0,1 ms de latence (cas le plus favorable)", "Sharpe des PnL par minute toutes semaines confondues <= 0 à 0,1 ms"]
 max_trials: 2
 assumed_costs: "commission 10 USD par million ; latences 0,1 ms (hébergement proche du serveur, cas favorable) et 50 ms (VPS particulier) ; aucune file d'attente ; tailles absentes des ticks MT5 (mises à 1)"
-status: OPEN
+status: REJECTED
+result: "Rejeu des 9 semaines × 2 latences (2026-10-30), 12 816 823 ticks Dukascopy. 0,1 ms : net -37,26 USD sur 8 126 exécutions de 0,01 oz (environ -0,46 USD/oz par exécution), Sharpe par minute -0,030, toutes les semaines négatives, markout à 60 s -0,34 à -0,62 USD/oz chaque semaine. 50 ms : net -39,73 USD, Sharpe -0,035. Rejetée aux deux latences. Portée : avec des tailles constantes, la protection OFI ne voyait que la direction des cotations (déclaré dans assumed_costs) ; l'OFI avec de vraies tailles a été testé à part (H-XAU_BYBIT_BOOK_LEAD, rejeté). La commission supposée (10 USD par million) est plus faible que celle mesurée en démo (0,20 USD/oz par côté) : le résultat réel serait pire."
