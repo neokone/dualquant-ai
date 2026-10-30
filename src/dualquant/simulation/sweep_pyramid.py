@@ -20,6 +20,8 @@ class SweepRule:
     latency_ms: float = 100.0
     commission_per_oz_side: float = 0.20
     flip: bool = False  # placebo: trade against the signal
+    bar_s: int = 60
+    min_stop_spreads: float = 0.0  # risk distance at least this many entry spreads
 
 
 @dataclass(frozen=True, slots=True)
@@ -33,28 +35,30 @@ class Trade:
     outcome: str
 
 
-def minute_bars(t_ns: np.ndarray, mid: np.ndarray) -> tuple[np.ndarray, ...]:
-    """(minute start ns, high, low, close) of every UTC minute that has at least one tick."""
-    m = t_ns // MIN
+def minute_bars(t_ns: np.ndarray, mid: np.ndarray, bar_s: int = 60) -> tuple[np.ndarray, ...]:
+    """(bar start ns, high, low, close) of every UTC ``bar_s`` bar that has at least one tick."""
+    step = bar_s * SEC
+    m = t_ns // step
     starts = np.flatnonzero(np.r_[True, m[1:] != m[:-1]])
     ends = np.r_[starts[1:], len(t_ns)]
     hi = np.maximum.reduceat(mid, starts)
     lo = np.minimum.reduceat(mid, starts)
     close = mid[ends - 1]
-    return m[starts] * MIN, hi, lo, close
+    return m[starts] * step, hi, lo, close
 
 
 def run_sweeps(t_ns: np.ndarray, bid: np.ndarray, ask: np.ndarray, rule: SweepRule) -> list[Trade]:
     mid = (bid + ask) / 2
-    bar_t, hi, lo, close = minute_bars(t_ns, mid)
+    bar_t, hi, lo, close = minute_bars(t_ns, mid, rule.bar_s)
+    bar = rule.bar_s * SEC
     lat = int(rule.latency_ms * 1e6)
     trades: list[Trade] = []
     busy_until = -1
     n = len(t_ns)
     for b in range(rule.lookback_bars, len(bar_t)):
-        if bar_t[b] - bar_t[b - rule.lookback_bars] > (rule.lookback_bars + 5) * MIN:
+        if bar_t[b] - bar_t[b - rule.lookback_bars] > (rule.lookback_bars + 5) * bar:
             continue  # window spans the daily break or a weekend
-        bar_end = int(bar_t[b]) + MIN
+        bar_end = int(bar_t[b]) + bar
         if bar_end <= busy_until:
             continue
         low20 = lo[b - rule.lookback_bars : b].min()
@@ -66,10 +70,11 @@ def run_sweeps(t_ns: np.ndarray, bid: np.ndarray, ask: np.ndarray, rule: SweepRu
         else:
             continue
         i = int(np.searchsorted(t_ns, bar_end + lat))
-        if i >= n or t_ns[i] - bar_end > MIN:
+        if i >= n or t_ns[i] - bar_end > bar:
             continue
         spread = float(ask[i] - bid[i])
         r = abs(float(ask[i] if side > 0 else bid[i]) - (extreme - side * spread))
+        r = max(r, rule.min_stop_spreads * spread)
         if rule.flip:  # placebo: same risk distance, opposite direction
             side = -side
         entry = float(ask[i] if side > 0 else bid[i])

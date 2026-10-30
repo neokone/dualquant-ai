@@ -1,0 +1,16 @@
+hypothesis_id: H-XAU_SWEEP_M5_REPLAY
+mechanism: "Validation indépendante de la variante M5 trouvée le 2026-10-30 sur 9 jours de ticks récents (45 trades, +0,69 USD/oz par trade), choisie parmi environ 28 essais (M1, 27 combinaisons stop / objectif / OFI, puis M5) : risque de sélection. On la rejoue telle que décrite sur nos 9 semaines de ticks Dukascopy (2026-08-24 → 2026-10-23), indépendantes des jours où elle a été trouvée. Figée avant calcul : barres de 5 min du mid ; balayage du plus bas (plus haut) des 20 barres précédentes avec clôture revenue au-dessus (au-dessous) ; entrée au marché 100 ms après la barre ; risque = max(extrême du balayage + spread, 3 spreads) ; objectif 2 R ; aucun ajout ; sortie forcée après 75 min ; une position à la fois ; commission 0,20 USD/oz par côté."
+engines: [ENGINE_B_GOLD]
+instruments: [XAUUSD.DUKASCOPY_DEMO]
+expected_regime: "balayages de liquidité suivis d'un retour"
+failure_regime: "vraie cassure ; coût 0,9-1,0 USD/oz par aller-retour"
+required_features: ["ticks Dukascopy XAUUSD déjà exportés (12,8 M)"]
+historical_availability: "2026-08-24 → 2026-10-23, 9 semaines"
+baselines: [flat]
+null_model: "même règle en sens inverse (placebo)"
+parameter_ranges: {}
+primary_metric: "P&L net moyen par trade en USD/oz, semaines positives sur 9, t-stat ; séparément pour les achats et les ventes (l'or a monté puis baissé sur la période)"
+rejection_criteria: ["REJECTED si le P&L net total <= 0", "si > 0 : PROMISING seulement si au moins 6 semaines sur 9 positives, t-stat >= 2, achats et ventes tous deux >= 0 ; sinon INSUFFICIENT_EVIDENCE"]
+max_trials: 1
+assumed_costs: "spread Dukascopy enregistré, commission 0,20 USD/oz par côté, latence 100 ms"
+status: OPEN
