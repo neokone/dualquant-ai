@@ -25,7 +25,7 @@ env:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.DQ_RUNNER_LINUX || '"ubuntu-latest"') }}
     steps:
       - name: Create the prerelease that holds the chunks
         env:
@@ -37,7 +37,7 @@ jobs:
 
   record:
     needs: release
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.DQ_RUNNER_LINUX || '"ubuntu-latest"') }}
     timeout-minutes: 355
     strategy:
       max-parallel: 1

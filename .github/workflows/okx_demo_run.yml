@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   round-trip:
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.DQ_RUNNER_LINUX || '"ubuntu-latest"') }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4

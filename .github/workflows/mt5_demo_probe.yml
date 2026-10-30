@@ -22,7 +22,7 @@ permissions:
 
 jobs:
   probe:
-    runs-on: windows-latest
+    runs-on: ${{ fromJSON(vars.DQ_RUNNER_WINDOWS || '"windows-latest"') }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
