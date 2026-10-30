@@ -1,0 +1,16 @@
+hypothesis_id: H-XAU_BITGET_BOOK_LEAD
+mechanism: "Les formules du document « Scalping HFT Gold Architecture » (imbalance du carnet, micro-prix, OFI de Cont-Kukanov-Stoikov, VPIN) exigent des tailles que le flux MT5 Dukascopy n'a pas (taille constante 1). Le perpétuel or Bitget XAUUSDT publie gratuitement carnet (15 niveaux) et trades avec tailles et sens. Hypothèse : ces signaux, calculés sur Bitget, prévoient le mouvement du mid Dukascopy XAUUSD à 1, 5 ou 10 s assez pour payer un aller-retour preneur chez Dukascopy (spread enregistré + 0,40 USD/oz de commission). Bitget lui-même est trop cher pour trader (preneur 0,06 % = 2,40 USD/oz par côté)."
+engines: [ENGINE_B_GOLD]
+instruments: [XAUUSD.DUKASCOPY_DEMO, XAUUSDT.BITGET_PERP]
+expected_regime: "séances Londres et New York, flux d'ordres déséquilibré"
+failure_regime: "Bitget suit Dukascopy au lieu de le précéder ; prévision plus petite que le coût"
+required_features: ["enregistrement Bitget books1/books15/trade (scripts/record_bitget_xau.py, horloge de réception du conteneur) à partir du 2026-10-30 04:21 UTC", "ticks Dukascopy XAUUSD exportés depuis MT5 sur le PC de Roi pour la même fenêtre (heure serveur +3 h)"]
+historical_availability: "aucune avant 2026-10-30 ; au moins 24 h de cotation communes exigées avant tout calcul"
+baselines: [flat]
+null_model: "même règle avec les signaux Bitget décalés de 1 h (placebo) ; régression sur le seul passé Dukascopy"
+parameter_ranges: {horizon_s: [1, 10]}
+primary_metric: "P&L net hors échantillon en USD/oz par trade, après spread Dukascopy enregistré, commission 0,20 USD/oz par côté et latence 100 ms"
+rejection_criteria: ["Décalage d'horloge Bitget-Dukascopy estimé sur la première moitié seulement ; régression linéaire (OBI, micro-prix - mid, OFI 1 s normalisé, VPIN) ajustée sur la première moitié des heures ; règle : prendre au marché chez Dukascopy quand |prévision| > coût aller-retour du moment, tenir H s (H = 1, 5, 10, trois essais). REJECTED si le P&L net hors échantillon (seconde moitié) <= 0 pour les trois horizons, ou si le placebo fait aussi bien. PROMISING seulement si t-stat >= 2 et positif sur au moins 2 jours sur 3 hors échantillon."]
+max_trials: 3
+assumed_costs: "spread Dukascopy enregistré, commission 0,20 USD/oz par côté (sonde du 2026-10-29), latence 100 ms ; le signal est daté à sa réception dans le conteneur (environ 150 ms après Tokyo), ce qui est défavorable"
+status: OPEN
