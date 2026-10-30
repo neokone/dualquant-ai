@@ -36,7 +36,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -126,8 +126,15 @@ def close(mt5: Any, symbol: str, info: Any, pos: Any) -> dict[str, Any]:
     }
 
 
+# Brokers stamp deals in SERVER time (Dukascopy demo: UTC+3), and history_deals_get compares
+# against those stamps: a [since, now] window in UTC missed every fill of the 2026-10-29 probe.
+# The window is widened by a day on each side; the order ticket does the actual selection.
+HISTORY_SLACK = timedelta(days=1)
+
+
 def deals_of(mt5: Any, order: int, since: datetime) -> list[Any]:
-    return [d for d in (mt5.history_deals_get(since, datetime.now(UTC)) or ()) if d.order == order]
+    deals = mt5.history_deals_get(since - HISTORY_SLACK, datetime.now(UTC) + HISTORY_SLACK)
+    return [d for d in (deals or ()) if d.order == order]
 
 
 def one_round(mt5: Any, symbol: str, info: Any, side: str, wait_s: float) -> dict[str, Any]:  # noqa: PLR0912, PLR0915

@@ -3,7 +3,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import sys
-from datetime import datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from types import ModuleType, SimpleNamespace
 from typing import Any
@@ -76,7 +76,8 @@ class FakeMT5(ModuleType):
         return tuple(self.positions.values())
 
     def history_deals_get(self, since: datetime, until: datetime) -> tuple[Any, ...]:
-        return tuple(self.deals)
+        # deals carry SERVER-time stamps (Dukascopy demo: UTC+3), like the real terminal
+        return tuple(d for d in self.deals if since <= getattr(d, "time_server", since) <= until)
 
 
 INFO = SimpleNamespace(point=0.01, digits=2, trade_stops_level=0, volume_min=0.01, filling_mode=1)
@@ -152,3 +153,10 @@ def test_a_missing_symbol_reports_similar_names(monkeypatch: pytest.MonkeyPatch,
     assert mt5.sent == []
     report = json.loads((tmp_path / "mt5_limit_probe.json").read_text())
     assert report["similar_symbols"] == ["XAUUSD", "BTCUSD", "ETHUSD"]
+
+
+def test_deals_stamped_in_server_time_are_found() -> None:
+    mt5 = FakeMT5([(4000.00, 4000.10)])
+    server_now = datetime.now(UTC) + timedelta(hours=3)
+    mt5.deals = [SimpleNamespace(order=7, time_server=server_now, price=4000.0)]
+    assert len(probe.deals_of(mt5, 7, datetime.now(UTC))) == 1
