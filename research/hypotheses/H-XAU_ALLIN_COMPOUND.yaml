@@ -1,0 +1,16 @@
+hypothesis_id: H-XAU_ALLIN_COMPOUND
+mechanism: "Méthode des trois vidéos transmises par Roi le 2026-10-30 (comptes Exness, dépôts de 0,55 à 21,86 USD) : toute la marge engagée dans un seul sens au levier maximal, sortie sur un petit mouvement favorable, gains réinvestis dans la position suivante. Figée avant tout rejeu : dépôt 20 USD (capital de simulation de l'or de la spécification), levier 1:2000, taille = 90 % de la marge disponible (lots arrondis à 0,01, minimum 0,01), sens = signe de la variation du mid sur les 60 s précédentes, sortie quand le prix de sortie (bid d'un long, ask d'un short) a gagné le seuil sur l'entrée, aucun stop : le compte est effacé quand l'équité tombe à 0 (stop-out Exness à 0 %, protection de solde négatif). Une tentative démarre à chaque heure pleine de cotation et s'arrête à 1 000 USD (succès), à l'effacement, ou en fin de données."
+engines: [ENGINE_B_GOLD]
+instruments: [XAUUSD.DUKASCOPY_DEMO]
+expected_regime: "mouvements qui atteignent le petit seuil favorable avant un mouvement contraire de l'ordre de 2 USD/oz (0,056 % du prix)"
+failure_regime: "tout mouvement contraire d'environ 0,05 % avant le seuil efface le compte"
+required_features: ["ticks bid/ask XAUUSD du compte démo Dukascopy-demo-mt5-1 (artefact dukascopy-mt5-ticks-1), décalage serveur +3 h"]
+historical_availability: "2026-08-24 → 2026-10-23 (environ 12,8 M de ticks), une tentative par heure de cotation"
+baselines: [flat]
+null_model: "flat"
+parameter_ranges: {target_usd_per_oz: [1.0, 3.0]}
+primary_metric: "part des tentatives qui atteignent 1 000 USD, part effacée, équité finale moyenne par tentative (espérance de la méthode pour 20 USD déposés), durée médiane d'un succès"
+rejection_criteria: ["équité finale moyenne par tentative <= 20 USD (espérance négative) pour chacun des deux seuils"]
+max_trials: 2
+assumed_costs: "spread Dukascopy tel qu'enregistré (Exness Standard : pas de commission, spread du même ordre) ; aucune latence ni glissement (cas favorable : le test MT5 du 2026-10-29 mesure ~75 ms) ; swaps ignorés"
+status: OPEN
