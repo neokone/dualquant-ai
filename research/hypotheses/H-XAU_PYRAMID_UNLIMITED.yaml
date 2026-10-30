@@ -13,4 +13,5 @@ primary_metric: "part des tentatives qui atteignent l'objectif, part effacée, �
 rejection_criteria: ["équité finale moyenne par tentative <= 5 USD pour chacun des deux objectifs"]
 max_trials: 2
 assumed_costs: "spread Dukascopy tel qu'enregistré (Exness affiche 0,13 USD dans la vidéo : écart du même ordre ou plus favorable) ; aucune commission ; aucune latence (cas favorable)"
-status: OPEN
+status: REJECTED
+result: "Rejeu unique (2026-10-30) sur 12 816 823 ticks XAUUSD Dukascopy, 1 010 tentatives de 5 USD. Objectif 100 USD : 2 atteintes (médiane 45,5 s, 2,14 USD par seconde pendant le succès), 1 008 effacées, équité finale moyenne 0,20 USD. Objectif 400 USD : 0 atteinte, 1 010 effacées. Rejetée. Les « 2 USD par seconde » des vidéos se reproduisent, mais seulement dans 2 tentatives sur 1 010."
