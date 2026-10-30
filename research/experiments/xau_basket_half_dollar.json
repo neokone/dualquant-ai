@@ -1,0 +1,108 @@
+{
+ "hypothesis": "H-XAU_BASKET_HALF_DOLLAR",
+ "source": "MT5 export Dukascopy Bank SA Dukascopy-demo-mt5-1 XAUUSD",
+ "ticks": 12816823,
+ "verdict": "REJECTED",
+ "runs": [
+  {
+   "variant": "stop_5_usd",
+   "commission_per_lot_rt": 0.0,
+   "rule": {
+    "capital_usd": 200.0,
+    "leverage": 500.0,
+    "oz_per_position": 1.0,
+    "max_positions": 5,
+    "add_every_s": 0.0,
+    "lookback_s": 60.0,
+    "target_usd": 0.5,
+    "stop_usd": 5.0,
+    "stop_out_level": 0.5,
+    "commission_per_lot_rt": 0.0
+   },
+   "final_equity_usd": 9.05,
+   "baskets": 65,
+   "wins": 29,
+   "stops": 36,
+   "stop_outs": 0,
+   "ruined_on": "2026-08-24",
+   "market_seconds": 3125,
+   "net_usd_per_market_second": -0.061103999999998194,
+   "worst_basket_usd": -14.17
+  },
+  {
+   "variant": "stop_5_usd",
+   "commission_per_lot_rt": 40.0,
+   "rule": {
+    "capital_usd": 200.0,
+    "leverage": 500.0,
+    "oz_per_position": 1.0,
+    "max_positions": 5,
+    "add_every_s": 0.0,
+    "lookback_s": 60.0,
+    "target_usd": 0.5,
+    "stop_usd": 5.0,
+    "stop_out_level": 0.5,
+    "commission_per_lot_rt": 40.0
+   },
+   "final_equity_usd": 7.98,
+   "baskets": 32,
+   "wins": 7,
+   "stops": 25,
+   "stop_outs": 0,
+   "ruined_on": "2026-08-24",
+   "market_seconds": 1120,
+   "net_usd_per_market_second": -0.17144642857142248,
+   "worst_basket_usd": -16.17
+  },
+  {
+   "variant": "no_stop",
+   "commission_per_lot_rt": 0.0,
+   "rule": {
+    "capital_usd": 200.0,
+    "leverage": 500.0,
+    "oz_per_position": 1.0,
+    "max_positions": 5,
+    "add_every_s": 0.0,
+    "lookback_s": 60.0,
+    "target_usd": 0.5,
+    "stop_usd": null,
+    "stop_out_level": 0.5,
+    "commission_per_lot_rt": 0.0
+   },
+   "final_equity_usd": 4.62,
+   "baskets": 57,
+   "wins": 54,
+   "stops": 0,
+   "stop_outs": 3,
+   "ruined_on": "2026-08-25",
+   "market_seconds": 12189,
+   "net_usd_per_market_second": -0.016028960538189533,
+   "worst_basket_usd": -221.26
+  },
+  {
+   "variant": "no_stop",
+   "commission_per_lot_rt": 40.0,
+   "rule": {
+    "capital_usd": 200.0,
+    "leverage": 500.0,
+    "oz_per_position": 1.0,
+    "max_positions": 5,
+    "add_every_s": 0.0,
+    "lookback_s": 60.0,
+    "target_usd": 0.5,
+    "stop_usd": null,
+    "stop_out_level": 0.5,
+    "commission_per_lot_rt": 40.0
+   },
+   "final_equity_usd": 8.45,
+   "baskets": 40,
+   "wins": 38,
+   "stops": 0,
+   "stop_outs": 2,
+   "ruined_on": "2026-08-25",
+   "market_seconds": 8330,
+   "net_usd_per_market_second": -0.022995798319327087,
+   "worst_basket_usd": -154.86
+  }
+ ]
+}

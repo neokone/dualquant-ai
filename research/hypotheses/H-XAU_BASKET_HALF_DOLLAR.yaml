@@ -13,4 +13,5 @@ primary_metric: "capital final et USD par seconde de marché, sans commission et
 rejection_criteria: ["capital final <= 200 USD ou ruine dans les deux variantes sans commission"]
 max_trials: 2
 assumed_costs: "spread Dukascopy tel qu'enregistré ; commission 0 et 40 USD/lot ; aucune latence (cas favorable)"
-status: OPEN
+status: REJECTED
+result: "Rejeu unique (2026-10-30) sur 12 816 823 ticks XAUUSD Dukascopy depuis le 2026-08-24, départ 200 USD. Stop 5 USD, sans commission : 29 paniers à +0,5, 36 stops, compte ruiné le 2026-08-24 (9,05 USD). Sans stop, sans commission : 54 paniers à +0,5 puis 3 stop-outs, ruiné le 2026-08-25 (4,62 USD). Avec 40 USD/lot : ruiné les mêmes jours. Cause : 5 oz × spread de 0,2-0,4 USD font démarrer chaque panier à −1 à −2 USD pour viser +0,5 USD."
