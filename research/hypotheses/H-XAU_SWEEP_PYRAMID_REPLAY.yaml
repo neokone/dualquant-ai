@@ -13,4 +13,5 @@ primary_metric: "P&L net total et moyen par trade en USD par once d'unité initi
 rejection_criteria: ["P&L net total <= 0", "si > 0 : PROMISING seulement si au moins 6 semaines sur 9 positives et t-stat du P&L par trade >= 2 ; sinon INSUFFICIENT_EVIDENCE"]
 max_trials: 1
 assumed_costs: "spread Dukascopy enregistré, commission mesurée par la sonde du 2026-10-29 (0,20 USD/oz par côté), latence 100 ms (mesurée 75 ms)"
-status: OPEN
+status: REJECTED
+result: "Rejeu unique (2026-10-30) sur 12 816 823 ticks XAUUSD Dukascopy, 9 semaines : 5 672 trades (846 objectifs, 4 352 stops dont ceux au prix d'entrée, 474 sorties à 15 min). P&L net -9 546 USD par once d'unité, soit -1,68 USD/oz et -0,82 R par trade (R moyen 2,37 USD), t = -30,8, 0 semaine positive sur 9. Placebo (sens inversé, même risque) : -1,62 USD/oz par trade, -0,81 R. Le balayage n'indique aucune direction (règle et placebo perdent autant) ; les ajouts protégés au prix d'entrée perdent 1 R et 1,5 R à chaque retour. Rejetée."
