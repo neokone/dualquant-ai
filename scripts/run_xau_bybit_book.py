@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -26,7 +27,12 @@ from dualquant.data.xau_ticks import read_mt5_dir  # noqa: E402
 
 
 def read_bybit(directory: Path) -> np.ndarray:
-    parts = [np.load(p)["top"] for p in sorted(directory.glob("XAUUSDT_*.npz"))]
+    paths = sorted(directory.glob("XAUUSDT_*.npz"))
+    days = [date.fromisoformat(f"{p.stem[8:12]}-{p.stem[12:14]}-{p.stem[14:16]}") for p in paths]
+    missing = [d for d in (days[0] + timedelta(n) for n in range((days[-1] - days[0]).days)) if d not in days]
+    if missing:
+        raise SystemExit(f"Bybit days missing, refusing to replay: {missing}")
+    parts = [np.load(p)["top"] for p in paths]
     top = np.concatenate(parts)
     return top[np.argsort(top["ts_ms"], kind="stable")]
 
@@ -68,6 +74,8 @@ def main() -> int:
     mid = (bid + ask) / 2
     top = read_bybit(Path(sys.argv[2]))
     tb = top["ts_ms"] * 1_000_000
+    if tb[0] > t[0] or tb[-1] < t[-1]:
+        raise SystemExit("Bybit book does not cover the Dukascopy ticks, refusing to replay")
     start = max(int(t[0]), int(tb[0])) + 3_600 * SEC + 10 * SEC  # room for the 1 h placebo
     g = np.arange(start - start % STEP, min(int(t[-1]), int(tb[-1]), END) - 15 * SEC, STEP, dtype="int64")
     g = g[(g - at(t, t, g) < 5 * SEC) & (g - at(tb, tb, g) < 60 * SEC)]
