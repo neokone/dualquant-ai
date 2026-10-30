@@ -1,0 +1,16 @@
+hypothesis_id: H-XAU_BYBIT_BOOK_LEAD
+mechanism: "Historique de carnet or trouvé : Bybit publie gratuitement le carnet complet de son perpétuel XAUUSDT (200 niveaux, snapshot puis deltas, chaque jour depuis 2026-03-09, quote-saver.bycsi.com/orderbook/linear/XAUUSDT) et ses trades (public.bybit.com/trading/XAUUSDT). Les formules du document deviennent calculables sur l'historique : imbalance au meilleur prix (OBI), micro-prix, OFI de Cont-Kukanov-Stoikov. Hypothèse : ces signaux Bybit, plus le mouvement récent du mid Bybit, prévoient le mid Dukascopy XAUUSD à 1, 5 ou 10 s assez pour payer un aller-retour preneur chez Dukascopy. Bybit est trop cher pour y trader (preneur 0,055 %)."
+engines: [ENGINE_B_GOLD]
+instruments: [XAUUSD.DUKASCOPY_DEMO, XAUUSDT.BYBIT_PERP]
+expected_regime: "séances Londres et New York"
+failure_regime: "Bybit suit Dukascopy ; prévision plus petite que le coût"
+required_features: ["carnet Bybit XAUUSDT ob200 2026-08-24 → 2026-10-23 (horloge Bybit ts, ms)", "ticks Dukascopy XAUUSD déjà exportés (12,8 M)"]
+historical_availability: "2026-08-24 → 2026-10-23, 9 semaines communes"
+baselines: [flat]
+null_model: "mêmes signaux Bybit décalés de 1 h (placebo) ; régression sur le seul passé Dukascopy"
+parameter_ranges: {horizon_s: [1, 10]}
+primary_metric: "P&L net hors échantillon en USD/oz par trade chez Dukascopy, après spread enregistré, commission 0,20 USD/oz par côté et latence 100 ms"
+rejection_criteria: ["Mêmes règles que H-XAU_BITGET_FLOW_LEAD : horloges prises telles quelles, signal daté de l'heure Bybit + 150 ms ; grille de 250 ms ; régression linéaire avec constante sur OBI, micro-prix - mid Bybit, OFI 1 s et 5 s, mouvement du mid Bybit sur 1 s et 5 s, mouvement du mid Dukascopy sur 1 s et 5 s, ajustée sur 2026-08-24 → 2026-09-20 ; prendre au marché chez Dukascopy quand |prévision| > spread + 0,40, tenir H s (1, 5, 10 : trois essais), une position à la fois. REJECTED si le P&L net sur 2026-09-21 → 2026-10-23 <= 0 pour les trois horizons, ou si aucun horizon ne bat le placebo. PROMISING seulement si t-stat >= 2 et au moins 3 semaines sur 5 positives hors échantillon."]
+max_trials: 3
+assumed_costs: "spread Dukascopy enregistré, commission 0,20 USD/oz par côté, latence 100 ms, signal retardé de 150 ms"
+status: OPEN
