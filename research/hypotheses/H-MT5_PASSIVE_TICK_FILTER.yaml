@@ -1,0 +1,16 @@
+hypothesis_id: H-MT5_PASSIVE_TICK_FILTER
+mechanism: "Sonde démo du 2026-10-29 : les ordres limites passifs sur l'or sont exécutés exactement quand le prix les traverse, puis le prix continue contre nous (markout -0,37 / -0,52 / -0,82 USD/oz à 1 / 10 / 60 s, n = 8). Hypothèse : ne poser l'ordre limite que si les derniers ticks vont dans notre sens, et le retirer dès qu'ils s'inversent, évite une partie des exécutions « shootées ». Option --filter-ticks de scripts/mt5_demo_limit_probe.py, taille minimale, compte démo Dukascopy uniquement."
+engines: [ENGINE_B_GOLD]
+instruments: [XAUUSD.DUKASCOPY_DEMO, BTCUSD.DUKASCOPY_DEMO]
+expected_regime: "séance active 13-16 h UTC"
+failure_regime: "le filtre réduit le nombre d'exécutions sans améliorer le markout"
+required_features: ["ticks bid/ask en direct du terminal MT5 démo, horodatage des exécutions"]
+historical_availability: "aucune : mesure en direct sur la démo"
+baselines: ["sonde sans filtre du 2026-10-29 (or) et du 2026-10-30 (BTC)"]
+null_model: "sonde sans filtre"
+parameter_ranges: {instrument: [XAUUSD, BTCUSD]}
+primary_metric: "markout moyen à 10 s par ordre exécuté, en USD par unité, moins la commission aller (0,20 USD/oz or, 3 USD/BTC)"
+rejection_criteria: ["markout moyen à 10 s moins commission <= 0 avec au moins 20 exécutions", "moins de 20 exécutions : INSUFFICIENT_EVIDENCE, pas REFUTED"]
+max_trials: 2
+assumed_costs: "commission et spread réels de la démo Dukascopy ; latence réelle du PC de Roi (environ 75-82 ms)"
+status: OPEN

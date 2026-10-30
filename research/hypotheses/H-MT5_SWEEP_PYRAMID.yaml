@@ -1,0 +1,16 @@
+hypothesis_id: H-MT5_SWEEP_PYRAMID
+mechanism: "Entrée de la vidéo 3 de Roi (achats depuis le bas d'une zone), mais avec une perte maximale fixe. En M1, une bougie qui casse le plus bas des 20 dernières puis se referme au-dessus (balayage) déclenche un achat au marché ; inverse pour la vente. Stop juste derrière le balayage, objectif 2 R ; à +1 R le stop passe à l'entrée et une position est ajoutée (2 ajouts au plus) ; chaque trade dure 15 min au plus. Taille minimale, compte démo Dukascopy uniquement (scripts/mt5_demo_sweep_probe.py sur le PC de Roi)."
+engines: [ENGINE_B_GOLD]
+instruments: [XAUUSD.DUKASCOPY_DEMO, BTCUSD.DUKASCOPY_DEMO]
+expected_regime: "séance active 13-16 h UTC, balayages de liquidité suivis d'un retour"
+failure_regime: "le balayage continue (cassure réelle) ; spread et commission mangent les petits R"
+required_features: ["barres M1 et ticks en direct du terminal MT5 démo"]
+historical_availability: "aucune : mesure en direct sur la démo"
+baselines: [flat]
+null_model: "flat"
+parameter_ranges: {instrument: [XAUUSD, BTCUSD]}
+primary_metric: "P&L net total en USD et R moyen par trade après spread et commission réels"
+rejection_criteria: ["P&L net total <= 0 avec au moins 20 trades", "moins de 20 trades : INSUFFICIENT_EVIDENCE, pas REFUTED ; un résultat positif sur une seule séance n'est au mieux que PROMISING et doit être confirmé par un rejeu sur les 12,8 M de ticks Dukascopy"]
+max_trials: 2
+assumed_costs: "commission et spread réels de la démo Dukascopy ; latence réelle du PC de Roi"
+status: OPEN
