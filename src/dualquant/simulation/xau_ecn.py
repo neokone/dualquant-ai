@@ -241,6 +241,12 @@ def metrics(res: ReplayResult, ticks: Ticks) -> dict[str, float]:
         "guard_divergences": res.guard_divergences,
         "max_abs_inventory_oz": res.max_abs_inventory_oz,
         "fills_before_latency": res.fill_before_latency,
+        # OFI needs sizes: a feed with one constant size (MT5 CFD ticks) reduces it to the
+        # direction of the best quotes, so an OFI result on such a feed is not an OFI test
+        "ofi_sizes_informative": float(
+            bool(len(ticks.bid_qty))
+            and not (np.all(ticks.bid_qty == ticks.bid_qty[0]) and np.all(ticks.ask_qty == ticks.ask_qty[0]))
+        ),
     }
     if res.fills:
         f = np.array([(t, s, p, m) for t, s, p, m in res.fills])

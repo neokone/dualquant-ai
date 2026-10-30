@@ -88,3 +88,14 @@ def test_replay_kill_switch_stops_quoting_and_flattens(tmp_path: Path, config: D
     kinds = [e["kind"] for e in res.events]
     if "CANCEL_REQUESTED" in kinds:
         assert "QUOTE_SENT" not in kinds[kinds.index("CANCEL_REQUESTED") :]
+
+
+@needs_native
+def test_metrics_flag_a_feed_whose_sizes_cannot_feed_ofi(tmp_path: Path, config: DualQuantConfig) -> None:
+    ticks = EcnSpreadModel().apply(synthetic_xau(3, START, 0.25))
+    flat = replace(ticks, bid_qty=np.ones(len(ticks)), ask_qty=np.ones(len(ticks)))
+    assert metrics(replay(flat, _cfg(), config.risk_b, tmp_path), flat)["ofi_sizes_informative"] == 0.0
+    sized = replace(ticks, bid_qty=np.linspace(1, 2, len(ticks)), ask_qty=np.ones(len(ticks)))
+    assert (
+        metrics(replay(sized, _cfg(), config.risk_b, tmp_path / "s"), sized)["ofi_sizes_informative"] == 1.0
+    )
