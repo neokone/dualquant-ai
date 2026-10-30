@@ -1,0 +1,16 @@
+hypothesis_id: H-XAU_SIGNAL_VS_COST
+mechanism: "Diagnostic de cause, pas une stratégie : les deux rejeux du 2026-10-30 (H-XAU_BYBIT_BOOK_LEAD, H-XAU_BITGET_FLOW_LEAD) perdent. Est-ce parce que le signal n'existe pas, ou parce que le coût Dukascopy (spread environ 0,3-0,6 + commission 0,40 USD/oz aller-retour) l'écrase ? On reprend exactement les prévisions hors échantillon déjà calculées (mêmes coefficients, mêmes données) et on mesure, pour des seuils de prévision fixés à l'avance (0,02 ; 0,05 ; 0,10 ; 0,20 ; 0,40 USD/oz), le mouvement moyen du mid Dukascopy dans le sens prévu (gain brut, sans spread ni commission) à 1, 5, 10, 30 et 60 s, avec latence 100 ms. Aucun choix de seuil n'est retenu comme règle de trading."
+engines: [ENGINE_B_GOLD]
+instruments: [XAUUSD.DUKASCOPY_DEMO, XAUUSDT.BYBIT_PERP]
+expected_regime: "tous"
+failure_regime: "gain brut nul à tous les seuils : pas de signal, quel que soit le courtier"
+required_features: ["mêmes données que H-XAU_BYBIT_BOOK_LEAD"]
+historical_availability: "2026-09-21 → 2026-10-23 hors échantillon"
+baselines: [flat]
+null_model: "placebo Bybit décalé de 1 h, mêmes seuils"
+parameter_ranges: {threshold_usd: [0.02, 0.4]}
+primary_metric: "gain brut moyen par signal en USD/oz (mid à mid), nombre de signaux, comparé au coût aller-retour d'un courtier : Dukascopy mesuré, et un compte ECN brut type 0,15 USD de spread + 0,07 USD de commission"
+rejection_criteria: ["Diagnostic : pas de verdict de stratégie. Conclusion « le coût est la cause » seulement si un seuil donne un gain brut supérieur à 0,22 USD/oz avec au moins 200 signaux et un t-stat >= 3, et que le placebo reste sous 0,05 ; sinon « pas de signal exploitable à cette échelle »."]
+max_trials: 1
+assumed_costs: "aucun (gain brut) ; les coûts servent seulement de repères"
+status: OPEN
