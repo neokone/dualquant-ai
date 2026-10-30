@@ -8,7 +8,7 @@ required_features: ["barres M1 et ticks en direct du terminal MT5 démo"]
 historical_availability: "aucune : mesure en direct sur la démo"
 baselines: [flat]
 null_model: "flat"
-parameter_ranges: {instrument: [XAUUSD, BTCUSD]}
+parameter_ranges: {}
 primary_metric: "P&L net total en USD et R moyen par trade après spread et commission réels"
 rejection_criteria: ["P&L net total <= 0 avec au moins 20 trades", "moins de 20 trades : INSUFFICIENT_EVIDENCE, pas REFUTED ; un résultat positif sur une seule séance n'est au mieux que PROMISING et doit être confirmé par un rejeu sur les 12,8 M de ticks Dukascopy"]
 max_trials: 2

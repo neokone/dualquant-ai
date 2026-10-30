@@ -8,7 +8,7 @@ required_features: ["ticks bid/ask en direct du terminal MT5 démo, horodatage d
 historical_availability: "aucune : mesure en direct sur la démo"
 baselines: ["sonde sans filtre du 2026-10-29 (or) et du 2026-10-30 (BTC)"]
 null_model: "sonde sans filtre"
-parameter_ranges: {instrument: [XAUUSD, BTCUSD]}
+parameter_ranges: {}
 primary_metric: "markout moyen à 10 s par ordre exécuté, en USD par unité, moins la commission aller (0,20 USD/oz or, 3 USD/BTC)"
 rejection_criteria: ["markout moyen à 10 s moins commission <= 0 avec au moins 20 exécutions", "moins de 20 exécutions : INSUFFICIENT_EVIDENCE, pas REFUTED"]
 max_trials: 2
