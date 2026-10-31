@@ -1,0 +1,31 @@
+name: Tokyo recorders (public order books as services)
+
+# Installs the OKX, MEXC and Bitget public-data recorders as systemd services on the Tokyo
+# self-hosted runner (deploy/tokyo/install_recorders.sh), so recording runs around the clock
+# without holding the runner. The job fails if a venue sends nothing within the first minute.
+# Public market data only: no exchange key, no order.
+
+on:
+  push:
+    branches: [claude/tokyo-bootstrap]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: ${{ fromJSON(vars.DQ_RUNNER_LINUX || '"ubuntu-latest"') }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install and start the services
+        run: cd scripts && sudo bash ../deploy/tokyo/install_recorders.sh
+      - name: Every venue is writing
+        run: |
+          for v in okx_spot mexc_spot bitget_xau; do
+            d=$(ls -td /opt/dq/data/external/$v/*/ | head -1)
+            n=$(stat -c %s "$d/frames.bin" 2>/dev/null || echo 0)
+            echo "$v $d frames.bin $n bytes"
+            [ "$n" -gt 0 ] || { echo "$v sends nothing from Tokyo"; exit 1; }
+          done
