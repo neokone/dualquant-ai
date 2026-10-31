@@ -192,7 +192,9 @@ def replay(  # noqa: PLR0917 (one call per setting)
         else:
             exit_decision = t + int(hold_s * 1e9)
         x_i = next_valid(mexc, max(int(asof(mexc, np.array([exit_decision + lat_ns]))[0]), 0))
-        busy = int(mexc["t"][x_i]) if x_i >= 0 else end
+        # flat again once the exit order is filled: never before its decision + latency (the quote in
+        # force then can be older than the entry when MEXC is quiet, which would replay this signal)
+        busy = max(int(mexc["t"][x_i]), exit_decision + lat_ns) if x_i >= 0 else end
         a = int(np.searchsorted(span_e, t, side="right"))
         if x_i < 0 or (a < len(span_s) and span_s[a] < busy):
             dropped += 1
