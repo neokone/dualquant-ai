@@ -13,4 +13,5 @@ primary_metric: "PnL net en $/once pour 1 once ; décision à la clôture d'une 
 rejection_criteria: ["REJECTED si le PnL net total <= 0, ou si t-stat < 2, ou si moins de 60 % des trimestres sont positifs, ou si le placebo n'est pas battu à 95 %. PROMISING si tout passe et que le Deflated Sharpe compté avec les 9 essais de H-XAU_REAL_DIRECTIONAL dépasse 0,95 ; ensuite seulement démo prolongée, jamais d'argent réel avant les portes de la spec."]
 max_trials: 2
 assumed_costs: "spread conservateur (voir primary_metric) + 0,20 $/once par côté"
-status: OPEN
+status: REJECTED
+result: "Rejeu du 2026-10-31 (research/experiments/xau_trend240_long_history.json) sur 2 341 114 barres M1, 2020-01-02 -> 2026-08-24 (91 % des pauses quotidiennes à 17 h New York, doublon de bord de mois retiré). Tendance 240 min : -5 135,9 $/once sur 5 964 trades (t = -3,59), brut déjà négatif (-2 750), 11 % des trimestres positifs, perdante chaque année de 2020 à 2025 (2026 jusqu'en août : +211,8), placebo battu à 87,9 % seulement -> REJECTED. Retour à la moyenne 240 min : -15 962,6 sur 12 999 trades (t = -14,2) -> REJECTED. Les 4 semaines positives de H-XAU_REAL_DIRECTIONAL étaient un régime isolé (forte hausse de l'or en 2026). Les 9 réglages perdent tous sur 6,5 ans."

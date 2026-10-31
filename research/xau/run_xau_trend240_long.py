@@ -49,6 +49,9 @@ def read_bars(folder: Path) -> dict[str, np.ndarray]:
             cols["close"].append(float(r["close"]))
             cols["spread"].append(int(r["spread"]) * point)
     out = {k: np.asarray(v) for k, v in cols.items()}
+    # copy_rates_range includes its end, so a bar at exactly a month boundary can come twice
+    keep = np.concatenate([[True], np.diff(out["time"]) != 0])
+    out = {k: v[keep] for k, v in out.items()}
     if np.any(np.diff(out["time"]) <= 0):
         raise ValueError("bars not strictly increasing in time")
     return out

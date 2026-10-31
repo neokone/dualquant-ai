@@ -25,7 +25,7 @@ import io
 import json
 import re
 import sys
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 DEMO = 0  # ACCOUNT_TRADE_MODE_DEMO
@@ -69,7 +69,8 @@ def main() -> int:
         out.mkdir(parents=True, exist_ok=True)
         files = {}
         for lo, hi in months(start, end):
-            rates = mt5.copy_rates_range(a.symbol, mt5.TIMEFRAME_M1, lo, hi)
+            # the end of copy_rates_range is inclusive: stop one second before the next month
+            rates = mt5.copy_rates_range(a.symbol, mt5.TIMEFRAME_M1, lo, hi - timedelta(seconds=1))
             if rates is None:
                 raise SystemExit(f"{lo:%Y-%m}: {mt5.last_error()}")
             if len(rates) == 0:
