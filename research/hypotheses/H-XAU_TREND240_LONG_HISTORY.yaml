@@ -1,0 +1,16 @@
+hypothesis_id: H-XAU_TREND240_LONG_HISTORY
+mechanism: "Confirmation sans retouche du seul réglage de H-XAU_REAL_DIRECTIONAL qui gagne sur le développement et le test : tendance de 240 minutes sur l'or (position = signe du rendement des 240 dernières minutes, revue toutes les 240 minutes UTC). Le retour à la moyenne 240 min (test positif, développement négatif) est rejoué à côté, aussi sans retouche. Quatre semaines de test ne suffisent pas (t = 1,38) : il faut des années jamais vues."
+engines: [ENGINE_B_XAU]
+instruments: [XAUUSD.DUKASCOPY_MT5_DEMO]
+expected_regime: "tendances intrajournalières de l'or, présentes sur plusieurs années"
+failure_regime: "les 9 semaines étaient un régime de tendance isolé (hausse de l'or août-octobre 2026)"
+required_features: ["barres M1 avec spread exportées du terminal MT5 démo Dukascopy de Roi par scripts/export_mt5_m1.py (SHA-256 par mois dans manifest_m1.json), 2020-01-01 -> 2026-08-24, donc avant les 9 semaines de ticks ; heure serveur convertie en UTC (UTC+3 pendant l'heure d'été américaine, UTC+2 sinon), vérifiée par la pause quotidienne attendue à 17 h New York"]
+historical_availability: "toute la profondeur M1 que le serveur fournit entre 2020-01-01 et 2026-08-24, jugée en entier, aucune partie utilisée pour régler quoi que ce soit"
+baselines: [flat, buy_and_hold]
+null_model: "placebo à entrées aléatoires (mêmes nombres, durées, heures ; 1 000 tirages, graine 7)"
+parameter_ranges: {}
+primary_metric: "PnL net en $/once pour 1 once ; décision à la clôture d'une barre M1, exécution à l'ouverture de la suivante en payant la moitié du spread de chaque côté, spread = max(spread de la barre, 75e centile du spread des ticks de la même heure UTC mesuré sur les 9 semaines), commission 0,20 $/once par côté ; règles de pause et de week-end de H-XAU_REAL_DIRECTIONAL. Rapporté aussi par année, par trimestre et en $/seconde à 1 lot."
+rejection_criteria: ["REJECTED si le PnL net total <= 0, ou si t-stat < 2, ou si moins de 60 % des trimestres sont positifs, ou si le placebo n'est pas battu à 95 %. PROMISING si tout passe et que le Deflated Sharpe compté avec les 9 essais de H-XAU_REAL_DIRECTIONAL dépasse 0,95 ; ensuite seulement démo prolongée, jamais d'argent réel avant les portes de la spec."]
+max_trials: 2
+assumed_costs: "spread conservateur (voir primary_metric) + 0,20 $/once par côté"
+status: OPEN

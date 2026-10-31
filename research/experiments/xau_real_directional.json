@@ -1,0 +1,321 @@
+{
+ "hypothesis": "H-XAU_REAL_DIRECTIONAL",
+ "ticks": 12816823,
+ "median_spread_usd": 0.58,
+ "daily_break_hour_utc_median": 21.0,
+ "dev": [
+  "2026-08-25",
+  "2026-09-27"
+ ],
+ "test": [
+  "2026-09-28",
+  "2026-10-24"
+ ],
+ "grid": {
+  "trend_15": {
+   "dev": {
+    "trades": 1085,
+    "net_usd_per_oz": -1225.238,
+    "mean_usd_per_oz": -1.1293,
+    "t_stat": -4.3,
+    "win_rate": 0.324,
+    "gross_usd_per_oz": -791.238,
+    "usd_per_second_at_1_lot": -0.04297,
+    "max_drawdown_usd_per_oz": 1239.138,
+    "positive_weeks": 0,
+    "weeks": 5
+   },
+   "test_all_reported": {
+    "trades": 947,
+    "net_usd_per_oz": -1369.345,
+    "mean_usd_per_oz": -1.446,
+    "t_stat": -6.69,
+    "win_rate": 0.271,
+    "gross_usd_per_oz": -990.545,
+    "usd_per_second_at_1_lot": -0.06125,
+    "max_drawdown_usd_per_oz": 1439.805,
+    "positive_weeks": 0,
+    "weeks": 4
+   }
+  },
+  "trend_60": {
+   "dev": {
+    "trades": 259,
+    "net_usd_per_oz": -148.002,
+    "mean_usd_per_oz": -0.5714,
+    "t_stat": -0.49,
+    "win_rate": 0.382,
+    "gross_usd_per_oz": -44.402,
+    "usd_per_second_at_1_lot": -0.00519,
+    "max_drawdown_usd_per_oz": 245.288,
+    "positive_weeks": 3,
+    "weeks": 5
+   },
+   "test_all_reported": {
+    "trades": 242,
+    "net_usd_per_oz": -657.563,
+    "mean_usd_per_oz": -2.7172,
+    "t_stat": -3.25,
+    "win_rate": 0.281,
+    "gross_usd_per_oz": -560.763,
+    "usd_per_second_at_1_lot": -0.02941,
+    "max_drawdown_usd_per_oz": 741.401,
+    "positive_weeks": 0,
+    "weeks": 4
+   }
+  },
+  "trend_240": {
+   "dev": {
+    "trades": 76,
+    "net_usd_per_oz": 110.949,
+    "mean_usd_per_oz": 1.4599,
+    "t_stat": 0.38,
+    "win_rate": 0.434,
+    "gross_usd_per_oz": 141.349,
+    "usd_per_second_at_1_lot": 0.00389,
+    "max_drawdown_usd_per_oz": 298.031,
+    "positive_weeks": 3,
+    "weeks": 5
+   },
+   "test_all_reported": {
+    "trades": 66,
+    "net_usd_per_oz": 270.683,
+    "mean_usd_per_oz": 4.1013,
+    "t_stat": 1.38,
+    "win_rate": 0.394,
+    "gross_usd_per_oz": 297.083,
+    "usd_per_second_at_1_lot": 0.01211,
+    "max_drawdown_usd_per_oz": 80.473,
+    "positive_weeks": 4,
+    "weeks": 4
+   }
+  },
+  "breakout_30": {
+   "dev": {
+    "trades": 1143,
+    "net_usd_per_oz": -1055.084,
+    "mean_usd_per_oz": -0.9231,
+    "t_stat": -4.32,
+    "win_rate": 0.335,
+    "gross_usd_per_oz": -597.884,
+    "usd_per_second_at_1_lot": -0.03701,
+    "max_drawdown_usd_per_oz": 1042.354,
+    "positive_weeks": 0,
+    "weeks": 5
+   },
+   "test_all_reported": {
+    "trades": 969,
+    "net_usd_per_oz": -1178.699,
+    "mean_usd_per_oz": -1.2164,
+    "t_stat": -7.04,
+    "win_rate": 0.309,
+    "gross_usd_per_oz": -791.099,
+    "usd_per_second_at_1_lot": -0.05273,
+    "max_drawdown_usd_per_oz": 1204.579,
+    "positive_weeks": 0,
+    "weeks": 4
+   }
+  },
+  "breakout_60": {
+   "dev": {
+    "trades": 581,
+    "net_usd_per_oz": -569.827,
+    "mean_usd_per_oz": -0.9808,
+    "t_stat": -2.35,
+    "win_rate": 0.346,
+    "gross_usd_per_oz": -337.427,
+    "usd_per_second_at_1_lot": -0.01999,
+    "max_drawdown_usd_per_oz": 619.997,
+    "positive_weeks": 1,
+    "weeks": 5
+   },
+   "test_all_reported": {
+    "trades": 520,
+    "net_usd_per_oz": -828.435,
+    "mean_usd_per_oz": -1.5931,
+    "t_stat": -4.89,
+    "win_rate": 0.3,
+    "gross_usd_per_oz": -620.435,
+    "usd_per_second_at_1_lot": -0.03706,
+    "max_drawdown_usd_per_oz": 896.865,
+    "positive_weeks": 0,
+    "weeks": 4
+   }
+  },
+  "breakout_240": {
+   "dev": {
+    "trades": 153,
+    "net_usd_per_oz": -231.814,
+    "mean_usd_per_oz": -1.5151,
+    "t_stat": -1.02,
+    "win_rate": 0.366,
+    "gross_usd_per_oz": -170.614,
+    "usd_per_second_at_1_lot": -0.00813,
+    "max_drawdown_usd_per_oz": 329.734,
+    "positive_weeks": 1,
+    "weeks": 5
+   },
+   "test_all_reported": {
+    "trades": 139,
+    "net_usd_per_oz": -388.332,
+    "mean_usd_per_oz": -2.7938,
+    "t_stat": -2.19,
+    "win_rate": 0.295,
+    "gross_usd_per_oz": -332.732,
+    "usd_per_second_at_1_lot": -0.01737,
+    "max_drawdown_usd_per_oz": 505.24,
+    "positive_weeks": 0,
+    "weeks": 4
+   }
+  },
+  "meanrev_30": {
+   "dev": {
+    "trades": 989,
+    "net_usd_per_oz": -963.931,
+    "mean_usd_per_oz": -0.9747,
+    "t_stat": -4.31,
+    "win_rate": 0.57,
+    "gross_usd_per_oz": -568.331,
+    "usd_per_second_at_1_lot": -0.03381,
+    "max_drawdown_usd_per_oz": 990.821,
+    "positive_weeks": 0,
+    "weeks": 5
+   },
+   "test_all_reported": {
+    "trades": 830,
+    "net_usd_per_oz": -656.309,
+    "mean_usd_per_oz": -0.7907,
+    "t_stat": -4.45,
+    "win_rate": 0.576,
+    "gross_usd_per_oz": -324.309,
+    "usd_per_second_at_1_lot": -0.02936,
+    "max_drawdown_usd_per_oz": 658.201,
+    "positive_weeks": 0,
+    "weeks": 4
+   }
+  },
+  "meanrev_60": {
+   "dev": {
+    "trades": 559,
+    "net_usd_per_oz": -708.492,
+    "mean_usd_per_oz": -1.2674,
+    "t_stat": -3.11,
+    "win_rate": 0.605,
+    "gross_usd_per_oz": -484.892,
+    "usd_per_second_at_1_lot": -0.02485,
+    "max_drawdown_usd_per_oz": 737.862,
+    "positive_weeks": 0,
+    "weeks": 5
+   },
+   "test_all_reported": {
+    "trades": 482,
+    "net_usd_per_oz": -248.731,
+    "mean_usd_per_oz": -0.516,
+    "t_stat": -1.6,
+    "win_rate": 0.624,
+    "gross_usd_per_oz": -55.931,
+    "usd_per_second_at_1_lot": -0.01113,
+    "max_drawdown_usd_per_oz": 252.523,
+    "positive_weeks": 1,
+    "weeks": 4
+   }
+  },
+  "meanrev_240": {
+   "dev": {
+    "trades": 175,
+    "net_usd_per_oz": -197.625,
+    "mean_usd_per_oz": -1.1293,
+    "t_stat": -0.89,
+    "win_rate": 0.64,
+    "gross_usd_per_oz": -127.625,
+    "usd_per_second_at_1_lot": -0.00693,
+    "max_drawdown_usd_per_oz": 339.055,
+    "positive_weeks": 1,
+    "weeks": 5
+   },
+   "test_all_reported": {
+    "trades": 156,
+    "net_usd_per_oz": 131.47,
+    "mean_usd_per_oz": 0.8428,
+    "t_stat": 0.92,
+    "win_rate": 0.686,
+    "gross_usd_per_oz": 193.87,
+    "usd_per_second_at_1_lot": 0.00588,
+    "max_drawdown_usd_per_oz": 85.851,
+    "positive_weeks": 4,
+    "weeks": 4
+   }
+  }
+ },
+ "families": {
+  "trend": {
+   "setting": 240,
+   "test": {
+    "trades": 66,
+    "net_usd_per_oz": 270.683,
+    "mean_usd_per_oz": 4.1013,
+    "t_stat": 1.38,
+    "win_rate": 0.394,
+    "gross_usd_per_oz": 297.083,
+    "usd_per_second_at_1_lot": 0.01211,
+    "max_drawdown_usd_per_oz": 80.473,
+    "positive_weeks": 4,
+    "weeks": 4
+   },
+   "placebo": {
+    "draws": 1000,
+    "mean_net": -66.981,
+    "p95_net": 262.294,
+    "share_beaten": 0.953
+   },
+   "dsr_9_trials": 0.322,
+   "verdict": "INSUFFICIENT_EVIDENCE"
+  },
+  "breakout": {
+   "setting": 240,
+   "test": {
+    "trades": 139,
+    "net_usd_per_oz": -388.332,
+    "mean_usd_per_oz": -2.7938,
+    "t_stat": -2.19,
+    "win_rate": 0.295,
+    "gross_usd_per_oz": -332.732,
+    "usd_per_second_at_1_lot": -0.01737,
+    "max_drawdown_usd_per_oz": 505.24,
+    "positive_weeks": 0,
+    "weeks": 4
+   },
+   "placebo": {
+    "draws": 1000,
+    "mean_net": -135.695,
+    "p95_net": 128.268,
+    "share_beaten": 0.072
+   },
+   "dsr_9_trials": 0.0,
+   "verdict": "REJECTED"
+  },
+  "meanrev": {
+   "setting": 240,
+   "test": {
+    "trades": 156,
+    "net_usd_per_oz": 131.47,
+    "mean_usd_per_oz": 0.8428,
+    "t_stat": 0.92,
+    "win_rate": 0.686,
+    "gross_usd_per_oz": 193.87,
+    "usd_per_second_at_1_lot": 0.00588,
+    "max_drawdown_usd_per_oz": 85.851,
+    "positive_weeks": 4,
+    "weeks": 4
+   },
+   "placebo": {
+    "draws": 1000,
+    "mean_net": -160.44,
+    "p95_net": 95.743,
+    "share_beaten": 0.975
+   },
+   "dsr_9_trials": 0.0444,
+   "verdict": "INSUFFICIENT_EVIDENCE"
+  }
+ }
+}

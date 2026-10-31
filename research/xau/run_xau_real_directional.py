@@ -150,6 +150,11 @@ def summary(trades: list[tuple[int, int, int, float]], m: Market, idx: np.ndarra
         "win_rate": round(float((pnl > 0).mean()), 3) if n else 0.0,
         "gross_usd_per_oz": round(float(pnl.sum() + 2 * COMMISSION * n), 3),
         "usd_per_second_at_1_lot": round(float(pnl.sum()) * 100 / seconds, 5),
+        "max_drawdown_usd_per_oz": round(
+            float(np.max(np.maximum.accumulate(np.cumsum(pnl)) - np.cumsum(pnl))), 3
+        )
+        if n
+        else 0.0,
         "positive_weeks": sum(v > 0 for v in weeks.values()),
         "weeks": len(weeks),
     }
@@ -232,7 +237,7 @@ def main() -> int:
         print(fam, verdicts[fam], flush=True)
     result["families"] = verdicts
     out = ROOT / "research/experiments/xau_real_directional.json"
-    out.write_text(json.dumps(result, indent=1) + "\n")
+    out.write_text(json.dumps(result, indent=1, default=lambda o: o.item()) + "\n")
     print("written", out)
     return 0
 
