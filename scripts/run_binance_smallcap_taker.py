@@ -5,7 +5,7 @@ fitted on 2023-12-01 -> 2024-01-31 and judged on 2024-02-01 -> 2024-03-30 per as
 trade when |forecast| exceeds the relative spread plus the 0.10 % round-trip fee, enter at the
 quote 20 ms after the decision, exit at the quote 3 s later (20 ms after the exit decision).
 Also reported, outside the verdict: the same rule without fees (what the article's gross numbers
-measure) and the out-of-sample R2. Placebo: features one hour old. Baseline: past mid returns only.
+measure) and the out-of-sample R2. Placebo: features one hour old (no wrap-around). Baseline: past mid returns only.
 
 Run: poetry run python -I scripts/run_binance_smallcap_taker.py
 """
@@ -133,15 +133,18 @@ def main() -> int:
         y = ((z["exit_bid"] + z["exit_ask"]) / 2) / mid - 1
         x = features(z)
         is_dev = z["t_ms"] < day_ms(TEST[0])
-        good = np.isfinite(x).all(axis=1) & np.isfinite(y)
-        dev, test = np.flatnonzero(good & is_dev), np.flatnonzero(good & ~is_dev)
         runs = {}
         for name, cols, shift in (
             ("rule", slice(None), 0),
             ("placebo_1h_old", slice(None), PLACEBO),
             ("past_returns_only", [0, 10, 11, 12], 0),
         ):
-            xs = np.roll(x, shift, axis=0)[:, cols] if shift else x[:, cols]
+            xs = x[:, cols]
+            if shift:  # features one hour old; the first hour has none (no wrap-around)
+                xs = np.concatenate([np.full((shift, xs.shape[1]), np.nan), xs[:-shift]])
+            # rows usable by this run: every feature and the target finite
+            good = np.isfinite(xs).all(axis=1) & np.isfinite(y)
+            dev, test = np.flatnonzero(good & is_dev), np.flatnonzero(good & ~is_dev)
             beta, *_ = np.linalg.lstsq(xs[dev], y[dev], rcond=None)
             pred = xs[test] @ beta
             r2 = 1 - np.var(y[test] - pred) / np.var(y[test])

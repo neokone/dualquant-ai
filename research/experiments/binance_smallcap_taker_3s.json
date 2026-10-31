@@ -1,0 +1,198 @@
+{
+ "hypothesis": "H-BINANCE_SMALLCAP_TAKER_3S",
+ "dev": "(datetime.date(2023, 12, 1), datetime.date(2024, 1, 31))",
+ "test": "(datetime.date(2024, 2, 1), datetime.date(2024, 3, 30))",
+ "ETCUSDT": {
+  "median_spread_bp": 0.358,
+  "mean_abs_3s_move_bp": 1.709,
+  "rule": {
+   "oos_r2": 0.01181,
+   "mean_abs_forecast_bp": 0.29,
+   "net": {
+    "trades": 0,
+    "total_bp": 0.0,
+    "mean_bp": 0.0,
+    "t_stat": 0.0,
+    "positive_weeks": 0,
+    "weeks": 0
+   },
+   "no_fee_reported_only": {
+    "trades": 804816,
+    "total_bp": 77947.72,
+    "mean_bp": 0.097,
+    "t_stat": 28.67,
+    "positive_weeks": 9,
+    "weeks": 9
+   }
+  },
+  "placebo_1h_old": {
+   "oos_r2": -1e-05,
+   "mean_abs_forecast_bp": 0.006,
+   "net": {
+    "trades": 0,
+    "total_bp": 0.0,
+    "mean_bp": 0.0,
+    "t_stat": 0.0,
+    "positive_weeks": 0,
+    "weeks": 0
+   },
+   "no_fee_reported_only": {
+    "trades": 211,
+    "total_bp": -30.31,
+    "mean_bp": -0.144,
+    "t_stat": -0.53,
+    "positive_weeks": 1,
+    "weeks": 5
+   }
+  },
+  "past_returns_only": {
+   "oos_r2": 0.00161,
+   "mean_abs_forecast_bp": 0.061,
+   "net": {
+    "trades": 2,
+    "total_bp": -40.65,
+    "mean_bp": -20.327,
+    "t_stat": -10.45,
+    "positive_weeks": 0,
+    "weeks": 2
+   },
+   "no_fee_reported_only": {
+    "trades": 56669,
+    "total_bp": -11696.42,
+    "mean_bp": -0.206,
+    "t_stat": -7.44,
+    "positive_weeks": 3,
+    "weeks": 9
+   }
+  }
+ },
+ "ENJUSDT": {
+  "median_spread_bp": 2.288,
+  "mean_abs_3s_move_bp": 1.815,
+  "rule": {
+   "oos_r2": 0.01486,
+   "mean_abs_forecast_bp": 0.425,
+   "net": {
+    "trades": 2,
+    "total_bp": -34.55,
+    "mean_bp": -17.273,
+    "t_stat": -118.79,
+    "positive_weeks": 0,
+    "weeks": 2
+   },
+   "no_fee_reported_only": {
+    "trades": 2956,
+    "total_bp": -1814.34,
+    "mean_bp": -0.614,
+    "t_stat": -2.07,
+    "positive_weeks": 2,
+    "weeks": 6
+   }
+  },
+  "placebo_1h_old": {
+   "oos_r2": -1e-05,
+   "mean_abs_forecast_bp": 0.007,
+   "net": {
+    "trades": 0,
+    "total_bp": 0.0,
+    "mean_bp": 0.0,
+    "t_stat": 0.0,
+    "positive_weeks": 0,
+    "weeks": 0
+   },
+   "no_fee_reported_only": {
+    "trades": 0,
+    "total_bp": 0.0,
+    "mean_bp": 0.0,
+    "t_stat": 0.0,
+    "positive_weeks": 0,
+    "weeks": 0
+   }
+  },
+  "past_returns_only": {
+   "oos_r2": 0.00064,
+   "mean_abs_forecast_bp": 0.032,
+   "net": {
+    "trades": 0,
+    "total_bp": 0.0,
+    "mean_bp": 0.0,
+    "t_stat": 0.0,
+    "positive_weeks": 0,
+    "weeks": 0
+   },
+   "no_fee_reported_only": {
+    "trades": 12,
+    "total_bp": -12.94,
+    "mean_bp": -1.078,
+    "t_stat": -0.07,
+    "positive_weeks": 1,
+    "weeks": 3
+   }
+  }
+ },
+ "ROSEUSDT": {
+  "median_spread_bp": 1.311,
+  "mean_abs_3s_move_bp": 2.03,
+  "rule": {
+   "oos_r2": 0.01215,
+   "mean_abs_forecast_bp": 0.318,
+   "net": {
+    "trades": 1,
+    "total_bp": -33.99,
+    "mean_bp": -33.986,
+    "t_stat": 0.0,
+    "positive_weeks": 0,
+    "weeks": 1
+   },
+   "no_fee_reported_only": {
+    "trades": 48140,
+    "total_bp": -11198.76,
+    "mean_bp": -0.233,
+    "t_stat": -11.07,
+    "positive_weeks": 1,
+    "weeks": 9
+   }
+  },
+  "placebo_1h_old": {
+   "oos_r2": -7e-05,
+   "mean_abs_forecast_bp": 0.007,
+   "net": {
+    "trades": 0,
+    "total_bp": 0.0,
+    "mean_bp": 0.0,
+    "t_stat": 0.0,
+    "positive_weeks": 0,
+    "weeks": 0
+   },
+   "no_fee_reported_only": {
+    "trades": 198,
+    "total_bp": -512.3,
+    "mean_bp": -2.587,
+    "t_stat": -4.93,
+    "positive_weeks": 3,
+    "weeks": 8
+   }
+  },
+  "past_returns_only": {
+   "oos_r2": 0.00368,
+   "mean_abs_forecast_bp": 0.085,
+   "net": {
+    "trades": 1,
+    "total_bp": -33.99,
+    "mean_bp": -33.986,
+    "t_stat": 0.0,
+    "positive_weeks": 0,
+    "weeks": 1
+   },
+   "no_fee_reported_only": {
+    "trades": 4459,
+    "total_bp": -4652.48,
+    "mean_bp": -1.043,
+    "t_stat": -7.53,
+    "positive_weeks": 1,
+    "weeks": 9
+   }
+  }
+ },
+ "verdict": "REJECTED"
+}
