@@ -5,7 +5,7 @@ instruments: [XRPUSDT.MEXC_SPOT, XRPUSDT.BINANCE_SPOT, XRP-USDT.OKX_SPOT]
 expected_regime: "mouvements initiés sur Binance ou OKX que MEXC suit avec retard"
 failure_regime: "MEXC rattrape en moins de 5 ms ; écart plus petit que le spread MEXC ; frais preneur réintroduits"
 required_features: ["enregistrements simultanés du serveur Tokyo (services dq-record-*, même horloge chrony) : MEXC Spot diffs L2 et transactions, Binance Spot bookTicker et trades, OKX Spot bbo-tbt et trades, XRP ajouté le 2026-10-31 vers 03:28 UTC"]
-historical_availability: "aucune avant 2026-10-31 03:28 UTC ; développement = 6 premières heures complètes enregistrées des trois venues, test = 6 heures suivantes, puis confirmation sans retouche sur les 24 heures suivantes ; toute coupure de plus de 60 s d'une venue est retirée des trois"
+historical_availability: "aucune avant 2026-10-31 03:28 UTC ; développement = 6 premières heures complètes enregistrées des trois venues, test = 6 heures suivantes, puis confirmation sans retouche sur les 24 heures suivantes ; toute coupure de plus de 60 s d'une venue est retirée des trois Amendement avant tout rejeu (2026-10-31 04:45 UTC, demandé par Roi : en HFT quelques heures suffisent) : développement = 2 premières heures, test = 2 heures suivantes ; confirmation de 24 h inchangée."
 baselines: [flat]
 null_model: "même règle avec le mid de la venue qui mène décalé de 1 h (placebo)"
 parameter_ranges: {}

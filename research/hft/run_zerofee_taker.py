@@ -15,7 +15,7 @@ in force at t:
 Spot sells assume a base-asset inventory held beside the quote one (the round trip leaves it
 unchanged).
 
-Windows: from the first time all three venues quote, development = 6 hours, test = the next 6,
+Windows: from the first time all three venues quote, development = 2 hours, test = the next 2,
 confirmation = the next 24, each counted without the excluded spans (any venue without a quote
 for more than 60 s, removed from all three). Trades touching an excluded span are dropped.
 The setting with the highest development PnL among those with at least 30 trades is judged once
@@ -55,6 +55,7 @@ SIZE_QUOTE = 50.0
 GAP_NS = 60 * 1_000_000_000
 HOUR_NS = 3_600 * 1_000_000_000
 MIN_TRADES = 30
+DEV_H, TEST_H, CONFIRM_H = 2, 2, 24  # hours (amended before any replay, 2026-10-31 04:45 UTC)
 FEES_URL = "https://api.mexc.com/api/v3/exchangeInfo?symbol={symbol}"
 
 
@@ -242,9 +243,9 @@ def main() -> int:  # noqa: PLR0915
     spans = excluded_spans(quotes)
     t0 = max(int(q["t"][np.isfinite(q["bid"])][0]) for q in quotes)
     data_end = min(int(q["t"][np.isfinite(q["bid"])][-1]) for q in quotes)
-    dev_end = advance(t0, 6, spans)
-    test_end = advance(dev_end, 6, spans)
-    conf_end = advance(test_end, 24, spans)
+    dev_end = advance(t0, DEV_H, spans)
+    test_end = advance(dev_end, TEST_H, spans)
+    conf_end = advance(test_end, CONFIRM_H, spans)
     need = test_end if a.phase == "test" else conf_end
     if data_end < need:
         raise SystemExit(f"data ends {iso(data_end)}, phase {a.phase} needs {iso(need)}")

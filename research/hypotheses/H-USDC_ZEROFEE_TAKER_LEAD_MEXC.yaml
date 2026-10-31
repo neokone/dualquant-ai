@@ -5,7 +5,7 @@ instruments: [BTCUSDC.MEXC_SPOT, ETHUSDC.MEXC_SPOT, BTCUSDC.BINANCE_SPOT, ETHUSD
 expected_regime: "accélérations de BTC ou ETH sur les carnets liquides que les teneurs de marché du carnet MEXC USDC suivent avec retard"
 failure_regime: "carnet MEXC USDC mis à jour en moins de 5 ms ; profondeur au meilleur prix insuffisante pour 50 USDC ; frais réintroduits"
 required_features: ["enregistreurs du serveur Tokyo (même horloge chrony) : MEXC Spot BTCUSDC et ETHUSDC (diffs L2), Binance Spot btcusdc et ethusdc (bookTicker), OKX Spot BTC-USDC et ETH-USDC (bbo-tbt), ajoutés le 2026-10-31 vers 04:05 UTC"]
-historical_availability: "aucune avant l'ajout ; par actif : développement = 6 premières heures où les trois venues cotent, test = 6 heures suivantes, confirmation sans retouche sur les 24 heures suivantes ; toute coupure de plus de 60 s d'une venue est retirée des trois"
+historical_availability: "aucune avant l'ajout ; par actif : développement = 6 premières heures où les trois venues cotent, test = 6 heures suivantes, confirmation sans retouche sur les 24 heures suivantes ; toute coupure de plus de 60 s d'une venue est retirée des trois Amendement avant tout rejeu (2026-10-31 04:45 UTC, demandé par Roi : en HFT quelques heures suffisent) : développement = 2 premières heures, test = 2 heures suivantes ; confirmation de 24 h inchangée."
 baselines: [flat]
 null_model: "même règle avec le mid du meneur décalé de 1 h, tourné dans la fenêtre (placebo)"
 parameter_ranges: {}

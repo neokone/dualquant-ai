@@ -3,11 +3,18 @@ name: Tokyo recordings export (finished sessions to a release)
 # Compresses every finished recorder session on the Tokyo server (frames.bin untouched for 10 min)
 # and attaches it, with its events log and SHA-256, to the prerelease "tokyo-l2". Sessions already
 # attached are skipped, so the job can run any number of times. The server keeps its copies.
+# With the input live=true it also attaches a copy of every session still recording, as
+# <venue>__<session>__upto<YYYYMMDDTHHMM>.tar.xz (the readers stop at the last whole record).
 
 on:
   push:
     branches: [claude/tokyo-bootstrap]
   workflow_dispatch:
+    inputs:
+      live:
+        description: also attach a copy of the sessions still recording
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -30,7 +37,7 @@ jobs:
         run: |
           gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
-              --title "$TAG" --notes "Tokyo server recordings (public data). Asset <venue>__<session>.tar.xz holds frames.bin and events.jsonl; SHA256SUMS-<venue>__<session> its digest."
+              --title "$TAG" --notes "Tokyo server recordings (public data). Asset <venue>__<session>.tar.xz holds frames.bin, events.jsonl and snapshots.jsonl (MEXC); SHA256SUMS-<venue>__<session> its digest."
       - name: Attach finished sessions
         run: |
           set -euo pipefail
@@ -40,9 +47,17 @@ jobs:
             v=$(basename "$(dirname "$d")"); s=$(basename "$d"); name="${v}__${s}"
             f="$d/frames.bin"
             [ -f "$f" ] || continue
-            [ -z "$(find "$f" -mmin -10)" ] || { echo "$name still recording"; continue; }
-            grep -qx "$name.tar.xz" <<<"$have" && continue
-            tar -C "$d" -cJf "$work/$name.tar.xz" frames.bin events.jsonl
+            files=$(cd "$d" && for x in frames.bin events.jsonl snapshots.jsonl; do [ ! -f "$x" ] || printf '%s ' "$x"; done)
+            if [ -n "$(find "$f" -mmin -10)" ]; then
+              [ "${{ inputs.live }}" = "true" ] || { echo "$name still recording"; continue; }
+              name="${name}__upto$(date -u +%Y%m%dT%H%M)"
+              snap="$work/snap"; rm -rf "$snap"; mkdir -p "$snap"
+              (cd "$d" && cp $files "$snap/")
+              tar -C "$snap" -cJf "$work/$name.tar.xz" $files
+            else
+              grep -qx "$name.tar.xz" <<<"$have" && continue
+              tar -C "$d" -cJf "$work/$name.tar.xz" $files
+            fi
             (cd "$work" && sha256sum "$name.tar.xz" > "SHA256SUMS-$name")
             gh release upload "$TAG" -R "$GITHUB_REPOSITORY" "$work/$name.tar.xz" "$work/SHA256SUMS-$name"
             echo "$name attached ($(stat -c %s "$work/$name.tar.xz") bytes)"
