@@ -1,0 +1,16 @@
+hypothesis_id: H-XRP_ZEROFEE_TAKER_LEAD_MEXC
+mechanism: "Sur MEXC Spot, XRPUSDT est la seule paire USDT active à 0 % de frais maker et preneur (API exchangeInfo du 2026-10-31 03:40 UTC : takerCommission 0 ; BTC, ETH, SOL, DOGE, SUI : 0,05 %). Le coût d'un aller-retour preneur y est donc le seul spread (1,6 pb médian ce jour-là). Binance mène la formation du prix (arXiv:2506.08718) et OKX menait MEXC de 100 à 300 ms (H-XVENUE_ARB). Hypothèse : depuis Tokyo (connexion 3 à 5 ms), quand le mid de la venue qui mène dépasse le prix ask (ou passe sous le bid) de MEXC de plus de θ, acheter (vendre) au marché sur MEXC et revendre au marché quand MEXC a rattrapé, avant H secondes, gagne net. Le market making de H-MM_LEADLAG_OKX_TOKYO perdait parce que ses cotations n'étaient exécutées qu'à contre-courant ; ici on ne prend que les écarts déjà ouverts, sans frais."
+engines: [ENGINE_A_CRYPTO]
+instruments: [XRPUSDT.MEXC_SPOT, XRPUSDT.BINANCE_SPOT, XRP-USDT.OKX_SPOT]
+expected_regime: "mouvements initiés sur Binance ou OKX que MEXC suit avec retard"
+failure_regime: "MEXC rattrape en moins de 5 ms ; écart plus petit que le spread MEXC ; frais preneur réintroduits"
+required_features: ["enregistrements simultanés du serveur Tokyo (services dq-record-*, même horloge chrony) : MEXC Spot diffs L2 et transactions, Binance Spot bookTicker et trades, OKX Spot bbo-tbt et trades, XRP ajouté le 2026-10-31 vers 03:28 UTC"]
+historical_availability: "aucune avant 2026-10-31 03:28 UTC ; développement = 6 premières heures complètes enregistrées des trois venues, test = 6 heures suivantes, puis confirmation sans retouche sur les 24 heures suivantes ; toute coupure de plus de 60 s d'une venue est retirée des trois"
+baselines: [flat]
+null_model: "même règle avec le mid de la venue qui mène décalé de 1 h (placebo)"
+parameter_ranges: {}
+primary_metric: "PnL net en points de base par trade et total sur le test, ordre preneur MEXC exécuté au meilleur prix en vigueur 5 ms après la décision (taille 50 USDT, refusée si la quantité affichée ne suffit pas), sortie preneur au meilleur prix 5 ms après le rattrapage ou à H secondes, frais lus sur l'API le jour du jugement"
+rejection_criteria: ["Grille de 18 essais : venue qui mène (Binance, OKX) x seuil θ (0,5 ; 1 ; 2 pb au-delà du prix MEXC à traverser) x tenue maximale H (1, 2, 5 s) ; rattrapage = le mid MEXC atteint le mid de la venue qui mène au moment de l'entrée. Réglage choisi sur le développement (PnL net maximal, au moins 30 trades), jugé une fois sur le test. REJECTED si le PnL net de test <= 0, si moins de 30 trades de test, ou si le placebo fait au moins aussi bien. PROMISING seulement si t-stat >= 2 sur le test et PnL net > 0 sur la confirmation de 24 h ; aucun ordre réel avant les portes de la spec (démo, paper prolongé)."]
+max_trials: 18
+assumed_costs: "maker et preneur 0 % sur XRPUSDT (API du 2026-10-31), spread enregistré, latence 5 ms aller (Tokyo), quantité affichée au meilleur prix respectée"
+status: OPEN
