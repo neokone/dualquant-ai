@@ -21,9 +21,9 @@ chown -R dq:dq "$DEST"
 
 # BTC and ETH plus four less liquid coins, where MEXC may follow the lead venues with more delay
 declare -A SYMBOLS=(
-  [okx_spot]="BTC-USDT,ETH-USDT,SOL-USDT,XRP-USDT,DOGE-USDT,SUI-USDT"
-  [mexc_spot]="BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,DOGEUSDT,SUIUSDT"
-  [binance_spot]="btcusdt,ethusdt,solusdt,xrpusdt,dogeusdt,suiusdt"
+  [okx_spot]="BTC-USDT,ETH-USDT,SOL-USDT,XRP-USDT,DOGE-USDT,SUI-USDT,BTC-USDC,ETH-USDC"
+  [mexc_spot]="BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,DOGEUSDT,SUIUSDT,BTCUSDC,ETHUSDC"
+  [binance_spot]="btcusdt,ethusdt,solusdt,xrpusdt,dogeusdt,suiusdt,btcusdc,ethusdc"
   [bitget_xau]="XAUUSDT"
 )
 changed=()

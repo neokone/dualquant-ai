@@ -1,0 +1,16 @@
+hypothesis_id: H-USDC_ZEROFEE_TAKER_LEAD_MEXC
+mechanism: "Même mécanisme que H-XRP_ZEROFEE_TAKER_LEAD_MEXC, appliqué à BTC et ETH, les actifs qui bougent le plus en valeur. L'API exchangeInfo MEXC du 2026-10-31 03:58 UTC donne takerCommission 0 et makerCommission 0 sur BTCUSDC et ETHUSDC (BTCUSDT et ETHUSDT : taker 0,05 %). Ces carnets sont minces (24 h : 1,9 M$ BTCUSDC, 2,1 M$ ETHUSDC ; spread 1,3 et 1,8 pb) et suivent probablement les carnets liquides en retard. Le meneur cote dans la même monnaie (USDC), donc sans écart USDC/USDT : OKX BTC-USDC et ETH-USDC (136 M$ sur 24 h, spread 0,01 pb) ou Binance BTCUSDC et ETHUSDC. Hypothèse : depuis Tokyo, quand le mid du meneur dépasse le prix MEXC à traverser de plus de θ, prendre sur MEXC et sortir au rattrapage ou à H secondes gagne net."
+engines: [ENGINE_A_CRYPTO]
+instruments: [BTCUSDC.MEXC_SPOT, ETHUSDC.MEXC_SPOT, BTCUSDC.BINANCE_SPOT, ETHUSDC.BINANCE_SPOT, BTC-USDC.OKX_SPOT, ETH-USDC.OKX_SPOT]
+expected_regime: "accélérations de BTC ou ETH sur les carnets liquides que les teneurs de marché du carnet MEXC USDC suivent avec retard"
+failure_regime: "carnet MEXC USDC mis à jour en moins de 5 ms ; profondeur au meilleur prix insuffisante pour 50 USDC ; frais réintroduits"
+required_features: ["enregistreurs du serveur Tokyo (même horloge chrony) : MEXC Spot BTCUSDC et ETHUSDC (diffs L2), Binance Spot btcusdc et ethusdc (bookTicker), OKX Spot BTC-USDC et ETH-USDC (bbo-tbt), ajoutés le 2026-10-31 vers 04:05 UTC"]
+historical_availability: "aucune avant l'ajout ; par actif : développement = 6 premières heures où les trois venues cotent, test = 6 heures suivantes, confirmation sans retouche sur les 24 heures suivantes ; toute coupure de plus de 60 s d'une venue est retirée des trois"
+baselines: [flat]
+null_model: "même règle avec le mid du meneur décalé de 1 h, tourné dans la fenêtre (placebo)"
+parameter_ranges: {}
+primary_metric: "PnL net en points de base par trade et total sur le test, par actif ; entrée preneur MEXC au meilleur prix en vigueur 5 ms après la décision (horloge de réception Tokyo), 50 USDC, refusée si la quantité affichée au meilleur prix vaut moins de 50 USDC ; sortie preneur au meilleur prix 5 ms après le rattrapage (le mid MEXC atteint le mid du meneur de l'entrée) ou après H secondes ; frais lus sur l'API au jugement ; latence 20 ms rapportée hors verdict"
+rejection_criteria: ["Par actif, grille de 18 essais : meneur (Binance, OKX) x θ (0,5 ; 1 ; 2 pb) x H (1, 2, 5 s), soit 36 essais au total. Réglage choisi sur le développement (PnL net maximal, au moins 30 trades), jugé une fois sur le test. Un actif est REJECTED si son PnL net de test <= 0, s'il a moins de 30 trades de test, ou si le placebo fait au moins aussi bien. PROMISING seulement si t-stat >= 2 sur le test et PnL net > 0 sur la confirmation de 24 h ; aucun ordre réel avant les portes de la spec (démo, paper prolongé)."]
+max_trials: 36
+assumed_costs: "maker et preneur 0 % sur BTCUSDC et ETHUSDC (API du 2026-10-31), spread et profondeur enregistrés, latence 5 ms aller"
+status: OPEN
