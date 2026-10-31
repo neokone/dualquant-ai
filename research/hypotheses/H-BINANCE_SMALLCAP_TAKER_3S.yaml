@@ -1,0 +1,16 @@
+hypothesis_id: H-BINANCE_SMALLCAP_TAKER_3S
+mechanism: "Réplication contrôlée de Wójcik et al. (arXiv:2602.00776, 2026) : sur les perpétuels Binance de petite capitalisation, le carnet de premier niveau et le flux des transactions de la dernière seconde prévoient le mid à 3 s ; l'article annonce une stratégie preneuse significative sur ETC, ENJ et ROSE (rendement annualisé 4 à 7), sans modéliser la latence et sans donner le taux de frais. Hypothèse : cette prévision paie un aller-retour preneur réel (spread enregistré plus 0,05 % par côté, Binance USDⓈ-M niveau 0) avec 20 ms de latence depuis Tokyo."
+engines: [ENGINE_A_CRYPTO]
+instruments: [ETCUSDT.BINANCE_UM, ENJUSDT.BINANCE_UM, ROSEUSDT.BINANCE_UM]
+expected_regime: "petites capitalisations, carnet mince, flux d'ordres déséquilibré"
+failure_regime: "prévision plus petite que le spread plus 0,10 % ; effet absorbé par la latence ; effet propre à 2022-2025"
+required_features: ["archives publiques data.binance.vision : bookTicker USDⓈ-M (meilleur prix et tailles, chaque changement) et aggTrades (prix, quantité, côté preneur), mensuelles"]
+historical_availability: "bookTicker USDⓈ-M publié jusqu'en mars 2024 ; fenêtre retenue 2023-12-01 -> 2024-03-31 (développement décembre-janvier, test février-mars), dans la période de l'article"
+baselines: [flat]
+null_model: "même règle avec les variables décalées de 1 h (placebo) ; régression sur les seuls rendements passés du mid"
+parameter_ranges: {}
+primary_metric: "PnL net hors échantillon (février-mars 2024) en points de base par trade et total, preneur à l'entrée et à la sortie au prix du carnet 20 ms après la décision, 0,05 % par côté, tenue 3 s"
+rejection_criteria: ["Grille à la seconde ; variables de l'article (spread relatif, déséquilibre des tailles L1, volume net preneur sur 1 s et 5 s, nombre de transactions signé, écart VWAP achat et vente au mid, rendements passés 1, 3, 10 s) ; régression linéaire ajustée sur le développement par actif ; règle : prendre quand |prévision| dépasse spread + 0,10 %, tenir 3 s. REJECTED si le PnL net de test <= 0 sur les trois actifs, ou si le placebo fait aussi bien. PROMISING seulement si t-stat >= 2, au moins 6 semaines de test positives sur 9 et meilleur que le placebo sur au moins un actif ; un modèle non linéaire (gradient boosting, comme l'article) n'est essayé que si la règle linéaire montre une prévision hors échantillon (R2 > 0) sans payer les coûts, et compte comme un second essai."]
+max_trials: 6
+assumed_costs: "preneur 0,05 % par côté (USDⓈ-M niveau 0 sans BNB), spread enregistré, latence 20 ms (Tokyo, connexion mesurée 4,6 ms), pas de funding (tenue 3 s)"
+status: OPEN
