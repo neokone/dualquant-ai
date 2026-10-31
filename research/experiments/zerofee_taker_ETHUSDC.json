@@ -1,0 +1,392 @@
+{
+ "hypothesis": "H-USDC_ZEROFEE_TAKER_LEAD_MEXC",
+ "symbol": "ETHUSDC",
+ "windows": {
+  "dev": [
+   "2026-10-31T03:56:23+00:00",
+   "2026-10-31T05:56:23+00:00"
+  ],
+  "test": [
+   "2026-10-31T05:56:23+00:00",
+   "2026-10-31T07:56:23+00:00"
+  ],
+  "confirm": [
+   "2026-10-31T07:56:23+00:00",
+   "2262-04-12T23:38:40+00:00"
+  ]
+ },
+ "excluded_spans": [],
+ "fees_at_test": {
+  "taker": 0.0,
+  "maker": 0.0
+ },
+ "dev_grid": {
+  "binance_th0.5_h1": {
+   "lead": "binance",
+   "theta_bp": 0.5,
+   "hold_s": 1,
+   "dev": {
+    "trades": 2344,
+    "net_bp": -4289.276,
+    "mean_bp": -1.8299,
+    "t_stat": -119.6,
+    "win_rate": 0.008,
+    "net_quote_at_50": -21.4464,
+    "positive_hours": 0,
+    "hours": 3,
+    "refused_size": 11324,
+    "caught_up": 44,
+    "dropped_gap": 0
+   }
+  },
+  "binance_th0.5_h2": {
+   "lead": "binance",
+   "theta_bp": 0.5,
+   "hold_s": 2,
+   "dev": {
+    "trades": 1354,
+    "net_bp": -2477.581,
+    "mean_bp": -1.8298,
+    "t_stat": -79.18,
+    "win_rate": 0.015,
+    "net_quote_at_50": -12.3879,
+    "positive_hours": 0,
+    "hours": 3,
+    "refused_size": 9199,
+    "caught_up": 51,
+    "dropped_gap": 0
+   }
+  },
+  "binance_th0.5_h5": {
+   "lead": "binance",
+   "theta_bp": 0.5,
+   "hold_s": 5,
+   "dev": {
+    "trades": 666,
+    "net_bp": -1198.586,
+    "mean_bp": -1.7997,
+    "t_stat": -42.42,
+    "win_rate": 0.032,
+    "net_quote_at_50": -5.9929,
+    "positive_hours": 0,
+    "hours": 3,
+    "refused_size": 5883,
+    "caught_up": 54,
+    "dropped_gap": 0
+   }
+  },
+  "binance_th1.0_h1": {
+   "lead": "binance",
+   "theta_bp": 1.0,
+   "hold_s": 1,
+   "dev": {
+    "trades": 1612,
+    "net_bp": -2922.553,
+    "mean_bp": -1.813,
+    "t_stat": -95.25,
+    "win_rate": 0.009,
+    "net_quote_at_50": -14.6128,
+    "positive_hours": 0,
+    "hours": 3,
+    "refused_size": 8660,
+    "caught_up": 22,
+    "dropped_gap": 0
+   }
+  },
+  "binance_th1.0_h2": {
+   "lead": "binance",
+   "theta_bp": 1.0,
+   "hold_s": 2,
+   "dev": {
+    "trades": 939,
+    "net_bp": -1702.194,
+    "mean_bp": -1.8128,
+    "t_stat": -61.95,
+    "win_rate": 0.018,
+    "net_quote_at_50": -8.511,
+    "positive_hours": 0,
+    "hours": 3,
+    "refused_size": 7249,
+    "caught_up": 28,
+    "dropped_gap": 0
+   }
+  },
+  "binance_th1.0_h5": {
+   "lead": "binance",
+   "theta_bp": 1.0,
+   "hold_s": 5,
+   "dev": {
+    "trades": 458,
+    "net_bp": -818.379,
+    "mean_bp": -1.7869,
+    "t_stat": -33.25,
+    "win_rate": 0.037,
+    "net_quote_at_50": -4.0919,
+    "positive_hours": 0,
+    "hours": 3,
+    "refused_size": 4964,
+    "caught_up": 30,
+    "dropped_gap": 0
+   }
+  },
+  "binance_th2.0_h1": {
+   "lead": "binance",
+   "theta_bp": 2.0,
+   "hold_s": 1,
+   "dev": {
+    "trades": 620,
+    "net_bp": -1173.32,
+    "mean_bp": -1.8925,
+    "t_stat": -50.14,
+    "win_rate": 0.018,
+    "net_quote_at_50": -5.8666,
+    "positive_hours": 0,
+    "hours": 3,
+    "refused_size": 4436,
+    "caught_up": 4,
+    "dropped_gap": 0
+   }
+  },
+  "binance_th2.0_h2": {
+   "lead": "binance",
+   "theta_bp": 2.0,
+   "hold_s": 2,
+   "dev": {
+    "trades": 376,
+    "net_bp": -699.198,
+    "mean_bp": -1.8596,
+    "t_stat": -34.32,
+    "win_rate": 0.037,
+    "net_quote_at_50": -3.496,
+    "positive_hours": 0,
+    "hours": 3,
+    "refused_size": 3667,
+    "caught_up": 8,
+    "dropped_gap": 0
+   }
+  },
+  "binance_th2.0_h5": {
+   "lead": "binance",
+   "theta_bp": 2.0,
+   "hold_s": 5,
+   "dev": {
+    "trades": 199,
+    "net_bp": -361.347,
+    "mean_bp": -1.8158,
+    "t_stat": -19.64,
+    "win_rate": 0.06,
+    "net_quote_at_50": -1.8067,
+    "positive_hours": 0,
+    "hours": 3,
+    "refused_size": 2140,
+    "caught_up": 10,
+    "dropped_gap": 0
+   }
+  },
+  "okx_th0.5_h1": {
+   "lead": "okx",
+   "theta_bp": 0.5,
+   "hold_s": 1,
+   "dev": {
+    "trades": 2576,
+    "net_bp": -4689.167,
+    "mean_bp": -1.8203,
+    "t_stat": -119.83,
+    "win_rate": 0.008,
+    "net_quote_at_50": -23.4458,
+    "positive_hours": 0,
+    "hours": 3,
+    "refused_size": 6434,
+    "caught_up": 47,
+    "dropped_gap": 0
+   }
+  },
+  "okx_th0.5_h2": {
+   "lead": "okx",
+   "theta_bp": 0.5,
+   "hold_s": 2,
+   "dev": {
+    "trades": 1526,
+    "net_bp": -2764.81,
+    "mean_bp": -1.8118,
+    "t_stat": -80.45,
+    "win_rate": 0.018,
+    "net_quote_at_50": -13.8241,
+    "positive_hours": 0,
+    "hours": 3,
+    "refused_size": 5051,
+    "caught_up": 55,
+    "dropped_gap": 0
+   }
+  },
+  "okx_th0.5_h5": {
+   "lead": "okx",
+   "theta_bp": 0.5,
+   "hold_s": 5,
+   "dev": {
+    "trades": 762,
+    "net_bp": -1332.797,
+    "mean_bp": -1.7491,
+    "t_stat": -44.9,
+    "win_rate": 0.033,
+    "net_quote_at_50": -6.664,
+    "positive_hours": 0,
+    "hours": 3,
+    "refused_size": 3225,
+    "caught_up": 67,
+    "dropped_gap": 0
+   }
+  },
+  "okx_th1.0_h1": {
+   "lead": "okx",
+   "theta_bp": 1.0,
+   "hold_s": 1,
+   "dev": {
+    "trades": 1949,
+    "net_bp": -3510.765,
+    "mean_bp": -1.8013,
+    "t_stat": -99.34,
+    "win_rate": 0.011,
+    "net_quote_at_50": -17.5538,
+    "positive_hours": 0,
+    "hours": 3,
+    "refused_size": 4790,
+    "caught_up": 22,
+    "dropped_gap": 0
+   }
+  },
+  "okx_th1.0_h2": {
+   "lead": "okx",
+   "theta_bp": 1.0,
+   "hold_s": 2,
+   "dev": {
+    "trades": 1165,
+    "net_bp": -2079.885,
+    "mean_bp": -1.7853,
+    "t_stat": -68.7,
+    "win_rate": 0.023,
+    "net_quote_at_50": -10.3994,
+    "positive_hours": 0,
+    "hours": 3,
+    "refused_size": 3740,
+    "caught_up": 28,
+    "dropped_gap": 0
+   }
+  },
+  "okx_th1.0_h5": {
+   "lead": "okx",
+   "theta_bp": 1.0,
+   "hold_s": 5,
+   "dev": {
+    "trades": 584,
+    "net_bp": -1010.017,
+    "mean_bp": -1.7295,
+    "t_stat": -37.44,
+    "win_rate": 0.048,
+    "net_quote_at_50": -5.0501,
+    "positive_hours": 0,
+    "hours": 3,
+    "refused_size": 2480,
+    "caught_up": 38,
+    "dropped_gap": 0
+   }
+  },
+  "okx_th2.0_h1": {
+   "lead": "okx",
+   "theta_bp": 2.0,
+   "hold_s": 1,
+   "dev": {
+    "trades": 753,
+    "net_bp": -1312.202,
+    "mean_bp": -1.7426,
+    "t_stat": -48.35,
+    "win_rate": 0.028,
+    "net_quote_at_50": -6.561,
+    "positive_hours": 0,
+    "hours": 3,
+    "refused_size": 2350,
+    "caught_up": 5,
+    "dropped_gap": 0
+   }
+  },
+  "okx_th2.0_h2": {
+   "lead": "okx",
+   "theta_bp": 2.0,
+   "hold_s": 2,
+   "dev": {
+    "trades": 479,
+    "net_bp": -800.643,
+    "mean_bp": -1.6715,
+    "t_stat": -33.24,
+    "win_rate": 0.05,
+    "net_quote_at_50": -4.0032,
+    "positive_hours": 0,
+    "hours": 3,
+    "refused_size": 1860,
+    "caught_up": 5,
+    "dropped_gap": 0
+   }
+  },
+  "okx_th2.0_h5": {
+   "lead": "okx",
+   "theta_bp": 2.0,
+   "hold_s": 5,
+   "dev": {
+    "trades": 265,
+    "net_bp": -399.505,
+    "mean_bp": -1.5076,
+    "t_stat": -18.96,
+    "win_rate": 0.098,
+    "net_quote_at_50": -1.9975,
+    "positive_hours": 0,
+    "hours": 3,
+    "refused_size": 1423,
+    "caught_up": 6,
+    "dropped_gap": 0
+   }
+  }
+ },
+ "chosen": {
+  "setting": "binance_th2.0_h5",
+  "test": {
+   "trades": 270,
+   "net_bp": -630.929,
+   "mean_bp": -2.3368,
+   "t_stat": -28.78,
+   "win_rate": 0.022,
+   "net_quote_at_50": -3.1546,
+   "positive_hours": 0,
+   "hours": 2,
+   "refused_size": 835,
+   "caught_up": 6,
+   "dropped_gap": 0
+  },
+  "placebo_1h": {
+   "trades": 906,
+   "net_bp": -1798.934,
+   "mean_bp": -1.9856,
+   "t_stat": -53.48,
+   "win_rate": 0.025,
+   "net_quote_at_50": -8.9947,
+   "positive_hours": 0,
+   "hours": 3,
+   "refused_size": 18806,
+   "caught_up": 1,
+   "dropped_gap": 0
+  },
+  "latency_20ms_reported_only": {
+   "trades": 270,
+   "net_bp": -628.031,
+   "mean_bp": -2.326,
+   "t_stat": -28.68,
+   "win_rate": 0.022,
+   "net_quote_at_50": -3.1402,
+   "positive_hours": 0,
+   "hours": 2,
+   "refused_size": 792,
+   "caught_up": 6,
+   "dropped_gap": 0
+  }
+ },
+ "verdict": "REJECTED"
+}

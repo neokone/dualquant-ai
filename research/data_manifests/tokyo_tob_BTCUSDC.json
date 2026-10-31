@@ -1,0 +1,107 @@
+{
+ "mexc_spot": [
+  {
+   "session": "20261031T035622Z",
+   "frames_sha256": "91dac4b6d35c4949a05960bf1dc02d2104cfc59939b513a009551f408b50e3e2",
+   "quotes": 105466,
+   "dropped": 0,
+   "backwards": 0,
+   "unsynced_marks": 1,
+   "holes": 1,
+   "first_ns": 1793418983254934994,
+   "last_ns": 1793429264831114536
+  },
+  {
+   "session": "20261031T064745Z",
+   "frames_sha256": "7a6b5e0bb5631260d0a89423f41e8d5f75ee4a540c35165dffbd36a336986972",
+   "quotes": 63,
+   "dropped": 0,
+   "backwards": 0,
+   "unsynced_marks": 1,
+   "holes": 1,
+   "first_ns": 1793429265599020291,
+   "last_ns": 1793429270299590481
+  },
+  {
+   "session": "20261031T064750Z",
+   "frames_sha256": "269d21398e47096cf9555df2b011de82bbf7c5c73fea88210ec54e04c8bd3915",
+   "quotes": 46019,
+   "dropped": 0,
+   "backwards": 0,
+   "unsynced_marks": 1,
+   "holes": 2,
+   "first_ns": 1793429272271439231,
+   "last_ns": 1793434196524543099
+  }
+ ],
+ "binance_spot": [
+  {
+   "session": "20261031T035622Z",
+   "frames_sha256": "aef5157fa71878def3198fd53d26cf6c3d10b60d4e1f18d424fbb490bdcd664e",
+   "quotes": 91506,
+   "dropped": 0,
+   "backwards": 0,
+   "unsynced_marks": 0,
+   "holes": 1,
+   "first_ns": 1793418982850820860,
+   "last_ns": 1793429264674005858
+  },
+  {
+   "session": "20261031T064745Z",
+   "frames_sha256": "1fbb98fd7e8f4b7d8aff1ae61812be5f9655c38b79ed4b941943b62b5fd1a85c",
+   "quotes": 28,
+   "dropped": 0,
+   "backwards": 0,
+   "unsynced_marks": 0,
+   "holes": 1,
+   "first_ns": 1793429265545103597,
+   "last_ns": 1793429269983351288
+  },
+  {
+   "session": "20261031T064750Z",
+   "frames_sha256": "16dcead2e4334e2970381a8152a61ecb0fda68ae6aee70977e58d54417b1f333",
+   "quotes": 42216,
+   "dropped": 0,
+   "backwards": 0,
+   "unsynced_marks": 0,
+   "holes": 2,
+   "first_ns": 1793429272206487873,
+   "last_ns": 1793433898811340150
+  }
+ ],
+ "okx_spot": [
+  {
+   "session": "20261031T035622Z",
+   "frames_sha256": "7713feaa4120becf0d1da3d03e13d3be2b6d266f24460ef073664e85224c4cba",
+   "quotes": 17941,
+   "dropped": 0,
+   "backwards": 0,
+   "unsynced_marks": 0,
+   "holes": 1,
+   "first_ns": 1793418983106005230,
+   "last_ns": 1793429264569222133
+  },
+  {
+   "session": "20261031T064745Z",
+   "frames_sha256": "db5c41a35d1d7e45296e4dfb475f8b6d6e12322273aaf349fdcfc1a36a705ef5",
+   "quotes": 26,
+   "dropped": 0,
+   "backwards": 0,
+   "unsynced_marks": 0,
+   "holes": 1,
+   "first_ns": 1793429265308941035,
+   "last_ns": 1793429269398877270
+  },
+  {
+   "session": "20261031T064750Z",
+   "frames_sha256": "702ca92fd26ea163795d013444bbc63988569aa76872c0b6da5854a30ac23f6e",
+   "quotes": 8432,
+   "dropped": 0,
+   "backwards": 0,
+   "unsynced_marks": 0,
+   "holes": 2,
+   "first_ns": 1793429271908781040,
+   "last_ns": 1793434330200424066
+  }
+ ]
+}
