@@ -37,14 +37,15 @@ jobs:
         run: |
           gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
-              --title "$TAG" --notes "Tokyo server recordings (public data). Asset <venue>__<session>.tar.xz holds frames.bin, events.jsonl and snapshots.jsonl (MEXC); SHA256SUMS-<venue>__<session> its digest."
+              --title "$TAG" --notes "Tokyo server recordings (public data). Asset <venue>__<session>__v2.tar.xz holds frames.bin, events.jsonl and snapshots.jsonl (MEXC); SHA256SUMS-<venue>__<session> its digest."
       - name: Attach finished sessions
         run: |
           set -euo pipefail
           have=$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')
           work=$(mktemp -d)
           for d in /opt/dq/data/external/*/*/; do
-            v=$(basename "$(dirname "$d")"); s=$(basename "$d"); name="${v}__${s}"
+            # "__v2": with snapshots.jsonl (the first assets of 2026-10-31 lack it and stay as they are)
+            v=$(basename "$(dirname "$d")"); s=$(basename "$d"); name="${v}__${s}__v2"
             f="$d/frames.bin"
             [ -f "$f" ] || continue
             files=$(cd "$d" && for x in frames.bin events.jsonl snapshots.jsonl; do [ ! -f "$x" ] || printf '%s ' "$x"; done)
