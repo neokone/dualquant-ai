@@ -19,8 +19,18 @@ systemctl enable --now chrony
 # The recorders write under <root>/data/external/<venue>/<session>: root is /opt/dq.
 chown -R dq:dq "$DEST"
 
+# BTC and ETH plus four less liquid coins, where MEXC may follow the lead venues with more delay
+declare -A SYMBOLS=(
+  [okx_spot]="BTC-USDT,ETH-USDT,SOL-USDT,XRP-USDT,DOGE-USDT,SUI-USDT"
+  [mexc_spot]="BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,DOGEUSDT,SUIUSDT"
+  [binance_spot]="btcusdt,ethusdt,solusdt,xrpusdt,dogeusdt,suiusdt"
+  [bitget_xau]="XAUUSDT"
+)
+changed=()
 for v in okx_spot mexc_spot bitget_xau binance_spot; do
-  cat > "/etc/systemd/system/dq-record-$v.service" <<UNIT
+  unit="/etc/systemd/system/dq-record-$v.service"
+  old=$(cat "$unit" 2>/dev/null || true)
+  cat > "$unit" <<UNIT
 [Unit]
 Description=DualQuant public order-book recorder ($v)
 After=network-online.target
@@ -29,16 +39,19 @@ Wants=network-online.target
 [Service]
 User=dq
 WorkingDirectory=$DEST
-ExecStart=$DEST/venv/bin/python $DEST/scripts/record_$v.py --hours 6
+ExecStart=$DEST/venv/bin/python $DEST/scripts/record_$v.py --hours 6 --symbols ${SYMBOLS[$v]}
 Restart=always
 RestartSec=5
 
 [Install]
 WantedBy=multi-user.target
 UNIT
+  [ "$old" = "$(cat "$unit")" ] || changed+=("dq-record-$v")
 done
 systemctl daemon-reload
 systemctl enable --now dq-record-okx_spot dq-record-mexc_spot dq-record-bitget_xau dq-record-binance_spot
+# a running service keeps its old command line until restarted (a new session directory starts)
+[ ${#changed[@]} -eq 0 ] || systemctl restart "${changed[@]}"
 sleep 60
 systemctl --no-pager --lines=0 status dq-record-okx_spot dq-record-mexc_spot dq-record-bitget_xau dq-record-binance_spot || true
 du -sh "$DEST"/data/external/* 2>/dev/null || true
