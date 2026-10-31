@@ -1,17 +1,19 @@
-"""Replay H-XRP_ZEROFEE_TAKER_LEAD_MEXC on the Tokyo quotes of ``scripts/convert_xrp_tokyo.py``.
+"""Replay the zero-fee MEXC taker tests on the Tokyo quotes of ``scripts/convert_tokyo_tob.py``:
+H-XRP_ZEROFEE_TAKER_LEAD_MEXC (XRPUSDT) and H-USDC_ZEROFEE_TAKER_LEAD_MEXC (BTCUSDC, ETHUSDC).
 
 Clock: the receipt time of the Tokyo server, shared by the three recorders. At every quote update
 of the lead venue or of MEXC (decision time t), with L the lead mid and MEXC's best bid and ask
 in force at t:
   * buy when L > ask x (1 + θ), sell when L < bid x (1 - θ);
   * entry: MEXC taker order filled at the best price in force at t + 5 ms, refused when the
-    quantity displayed there is worth less than 50 USDT;
+    quantity displayed there is worth less than 50 units of the quote currency;
   * exit: taker at the best price in force 5 ms after the first MEXC update at which the MEXC
     mid reaches L (catch-up), or 5 ms after t + H when it does not; a quote missing at that time
     (disconnection) is replaced by the next quote received;
-  * one position at a time; fees: the MEXC API ``takerCommission`` of XRPUSDT read at the run,
+  * one position at a time; fees: the MEXC API ``takerCommission`` of the symbol read at the run,
     on both legs.
-Spot sells assume an XRP inventory held beside the USDT one (the round trip leaves it unchanged).
+Spot sells assume a base-asset inventory held beside the quote one (the round trip leaves it
+unchanged).
 
 Windows: from the first time all three venues quote, development = 6 hours, test = the next 6,
 confirmation = the next 24, each counted without the excluded spans (any venue without a quote
@@ -20,8 +22,9 @@ The setting with the highest development PnL among those with at least 30 trades
 on the test, beside the placebo (lead quotes of one hour earlier, rotated inside the window).
 Reported outside the verdict: the chosen setting with a 20 ms order latency.
 
-Run: poetry run python -I research/hft/run_xrp_zerofee_taker.py --phase test   (or confirm)
-Output: research/experiments/xrp_zerofee_taker_lead_mexc.json
+Run: poetry run python -I research/hft/run_zerofee_taker.py --symbol XRPUSDT --phase test
+     (then --phase confirm)
+Output: research/experiments/zerofee_taker_<symbol>.json
 """
 
 from __future__ import annotations
@@ -38,22 +41,25 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / "data/external/xrp_tokyo"
-OUT = ROOT / "research/experiments/xrp_zerofee_taker_lead_mexc.json"
+HYPOTHESES = {
+    "XRPUSDT": "H-XRP_ZEROFEE_TAKER_LEAD_MEXC",
+    "BTCUSDC": "H-USDC_ZEROFEE_TAKER_LEAD_MEXC",
+    "ETHUSDC": "H-USDC_ZEROFEE_TAKER_LEAD_MEXC",
+}
 LEADS = {"binance": "binance_spot", "okx": "okx_spot"}
 THETAS_BP = (0.5, 1.0, 2.0)
 HOLDS_S = (1, 2, 5)
 LAT_NS = 5_000_000
 LAT_SENSITIVITY_NS = 20_000_000
-SIZE_USDT = 50.0
+SIZE_QUOTE = 50.0
 GAP_NS = 60 * 1_000_000_000
 HOUR_NS = 3_600 * 1_000_000_000
 MIN_TRADES = 30
-FEES_URL = "https://api.mexc.com/api/v3/exchangeInfo?symbol=XRPUSDT"
+FEES_URL = "https://api.mexc.com/api/v3/exchangeInfo?symbol={symbol}"
 
 
-def load(venue: str) -> dict[str, np.ndarray]:
-    with np.load(DATA / f"{venue}.npz") as z:
+def load(symbol: str, venue: str) -> dict[str, np.ndarray]:
+    with np.load(ROOT / "data/external/tokyo_tob" / symbol / f"{venue}.npz") as z:
         return {k: z[k] for k in z.files}
 
 
@@ -164,7 +170,7 @@ def replay(  # noqa: PLR0917 (one call per setting)
         px, qty = (
             (mexc["ask"][e_i], mexc["ask_qty"][e_i]) if s > 0 else (mexc["bid"][e_i], mexc["bid_qty"][e_i])
         )
-        if px * qty < SIZE_USDT:
+        if px * qty < SIZE_QUOTE:
             refused += 1
             busy = t
             continue
@@ -206,14 +212,15 @@ def summary(pnl_bp: np.ndarray, times: list[int]) -> dict[str, object]:
         "mean_bp": round(float(pnl_bp.mean()), 4) if n else 0.0,
         "t_stat": round(float(pnl_bp.mean() / (sd / math.sqrt(n))), 2) if sd > 0 else 0.0,
         "win_rate": round(float((pnl_bp > 0).mean()), 3) if n else 0.0,
-        "net_usdt_at_50": round(float(pnl_bp.sum()) * 1e-4 * SIZE_USDT, 4),
+        "net_quote_at_50": round(float(pnl_bp.sum()) * 1e-4 * SIZE_QUOTE, 4),
         "positive_hours": sum(v > 0 for v in hours.values()),
         "hours": len(hours),
     }
 
 
-def taker_fee() -> dict[str, float]:
-    req = urllib.request.Request(FEES_URL, headers={"User-Agent": "dualquant-research/1.0"})
+def taker_fee(symbol: str) -> dict[str, float]:
+    url = FEES_URL.format(symbol=symbol)
+    req = urllib.request.Request(url, headers={"User-Agent": "dualquant-research/1.0"})  # noqa: S310
     with urllib.request.urlopen(req, timeout=20) as r:  # noqa: S310 (fixed https host)
         sym = json.loads(r.read())["symbols"][0]
     return {"taker": float(sym["takerCommission"]), "maker": float(sym["makerCommission"])}
@@ -225,10 +232,12 @@ def iso(ns: int) -> str:
 
 def main() -> int:  # noqa: PLR0915
     p = argparse.ArgumentParser()
+    p.add_argument("--symbol", choices=sorted(HYPOTHESES), required=True)
     p.add_argument("--phase", choices=("test", "confirm"), required=True)
     a = p.parse_args()
-    mexc = load("mexc_spot")
-    leads = {name: load(v) for name, v in LEADS.items()}
+    out = ROOT / f"research/experiments/zerofee_taker_{a.symbol}.json"
+    mexc = load(a.symbol, "mexc_spot")
+    leads = {name: load(a.symbol, v) for name, v in LEADS.items()}
     quotes = [mexc, *leads.values()]
     spans = excluded_spans(quotes)
     t0 = max(int(q["t"][np.isfinite(q["bid"])][0]) for q in quotes)
@@ -239,11 +248,12 @@ def main() -> int:  # noqa: PLR0915
     need = test_end if a.phase == "test" else conf_end
     if data_end < need:
         raise SystemExit(f"data ends {iso(data_end)}, phase {a.phase} needs {iso(need)}")
-    fees = taker_fee()
+    fees = taker_fee(a.symbol)
     fee_rt = 2 * fees["taker"]
-    result = json.loads(OUT.read_text()) if OUT.exists() else {}
+    result = json.loads(out.read_text()) if out.exists() else {}
     result |= {
-        "hypothesis": "H-XRP_ZEROFEE_TAKER_LEAD_MEXC",
+        "hypothesis": HYPOTHESES[a.symbol],
+        "symbol": a.symbol,
         "windows": {
             "dev": [iso(t0), iso(dev_end)],
             "test": [iso(dev_end), iso(test_end)],
@@ -303,8 +313,8 @@ def main() -> int:  # noqa: PLR0915
         result["chosen"]["confirm_24h"] = conf
         result["verdict"] = "PROMISING" if conf["net_bp"] > 0 else "REJECTED"
         print("confirm", conf, flush=True)
-    OUT.write_text(json.dumps(result, indent=1) + "\n")
-    print("verdict", result["verdict"], "written", OUT)
+    out.write_text(json.dumps(result, indent=1) + "\n")
+    print("verdict", result["verdict"], "written", out)
     return 0
 
 

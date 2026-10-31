@@ -1,14 +1,15 @@
-"""Quotes of H-XRP_ZEROFEE_TAKER_LEAD_MEXC from the Tokyo recordings, on the receipt clock.
+"""Quotes of the zero-fee MEXC taker tests (H-XRP_ZEROFEE_TAKER_LEAD_MEXC,
+H-USDC_ZEROFEE_TAKER_LEAD_MEXC) from the Tokyo recordings, on the receipt clock.
 
 For each venue (MEXC, Binance, OKX Spot) every session under ``data/external/<venue>/`` is read
 in time order (``dualquant.data.top_of_book``) and concatenated. A NaN row is put at every
 recorded disconnection and at the end of every session, so a quote never survives a hole in
 the feed (the replay reads NaN as "no quote"). Output (ignored by git):
-``data/external/xrp_tokyo/<venue>.npz`` (``t`` ns, ``bid``, ``bid_qty``, ``ask``, ``ask_qty``);
+``data/external/tokyo_tob/<SYMBOL>/<venue>.npz`` (``t`` ns, ``bid``, ``bid_qty``, ``ask``, ``ask_qty``);
 the SHA-256 of each session's frames and the parse counts go to
-``research/data_manifests/xrp_tokyo.json``.
+``research/data_manifests/tokyo_tob_<SYMBOL>.json``.
 
-Run: poetry run python -I scripts/convert_xrp_tokyo.py
+Run: poetry run python -I scripts/convert_tokyo_tob.py XRP USDT
 """
 
 from __future__ import annotations
@@ -16,6 +17,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
 import numpy as np
@@ -25,11 +27,14 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from dualquant.data import top_of_book as tob  # noqa: E402
 
-VENUES = {
-    "mexc_spot": lambda d: tob.mexc_quotes(d / "frames.bin", d / "snapshots.jsonl", "XRPUSDT"),
-    "binance_spot": lambda d: tob.binance_quotes(d / "frames.bin", "XRPUSDT"),
-    "okx_spot": lambda d: tob.okx_quotes(d / "frames.bin", "XRP-USDT"),
-}
+
+def venues(base: str, quote: str) -> dict[str, Callable[[Path], tob.Quotes]]:
+    sym = base + quote
+    return {
+        "mexc_spot": lambda d: tob.mexc_quotes(d / "frames.bin", d / "snapshots.jsonl", sym),
+        "binance_spot": lambda d: tob.binance_quotes(d / "frames.bin", sym),
+        "okx_spot": lambda d: tob.okx_quotes(d / "frames.bin", f"{base}-{quote}"),
+    }
 
 
 def sha256(path: Path) -> str:
@@ -54,17 +59,18 @@ def holes(session: Path, quotes: tob.Quotes) -> list[int]:
 
 
 def main() -> int:
-    out_dir = ROOT / "data/external/xrp_tokyo"
+    base, quote = sys.argv[1].upper(), sys.argv[2].upper()
+    out_dir = ROOT / "data/external/tokyo_tob" / (base + quote)
     out_dir.mkdir(parents=True, exist_ok=True)
     manifest: dict[str, object] = {}
-    for venue, read in VENUES.items():
+    for venue, read in venues(base, quote).items():
         parts, sessions = [], []
         for d in sorted((ROOT / "data/external" / venue).iterdir()):
             if not (d / "frames.bin").exists():
                 continue
             q = read(d)
             if not q.t:
-                continue  # session recorded before XRP was added
+                continue  # session recorded before the symbol was added
             a = q.arrays()
             cut = np.asarray(holes(d, q), dtype=np.int64)
             nan = np.full(len(cut), np.nan)
@@ -88,7 +94,7 @@ def main() -> int:
         order = np.argsort(z["t"], kind="stable")
         np.savez_compressed(out_dir / f"{venue}.npz", **{k: v[order] for k, v in z.items()})
         manifest[venue] = sessions
-    path = ROOT / "research/data_manifests/xrp_tokyo.json"
+    path = ROOT / f"research/data_manifests/tokyo_tob_{base}{quote}.json"
     path.write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
     print(path)
     return 0
