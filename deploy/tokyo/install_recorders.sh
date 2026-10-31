@@ -7,7 +7,7 @@ set -euo pipefail
 
 DEST=/opt/dq
 mkdir -p "$DEST/scripts" "$DEST/data"
-install -m 0644 record_okx_spot.py record_mexc_spot.py record_bitget_xau.py "$DEST/scripts/"
+install -m 0644 record_okx_spot.py record_mexc_spot.py record_bitget_xau.py record_binance_spot.py "$DEST/scripts/"
 id -u dq >/dev/null 2>&1 || useradd --system --home "$DEST" --shell /usr/sbin/nologin dq
 
 apt-get update -q
@@ -19,7 +19,7 @@ systemctl enable --now chrony
 # The recorders write under <root>/data/external/<venue>/<session>: root is /opt/dq.
 chown -R dq:dq "$DEST"
 
-for v in okx_spot mexc_spot bitget_xau; do
+for v in okx_spot mexc_spot bitget_xau binance_spot; do
   cat > "/etc/systemd/system/dq-record-$v.service" <<UNIT
 [Unit]
 Description=DualQuant public order-book recorder ($v)
@@ -38,7 +38,7 @@ WantedBy=multi-user.target
 UNIT
 done
 systemctl daemon-reload
-systemctl enable --now dq-record-okx_spot dq-record-mexc_spot dq-record-bitget_xau
+systemctl enable --now dq-record-okx_spot dq-record-mexc_spot dq-record-bitget_xau dq-record-binance_spot
 sleep 60
-systemctl --no-pager --lines=0 status dq-record-okx_spot dq-record-mexc_spot dq-record-bitget_xau || true
+systemctl --no-pager --lines=0 status dq-record-okx_spot dq-record-mexc_spot dq-record-bitget_xau dq-record-binance_spot || true
 du -sh "$DEST"/data/external/* 2>/dev/null || true

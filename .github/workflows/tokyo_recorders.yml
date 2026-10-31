@@ -23,7 +23,7 @@ jobs:
         run: cd scripts && sudo bash ../deploy/tokyo/install_recorders.sh
       - name: Every venue is writing
         run: |
-          for v in okx_spot mexc_spot bitget_xau; do
+          for v in okx_spot mexc_spot bitget_xau binance_spot; do
             d=$(ls -td /opt/dq/data/external/$v/*/ | head -1)
             n=$(stat -c %s "$d/frames.bin" 2>/dev/null || echo 0)
             echo "$v $d frames.bin $n bytes"
