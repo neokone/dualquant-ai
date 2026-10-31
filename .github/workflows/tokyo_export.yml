@@ -1,0 +1,51 @@
+name: Tokyo recordings export (finished sessions to a release)
+
+# Compresses every finished recorder session on the Tokyo server (frames.bin untouched for 10 min)
+# and attaches it, with its events log and SHA-256, to the prerelease "tokyo-l2". Sessions already
+# attached are skipped, so the job can run any number of times. The server keeps its copies.
+
+on:
+  push:
+    branches: [claude/tokyo-bootstrap]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tokyo-export
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ${{ fromJSON(vars.DQ_RUNNER_LINUX || '"ubuntu-latest"') }}
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: tokyo-l2
+    steps:
+      - name: GitHub CLI
+        run: command -v gh >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q gh; }
+      - name: Prerelease
+        run: |
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+              --title "$TAG" --notes "Tokyo server recordings (public data). Asset <venue>__<session>.tar.xz holds frames.bin and events.jsonl; SHA256SUMS-<venue>__<session> its digest."
+      - name: Attach finished sessions
+        run: |
+          set -euo pipefail
+          have=$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')
+          work=$(mktemp -d)
+          for d in /opt/dq/data/external/*/*/; do
+            v=$(basename "$(dirname "$d")"); s=$(basename "$d"); name="${v}__${s}"
+            f="$d/frames.bin"
+            [ -f "$f" ] || continue
+            [ -z "$(find "$f" -mmin -10)" ] || { echo "$name still recording"; continue; }
+            grep -qx "$name.tar.xz" <<<"$have" && continue
+            tar -C "$d" -cJf "$work/$name.tar.xz" frames.bin events.jsonl
+            (cd "$work" && sha256sum "$name.tar.xz" > "SHA256SUMS-$name")
+            gh release upload "$TAG" -R "$GITHUB_REPOSITORY" "$work/$name.tar.xz" "$work/SHA256SUMS-$name"
+            echo "$name attached ($(stat -c %s "$work/$name.tar.xz") bytes)"
+            rm -f "$work/$name.tar.xz" "$work/SHA256SUMS-$name"
+          done
+          df -h /opt/dq | tail -1

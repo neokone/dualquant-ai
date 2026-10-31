@@ -1,0 +1,16 @@
+hypothesis_id: H-MM_LEADLAG_OKX_TOKYO
+mechanism: "Même règle que H-MM_LEADLAG_OKX (teneur de marché GLFT sur MEXC Spot, cotations protégées par l'avance d'OKX : prix de réservation décalé de w fois l'écart de mid OKX moins MEXC net de sa moyenne mobile, côté menacé retiré au-delà de θ fois le demi-spread), rejugée sur des données reçues à Tokyo. H-MM_LEADLAG_OKX a été rejetée sur 4 h d'enregistrement fait aux États-Unis (12 transactions BTC au test) avec un flux Tokyo simulé (heure venue + 2,5 ms) : échantillon trop court et latence simulée. Ici les deux flux sont reçus par le serveur AWS ap-northeast-1 (connexion TCP mesurée : OKX 2,5 ms, MEXC 3,1 ms), donc la latence de réception est réelle."
+engines: [ENGINE_A_CRYPTO]
+instruments: [BTCUSDT.MEXC_SPOT, ETHUSDT.MEXC_SPOT]
+expected_regime: "mouvements initiés sur OKX que MEXC suit avec retard"
+failure_regime: "retard de MEXC plus court que la latence réelle ; MEXC mène aussi souvent qu'il suit ; spread capté inférieur au mouvement résiduel"
+required_features: ["MEXC Spot diffs L2 et transactions, OKX Spot meilleur prix et transactions, enregistrés en continu par les services dq-record-mexc_spot et dq-record-okx_spot du serveur Tokyo depuis le 2026-10-31 02:30 UTC (deploy/tokyo/install_recorders.sh), horloge de réception du serveur (chrony)"]
+historical_availability: "aucune avant 2026-10-31 02:30 UTC ; développement = premières 24 h enregistrées, test = 48 h suivantes ; toute coupure de plus de 5 min dans l'un des flux est retirée des deux"
+baselines: [flat, H-MM_SPOT_MEXC]
+null_model: "même règle avec le mid OKX décalé de 1 h (placebo)"
+parameter_ranges: {}
+primary_metric: "PnL net sur les 48 h de test, flux tels que reçus à Tokyo, latence d'ordre 5 et 20 ms aller-retour, frais maker et taker MEXC Spot lus sur l'API le jour du jugement (maker 0 % et taker 0,05 % le 2026-10-23) ; réglage choisi sur le développement par actif et par latence parmi la grille LEAD_GRID de research/hft/mm_plan.py (gamma 0,05/0,2/1 ; poids 0,5/1 ; seuil 0,25/0,5/1) ; rapportés : maker 0,01 %, Sharpe par minute, capture de spread, markouts à 1, 10 et 60 s, retard réception moins heure venue de chaque flux"
+rejection_criteria: ["REJECTED si le PnL net de test <= 0 à 5 ms sur BTCUSDT ou sur ETHUSDT, ou si le Sharpe par minute de test <= 0, ou si le placebo fait au moins aussi bien que la règle. PROMISING seulement si positif sur BTCUSDT et ETHUSDT, au moins 2 jours de test sur 2 positifs, et meilleur que le placebo ; aucun passage en réel sans les portes de la spec (démo, puis paper prolongé)."]
+max_trials: 72
+assumed_costs: "maker et taker MEXC Spot publiés le jour du jugement ; latence d'ordre 5 et 20 ms (Tokyo, sans colocation) ; aucun ordre sur OKX (signal seulement)"
+status: OPEN
