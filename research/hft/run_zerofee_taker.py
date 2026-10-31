@@ -112,10 +112,17 @@ def asof(q: dict[str, np.ndarray], t: np.ndarray) -> np.ndarray:
     return np.searchsorted(q["t"], t, side="right") - 1
 
 
+_VALID: dict[int, tuple[np.ndarray, np.ndarray]] = {}  # bid array -> its rows with a quote
+
+
 def next_valid(q: dict[str, np.ndarray], i: int) -> int:
     """First row at or after ``i`` with a quote (-1 if none)."""
-    ok = np.isfinite(q["bid"][i:])
-    return i + int(np.argmax(ok)) if ok.any() else -1
+    hit = _VALID.get(id(q["bid"]))
+    if hit is None or hit[0] is not q["bid"]:  # the array is kept, so its id cannot be reused
+        hit = _VALID[id(q["bid"])] = (q["bid"], np.flatnonzero(np.isfinite(q["bid"])))
+    ok = hit[1]
+    k = int(np.searchsorted(ok, i))
+    return int(ok[k]) if k < len(ok) else -1
 
 
 def rotated(lead: dict[str, np.ndarray], start: int, end: int) -> dict[str, np.ndarray]:
