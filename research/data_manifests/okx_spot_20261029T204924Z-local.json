@@ -1,0 +1,40 @@
+{
+  "session": "20261029T204924Z-local",
+  "frames_sha256": "6682048b07b88d09cbc236f67a0debbf04b14ed0a706796670074a7c41120740",
+  "feeds": {
+    "recorded": null,
+    "colo": 2500000
+  },
+  "stats": {
+    "ETHUSDT": {
+      "pushes": 252783,
+      "dropped": 0,
+      "seq_backwards": 0,
+      "receipt_minus_venue_ms_p50": 95.7
+    },
+    "DOGEUSDT": {
+      "pushes": 107041,
+      "dropped": 0,
+      "seq_backwards": 0,
+      "receipt_minus_venue_ms_p50": 95.9
+    },
+    "XRPUSDT": {
+      "pushes": 142815,
+      "dropped": 0,
+      "seq_backwards": 0,
+      "receipt_minus_venue_ms_p50": 95.8
+    },
+    "BTCUSDT": {
+      "pushes": 177175,
+      "dropped": 0,
+      "seq_backwards": 0,
+      "receipt_minus_venue_ms_p50": 95.7
+    },
+    "SOLUSDT": {
+      "pushes": 149751,
+      "dropped": 0,
+      "seq_backwards": 0,
+      "receipt_minus_venue_ms_p50": 96.0
+    }
+  }
+}
