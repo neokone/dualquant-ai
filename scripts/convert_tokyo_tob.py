@@ -66,8 +66,8 @@ def main() -> int:
     for venue, read in venues(base, quote).items():
         parts, sessions = [], []
         for d in sorted((ROOT / "data/external" / venue).iterdir()):
-            if not (d / "frames.bin").exists():
-                continue
+            if not (d / "frames.bin").exists() or d.name.endswith("-local"):
+                continue  # "-local": recorded outside the Tokyo server, on another clock
             q = read(d)
             if not q.t:
                 continue  # session recorded before the symbol was added
