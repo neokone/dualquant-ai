@@ -5,7 +5,7 @@ instruments: [ETCUSDT.BINANCE_UM, ENJUSDT.BINANCE_UM, ROSEUSDT.BINANCE_UM]
 expected_regime: "petites capitalisations, carnet mince, flux d'ordres déséquilibré"
 failure_regime: "prévision plus petite que le spread plus 0,10 % ; effet absorbé par la latence ; effet propre à 2022-2025"
 required_features: ["archives publiques data.binance.vision : bookTicker USDⓈ-M (meilleur prix et tailles, chaque changement) et aggTrades (prix, quantité, côté preneur), mensuelles"]
-historical_availability: "bookTicker USDⓈ-M publié jusqu'en mars 2024 ; fenêtre retenue 2023-12-01 -> 2024-03-31 (développement décembre-janvier, test février-mars), dans la période de l'article"
+historical_availability: "bookTicker USDⓈ-M publié jusqu'en mars 2024 ; fenêtre retenue 2023-12-01 -> 2024-03-31 (développement décembre-janvier, test février-mars), dans la période de l'article. Amendement avant tout rejeu (2026-10-31) : l'archive bookTicker du 2024-03-31 n'existe pas (HTTP 404, dernière archive 2024-03-30), le test s'arrête donc au 2024-03-30"
 baselines: [flat]
 null_model: "même règle avec les variables décalées de 1 h (placebo) ; régression sur les seuls rendements passés du mid"
 parameter_ranges: {}

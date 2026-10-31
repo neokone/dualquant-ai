@@ -1,7 +1,7 @@
 """Replay H-BINANCE_SMALLCAP_TAKER_3S on the 1-second grid of ``convert_binance_um_1s.py``.
 
 Linear 3-second forecast of the mid from the level-1 book and the trade flow of the last seconds,
-fitted on 2023-12-01 -> 2024-01-31 and judged on 2024-02-01 -> 2024-03-31 per asset. Taker rule:
+fitted on 2023-12-01 -> 2024-01-31 and judged on 2024-02-01 -> 2024-03-30 per asset. Taker rule:
 trade when |forecast| exceeds the relative spread plus the 0.10 % round-trip fee, enter at the
 quote 20 ms after the decision, exit at the quote 3 s later (20 ms after the exit decision).
 Also reported, outside the verdict: the same rule without fees (what the article's gross numbers
@@ -23,7 +23,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ("ETCUSDT", "ENJUSDT", "ROSEUSDT")
 DEV = (date(2023, 12, 1), date(2024, 1, 31))
-TEST = (date(2024, 2, 1), date(2024, 3, 31))
+TEST = (date(2024, 2, 1), date(2024, 3, 30))  # last bookTicker archive: 2024-03-30
 FEE_RT = 0.0010  # 0.05 % per side, USDⓈ-M VIP 0 without BNB
 HOLD = 3  # seconds
 PLACEBO = 3_600  # rows of one second
