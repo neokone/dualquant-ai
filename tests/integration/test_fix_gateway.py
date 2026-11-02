@@ -125,10 +125,13 @@ def test_kill_switch_blocks_entries_cancels_working_ones_and_allows_exits(
     rig = Rig(tmp_path, config).up()
     from dualquant.fix import gateway as gw_mod
 
-    # a resting limit entry, then the operator trips the platform
+    # one filled position, a resting limit entry, then the operator trips the platform
+    assert rig.gw.submit(intent(), account(rig.clock)).ok
+    rig.pump()
+    assert rig.gw.net_position() == Decimal("0.01")
     assert rig.gw.submit(intent(), account(rig.clock), limit_price=Decimal("2390.00")).ok
     rig.pump()
-    (resting,) = rig.gw.orders.values()
+    resting = list(rig.gw.orders.values())[-1]
     assert resting.status == "NEW"
     rig.switch.trip(Scope.PLATFORM, "*", "operator stop", rig.clock.ns)
     rig.pump()
@@ -236,3 +239,20 @@ def test_counterparty_resend_request_gets_orders_as_possdup_and_admin_as_gap_fil
     order = next(m for m in replay if m.msg_type == MsgType.NEW_ORDER_SINGLE)
     assert order.get(Tag.POSS_DUP_FLAG) == "Y" and order.get(Tag.ORIG_SENDING_TIME) is not None
     assert len(rig.lp.orders) == 1  # the venue ignores the duplicate: one order only
+
+
+def test_an_exit_can_never_open_or_flip_a_position(tmp_path: Path, config: DualQuantConfig) -> None:
+    rig = Rig(tmp_path, config).up()
+    flat = rig.gw.submit(intent(Side.SELL, reduce=True), account(rig.clock))
+    assert flat.reason_code == "GATEWAY_REDUCE_EXCEEDS_POSITION"  # no position: a "reduce" would go short
+    assert rig.gw.submit(intent(), account(rig.clock)).ok
+    rig.pump()
+    wrong_side = rig.gw.submit(intent(Side.BUY, reduce=True), account(rig.clock))
+    too_big = rig.gw.submit(intent(Side.SELL, qty="0.02", reduce=True), account(rig.clock))
+    assert wrong_side.reason_code == too_big.reason_code == "GATEWAY_REDUCE_EXCEEDS_POSITION"
+    assert rig.gw.submit(intent(Side.SELL, reduce=True), account(rig.clock), limit_price=Decimal("2500")).ok
+    rig.pump()
+    twice = rig.gw.submit(intent(Side.SELL, reduce=True), account(rig.clock))
+    assert twice.reason_code == "GATEWAY_REDUCE_EXCEEDS_POSITION"  # the working exit already covers it
+    sells = [m for m in rig.lp.received if m.msg_type == MsgType.NEW_ORDER_SINGLE and m.get(Tag.SIDE) == "2"]
+    assert len(sells) == 1
