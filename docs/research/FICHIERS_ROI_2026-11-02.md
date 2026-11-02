@@ -26,11 +26,15 @@ Tous les coûts sont inclus. Les règles ont été écrites avant tout calcul (`
 | EA corrigé (croisement sur barres closes), M1 | −0,64 (t −47) | −50 (MT5) | coût 15 $ : −5,7 | 0/7 et 0/4 | perd autant |
 | Partie 1 : régime ADF/OU + VWAP RTH + ORB + retour à la moyenne | −0,85 (brut −0,25) | −72,5 (brut −5) | −32 | 0/7 et 0/4 | perd autant |
 | H-VRP_REGIME : réalisée > implicite → momentum, sinon retour au VWAP | −0,60 (brut ≈ 0) | −64 (brut +4,7) | −23 | 0/7 et 0/4 | perd autant |
+| v2, usage standard : séance COMEX pour l'or, journée décidée avant l'ouverture (ADF de la veille + RV 21 j vs IV), ORB 5 min Zarattini ou retour au VWAP | −0,62 (brut −0,02) | −61 (ORB brut +15) | −21 | 1/7 et 0/4 | perd autant ; hasard : brut +7,8 |
 
 Lecture :
 - Aucune règle n'a d'espérance positive après coûts, ni sur la période de développement ni sur celle de test.
 - Le sens inversé et le sens tiré au hasard perdent autant que la règle : les signaux ne prédisent pas la direction.
 - Le meilleur brut est le momentum du BTC quand la volatilité réalisée dépasse l'implicite, environ +9 $ par trade. C'est trop peu face à 30 $ de coût en maker et 75 $ en taker.
+
+## Pourquoi la v2
+La v1 plaçait mal trois éléments : l'ORB de l'or était ancré à l'ouverture des actions (09:30 NY) au lieu de la séance COMEX (08:20) ; le régime était glissant dans la séance (3 % de range seulement) au lieu d'être décidé avant l'ouverture (Crabel) ; la volatilité réalisée sur 1 h était comparée à une implicite à 30 jours (Bollerslev, Tauchen et Zhou 2009 : horizons égaux). La v2 corrige les trois, règles écrites avant calcul. Le résultat ne change pas : aucun brut exploitable, le sens n'est pas prédit.
 
 ## Défauts de l'EA (si tu le gardes)
 

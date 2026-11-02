@@ -51,3 +51,35 @@ marché alimente la tendance) ; si le marché est calme, mode range ».
 - RV <= IV : retour au VWAP RTH si |z| >= 2, z = (prix − VWAP) / écart-type sur 24 barres ; sortie au
   VWAP, stop 1,5 ATR, 60 min ou 16:00 NY.
 - Même décision écrite d'avance que la partie 1.
+
+## Résultat addendum H-VRP_REGIME (08:44 UTC) : REJETÉ.
+
+# Addendum 2 — H-ARCHI_V2_USAGE_STANDARD (02/11/2026, 08:58 UTC, avant calcul)
+
+Pourquoi : la v1 n'a pas placé les éléments comme les praticiens. Trois écarts, relevés sur la façon
+d'utiliser l'outil et non sur le PnL (exception : la part RANGE de 3 % est un diagnostic du filtre) :
+1. L'or se traite sur la séance COMEX, pas sur l'ouverture des actions. Séance régulière (« pit ») de
+   l'or COMEX : 08:20-13:30 heure de New York. L'ORB de Crabel (1990, *Day Trading with Short Term
+   Price Patterns and Opening Range Breakout*) et celui de Zarattini-Barbon-Aziz (2023, SSRN 4416622)
+   s'ancrent sur l'ouverture de la séance du marché traité.
+2. Le type de journée (tendance ou range) se décide AVANT l'ouverture, sur la séance précédente
+   (classification des journées de Crabel) ; un filtre glissant de 60 barres dans la séance ne répond
+   qu'après 5 h.
+3. La prime de variance se mesure à horizons égaux : implicite à 30 jours contre réalisée sur environ
+   un mois (Bollerslev, Tauchen et Zhou 2009, RFS 22(11), « Expected Stock Returns and Variance Risk
+   Premia » : réalisée = somme des carrés des rendements intrajournaliers sur le mois).
+
+Règles :
+- Séances : or 08:20-13:30 NY (COMEX) ; BTC 09:30-16:00 NY (pas de séance officielle ; l'ouverture
+  américaine concentre le volume). VWAP ancré à l'ouverture de la séance.
+- Réalisée RV21 = sqrt(252/21 × somme des r² M5 sur les 21 dernières séances complètes) (or) ;
+  BTC : sqrt(365/21 × somme sur 21 jours UTC complets). Implicite : GVZ clôture de la veille ; DVOL
+  dernière valeur connue avant l'ouverture.
+- ADF de la veille : régression ΔS = a + b S_{t−1} sur les clôtures M5 de la séance précédente, S = prix − VWAP.
+- Journée RANGE si t(b) < −2,86 ET RV21 < IV ; sinon TENDANCE.
+- TENDANCE : ORB 5 min de Zarattini : sens de la 1ère barre M5 de la séance (clôture vs ouverture),
+  entrée à l'ouverture de la barre suivante, stop à l'extrême opposé de cette 1ère barre, cible 10 R,
+  sortie en fin de séance. Un trade par jour.
+- RANGE : retour au VWAP, |z| >= 2 avec z = (prix − VWAP)/écart-type 24 barres, sortie au VWAP, stop
+  1,5 ATR(14), 60 min ou fin de séance.
+- Coûts, placebos, coupures dev/test et décision : identiques à la partie 1. Rien d'autre ne sera essayé.
