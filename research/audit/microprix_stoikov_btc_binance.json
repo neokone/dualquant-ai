@@ -1,0 +1,78 @@
+{
+ "pas": 102817,
+ "debut_ns": 1793418983100000000,
+ "fin_ns": 1793429264700000000,
+ "lieu": "binance",
+ "part_mouvements_gardes": 0.0917,
+ "g_ticks_ecart1": [
+  -0.3305,
+  -0.2578,
+  -0.1701,
+  -0.1077,
+  -0.0308,
+  0.0308,
+  0.1077,
+  0.1701,
+  0.2578,
+  0.3305
+ ],
+ "obs_par_etat": [
+  27190,
+  13146,
+  8712,
+  6874,
+  5092,
+  5092,
+  6874,
+  8712,
+  13146,
+  27190
+ ],
+ "test": {
+  "part_etats_couverts": 0.9998,
+  "abs_g_moyen_usdt": 0.00234,
+  "demi_ecart_moyen_usdt": 0.00515,
+  "1s": {
+   "mid": 5.762217132500838,
+   "mid_pondere": 5.759540226557557,
+   "stoikov": 5.760327501786211,
+   "stoikov_bat_les_deux": false
+  },
+  "5s": {
+   "mid": 37.484959564157144,
+   "mid_pondere": 37.474520038152754,
+   "stoikov": 37.477509179809864,
+   "stoikov_bat_les_deux": false
+  },
+  "30s": {
+   "mid": 281.7489821228107,
+   "mid_pondere": 281.7183432953036,
+   "stoikov": 281.72714493948945,
+   "stoikov_bat_les_deux": false
+  }
+ },
+ "placebo_imbalance_permutee": {
+  "part_etats_couverts": 0.9998,
+  "abs_g_moyen_usdt": 0.0,
+  "demi_ecart_moyen_usdt": 0.00515,
+  "1s": {
+   "mid": 5.762217132500838,
+   "mid_pondere": 5.759540226557557,
+   "stoikov": 5.762217957969201,
+   "stoikov_bat_les_deux": false
+  },
+  "5s": {
+   "mid": 37.484959564157144,
+   "mid_pondere": 37.474520038152754,
+   "stoikov": 37.484962968031454,
+   "stoikov_bat_les_deux": false
+  },
+  "30s": {
+   "mid": 281.7489821228107,
+   "mid_pondere": 281.7183432953036,
+   "stoikov": 281.7489927817414,
+   "stoikov_bat_les_deux": false
+  }
+ },
+ "cout_taker_okx_0.10pct_usdt": 77.3
+}

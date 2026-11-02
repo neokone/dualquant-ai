@@ -1,0 +1,78 @@
+{
+ "pas": 102814,
+ "debut_ns": 1793418983200000000,
+ "fin_ns": 1793429264500000000,
+ "lieu": "okx",
+ "part_mouvements_gardes": 0.0481,
+ "g_ticks_ecart1": [
+  -0.1005,
+  -0.0778,
+  -0.0555,
+  -0.0306,
+  -0.0109,
+  0.0109,
+  0.0306,
+  0.0555,
+  0.0778,
+  0.1005
+ ],
+ "obs_par_etat": [
+  10966,
+  10779,
+  14054,
+  13395,
+  11432,
+  11432,
+  13395,
+  14054,
+  10779,
+  10966
+ ],
+ "test": {
+  "part_etats_couverts": 1.0,
+  "abs_g_moyen_usdt": 0.00593,
+  "demi_ecart_moyen_usdt": 0.05003,
+  "1s": {
+   "mid": 6.829869144330733,
+   "mid_pondere": 6.807412235571358,
+   "stoikov": 6.824792868700323,
+   "stoikov_bat_les_deux": false
+  },
+  "5s": {
+   "mid": 44.597905731123134,
+   "mid_pondere": 44.51970858512091,
+   "stoikov": 44.58068164194838,
+   "stoikov_bat_les_deux": false
+  },
+  "30s": {
+   "mid": 310.2696950323534,
+   "mid_pondere": 310.15255041880494,
+   "stoikov": 310.24429597608975,
+   "stoikov_bat_les_deux": false
+  }
+ },
+ "placebo_imbalance_permutee": {
+  "part_etats_couverts": 1.0,
+  "abs_g_moyen_usdt": 3e-05,
+  "demi_ecart_moyen_usdt": 0.05003,
+  "1s": {
+   "mid": 6.829869144330733,
+   "mid_pondere": 6.807412235571358,
+   "stoikov": 6.829868472689714,
+   "stoikov_bat_les_deux": false
+  },
+  "5s": {
+   "mid": 44.597905731123134,
+   "mid_pondere": 44.51970858512091,
+   "stoikov": 44.5979144217911,
+   "stoikov_bat_les_deux": false
+  },
+  "30s": {
+   "mid": 310.2696950323534,
+   "mid_pondere": 310.15255041880494,
+   "stoikov": 310.2697089581793,
+   "stoikov_bat_les_deux": false
+  }
+ },
+ "cout_taker_okx_0.10pct_usdt": 77.25
+}

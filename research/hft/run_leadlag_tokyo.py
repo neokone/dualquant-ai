@@ -90,7 +90,8 @@ def main() -> int:
         chosen = r["chosen"]["5"]
         setting = {k: chosen[k] for k in LEAD_GRID[0]}
         with Pool(3) as pool:
-            out = pool.map(_placebo, [(str(p), inst, r["calibration"], setting, MAKER_SCENARIOS[0]) for p in test])
+            jobs = [(str(p), inst, r["calibration"], setting, MAKER_SCENARIOS[0]) for p in test]
+            out = pool.map(_placebo, jobs)
         placebo_net = round(sum(d["net"] for d in out), 6)
         r["placebo_5ms"] = {"days": {p.stem: d for p, d in zip(test, out, strict=True)}, "net": placebo_net}
         rule = chosen["test"][f"maker_{MAKER_SCENARIOS[0]}"]
