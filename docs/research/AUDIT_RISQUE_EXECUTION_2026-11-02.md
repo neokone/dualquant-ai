@@ -55,8 +55,39 @@ peut passer à la jonction de deux fenêtres. C'est sans risque aux réglages ac
 | Volatilité du quoter | EWMA, demi-vie 5 min, sur les variations de mid à 1 s | tutoriel hftbacktest : écart-type sur 10 min, pas de 100 ms | deux estimateurs standard ; EWMA (RiskMetrics) gardé |
 | Frais maker | paramètre explicite par scénario (`mm_as_ofi.py`) | le tutoriel suppose une ristourne de −0,005 % | conforme ; sans ristourne, le teneur de marché perd (mesuré le 2026-10-29) |
 
-## 4. Reste à lire ligne par ligne
+## 4. Chemin d'ordres réel vers OKX (`live/okx.py`, `live/orders.py`, `live/router.py`)
 
-`live/router.py` (le pré-contrôle a été lu : mode, droits, kill switch, réconciliation, cohérence
-entre l'ordre et le contrôle de risque, entrées au marché interdites ; conforme), `paper/`,
-`platform/`, `data/`.
+Confronté à la documentation OKX API v5 :
+- `/api/v5/trade/order` ;
+- `/trade/orders-pending` ;
+- `/trade/order-algo` ;
+- `/account/positions` ;
+- les règles de `clOrdId`, `expTime` et des limites de débit.
+
+| Point | Code | OKX v5 | Verdict |
+|---|---|---|---|
+| Signature | HMAC-SHA256 de horodatage + méthode + chemin avec requête + corps, horodatage ISO ms corrigé du décalage serveur | identique | conforme |
+| Décalage d'horloge | serveur − milieu de l'aller-retour `public/time` | méthode standard | conforme |
+| Échéance d'ordre | en-tête `expTime` en ms, corrigé du décalage | identique | conforme |
+| Erreurs par ordre | `code` 1/2 → lecture de `data[0].sCode` / `sMsg` | identique | conforme |
+| Réponse perdue sur un ordre | `UNKNOWN_OUTCOME` → réconciliation avant tout nouvel ordre | bonne pratique (pas de renvoi à l'aveugle) | conforme |
+| `clOrdId` | `dq` + nonce de session (heure + 40 bits aléatoires) + compteur en base 36, ≤ 32 caractères, jamais réutilisé | alphanumérique, ≤ 32, unique seulement parmi les ordres en attente | conforme, plus strict que la bourse |
+| Débit | fenêtre glissante locale, 60 ordres par 2 s | 60 par 2 s par instrument | conforme, plus prudent (global) |
+| Frais | signe inversé (OKX donne les frais en négatif) | identique | conforme |
+| Stop de protection | `conditional`, `closeFraction=1`, `reduceOnly`, `cxlOnClosePos`, déclenché sur le prix mark, exécuté au marché | identique | conforme |
+| Sortie | drapeau `reduceOnly` envoyé, donc appliqué par la bourse | identique | conforme |
+| Latence | ordres en REST | OKX propose aussi la passation d'ordres par WebSocket (canal `order`), plus rapide | limite de vitesse pour du HFT, pas une erreur |
+
+## 5. Reconstruction du carnet MEXC (`data/mexc_spot.py`)
+
+Le code suit la règle de la documentation MEXC Spot v3 :
+- un diff dont `toVersion` est ≤ à la version courante est ignoré ;
+- un diff qui ne suit pas la version courante (`fromVersion` ≠ version + 1) signale un trou et remet le carnet à zéro ;
+- la resynchronisation se fait sur l'instantané que le diff enjambe (`fromVersion` ≤ U + 1 ≤ `toVersion`).
+
+En plus, chaque instantané enregistré est comparé au carnet reconstruit à ±1 % du mid. Verdict : conforme.
+
+## 6. Reste à lire ligne par ligne
+
+- `paper/` : session sur barres (moteur Nautilus, journal haché, rejeu au redémarrage). La conception a été lue ; c'est l'ancien chemin des barres, pas le HFT.
+- `platform/` : abonnements, accès, facturation. Ce n'est pas le chemin du gain.
