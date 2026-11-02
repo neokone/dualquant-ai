@@ -22,8 +22,8 @@ Tous les coûts sont inclus. Les règles ont été écrites avant tout calcul (`
 
 | Test | Or ($/oz) | BTC ($/BTC, taker 0,10 %) | BTC (maker 0,04 %) | Années positives | Placebo inversé |
 |---|---|---|---|---|---|
-| EA de Roi, M1, tel qu'écrit | −0,45 (t −13) | −52 (MT5) | — | or 0/7 | perd autant |
-| EA corrigé (croisement sur barres closes), M1 | −0,48 (t −32) | −36 (MT5) | coût 15 $ : −5,7 | 0/7 et 0/4 | perd autant |
+| EA de Roi, M1, tel qu'écrit | −0,60 (t −19) | −66 (MT5) | — | or 0/7 | perd autant |
+| EA corrigé (croisement sur barres closes), M1 | −0,64 (t −47) | −50 (MT5) | coût 15 $ : −5,7 | 0/7 et 0/4 | perd autant |
 | Partie 1 : régime ADF/OU + VWAP RTH + ORB + retour à la moyenne | −0,85 (brut −0,25) | −72,5 (brut −5) | −32 | 0/7 et 0/4 | perd autant |
 | H-VRP_REGIME : réalisée > implicite → momentum, sinon retour au VWAP | −0,60 (brut ≈ 0) | −64 (brut +4,7) | −23 | 0/7 et 0/4 | perd autant |
 
