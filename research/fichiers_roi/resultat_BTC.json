@@ -1,0 +1,106 @@
+{
+ "actif": "BTC",
+ "barres_m1": 1971280,
+ "periode": [
+  "2023-01-01",
+  "2026-09-30"
+ ],
+ "M1_ecrit": {
+  "n": 169,
+  "gagnants": 0.414,
+  "moyenne_par_trade": -52.318,
+  "t_stat": -2.77,
+  "cout_moyen": 59.0,
+  "brut_moyen": 6.682,
+  "usd_total_panier_0.01": -707.0,
+  "usd_par_an": {
+   "2023": -544.0,
+   "2024": -116.0,
+   "2025": 22.0,
+   "2026": -70.0
+  },
+  "annees_positives": "1/4",
+  "duree_mediane_min": 159
+ },
+ "M1_voulu": {
+  "n": 17534,
+  "gagnants": 0.438,
+  "moyenne_par_trade": -35.614,
+  "t_stat": -18.66,
+  "cout_moyen": 59.0,
+  "brut_moyen": 23.386,
+  "usd_total_panier_0.01": -49956.0,
+  "usd_par_an": {
+   "2023": -6159.0,
+   "2024": -16454.0,
+   "2025": -17345.0,
+   "2026": -9998.0
+  },
+  "annees_positives": "0/4",
+  "duree_mediane_min": 24
+ },
+ "M5_ecrit": {
+  "n": 17,
+  "gagnants": 0.529,
+  "moyenne_par_trade": -1.566,
+  "t_stat": -0.03,
+  "cout_moyen": 59.0,
+  "brut_moyen": 57.434,
+  "usd_total_panier_0.01": -2.0,
+  "usd_par_an": {
+   "2023": 38.0,
+   "2024": -20.0,
+   "2026": -20.0
+  },
+  "annees_positives": "1/3",
+  "duree_mediane_min": 261
+ },
+ "M5_voulu": {
+  "n": 5860,
+  "gagnants": 0.452,
+  "moyenne_par_trade": -32.278,
+  "t_stat": -9.93,
+  "cout_moyen": 59.0,
+  "brut_moyen": 26.722,
+  "usd_total_panier_0.01": -15132.0,
+  "usd_par_an": {
+   "2023": -2973.0,
+   "2024": -4229.0,
+   "2025": -5039.0,
+   "2026": -2891.0
+  },
+  "annees_positives": "0/4",
+  "duree_mediane_min": 35
+ },
+ "M15_ecrit": {
+  "n": 8,
+  "gagnants": 0.625,
+  "moyenne_par_trade": 46.23,
+  "t_stat": 0.53,
+  "cout_moyen": 59.0,
+  "brut_moyen": 105.23,
+  "usd_total_panier_0.01": 30.0,
+  "usd_par_an": {
+   "2023": 30.0
+  },
+  "annees_positives": "1/1",
+  "duree_mediane_min": 547
+ },
+ "M15_voulu": {
+  "n": 2374,
+  "gagnants": 0.433,
+  "moyenne_par_trade": -44.092,
+  "t_stat": -8.88,
+  "cout_moyen": 59.0,
+  "brut_moyen": 14.908,
+  "usd_total_panier_0.01": -8374.0,
+  "usd_par_an": {
+   "2023": -1374.0,
+   "2024": -2115.0,
+   "2025": -3277.0,
+   "2026": -1608.0
+  },
+  "annees_positives": "0/4",
+  "duree_mediane_min": 37
+ }
+}

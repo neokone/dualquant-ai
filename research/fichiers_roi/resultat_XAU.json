@@ -1,0 +1,128 @@
+{
+ "actif": "XAU",
+ "barres_m1": 2341114,
+ "periode": [
+  "2020-01-02",
+  "2026-08-21"
+ ],
+ "M1_ecrit": {
+  "n": 5644,
+  "gagnants": 0.426,
+  "moyenne_par_trade": -0.447,
+  "t_stat": -13.39,
+  "cout_moyen": 0.646,
+  "brut_moyen": 0.199,
+  "usd_total_panier_0.01": -20183.0,
+  "usd_par_an": {
+   "2020": -4271.0,
+   "2021": -1912.0,
+   "2022": -1908.0,
+   "2023": -1982.0,
+   "2024": -4649.0,
+   "2025": -3850.0,
+   "2026": -1612.0
+  },
+  "annees_positives": "0/7",
+  "duree_mediane_min": 24
+ },
+ "M1_voulu": {
+  "n": 29870,
+  "gagnants": 0.414,
+  "moyenne_par_trade": -0.478,
+  "t_stat": -32.29,
+  "cout_moyen": 0.678,
+  "brut_moyen": 0.2,
+  "usd_total_panier_0.01": -114215.0,
+  "usd_par_an": {
+   "2020": -18275.0,
+   "2021": -5928.0,
+   "2022": -7474.0,
+   "2023": -9253.0,
+   "2024": -17949.0,
+   "2025": -32417.0,
+   "2026": -22919.0
+  },
+  "annees_positives": "0/7",
+  "duree_mediane_min": 11
+ },
+ "M5_ecrit": {
+  "n": 761,
+  "gagnants": 0.418,
+  "moyenne_par_trade": -0.494,
+  "t_stat": -5.5,
+  "cout_moyen": 0.651,
+  "brut_moyen": 0.158,
+  "usd_total_panier_0.01": -3005.0,
+  "usd_par_an": {
+   "2020": -471.0,
+   "2021": -282.0,
+   "2022": -153.0,
+   "2023": -108.0,
+   "2024": -1120.0,
+   "2025": -488.0,
+   "2026": -383.0
+  },
+  "annees_positives": "0/7",
+  "duree_mediane_min": 30
+ },
+ "M5_voulu": {
+  "n": 8655,
+  "gagnants": 0.412,
+  "moyenne_par_trade": -0.503,
+  "t_stat": -18.52,
+  "cout_moyen": 0.651,
+  "brut_moyen": 0.149,
+  "usd_total_panier_0.01": -34810.0,
+  "usd_par_an": {
+   "2020": -5289.0,
+   "2021": -3443.0,
+   "2022": -3203.0,
+   "2023": -3316.0,
+   "2024": -6272.0,
+   "2025": -7772.0,
+   "2026": -5515.0
+  },
+  "annees_positives": "0/7",
+  "duree_mediane_min": 16
+ },
+ "M15_ecrit": {
+  "n": 150,
+  "gagnants": 0.407,
+  "moyenne_par_trade": -0.506,
+  "t_stat": -2.39,
+  "cout_moyen": 0.633,
+  "brut_moyen": 0.127,
+  "usd_total_panier_0.01": -607.0,
+  "usd_par_an": {
+   "2020": 54.0,
+   "2021": -221.0,
+   "2022": -2.0,
+   "2023": -128.0,
+   "2024": -98.0,
+   "2025": -210.0,
+   "2026": -3.0
+  },
+  "annees_positives": "1/7",
+  "duree_mediane_min": 20
+ },
+ "M15_voulu": {
+  "n": 3397,
+  "gagnants": 0.427,
+  "moyenne_par_trade": -0.441,
+  "t_stat": -10.36,
+  "cout_moyen": 0.631,
+  "brut_moyen": 0.19,
+  "usd_total_panier_0.01": -11989.0,
+  "usd_par_an": {
+   "2020": -1308.0,
+   "2021": -1964.0,
+   "2022": -1367.0,
+   "2023": -692.0,
+   "2024": -2535.0,
+   "2025": -2072.0,
+   "2026": -2051.0
+  },
+  "annees_positives": "0/7",
+  "duree_mediane_min": 17
+ }
+}
