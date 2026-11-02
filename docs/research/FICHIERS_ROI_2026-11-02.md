@@ -15,7 +15,7 @@ Tous les coûts sont inclus. Les règles ont été écrites avant tout calcul (`
 | PDF « Analyse vidéo market makers » + vidéo partie 35 | PnL d'un teneur de marché ; volatilité réalisée contre implicite | Codé et testé (H-VRP_REGIME, avec GVZ et DVOL réels) : **rejeté**. |
 | Vidéo partie 38 | Smile de volatilité, Black-Scholes, bissection | Cours d'options. Aucune règle de trading au comptant n'en sort. |
 | Scan du 31/10, p. 1-25 | Retour à la moyenne (z-score), demi-vie OU, ADF, corrélation, stat-arb, volatilité réalisée, momentum | ADF, OU et z-score sont dans la partie 1. Le stat-arb or/argent demande l'historique XAG M1 (export MT5 sur ton PC). |
-| Scan p. 26-44 | Niveaux 369 (T4F) | Numérologie, sans base mesurable : non codé. |
+| Scan p. 26-44 | Méthode T4F : niveaux 369 + exécution balayage/structure/FVG | Niveaux 369 non codés (numérologie). Exécution codée et testée (addendum 3) : **rejetée**. |
 | EA DualQuant_Nuclear_HFT_XAUUSD.mq5 | RSI(7) + EMA 200 + OBI, panier de 8 ordres | Rejoué fidèlement : **perd**. Ses défauts sont listés plus bas. |
 
 ## Résultats (net par trade, après coûts)
@@ -32,6 +32,12 @@ Lecture :
 - Aucune règle n'a d'espérance positive après coûts, ni sur la période de développement ni sur celle de test.
 - Le sens inversé et le sens tiré au hasard perdent autant que la règle : les signaux ne prédisent pas la direction.
 - Le meilleur brut est le momentum du BTC quand la volatilité réalisée dépasse l'implicite, environ +9 $ par trade. C'est trop peu face à 30 $ de coût en maker et 75 $ en taker.
+
+Ajout 09:15 UTC :
+
+| Test | Or ($/oz) | | | Années positives | Placebos |
+|---|---|---|---|---|---|
+| T4F, partie exécution (scan p. 26-44) : balayage du swing M15, changement de structure, 1ère FVG, entrée au milieu, 2 R | −0,69 (brut −0,09) | — | — | 0/7 | inversé −0,67, hasard −0,62 |
 
 ## Pourquoi la v2
 La v1 plaçait mal trois éléments : l'ORB de l'or était ancré à l'ouverture des actions (09:30 NY) au lieu de la séance COMEX (08:20) ; le régime était glissant dans la séance (3 % de range seulement) au lieu d'être décidé avant l'ouverture (Crabel) ; la volatilité réalisée sur 1 h était comparée à une implicite à 30 jours (Bollerslev, Tauchen et Zhou 2009 : horizons égaux). La v2 corrige les trois, règles écrites avant calcul. Le résultat ne change pas : aucun brut exploitable, le sens n'est pas prédit.

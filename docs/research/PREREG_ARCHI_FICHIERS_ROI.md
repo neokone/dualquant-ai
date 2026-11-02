@@ -83,3 +83,20 @@ Règles :
 - RANGE : retour au VWAP, |z| >= 2 avec z = (prix − VWAP)/écart-type 24 barres, sortie au VWAP, stop
   1,5 ATR(14), 60 min ou fin de séance.
 - Coûts, placebos, coupures dev/test et décision : identiques à la partie 1. Rien d'autre ne sera essayé.
+
+## Résultat addendum 2 (09:05 UTC) : REJETÉ.
+
+# Addendum 3 — H-T4F_SWEEP_MSS_FVG (02/11/2026, 09:10 UTC, avant calcul)
+
+Source : scan du 31/10, pages 26-44 (méthode T4F, partie exécution) : swing protégé M15, balayage de
+liquidité, changement de structure, première FVG, entrée au milieu de la FVG. Les niveaux « 369 »
+(racine numérique du prix) ne sont pas codés ; la liquidité est le swing M15, comme en ICT standard.
+- Or M1 2020-2026 seulement (la méthode est écrite pour XAUUSD). Fenêtre 07:00-20:00 UTC.
+- Swing M15 : fractal 2 barres de chaque côté, connu 2 barres M15 après.
+- Balayage haut : une barre M1 dépasse le dernier swing haut M15 connu puis clôture dessous. (Bas : symétrique.)
+- Changement de structure : dans les 30 barres M1 suivantes, une clôture sous le plus bas des 10 barres
+  M1 qui précèdent le balayage.
+- FVG : première FVG baissière (haut[k] < bas[k−2]) entre le balayage et le changement de structure.
+  Ordre limite au milieu de la FVG, valable 30 barres après le changement de structure.
+- Stop au-dessus de l'extrême du balayage ; cible 2 R ; sortie au temps 120 min. Un trade à la fois.
+- Coût : écart de la barre d'entrée + 0,40 $/oz. Placebos inversé et hasard. Même décision écrite d'avance.
