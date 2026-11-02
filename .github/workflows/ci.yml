@@ -25,6 +25,14 @@ jobs:
         run: poetry run ruff check . && poetry run ruff format --check .
       - name: Type check
         run: poetry run mypy src
+      - name: C linker
+        # the self-hosted Tokyo runner ships without a C toolchain; Rust needs `cc` to link
+        run: |
+          if ! command -v cc >/dev/null; then
+            sudo -n apt-get update -q
+            sudo -n apt-get install -y -q build-essential
+          fi
+          cc --version
       - name: Rust toolchain
         # the self-hosted Tokyo runner has no Rust; GitHub-hosted runners already do
         uses: dtolnay/rust-toolchain@stable
