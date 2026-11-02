@@ -87,8 +87,9 @@ def fit(
 
     # symmetrise: I -> 1 - I (bucket b -> n_imb - 1 - b), dM -> -dM
     def mirror(x: np.ndarray) -> np.ndarray:
-        s, b = np.divmod(x, n_imb)
-        return s * n_imb + (n_imb - 1 - b)
+        b = x % n_imb
+        out: np.ndarray = x - b + (n_imb - 1 - b)
+        return out
 
     x0 = np.r_[x0, mirror(x0)]
     x1 = np.r_[x1, mirror(x1)]
