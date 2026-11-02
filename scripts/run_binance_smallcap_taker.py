@@ -125,7 +125,11 @@ def day_ms(d: date) -> int:
 
 
 def main() -> int:
-    result: dict[str, object] = {"hypothesis": "H-BINANCE_SMALLCAP_TAKER_3S", "dev": str(DEV), "test": str(TEST)}
+    result: dict[str, object] = {
+        "hypothesis": "H-BINANCE_SMALLCAP_TAKER_3S",
+        "dev": str(DEV),
+        "test": str(TEST),
+    }
     passed = []
     for sym in ASSETS:
         z = load(sym)
@@ -159,7 +163,11 @@ def main() -> int:
         rule, plc = runs["rule"]["net"], runs["placebo_1h_old"]["net"]
         if rule["t_stat"] >= 2 and rule["positive_weeks"] >= 6 and rule["total_bp"] > plc["total_bp"]:
             passed.append(sym)
-        result[sym] = {"median_spread_bp": round(spread_bp, 3), "mean_abs_3s_move_bp": round(abs_move_bp, 3), **runs}
+        result[sym] = {
+            "median_spread_bp": round(spread_bp, 3),
+            "mean_abs_3s_move_bp": round(abs_move_bp, 3),
+            **runs,
+        }
         print(sym, json.dumps(result[sym]), flush=True)
     nets = [result[s]["rule"]["net"]["total_bp"] for s in ASSETS]
     plcs = [result[s]["placebo_1h_old"]["net"]["total_bp"] for s in ASSETS]
