@@ -39,6 +39,7 @@ from dualquant.strategies.glft_quoter import GlftQuoter, QuoterParams
 
 B = EngineId.ENGINE_B_GOLD
 SEC = 1_000_000_000
+GOLD_MINUTES_PER_YEAR = 252 * 1_380
 
 
 @dataclass(frozen=True, slots=True)
@@ -50,7 +51,9 @@ class XauEcnConfig:
     kill_drawdown_usd: Decimal = Decimal("5")
     collar_bps: int = 20
     max_quotes_per_s: int = 20
-    commission_per_million: float = 10.0  # ASSUMPTION: ECN commission, USD per 1 M USD traded
+    # MEASURED: Dukascopy MT5 demo probe 2026-10-29, 0.20 USD per oz and side (the former default,
+    # an assumed 10 USD per million traded, was 0.024 USD/oz at 2,400 USD: 8x too cheap)
+    commission_per_oz: float = 0.20
     latency_mean_ns: int = 100_000  # ASSUMPTION: LD4 one way, see dualquant.fix.latency
     latency_jitter_ns: int = 20_000
     seed: int = 7
@@ -61,7 +64,8 @@ class ReplayResult:
     net_usd: float
     commission_usd: float
     fills: list[tuple[int, int, float, float]]  # (t_ns, side, price, mid before)
-    equity_1s: list[float]
+    equity_1s: list[float]  # equity at the first tick of each second that has a tick
+    equity_sec: list[int]  # the second (UTC epoch) of each entry of equity_1s
     kills: int
     quotes_sent: int
     quotes_refused: dict[str, int]
@@ -143,6 +147,7 @@ def replay(ticks: Ticks, cfg: XauEcnConfig, risk_limits: RiskLimits, store: Path
     cash, commission, kills, flattened = 0.0, 0.0, 0, False
     refused: dict[str, int] = {}
     equity_1s: list[float] = []
+    equity_sec: list[int] = []
     last_sec, sent, max_inv, early = -1, 0, 0.0, 0
     working: dict[Side, str] = {}
     watch: set[str] = set()  # orders whose fills are not all booked yet
@@ -163,7 +168,7 @@ def replay(ticks: Ticks, cfg: XauEcnConfig, risk_limits: RiskLimits, store: Path
                 px = float(o.fills[-1][1])
                 sign = 1 if o.side is Side.BUY else -1
                 cash -= sign * float(qty) * px
-                commission += float(qty) * px * cfg.commission_per_million / 1e6
+                commission += float(qty) * cfg.commission_per_oz
                 fills.append((int(t), sign, px, prev_mid))
                 if int(t) < sent_at.get(o.cl_ord_id, 0) + cfg.latency_mean_ns - 4 * cfg.latency_jitter_ns:
                     early += 1
@@ -174,6 +179,7 @@ def replay(ticks: Ticks, cfg: XauEcnConfig, risk_limits: RiskLimits, store: Path
         sec = int(t) // SEC
         if sec != last_sec:
             equity_1s.append(equity)
+            equity_sec.append(sec)
             last_sec = sec
         reason = gw.mark(Decimal(str(round(mid, 4))), Decimal(str(round(equity, 6))))
         if reason is not MmReason.ACCEPTED or switch.blocking(gw.context) is not None:
@@ -221,7 +227,7 @@ def replay(ticks: Ticks, cfg: XauEcnConfig, risk_limits: RiskLimits, store: Path
     final_mid = (ticks.bid[-1] + ticks.ask[-1]) / 2
     net = cash + float(gw.net_position()) * final_mid - commission
     return ReplayResult(
-        round(net, 6), round(commission, 6), fills, equity_1s, kills, sent, refused,
+        round(net, 6), round(commission, 6), fills, equity_1s, equity_sec, kills, sent, refused,
         guard.divergences, max_inv, early, events[-50:],
     )  # fmt: skip
 
@@ -244,9 +250,16 @@ def metrics(res: ReplayResult, ticks: Ticks) -> dict[str, float]:
         for h in (1, 10, 60):
             k = np.clip(np.searchsorted(ticks.t_ns, f[:, 0] + h * SEC, side="right") - 1, 0, len(mids) - 1)
             out[f"markout_{h}s_usd"] = round(float(np.mean(f[:, 1] * (mids[k] - f[:, 2]))), 4)
-    eq = np.array(res.equity_1s)
-    per_min = np.diff(eq[::60]) if len(eq) > 120 else np.array([])
+    # equity on the clock: last value at or before each minute boundary (seconds without a tick
+    # are not in equity_1s, so taking every 60th entry would mix minutes of unequal length)
+    per_min = np.array([])
+    if len(res.equity_sec) > 1:
+        sec, eq = np.asarray(res.equity_sec), np.asarray(res.equity_1s)
+        edges = np.arange(sec[0] - sec[0] % 60 + 60, sec[-1] + 1, 60)
+        if len(edges) > 2:
+            per_min = np.diff(eq[np.searchsorted(sec, edges, side="right") - 1])
     sd = float(per_min.std()) if len(per_min) > 2 else 0.0
     out["sharpe_per_minute"] = round(float(per_min.mean()) / sd, 4) if sd > 0 else 0.0
-    out["sharpe_annualised"] = round(out["sharpe_per_minute"] * math.sqrt(525_600), 2)
+    # gold trades about 23 h a day, 5 days a week: 252 x 1,380 minutes, not 525,600 (24/7)
+    out["sharpe_annualised"] = round(out["sharpe_per_minute"] * math.sqrt(GOLD_MINUTES_PER_YEAR), 2)
     return out

@@ -4,9 +4,10 @@ Nothing reaches the session without passing, in this order:
 
 1. the kill switch for this engine, venue and strategy (``blocking``);
 2. an ACTIVE session;
-3. the independent ``RiskEngine`` check (an exit that reduces exposure is checked too, and
-   passes by design);
-4. a transport that is simulated: no configuration of this project can enable a real order
+3. for an exit (``reduces_exposure``), a quantity no larger than the open position minus the
+   exits already working on that side, since the risk engine lets exits through by design;
+4. the independent ``RiskEngine`` check;
+5. a transport that is simulated: no configuration of this project can enable a real order
    path (spec §16, §23), so a non-simulated transport is refused at construction.
 
 Market-making quotes (``submit_quote``) have no stop, so step 3 is the level-1 inventory guard
@@ -120,6 +121,13 @@ class FixOrderGateway:
                 )
         if self.session.state is not SessionState.ACTIVE:
             return Result.failure(REFUSED, "GATEWAY_SESSION_NOT_ACTIVE", f"session {self.session.state}")
+        if intent.reduces_exposure:
+            room = self.reducible(intent.side)
+            if intent.quantity > room:
+                # an exit skips every limit, so it must never be able to open or flip a position
+                return Result.failure(
+                    REFUSED, "GATEWAY_REDUCE_EXCEEDS_POSITION", f"{intent.quantity} > reducible {room}"
+                )
         verdict = self.risk.check(intent, account, now)
         if not verdict.ok:
             return verdict
@@ -239,6 +247,25 @@ class FixOrderGateway:
 
     def net_position(self) -> Decimal:
         return self._net  # signed sum of every fill, kept as reports arrive
+
+    def reducible(self, side: Side) -> Decimal:
+        """Quantity a reduce-only order on ``side`` may still take without opening exposure.
+
+        The position minus what working exits on the same side can still fill (FIA, "Best
+        Practices for Automated Trading Risk Controls", 2024: reduce-only = never increase).
+        """
+        net = self._net
+        if (side is Side.SELL and net <= 0) or (side is Side.BUY and net >= 0):
+            return Decimal(0)
+        pending = sum(
+            (
+                o.quantity - o.cum_qty
+                for o in self.live.values()
+                if o.is_open and o.reduces_exposure and o.side is side
+            ),
+            Decimal(0),
+        )
+        return max(abs(net) - pending, Decimal(0))
 
     # -- events --------------------------------------------------------------------------------
     def _emit(self, kind: str, **body: Any) -> None:
